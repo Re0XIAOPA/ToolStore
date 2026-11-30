@@ -58,10 +58,14 @@ const related = tools
           {platforms.map((platform) => <span class="chip chip--outline">{platform}</span>)}
         </div>
 
-        <div class="detail-actions">
+        <div class="detail-actions detail-actions--stack">
+          <a class="btn btn--primary js-os-download" href="#downloads">
+            <span class="js-os-label">直接下载</span>
+            <Icon name="download" class="icon-arrow" />
+          </a>
           {
             tool.repo && (
-              <a class="btn btn--primary" href={tool.repo} target="_blank" rel="noopener noreferrer">
+              <a class="btn" href={tool.repo} target="_blank" rel="noopener noreferrer">
                 GitHub 仓库
                 <Icon name="external" class="icon-arrow" />
               </a>
@@ -69,12 +73,11 @@ const related = tools
           }
           {
             tool.homepage && (
-              <a class="btn" href={tool.homepage} target="_blank" rel="noopener noreferrer">
+              <a class="btn btn--link" href={tool.homepage} target="_blank" rel="noopener noreferrer">
                 官方网站
               </a>
             )
           }
-          <a class="btn btn--link" href="#downloads">直接下载 ↓</a>
         </div>
       </div>
 
@@ -113,7 +116,7 @@ const related = tools
           <div class="dl-list">
             {
               downloadRows.map((item) => (
-                <div class="dl-row">
+                <div class="dl-row" data-platform={item.platform}>
                   <span class="dl-row__os">
                     <OsIcon platform={item.platform} />
                   </span>
@@ -141,6 +144,14 @@ const related = tools
               ))
             }
           </div>
+
+          <script
+            type="application/json"
+            id="dl-data"
+            set:html={JSON.stringify(
+              downloadRows.map(({ platform, format, file, url }) => ({ platform, format, file, url })),
+            )}
+          ></script>
 
           <p class="download-note">
             安装包均指向官方 GitHub Release 或应用商店，本站不托管文件。若某条链接失效，请前往仓库 Releases 页面选择最新版本。
@@ -243,3 +254,62 @@ const related = tools
     }
   </div>
 </BaseLayout>
+
+<script>
+  interface DownloadItem {
+    platform: string;
+    format: string;
+    file?: string;
+    url: string;
+  }
+
+  const detectPlatform = (): string | null => {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) return 'Android';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'iOS';
+    if (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) return 'iOS';
+    if (/Windows|Win32|Win64/i.test(ua)) return 'Windows';
+    if (/Macintosh|Mac OS X/i.test(ua)) return 'macOS';
+    if (/Linux|X11|CrOS/i.test(ua)) return 'Linux';
+    return null;
+  };
+
+  const dataEl = document.getElementById('dl-data');
+  const downloadButton = document.querySelector<HTMLAnchorElement>('.js-os-download');
+  const label = downloadButton?.querySelector<HTMLElement>('.js-os-label');
+
+  if (dataEl && downloadButton && label) {
+    let items: DownloadItem[] = [];
+    try {
+      items = JSON.parse(dataEl.textContent || '[]') as DownloadItem[];
+    } catch {
+      items = [];
+    }
+
+    const platform = detectPlatform();
+    const match = platform
+      ? items.find((item) => item.platform === platform && item.url)
+      : undefined;
+
+    if (match) {
+      document.querySelectorAll<HTMLElement>('.dl-row[data-platform]').forEach((row) => {
+        row.classList.toggle('is-current', row.dataset.platform === platform);
+      });
+
+      downloadButton.href = match.url;
+      downloadButton.target = match.format.includes('Store') ? '_blank' : '_self';
+      downloadButton.rel = match.format.includes('Store') ? 'noopener noreferrer' : '';
+      label.textContent =
+        match.format === 'App Store'
+          ? '前往 App Store'
+          : match.format === 'Play Store'
+            ? '前往 Google Play'
+            : `下载 ${platform} 版`;
+    } else {
+      downloadButton.href = '#downloads';
+      downloadButton.target = '';
+      downloadButton.classList.remove('btn--primary');
+      label.textContent = '查看全部安装包';
+    }
+  }
+</script>

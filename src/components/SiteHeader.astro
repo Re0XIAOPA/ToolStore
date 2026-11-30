@@ -52,6 +52,16 @@ const path =
 </header>
 
 <script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+
+  if (header) {
+    const syncHeader = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
+  }
+
   const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
   const menu = document.getElementById('nav-links');
 

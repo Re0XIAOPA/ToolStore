@@ -34,14 +34,16 @@ const placeCount = airport.nodes.length;
 
   <p class="airport-card__desc">{airport.description[0]}</p>
 
-  <div class="chip-row">
-    {lineChips.map((line) => <span class="chip chip--blue">{lineLabels[line]}</span>)}
-    <span class="chip">{placeCount} 个地区</span>
-    <span class="chip">{airport.protocols.length} 种协议</span>
-  </div>
+  {
+    lineChips.length > 0 && (
+      <div class="chip-row">
+        {lineChips.map((line) => <span class="chip chip--blue">{lineLabels[line]}</span>)}
+      </div>
+    )
+  }
 
   <div class="airport-card__foot">
-    <span class="meta">套餐 {planCount} 档 · 更新 {airport.updated}</span>
+    <span class="meta">{placeCount} 个地区 · 套餐 {planCount} 档</span>
     <span class="more">查看详情 <Icon name="chevron-right" class="icon-arrow" /></span>
   </div>
 </a>

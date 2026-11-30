@@ -27,19 +27,21 @@ const platforms = toolPlatforms(tool);
       <h3 class="tool-card__name">{tool.name}</h3>
       <p class="tool-card__tagline">{tool.tagline}</p>
     </div>
-    <span class="tool-card__version">{tool.version}</span>
   </div>
 
   <p class="tool-card__desc">{tool.description}</p>
 
   <div class="os-row">
-    {platforms.map((platform) => <OsIcon platform={platform} />)}
+    {platforms.map((platform) => <OsIcon platform={platform} showLabel />)}
     <span class="os-icon muted" style="margin-left: auto;">{tool.downloads.length} 个安装包</span>
   </div>
 
   <div class="tool-card__foot">
-    <span class:list={['license', tool.license === 'closed' && 'license--closed']}>
-      <i></i>{tool.license === 'open' ? '开源' : '闭源 / 商店'}
+    <span class="tool-card__meta">
+      <span class:list={['license', tool.license === 'closed' && 'license--closed']}>
+        <i></i>{tool.license === 'open' ? '开源' : '闭源 / 商店'}
+      </span>
+      <span class="tool-card__version">{tool.version}</span>
     </span>
     <span class="more">下载与版本 <Icon name="chevron-right" class="icon-arrow" /></span>
   </div>
