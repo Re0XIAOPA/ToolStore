@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import BrandMark from './BrandMark.astro';
 import { isActivePath, withBase } from '../lib/url';
 
 const links = [
@@ -22,7 +23,7 @@ const path =
 <header class="site-header">
   <nav class="nav" aria-label="主导航">
     <a class="brand" href={withBase('/')} aria-label="ToolStore 首页">
-      <Icon name="bag" />
+      <BrandMark size={26} />
       <span>ToolStore</span>
     </a>
 

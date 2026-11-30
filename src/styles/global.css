@@ -299,9 +299,8 @@ button {
 }
 
 .brand svg {
-  width: 22px;
-  height: 22px;
-  color: var(--blue);
+  display: block;
+  flex: none;
 }
 
 .nav-links {
@@ -414,9 +413,8 @@ button {
 }
 
 .footer-brand svg {
-  width: 20px;
-  height: 20px;
-  color: var(--blue);
+  display: block;
+  flex: none;
 }
 
 .footer-desc {

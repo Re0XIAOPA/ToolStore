@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import BrandMark from './BrandMark.astro';
 import { withBase } from '../lib/url';
 
 const year = new Date().getFullYear();
@@ -9,7 +10,7 @@ const year = new Date().getFullYear();
   <div class="footer-inner">
     <div>
       <a class="footer-brand" href={withBase('/')}>
-        <Icon name="bag" />
+        <BrandMark size={22} />
         <span>ToolStore</span>
       </a>
       <p class="footer-desc">
