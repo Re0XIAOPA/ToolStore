@@ -1,0 +1,135 @@
+---
+/**
+ * 全站图片全屏预览：点击 [data-zoom] 或带图片地址的链接 → 原地放大到全屏浮层，
+ * 再点任意位置（含图片本身）或按 Esc 收回原图位置。
+ */
+---
+
+<div class="zoom-layer" id="zoom-layer" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true">
+  <button class="zoom-close" type="button" data-zoom-close aria-label="关闭预览">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M6 6l12 12M18 6l-12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+  </button>
+  <img class="zoom-img" alt="" draggable="false" />
+</div>
+
+<script>
+  const layer = document.getElementById('zoom-layer') as HTMLDivElement | null;
+  const zoomImg = layer?.querySelector('.zoom-img') as HTMLImageElement | null;
+
+  if (layer && zoomImg) {
+    const OPEN = 'is-open';
+    let opener: HTMLElement | null = null;
+    let startTransform = '';
+    let busy = false;
+    let prevOverflow = '';
+    let revealed = false;
+
+    const sourceOf = (el: HTMLElement) => {
+      if (el instanceof HTMLImageElement) return el;
+      const img = el.querySelector('img');
+      return img instanceof HTMLImageElement ? img : null;
+    };
+
+    const animateTo = (transform: string, opacity: number) =>
+      zoomImg.animate(
+        [{ transform, opacity: 0.75 }, { transform: 'none', opacity: 1 }],
+        { duration: 320, easing: 'cubic-bezier(.22,.82,.24,1)' }
+      );
+
+    const open = (img: HTMLImageElement) => {
+      if (busy) return;
+      busy = true;
+      opener = img;
+      revealed = false;
+      zoomImg.src = img.currentSrc || img.src;
+      zoomImg.alt = img.alt || '';
+
+      const start = img.getBoundingClientRect();
+
+      const reveal = () => {
+        if (revealed) return;
+        const target = zoomImg.getBoundingClientRect();
+        if (!target.width || !target.height) {
+          busy = false;
+          return;
+        }
+        revealed = true;
+        const scale = Math.max(0.05, start.width / target.width);
+        const dx = start.left + start.width / 2 - (target.left + target.width / 2);
+        const dy = start.top + start.height / 2 - (target.top + target.height / 2);
+        startTransform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+
+        prevOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+        layer.classList.add(OPEN);
+        layer.setAttribute('aria-hidden', 'false');
+        animateTo(startTransform, 0.75).finished.finally(() => {
+          busy = false;
+        });
+      };
+
+      zoomImg.onload = () => reveal();
+      zoomImg.onerror = () => {
+        busy = false;
+      };
+      zoomImg.src = img.currentSrc || img.src;
+      if (zoomImg.complete && zoomImg.naturalWidth) reveal();
+    };
+
+    const close = () => {
+      if (!layer.classList.contains(OPEN) || busy) return;
+      busy = true;
+
+      // 原图若仍在视口内，回缩到原位置；否则原地淡出
+      const origin = opener && opener.isConnected ? opener.getBoundingClientRect() : null;
+      const target = zoomImg.getBoundingClientRect();
+      const endTransform =
+        origin && target.width && origin.width
+          ? `translate(${origin.left + origin.width / 2 - (target.left + target.width / 2)}px, ${
+              origin.top + origin.height / 2 - (target.top + target.height / 2)
+            }px) scale(${Math.max(0.05, origin.width / target.width)})`
+          : 'scale(.92)';
+
+      zoomImg
+        .animate([{ transform: 'none', opacity: 1 }, { transform: endTransform, opacity: 0.4 }], {
+          duration: 260,
+          easing: 'cubic-bezier(.4,0,.6,1)',
+          fill: 'forwards',
+        })
+        .finished.finally(() => {
+          zoomImg.style.transform = '';
+          zoomImg.getAnimations().forEach((a) => a.cancel());
+          layer.classList.remove(OPEN);
+          layer.setAttribute('aria-hidden', 'true');
+          document.documentElement.style.overflow = prevOverflow;
+          opener = null;
+          busy = false;
+        });
+    };
+
+    layer.addEventListener('click', close);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest('[data-zoom-close]')) {
+        e.preventDefault();
+        close();
+        return;
+      }
+
+      const trigger = target.closest('[data-zoom], .shot-acc__body a') as HTMLElement | null;
+      if (!trigger) return;
+      const img = sourceOf(trigger);
+      if (!img) return;
+      e.preventDefault();
+      open(img);
+    });
+  }
+</script>

@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import ImageZoom from '../components/ImageZoom.astro';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -44,5 +45,6 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
       <slot />
     </main>
     <SiteFooter />
+    <ImageZoom />
   </body>
 </html>
