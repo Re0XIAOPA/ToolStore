@@ -908,7 +908,7 @@ button {
 }
 
 .airport-card__desc {
-  margin: 20px 0 0;
+  margin: 10px 0;
   color: var(--ink-2);
   font-size: 14.5px;
   line-height: 1.72;
@@ -922,7 +922,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
+  margin: 10px 0;
 }
 
 .chip {
@@ -1032,7 +1032,7 @@ button {
   align-items: center;
   gap: 12px;
   row-gap: 8px;
-  margin-top: 20px;
+  margin: 10px 0;
 }
 
 .os-icon {
@@ -1045,8 +1045,8 @@ button {
 }
 
 .os-icon svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 
 .os-icon--active {

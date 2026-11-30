@@ -35,7 +35,7 @@ const paidIos = tool.downloads.find(
   <p class="tool-card__desc">{tool.description}</p>
 
   <div class="os-row">
-    {platforms.map((platform) => <OsIcon platform={platform} showLabel />)}
+    {platforms.map((platform) => <OsIcon platform={platform} />)}
     {paidIos?.price && <span class="tool-price">iOS {paidIos.price}</span>}
     <span class="os-icon muted" style="margin-left: auto;">{tool.downloads.length} 个安装包</span>
   </div>
