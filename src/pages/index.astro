@@ -24,7 +24,6 @@ const hotSites = navCategories
   .slice(0, 6);
 
 const recentLogs = changelog.slice(0, 4);
-const featuredTools = tools.filter((tool) => tool.recommended).slice(0, 4);
 ---
 
 <BaseLayout title="ToolStore — 机场、代理工具与网址导航">
@@ -169,31 +168,20 @@ const featuredTools = tools.filter((tool) => tool.recommended).slice(0, 4);
         </a>
       </div>
 
-      <div class="tool-strip">
+      <div class="tool-grid">
         {
           tools.slice(0, 12).map((tool) => (
-            <a class="tool-strip__item" href={withBase(`/tools/${tool.slug}`)}>
+            <a class="tool-tile" href={withBase(`/tools/${tool.slug}`)}>
               <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="sm" />
-              <span class="tool-strip__name">{tool.name}</span>
-              <span class="tool-strip__version">{tool.version}</span>
+              <span class="tool-tile__text">
+                <span class="tool-tile__name">{tool.name}</span>
+                <span class="tool-tile__meta">
+                  {tool.version} · {tool.license === 'open' ? '开源' : '商店版'}
+                </span>
+              </span>
             </a>
           ))
         }
-      </div>
-
-      <div class="grid grid--4" style="margin-top: 12px;">
-        {featuredTools.map((tool) => (
-          <a class="card" href={withBase(`/tools/${tool.slug}`)} style="padding: 18px;">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="sm" />
-              <div style="min-width:0;">
-                <h3 style="margin:0;font-size:14px;font-weight:600;">{tool.name}</h3>
-                <p style="margin:2px 0 0;color:var(--muted);font-size:11.5px;">{tool.version} · {tool.license === 'open' ? '开源' : '商店版'}</p>
-              </div>
-              <Icon name="chevron-right" class="icon-arrow" />
-            </div>
-          </a>
-        ))}
       </div>
     </div>
   </section>
