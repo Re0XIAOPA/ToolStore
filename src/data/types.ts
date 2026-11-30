@@ -42,6 +42,16 @@ export interface Shot {
   alt: string;
 }
 
+/** 优惠码：只在确有官方优惠码时才写 */
+export interface Promo {
+  /** 优惠码本身，例如 NEW20 */
+  code: string;
+  /** 优惠说明，例如 首次下单 8 折 */
+  note?: string;
+  /** 有效期截止，YYYY-MM-DD 或自然语言，例如 2026-12-31 */
+  until?: string;
+}
+
 export interface Airport {
   slug: string;
   name: string;
@@ -58,6 +68,8 @@ export interface Airport {
   featured?: boolean;
   tags: string[];
   site?: string;
+  /** 官方优惠码（没有就不要写这个字段） */
+  promo?: Promo;
   /** 官方频道 */
   channel?: string;
   /** 官方群组 */
