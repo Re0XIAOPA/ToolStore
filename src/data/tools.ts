@@ -567,7 +567,7 @@ const catalog: Tool[] = [
     name: 'Quantumult X',
     tagline: 'iOS 规则代理与重写工具',
     description:
-      'iOS 平台功能强大的代理客户端，除代理外还提供 URL 重写、脚本与 MitM 能力。适合进阶用户。',
+      'iOS 平台功能强大的代理客户端，除代理外还提供 URL 重写、脚本与 MitM 能力。适合进阶用户。App Store 美区 US$9.99 买断。',
     logo: '/images/tools/QuantumultX.png',
     mark: { text: 'QX', from: '#42275a', to: '#734b6d' },
     homepage: 'https://apps.apple.com/us/app/quantumult-x/id1443988620',
@@ -613,7 +613,7 @@ const catalog: Tool[] = [
     name: 'Stash',
     tagline: 'iOS 规则代理客户端',
     description:
-      'iOS 平台的规则代理工具，兼容 Clash 配置，界面现代。App Store 付费购买。',
+      'iOS 平台的规则代理工具，兼容 Clash 配置，界面现代。App Store 美区 US$5.99 买断。',
     logo: '/images/tools/Stash.png',
     mark: { text: 'ST', from: '#232526', to: '#414345' },
     homepage: 'https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349',

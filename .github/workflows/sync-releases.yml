@@ -56,6 +56,6 @@ jobs:
       - name: 触发 Pages 部署
         if: steps.commit.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
           REF: ${{ github.ref_name }}
         run: gh workflow run deploy.yml --ref "$REF"
