@@ -2520,39 +2520,44 @@ button {
   z-index: 300;
   display: grid;
   place-items: center;
-  padding: clamp(10px, 3vw, 40px) clamp(10px, 3vw, 48px);
-  background: rgba(10, 12, 16, 0.84);
-  -webkit-backdrop-filter: blur(10px) saturate(1.1);
-  backdrop-filter: blur(10px) saturate(1.1);
+  padding: 0;
+  background: rgba(8, 10, 14, 0.92);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
   cursor: zoom-out;
+  overscroll-behavior: contain;
 }
 
 .zoom-layer.is-open {
   opacity: 1;
   visibility: visible;
+  transition: opacity 0.18s ease, visibility 0s linear 0s;
 }
 
 .zoom-layer .zoom-img {
-  max-width: 100%;
-  max-height: calc(100vh - clamp(20px, 6vw, 80px));
-  width: auto;
-  height: auto;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
   object-fit: contain;
-  border-radius: 10px;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
-  background: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
   user-select: none;
   -webkit-user-drag: none;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
   will-change: transform, opacity;
 }
 
 .zoom-close {
-  position: absolute;
+  position: fixed;
   top: 14px;
   right: 14px;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 38px;
@@ -2571,12 +2576,6 @@ button {
 }
 
 @media (max-width: 640px) {
-  .zoom-layer {
-    padding: 8px;
-  }
-  .zoom-layer .zoom-img {
-    border-radius: 8px;
-  }
   .zoom-close {
     top: 10px;
     right: 10px;

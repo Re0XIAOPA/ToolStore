@@ -1,7 +1,7 @@
 ---
 /**
- * 全站图片全屏预览：点击 [data-zoom] 或带图片地址的链接 → 原地放大到全屏浮层，
- * 再点任意位置（含图片本身）或按 Esc 收回原图位置。
+ * 全站图片全屏预览：点击 [data-zoom] 或带图片地址的链接 → 从缩略图位置平滑放大到全屏，
+ * 再点任意位置（含图片本身）或按 Esc 收回原位。图片按 contain 铺满视口、不留内边距、不带圆角。
  */
 ---
 
@@ -20,10 +20,13 @@
 
   if (layer && zoomImg) {
     const OPEN = 'is-open';
-    let opener: HTMLElement | null = null;
-    let startTransform = '';
+    const DUR = 300;
+    const EASE = 'cubic-bezier(.22,.68,.24,1)';
+
+    let opener: HTMLImageElement | null = null;
     let busy = false;
     let prevOverflow = '';
+    let prevPad = '';
     let revealed = false;
 
     const sourceOf = (el: HTMLElement) => {
@@ -32,49 +35,74 @@
       return img instanceof HTMLImageElement ? img : null;
     };
 
-    const animateTo = (transform: string, opacity: number) =>
-      zoomImg.animate(
-        [{ transform, opacity: 0.75 }, { transform: 'none', opacity: 1 }],
-        { duration: 320, easing: 'cubic-bezier(.22,.82,.24,1)' }
-      );
+    /** 计算 contain 适配后，图片在视口中的实际显示尺寸 */
+    const fitSize = () => {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const nw = zoomImg.naturalWidth || 1;
+      const nh = zoomImg.naturalHeight || 1;
+      const scale = Math.min(vw / nw, vh / nh);
+      return { vw, vh, w: nw * scale, h: nh * scale };
+    };
+
+    /** 把「初始源图矩形」换算成相对视口中心的 transform */
+    const transformOf = (rect: DOMRect) => {
+      const { vw, vh, w } = fitSize();
+      const scale = Math.max(0.02, rect.width / w);
+      const dx = rect.left + rect.width / 2 - vw / 2;
+      const dy = rect.top + rect.height / 2 - vh / 2;
+      return { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${scale})`, scale };
+    };
+
+    const lockScroll = () => {
+      const gutter = window.innerWidth - document.documentElement.clientWidth;
+      prevOverflow = document.documentElement.style.overflow;
+      prevPad = document.documentElement.style.paddingRight;
+      document.documentElement.style.overflow = 'hidden';
+      if (gutter > 0) document.documentElement.style.paddingRight = `${gutter}px`;
+    };
+
+    const unlockScroll = () => {
+      document.documentElement.style.overflow = prevOverflow;
+      document.documentElement.style.paddingRight = prevPad;
+    };
 
     const open = (img: HTMLImageElement) => {
       if (busy) return;
       busy = true;
-      opener = img;
       revealed = false;
+      opener = img;
+
       zoomImg.src = img.currentSrc || img.src;
       zoomImg.alt = img.alt || '';
 
-      const start = img.getBoundingClientRect();
-
       const reveal = () => {
         if (revealed) return;
-        const target = zoomImg.getBoundingClientRect();
-        if (!target.width || !target.height) {
-          busy = false;
-          return;
-        }
         revealed = true;
-        const scale = Math.max(0.05, start.width / target.width);
-        const dx = start.left + start.width / 2 - (target.left + target.width / 2);
-        const dy = start.top + start.height / 2 - (target.top + target.height / 2);
-        startTransform = `translate(${dx}px, ${dy}px) scale(${scale})`;
 
-        prevOverflow = document.documentElement.style.overflow;
-        document.documentElement.style.overflow = 'hidden';
+        lockScroll();
+        const start = transformOf(img.getBoundingClientRect());
         layer.classList.add(OPEN);
         layer.setAttribute('aria-hidden', 'false');
-        animateTo(startTransform, 0.75).finished.finally(() => {
-          busy = false;
-        });
+
+        zoomImg
+          .animate(
+            [
+              { transform: start.transform, opacity: 0.62 },
+              { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
+            ],
+            { duration: DUR, easing: EASE, fill: 'none' }
+          )
+          .finished.catch(() => {})
+          .finally(() => {
+            busy = false;
+          });
       };
 
       zoomImg.onload = () => reveal();
       zoomImg.onerror = () => {
         busy = false;
       };
-      zoomImg.src = img.currentSrc || img.src;
       if (zoomImg.complete && zoomImg.naturalWidth) reveal();
     };
 
@@ -82,28 +110,23 @@
       if (!layer.classList.contains(OPEN) || busy) return;
       busy = true;
 
-      // 原图若仍在视口内，回缩到原位置；否则原地淡出
       const origin = opener && opener.isConnected ? opener.getBoundingClientRect() : null;
-      const target = zoomImg.getBoundingClientRect();
-      const endTransform =
-        origin && target.width && origin.width
-          ? `translate(${origin.left + origin.width / 2 - (target.left + target.width / 2)}px, ${
-              origin.top + origin.height / 2 - (target.top + target.height / 2)
-            }px) scale(${Math.max(0.05, origin.width / target.width)})`
-          : 'scale(.92)';
+      const end = origin && origin.width ? transformOf(origin) : { transform: 'scale(.96)' };
 
       zoomImg
-        .animate([{ transform: 'none', opacity: 1 }, { transform: endTransform, opacity: 0.4 }], {
-          duration: 260,
-          easing: 'cubic-bezier(.4,0,.6,1)',
-          fill: 'forwards',
-        })
-        .finished.finally(() => {
-          zoomImg.style.transform = '';
+        .animate(
+          [
+            { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
+            { transform: end.transform, opacity: 0.35 },
+          ],
+          { duration: 240, easing: 'cubic-bezier(.4,0,.7,1)', fill: 'forwards' }
+        )
+        .finished.catch(() => {})
+        .finally(() => {
           zoomImg.getAnimations().forEach((a) => a.cancel());
           layer.classList.remove(OPEN);
           layer.setAttribute('aria-hidden', 'true');
-          document.documentElement.style.overflow = prevOverflow;
+          unlockScroll();
           opener = null;
           busy = false;
         });
@@ -118,6 +141,7 @@
     document.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
+
       if (target.closest('[data-zoom-close]')) {
         e.preventDefault();
         close();
