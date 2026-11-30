@@ -25,13 +25,17 @@ src/
 ├─ components/       页头、页脚、图标、机场卡片、工具卡片
 ├─ data/
 │  ├─ airports.ts    付费机场 + 免费机场
-│  ├─ tools.ts       代理客户端与各平台安装包
+│  ├─ tools.ts       代理客户端与各平台安装包（人工基线）
+│  ├─ releases.json  轮询快照（脚本生成，勿手改）
 │  ├─ nav.ts         网址导航分类与站点
 │  └─ changelog.ts   更新日志
 ├─ layouts/          BaseLayout（SEO / OG / favicon）
-├─ lib/              路径与日期工具
+├─ lib/              路径、日期与 releases 合并逻辑
 ├─ pages/            首页、机场、工具、导航、更新日志、404
 └─ styles/           global.css
+scripts/
+├─ sync-releases.mjs GitHub Releases 轮询
+└─ release-sync.json 上限 / 间隔 / 重试配置
 public/
 ├─ images/airports       机场 logo
 ├─ images/airports-imgs  套餐截图与测试报告
@@ -66,6 +70,35 @@ public/
 
 详情页按平台与格式逐行列出文件名和下载入口，平台图标由 `OsIcon.astro` 渲染。页面加载后会识别访问者的操作系统，把顶部“直接下载”按钮直接指向对应平台的第一个安装包，并高亮当前系统的下载行；没有匹配包时回退到“查看全部安装包”。
 
+#### 版本与下载链接的自动同步
+
+`src/data/tools.ts` 只维护**文案和平台清单**，版本号与安装包链接由轮询产出：
+
+- `scripts/sync-releases.mjs`：读取 `tools.ts` 里的 `repo` 字段，串行请求 GitHub `releases/latest`，把 tag、发布时间与产物列表写入 `src/data/releases.json`。
+- `src/lib/releases.ts`：构建时把快照合并回目录——`version` 取 tag，`updated` 取发布日期，`downloads` 按 `platform` + 文件名关键词挑选对应产物（装包优先、Windows 排除 arm64、macOS 优先 universal、Android 优先 universal）。
+- 没有仓库、没有 release、或轮询失败的工具，沿用 `tools.ts` 里的静态值，构建不会中断。
+
+**轮询策略（固定方案）**：每 2 小时一轮，串行 + ETag + 限流保护，一次性遍历全部仓库，默认上限 50 个。
+
+| 位置 | 作用 |
+| --- | --- |
+| `.github/workflows/sync-releases.yml` | `cron: 0 */2 * * *` 定时触发，跑完自动提交快照并唤醒 Pages 部署 |
+| `scripts/release-sync.json` | `limit`（默认 50，`0` = 不限）、`delayMs`（默认 900）、`maxRetries` |
+| 环境变量 `REPO_LIMIT` / `SYNC_DELAY_MS` | 覆盖上面的配置，优先级最高 |
+| 仓库变量 `REPO_LIMIT` | 不改代码就能调上限，手动触发时也可在输入框里临时指定 |
+
+限流细节：带 `GITHUB_TOKEN` 时配额 5000 次/小时；命中 304 不计配额；`X-RateLimit-Remaining ≤ 1` 时按 `X-RateLimit-Reset` 睡到下一窗口；403/429 按 `Retry-After` 退避重试，最多 3 次。
+
+本地验证：
+
+```bash
+npm run sync                 # 需要能直连 api.github.com
+GITHUB_TOKEN=xxx REPO_LIMIT=3 DRY_RUN=1 npm run sync
+```
+
+某个工具的包名太乱、关键词匹配不准时，在该条 `downloads` 上加 `assetMatch` 正则片段即可指定，例如 `assetMatch: 'x64-setup\\.exe$'`。
+
+
 ### 网址导航 / 更新日志
 
 - `src/data/nav.ts`：分类（AI、流媒体、社交媒体、电子邮件、网络监控）与站点。
@@ -88,6 +121,8 @@ BASE_PATH=/ToolStore npm run build
 `astro.config.ts` 会读取 `BASE_PATH` 作为 `base`，站内链接统一通过 `src/lib/url.ts` 的 `withBase()` 拼接。自定义域名部署则保持默认 `/`。
 
 仓库内置 `.github/workflows/deploy.yml`：推送到 `master` 即构建并发布到 GitHub Pages。默认按根路径部署；如果使用 GitHub Pages 项目页，在仓库 Settings → Secrets and variables → Actions → Variables 中添加 `BASE_PATH=/ToolStore`。
+
+另有 `.github/workflows/sync-releases.yml` 每 2 小时轮询一次版本快照。注意 `GITHUB_TOKEN` 的 push 不会再触发 `push` 事件，所以该工作流提交后会显式 `gh workflow run deploy.yml` 叫醒部署；若要避免这一步，可以换成 PAT 推送。
 
 ## 说明
 

@@ -1,0 +1,200 @@
+import releasesData from '../data/releases.json';
+import type { Platform, Tool, ToolDownload } from '../data/types';
+
+/** GitHub Releases 里的一件产物 */
+export interface ReleaseAsset {
+  name: string;
+  size?: number;
+  browser_download_url: string;
+}
+
+/** 单个仓库的最近一次发布快照（由 scripts/sync-releases.mjs 写入） */
+export interface ReleaseRecord {
+  /** 条件请求用的 ETag，下次轮询时带上，命中 304 就不算配额 */
+  etag?: string;
+  tag: string;
+  publishedAt: string;
+  assets: ReleaseAsset[];
+}
+
+export interface ReleaseCache {
+  generatedAt: string | null;
+  limit?: number;
+  repos: Record<string, ReleaseRecord>;
+}
+
+const cache = releasesData as unknown as ReleaseCache;
+
+/** 汇总包、校验文件一律不当作安装包 */
+const NOISE = /symbols|checksums|shasums|sha256|\.sig$|\.asc$|\.txt$|\.json$|\.yml$|\.yaml$|\.md$/i;
+
+const PLATFORM_HINT: Record<Platform, RegExp> = {
+  Windows: /windows|win-|win64|win32|win_x64|\.exe$|\.msi$/i,
+  macOS: /macos|mac-os|mac_os|osx|darwin|\.dmg$|\.pkg$/i,
+  Linux: /linux|\.deb$|\.appimage$|\.rpm$|\.tar\.gz$/i,
+  Android: /android|\.apk$/i,
+  iOS: /ios|iphone|ipad|\.ipa$/i,
+};
+
+const EXT_FORMAT: Record<string, string> = {
+  exe: 'EXE',
+  msi: 'MSI',
+  dmg: 'DMG',
+  pkg: 'PKG',
+  zip: 'ZIP',
+  '7z': '7Z',
+  deb: 'DEB',
+  rpm: 'RPM',
+  appimage: 'AppImage',
+  apk: 'APK',
+  ipa: 'IPA',
+  gz: 'TAR.GZ',
+};
+
+/** 给候选产物打分，越高越优先；-1 表示不可用 */
+function scoreAsset(platform: Platform, rawName: string): number {
+  const name = rawName.toLowerCase();
+  if (NOISE.test(name)) return -1;
+  if (!PLATFORM_HINT[platform].test(name)) return -1;
+
+  let score = 0;
+
+  switch (platform) {
+    case 'Windows':
+      if (name.endsWith('.msi')) score = 96;
+      else if (name.endsWith('.exe')) score = /setup|installer|install/.test(name) ? 100 : 92;
+      else if (name.endsWith('.zip')) score = 74;
+      else if (name.endsWith('.7z')) score = 66;
+      else score = 40;
+      if (/x64|amd64|x86_64/.test(name)) score += 6;
+      if (/arm64|aarch64/.test(name)) score -= 10;
+      if (/ia32|386|x86\./.test(name)) score -= 26;
+      break;
+
+    case 'macOS':
+      if (name.endsWith('.dmg')) score = 100;
+      else if (name.endsWith('.pkg')) score = 94;
+      else if (name.endsWith('.zip')) score = 70;
+      else score = 40;
+      if (/universal/.test(name)) score += 10;
+      if (/arm64|aarch64/.test(name)) score += 5;
+      if (/x64|amd64|x86_64|intel/.test(name)) score += 2;
+      break;
+
+    case 'Linux':
+      if (name.endsWith('.deb')) score = 100;
+      else if (name.endsWith('.appimage')) score = 95;
+      else if (name.endsWith('.rpm')) score = 88;
+      else if (name.endsWith('.tar.gz')) score = 70;
+      else score = 40;
+      if (/amd64|x86_64|x64/.test(name)) score += 8;
+      if (/arm64|aarch64/.test(name)) score -= 4;
+      break;
+
+    case 'Android':
+      if (name.endsWith('.apk')) {
+        if (/universal|all/.test(name)) score = 100;
+        else if (/arm64-v8a|arm64/.test(name)) score = 92;
+        else if (/armeabi|arm-v7a/.test(name)) score = 84;
+        else score = 88;
+      } else score = 30;
+      if (/fdroid|f-droid/.test(name)) score -= 4;
+      break;
+
+    case 'iOS':
+      score = name.endsWith('.ipa') ? 100 : 30;
+      break;
+  }
+
+  return score;
+}
+
+function pickAsset(
+  platform: Platform,
+  assets: ReleaseAsset[],
+  pattern?: string,
+): ReleaseAsset | undefined {
+  // 指定了 pattern 就先按 pattern 圈定范围，命中为空则退回关键词匹配，避免整条链路断掉
+  const pool =
+    pattern && assets.some((asset) => new RegExp(pattern, 'i').test(asset.name))
+      ? assets.filter((asset) => new RegExp(pattern, 'i').test(asset.name))
+      : assets;
+
+  let best: ReleaseAsset | undefined;
+  let bestScore = 0;
+
+  for (const asset of pool) {
+    const score = scoreAsset(platform, asset.name);
+    if (score > bestScore) {
+      bestScore = score;
+      best = asset;
+    }
+  }
+
+  return best;
+}
+
+/** 从产物名推格式化标签，推不出就沿用原来的 */
+function formatOf(assetName: string, fallback: string): string {
+  const lower = assetName.toLowerCase();
+  if (lower.endsWith('.tar.gz')) return EXT_FORMAT.gz;
+  const ext = lower.split('.').pop() ?? '';
+  return EXT_FORMAT[ext] ?? fallback;
+}
+
+function repoKey(tool: Tool): string | undefined {
+  if (!tool.repo) return undefined;
+  const match = tool.repo.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
+  if (!match) return undefined;
+  return `${match[1]}/${match[2].replace(/\.git$/, '')}`.toLowerCase();
+}
+
+/** 没有产物能对上的时候，至少把文件名与链接里的旧版本号替换成新版本号 */
+function rewriteVersion(text: string, oldVersion: string, newTag: string): string {
+  if (!oldVersion || oldVersion === newTag) return text;
+  const bare = oldVersion.replace(/^v/i, '');
+  return text.split(oldVersion).join(newTag).split(bare).join(newTag.replace(/^v/i, ''));
+}
+
+function resolveDownload(download: ToolDownload, record: ReleaseRecord, oldVersion: string): ToolDownload {
+  const asset = pickAsset(download.platform, record.assets, download.assetMatch);
+  if (asset) {
+    return {
+      platform: download.platform,
+      format: formatOf(asset.name, download.format),
+      file: asset.name,
+      url: asset.browser_download_url,
+    };
+  }
+
+  // 商店链接（App Store / Play Store）本就没有产物，保持原样
+  if (!download.file) return download;
+
+  return {
+    ...download,
+    file: rewriteVersion(download.file, oldVersion, record.tag),
+    url: rewriteVersion(download.url, oldVersion, record.tag),
+  };
+}
+
+/** 把轮询到的发布快照合并进静态目录 */
+export function applyReleases(tools: Tool[]): Tool[] {
+  return tools.map((tool) => {
+    const key = repoKey(tool);
+    if (!key) return tool;
+
+    const record = cache.repos[key];
+    if (!record || !record.tag) return tool;
+
+    const publishedAt = record.publishedAt?.slice(0, 10);
+    return {
+      ...tool,
+      version: record.tag,
+      updated: publishedAt && publishedAt > tool.updated ? publishedAt : tool.updated,
+      downloads: tool.downloads.map((download) => resolveDownload(download, record, tool.version)),
+    };
+  });
+}
+
+/** 供构建期/调试查看：缓存最近一次轮询时间 */
+export const releasesGeneratedAt = cache.generatedAt;

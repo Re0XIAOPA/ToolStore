@@ -13,6 +13,9 @@ interface Props {
 
 const { tool, searchText = '' } = Astro.props;
 const platforms = toolPlatforms(tool);
+const paidIos = tool.downloads.find(
+  (item) => item.platform === 'iOS' && item.price?.startsWith('US$'),
+);
 ---
 
 <a
@@ -33,6 +36,7 @@ const platforms = toolPlatforms(tool);
 
   <div class="os-row">
     {platforms.map((platform) => <OsIcon platform={platform} showLabel />)}
+    {paidIos?.price && <span class="tool-price">iOS {paidIos.price}</span>}
     <span class="os-icon muted" style="margin-left: auto;">{tool.downloads.length} 个安装包</span>
   </div>
 

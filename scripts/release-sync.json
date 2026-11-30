@@ -1,0 +1,6 @@
+{
+  "limit": 50,
+  "delayMs": 900,
+  "maxRetries": 3,
+  "api": "https://api.github.com"
+}

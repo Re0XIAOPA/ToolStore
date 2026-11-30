@@ -1,0 +1,61 @@
+name: Sync GitHub Releases
+
+# 每 2 小时一轮：串行 + ETag + 限流保护，一次性遍历全部仓库（默认上限 50，可改）
+on:
+  schedule:
+    # UTC 时间，每 2 小时整点（北京时间落在偶数小时的 08 分左右，GitHub 排队会有几分钟延迟）
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      repo_limit:
+        description: '本轮遍历的仓库上限（0 = 不限，留空则用仓库变量 REPO_LIMIT 或 50）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 轮询 GitHub Releases
+        run: node scripts/sync-releases.mjs
+        env:
+          # 默认用内置 GITHUB_TOKEN（5000 次/小时）；配了 SYNC_TOKEN 则优先用 PAT
+          GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
+          REPO_LIMIT: ${{ inputs.repo_limit || vars.REPO_LIMIT || '50' }}
+
+      - name: 提交快照
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- src/data/releases.json; then
+            echo "快照无变化，跳过提交"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git add src/data/releases.json
+          git commit -m "chore(data): 同步 GitHub Releases $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN 推送不会触发其它 workflow，这里显式叫醒部署
+      - name: 触发 Pages 部署
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REF: ${{ github.ref_name }}
+        run: gh workflow run deploy.yml --ref "$REF"

@@ -9,6 +9,8 @@ export const changelog: ChangelogEntry[] = [
       '技术栈从 Docusaurus 迁移到 Astro 5 + TypeScript，全站静态输出，首屏不再依赖客户端渲染。',
       '采用 Apple 设计语言重做视觉：中性色背景、圆角卡片、SF 字体栈与克制的层次阴影。',
       '机场详情新增套餐表格、套餐截图折叠、节点与协议清单、测试报告图区。',
+      '新增 TAG、游隼云、kuromis、Ronancat、kitty 五个机场，并移除已关闭的机场条目。',
+      'iOS 客户端补充美区 App Store 价格标注，并说明 Apple 按 IP / 账号地区跳转的规则。',
       '客户端详情按平台列出安装包，支持 Windows（EXE）、macOS（DMG）、Android（APK）等格式标注。',
     ],
   },

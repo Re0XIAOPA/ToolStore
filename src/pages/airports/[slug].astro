@@ -31,6 +31,8 @@ const related = airports
 
 const planShots = airport.planShots;
 const hasSite = Boolean(airport.site);
+const nodeSummary =
+  airport.nodes.length === 1 ? airport.nodes[0].region : `${airport.nodes.length} 个地区`;
 ---
 
 <BaseLayout title={`${airport.name} — 机场详情`} description={`${airport.name}：${airport.tagline}。包含套餐、节点、协议、官网与测试报告。`}>
@@ -106,7 +108,7 @@ const hasSite = Boolean(airport.site);
             </div>
             <div class="fact">
               <dt>节点地区</dt>
-              <dd>{airport.nodes.length} 个地区</dd>
+              <dd>{nodeSummary}</dd>
             </div>
             <div class="fact">
               <dt>支持协议</dt>
@@ -152,7 +154,7 @@ const hasSite = Boolean(airport.site);
         <section class="block">
           <div class="block-head">
             <h2>节点与线路</h2>
-            <span class="hint">{airport.nodes.length} 个地区 · {airport.protocols.length} 种协议</span>
+            <span class="hint">{nodeSummary} · {airport.protocols.length} 种协议</span>
           </div>
 
           <div class="table-wrap">
@@ -319,7 +321,7 @@ const hasSite = Boolean(airport.site);
             </div>
             <div class="row">
               <dt>节点</dt>
-              <dd>{airport.nodes.length} 个地区</dd>
+              <dd>{nodeSummary}</dd>
             </div>
             <div class="row">
               <dt>套餐</dt>

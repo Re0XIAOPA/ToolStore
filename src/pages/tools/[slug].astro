@@ -31,6 +31,7 @@ const groups = platformOrder
   .filter((group) => group.items.length > 0);
 
 const downloadRows = groups.flatMap((group) => group.items);
+const hasAppStore = downloadRows.some((item) => item.format === 'App Store');
 
 const related = tools
   .filter((item) => item.slug !== tool.slug && item.recommended)
@@ -124,9 +125,22 @@ const related = tools
                     <div class="dl-row__label">
                       {item.platform}
                       <span class="fmt">{item.format}</span>
+                      {
+                        item.price && (
+                          <span class:list={['price', item.price.startsWith('US$') && 'price--paid']}>
+                            {item.price}
+                          </span>
+                        )
+                      }
                     </div>
                     <p class="dl-row__file">
-                      {item.file ? item.file : '前往应用商店页面获取安装包'}
+                      {
+                        item.file
+                          ? item.file
+                          : item.format === 'App Store'
+                            ? '前往美区 App Store 页面获取安装包'
+                            : '前往应用商店页面获取安装包'
+                      }
                     </p>
                   </div>
                   <div class="dl-row__action">
@@ -149,13 +163,28 @@ const related = tools
             type="application/json"
             id="dl-data"
             set:html={JSON.stringify(
-              downloadRows.map(({ platform, format, file, url }) => ({ platform, format, file, url })),
+              downloadRows.map(({ platform, format, file, url, price, store }) => ({
+                platform,
+                format,
+                file,
+                url,
+                price,
+                store,
+              })),
             )}
           ></script>
 
           <p class="download-note">
             安装包均指向官方 GitHub Release 或应用商店，本站不托管文件。若某条链接失效，请前往仓库 Releases 页面选择最新版本。
           </p>
+
+          {
+            hasAppStore && (
+              <p class="download-note download-note--store">
+                App Store 链接已固定为美区（/us/）。Apple 网页仍会按访问 IP 或 Apple ID 地区自动跳转：若打开后变成中国区，请切换到美区 Apple ID，或在美区网络下打开。上方 US$ 价格按美区商店标价整理，免费应用单独标注。
+              </p>
+            )
+          }
         </section>
 
         <section class="block">

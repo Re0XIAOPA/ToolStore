@@ -20,8 +20,8 @@ export interface AirportNode {
   multiplier?: string;
 }
 
-/** 购买周期：月付 / 季付 / 半年付 / 年付 / 一次性 / 按量 */
-export type BillingCycle = '月付' | '季付' | '半年付' | '年付' | '一次性' | '按量';
+/** 购买周期：月付 / 季付 / 半年付 / 年付 / 两年付 / 一次性 / 按量 */
+export type BillingCycle = '月付' | '季付' | '半年付' | '年付' | '两年付' | '一次性' | '按量';
 
 export interface AirportPlan {
   name: string;
@@ -80,6 +80,15 @@ export interface ToolDownload {
   /** 安装包文件名 */
   file?: string;
   url: string;
+  /** 商店标价，如 US$2.99；免费应用写“免费” */
+  price?: string;
+  /** 商店区域，目前 iOS 统一标注美区 */
+  store?: 'us';
+  /**
+   * 可选：从 GitHub Release 产物里挑包用的正则片段。
+   * 不填时按 platform + 文件名关键词自动匹配。
+   */
+  assetMatch?: string;
 }
 
 export interface Tool {

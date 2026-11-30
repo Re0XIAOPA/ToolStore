@@ -1,8 +1,10 @@
+import { applyReleases } from '../lib/releases';
 import type { Tool, Platform } from './types';
 
 export const platformOrder: Platform[] = ['Windows', 'macOS', 'Linux', 'Android', 'iOS'];
 
-export const tools: Tool[] = [
+/** 人工维护的目录基线：文案、标签、平台清单与下载包语义 */
+const catalog: Tool[] = [
   {
     slug: 'clash-verge',
     name: 'Clash Verge Rev',
@@ -211,6 +213,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532',
       },
     ],
@@ -256,6 +260,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/karing/id6472431552',
       },
     ],
@@ -301,6 +307,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/clash-mi/id6744321968',
       },
     ],
@@ -402,6 +410,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/sing-box-vt/id6673731168',
       },
     ],
@@ -533,7 +543,7 @@ export const tools: Tool[] = [
     name: 'Shadowrocket',
     tagline: 'iOS 上最常用的规则代理',
     description:
-      'iOS / iPadOS 平台的规则代理客户端，支持多种协议与订阅导入，可按规则自动分流。App Store 付费购买。',
+      'iOS / iPadOS 平台的规则代理客户端，支持多种协议与订阅导入，可按规则自动分流。App Store 美区 US$2.99 买断。',
     logo: '/images/tools/Shadowrocket.png',
     mark: { text: 'SR', from: '#141e30', to: '#243b55' },
     homepage: 'https://apps.apple.com/us/app/shadowrocket/id932747118',
@@ -546,6 +556,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: 'US$2.99',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/shadowrocket/id932747118',
       },
     ],
@@ -567,6 +579,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: 'US$9.99',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/quantumult-x/id1443988620',
       },
     ],
@@ -588,6 +602,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费 + 内购',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/surge-5/id1442620678',
       },
     ],
@@ -609,6 +625,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: 'US$5.99',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349',
       },
     ],
@@ -630,6 +648,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/streisand/id6450534064',
       },
     ],
@@ -655,6 +675,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690',
       },
     ],
@@ -676,6 +698,8 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/oneclick-safe-easy-fast/id1545555197',
       },
     ],
@@ -697,11 +721,21 @@ export const tools: Tool[] = [
       {
         platform: 'iOS',
         format: 'App Store',
+        price: '免费',
+        store: 'us',
         url: 'https://apps.apple.com/us/app/npv-tunnel/id1629465476',
       },
     ],
   },
 ];
+
+/**
+ * 对外导出的工具列表。
+ * 版本号、更新日期与安装包链接由 scripts/sync-releases.mjs 每 2 小时轮询
+ * GitHub Releases 后写入 src/data/releases.json，这里在构建时合并进来；
+ * 没有轮询结果的条目自动沿用上面的静态值。
+ */
+export const tools: Tool[] = applyReleases(catalog);
 
 export function getTool(slug: string): Tool | undefined {
   return tools.find((tool) => tool.slug === slug);
