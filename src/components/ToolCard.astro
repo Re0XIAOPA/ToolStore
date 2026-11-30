@@ -3,6 +3,7 @@ import AppIcon from './AppIcon.astro';
 import Icon from './Icon.astro';
 import OsIcon from './OsIcon.astro';
 import { toolPlatforms } from '../data/tools';
+import { storeInfo } from '../lib/price';
 import { withBase } from '../lib/url';
 import type { Tool } from '../data/types';
 
@@ -13,9 +14,9 @@ interface Props {
 
 const { tool, searchText = '' } = Astro.props;
 const platforms = toolPlatforms(tool);
-const paidIos = tool.downloads.find(
-  (item) => item.platform === 'iOS' && item.price?.startsWith('US$'),
-);
+// 卡片上只提示付费价格，免费条目由授权标注兜住，避免多贴一个无意义的标签
+const store = storeInfo(tool);
+const paidPrice = store?.paid ? store.price : undefined;
 ---
 
 <a
@@ -36,7 +37,7 @@ const paidIos = tool.downloads.find(
 
   <div class="os-row">
     {platforms.map((platform) => <OsIcon platform={platform} />)}
-    {paidIos?.price && <span class="tool-price">iOS {paidIos.price}</span>}
+    {paidPrice && <span class="tool-price">{paidPrice}</span>}
     <span class="os-icon muted" style="margin-left: auto;">{tool.downloads.length} 个安装包</span>
   </div>
 
