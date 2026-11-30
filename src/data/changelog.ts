@@ -2,6 +2,20 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-01',
+    title: '品牌图标换新 · 版本自动同步',
+    tags: ['站点', '工具'],
+    items: [
+      '页头与页脚换成与 favicon 同源的新图标：圆角磁贴 + 青蓝渐变 + 白色标记。',
+      '机场与网址导航的图标改为固定圆角裁切框，任何形状的原图都会落进同一个圆角里。',
+      '客户端版本与安装包改为每 2 小时自动轮询 GitHub Releases，串行请求 + ETag + 限流保护，默认上限 50 个仓库。',
+      '工具卡片只给付费条目标价格，去掉重复的「iOS US$」前缀；详情页「项目信息」新增价格与地区（美区）两行。',
+      '详情页标签精简为版本、开源 / 闭源、付费价格三类，不再逐个平台贴 chip。',
+      '没有匹配的安装包时，「直接下载」改为平滑滚动到下载区，地址栏不再出现 #downloads。',
+      '页脚技术栈标注更新为 Cloudflare。',
+    ],
+  },
+  {
     date: '2026-11-30',
     title: '全站重构：Astro + TypeScript',
     tags: ['重构', '设计'],

@@ -812,7 +812,7 @@ button {
   flex: none;
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: calc(var(--size) * 0.225);
+  border-radius: calc(var(--size) * 0.28);
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
@@ -825,17 +825,18 @@ button {
   background: #fff;
 }
 
-/* 站点 / 品牌图标：去掉边框与白底，像原图一样平铺呈现 */
+/* 站点 / 品牌图标：不加边框与底板，但保留圆角裁切框，
+   这样不管原图是方是圆、带不带透明边，最终都落在同一个圆角框里 */
 .app-icon--bare {
-  overflow: visible;
+  overflow: hidden;
   border: 0;
-  border-radius: 0;
+  border-radius: calc(var(--size) * 0.28);
   background: transparent;
   box-shadow: none;
 }
 
 .app-icon--bare img {
-  border-radius: 0;
+  border-radius: inherit;
   background: transparent;
   object-fit: contain;
 }
@@ -855,8 +856,8 @@ button {
 .app-icon--mark::before {
   content: '';
   position: absolute;
-  inset: calc(var(--size) * 0.07);
-  border-radius: calc(var(--size) * 0.17);
+  inset: calc(var(--size) * 0.06);
+  border-radius: calc(var(--size) * 0.2);
   background: linear-gradient(145deg, var(--from), var(--to));
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
@@ -923,6 +924,9 @@ button {
 }
 
 .airport-card__desc {
+  /* 固定占 3 行高度并把剩余空间吃掉，保证同一行卡片的标签与底栏都落在同一条线上 */
+  flex: 1 1 auto;
+  min-height: calc(14.5px * 1.72 * 3);
   margin: 10px 0;
   color: var(--ink-2);
   font-size: 14.5px;
@@ -937,6 +941,8 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  /* 没有标签的卡片也占住这一行，左右卡片的底栏才不会错位 */
+  min-height: 25px;
   margin: 10px 0;
 }
 
@@ -2366,7 +2372,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 24px;
+  margin: 12px 0 18px;
   color: var(--muted);
   font-size: 13.5px;
   transition: color 0.2s var(--ease);
