@@ -1,5 +1,5 @@
 // 下载链接配置  全是小写
-// 最后更新时间: 11/29/2026, 10:02:41 AM
+// 最后更新时间: 11/30/2026, 11:08:20 AM
 
 const downloadLinks = {
     "v2box": {
@@ -89,10 +89,10 @@ const downloadLinks = {
     },
     "flclash": {
         "version": "v0.9.5",
-        "windows": "https://github.com/Vialibrex/FlClash/releases/download/v0.9.5/FlClash-0.9.5-windows-amd64-setup.exe",
-        "mac": "https://github.com/Vialibrex/FlClash/releases/download/v0.9.5/FlClash-0.9.5-macos-arm64.dmg",
-        "linux": "https://github.com/Vialibrex/FlClash/releases/download/v0.9.5/FlClash-0.9.5-linux-amd64.deb",
-        "android": "https://github.com/Vialibrex/FlClash/releases/download/v0.9.5/FlClash-0.9.5-android-arm64.apk",
+        "windows": "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-windows-amd64-setup.exe",
+        "mac": "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-macos-arm64.dmg",
+        "linux": "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-linux-amd64.deb",
+        "android": "https://github.com/concord-net/FlClash/releases/download/v0.9.5/FlClash-0.9.5-android-arm64.apk",
         "github": "https://github.com/chen08209/FlClash"
     },
     "v2rayu": {
