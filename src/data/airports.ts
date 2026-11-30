@@ -912,6 +912,7 @@ export const paidAirports: Airport[] = [
       'Ronancat 的套餐按 FIRE、WATER、家宽、公益、账号、其他六类场景划分。当前页面为 demo 数据，档位、流量与价格先按占位值展示，后续手动补全。',
       'FIRE 与 WATER 偏日常使用，家宽面向大流量，公益为免费 / 低成本线路，账号与其他用于补充细分需求。',
     ],
+    logo: '/images/airports/ronancat.png',
     mark: { text: 'R', from: '#f59e0b', to: '#ef4444' },
     category: 'paid',
     lines: ['relay', 'direct'],

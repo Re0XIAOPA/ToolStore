@@ -7,16 +7,18 @@ interface Props {
   mark?: { text: string; from: string; to: string };
   size?: 'sm' | 'md' | 'lg';
   class?: string;
+  /** 站点/品牌图标：不加边框与白色底板，直接呈现图标本身 */
+  bare?: boolean;
 }
 
-const { name, logo, mark, size = 'md', class: className = '' } = Astro.props;
+const { name, logo, mark, size = 'md', class: className = '', bare = false } = Astro.props;
 const sizeClass = size === 'sm' ? 'app-icon--sm' : size === 'lg' ? 'app-icon--lg' : 'app-icon--md';
 const markStyle = !logo && mark ? `--from: ${mark.from}; --to: ${mark.to};` : undefined;
 const fallback = mark?.text ?? name.slice(0, 1);
 ---
 
 <div
-  class:list={['app-icon', sizeClass, !logo && 'app-icon--mark', className]}
+  class:list={['app-icon', sizeClass, !logo && 'app-icon--mark', bare && 'app-icon--bare', className]}
   style={markStyle}
 >
   {logo ? (

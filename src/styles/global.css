@@ -827,6 +827,21 @@ button {
   background: #fff;
 }
 
+/* 站点 / 品牌图标：去掉边框与白底，像原图一样平铺呈现 */
+.app-icon--bare {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.app-icon--bare img {
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+}
+
 .app-icon--mark {
   color: #fff;
   font-size: calc(var(--size) * 0.38);
@@ -1675,10 +1690,10 @@ button {
 }
 
 .shot-acc__body img {
+  display: block;
   width: 100%;
-  height: 260px;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
+  object-fit: contain;
 }
 
 @media (max-width: 640px) {

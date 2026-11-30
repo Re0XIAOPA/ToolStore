@@ -62,7 +62,7 @@ import { navCategories, navItemCount } from '../../data/nav';
                   data-cat={category.id}
                   data-search={[item.name, item.desc, (item.tags ?? []).join(' '), category.title].join(' ').toLocaleLowerCase('zh-CN')}
                 >
-                  <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="nav-card__icon" />
+                  <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="nav-card__icon" bare />
                   <div class="nav-card__text">
                     <h3 class="nav-card__name">{item.name}</h3>
                     <p class="nav-card__desc">{item.desc}</p>
