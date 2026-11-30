@@ -22,16 +22,35 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+
+      # 1) 根路径构建 -> gh-pages 分支，供 Cloudflare Pages（toolstore.awafuns.cn）在根域名发布
+      - name: Build (root base)
+        run: npm run build
         env:
-          # 自定义域名部署保持 "/"；GitHub Pages 项目页改为 "/ToolStore"
-          BASE_PATH: ${{ vars.BASE_PATH || '/' }}
-      - name: Publish static site to gh-pages
+          BASE_PATH: /
+      - name: Publish to gh-pages (Cloudflare Pages 源)
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
+          force_orphan: true
+          enable_jekyll: false
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: "deploy: ${{ github.sha }}"
+
+      # 2) 子路径构建 -> gh-pages-project 分支，供 GitHub Pages 项目页 /ToolStore/ 发布
+      - name: Build (project base)
+        run: npm run build
+        env:
+          BASE_PATH: /ToolStore
+      - name: Publish to gh-pages-project (GitHub Pages 源)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages-project
           force_orphan: true
           enable_jekyll: false
           user_name: github-actions[bot]
