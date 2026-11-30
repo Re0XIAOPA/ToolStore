@@ -845,10 +845,25 @@ button {
   font-size: calc(var(--size) * 0.38);
   font-weight: 650;
   letter-spacing: -0.04em;
-  background: linear-gradient(145deg, var(--from), var(--to));
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  background: #fff;
+  border-color: rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(0, 0, 0, 0.07);
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* 渐变字母块内缩一层，保留外层圆角边框的「磁贴」观感 */
+.app-icon--mark::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--size) * 0.07);
+  border-radius: calc(var(--size) * 0.17);
+  background: linear-gradient(145deg, var(--from), var(--to));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.app-icon--mark span {
+  position: relative;
+  z-index: 1;
 }
 
 .app-icon--sm {

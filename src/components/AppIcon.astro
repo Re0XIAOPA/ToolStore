@@ -7,7 +7,7 @@ interface Props {
   mark?: { text: string; from: string; to: string };
   size?: 'sm' | 'md' | 'lg';
   class?: string;
-  /** 站点/品牌图标：不加边框与白色底板，直接呈现图标本身 */
+  /** 站点/品牌图标：真实图标不加边框与底板，直接呈现图标本身；渐变字母占位仍保留圆角方块底 */
   bare?: boolean;
 }
 
@@ -15,10 +15,11 @@ const { name, logo, mark, size = 'md', class: className = '', bare = false } = A
 const sizeClass = size === 'sm' ? 'app-icon--sm' : size === 'lg' ? 'app-icon--lg' : 'app-icon--md';
 const markStyle = !logo && mark ? `--from: ${mark.from}; --to: ${mark.to};` : undefined;
 const fallback = mark?.text ?? name.slice(0, 1);
+const isBare = bare && Boolean(logo);
 ---
 
 <div
-  class:list={['app-icon', sizeClass, !logo && 'app-icon--mark', bare && 'app-icon--bare', className]}
+  class:list={['app-icon', sizeClass, !logo && 'app-icon--mark', isBare && 'app-icon--bare', className]}
   style={markStyle}
 >
   {logo ? (
