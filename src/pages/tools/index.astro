@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import Icon from '../../components/Icon.astro';
+import { tools, platformOrder } from '../../data/tools';
+---
+
+<BaseLayout
+  title="代理工具 — 客户端下载与版本"
+  description="Clash Verge、Mihomo Party、sing-box、Shadowrocket 等代理客户端，按 Windows、macOS、Linux、Android、iOS 标注官方安装包与版本。"
+>
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Clients</span>
+      <h1 class="page-title">代理工具</h1>
+      <p class="page-sub">
+        收录常用的 Clash、sing-box、V2Ray 与商店客户端。每个详情页按平台列出官方安装包，标注格式与文件名，下载前可以逐项核对。
+      </p>
+    </header>
+
+    <div class="tip" style="margin: 24px 0 8px;">
+      <Icon name="spark" />
+      <p style="margin: 0;">
+        <strong>不知道选哪个？</strong>Windows / macOS 优先 Clash Verge Rev 或 Mihomo Party；Android 用 Clash Meta for Android；iOS 用 Shadowrocket 或 Stash；想少折腾可以选 Hiddify。
+      </p>
+    </div>
+
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="按平台筛选">
+        <button type="button" class="is-active" data-platform="all">全部</button>
+        {
+          platformOrder.map((platform) => (
+            <button type="button" data-platform={platform}>
+              {platform}
+            </button>
+          ))
+        }
+      </div>
+
+      <label class="search">
+        <Icon name="search" />
+        <input id="tool-search" type="search" placeholder="搜索客户端名称或协议" autocomplete="off" />
+      </label>
+    </div>
+
+    <p class="small muted" style="margin: -8px 0 20px;">
+      当前显示 <strong id="tool-count" style="color: var(--ink);">{tools.length}</strong> 款客户端。版本信息同步自官方 Release。
+    </p>
+
+    <div class="grid grid--3" id="tool-grid">
+      {
+        tools.map((tool) => (
+          <ToolCard
+            tool={tool}
+            searchText={[tool.name, tool.tagline, tool.description, tool.downloads.map((item) => `${item.platform} ${item.format} ${item.file ?? ''}`).join(' ')].join(' ')}
+          />
+        ))
+      }
+    </div>
+
+    <div class="empty-state" id="tool-empty">
+      没有匹配的客户端，换个平台或关键词试试。
+    </div>
+
+    <p class="small muted" style="margin-top: 28px;">
+      下载链接均指向项目官方 Release 或应用商店。若链接失效，请前往对应仓库的 Releases 页面获取最新版本。
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  const grid = document.getElementById('tool-grid');
+  const cards = Array.from(grid?.querySelectorAll<HTMLElement>('[data-platforms]') ?? []);
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-platform]'));
+  const input = document.querySelector<HTMLInputElement>('#tool-search');
+  const countEl = document.getElementById('tool-count');
+  const empty = document.getElementById('tool-empty');
+
+  let activePlatform = 'all';
+  let keyword = '';
+
+  const apply = () => {
+    let visible = 0;
+    cards.forEach((card) => {
+      const platforms = (card.dataset.platforms ?? '').split(' ').filter(Boolean);
+      const matchesPlatform = activePlatform === 'all' || platforms.includes(activePlatform);
+      const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
+      const show = matchesPlatform && matchesKeyword;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (countEl) countEl.textContent = String(visible);
+    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((item) => item.classList.remove('is-active'));
+      button.classList.add('is-active');
+      activePlatform = button.dataset.platform ?? 'all';
+      apply();
+    });
+  });
+
+  input?.addEventListener('input', () => {
+    keyword = input.value.trim().toLocaleLowerCase('zh-CN');
+    apply();
+  });
+
+  apply();
+</script>

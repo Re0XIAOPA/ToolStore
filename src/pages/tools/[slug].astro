@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import Icon from '../../components/Icon.astro';
+import OsIcon from '../../components/OsIcon.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { tools, toolPlatforms, platformOrder } from '../../data/tools';
+import { formatCnDate } from '../../lib/date';
+import { withBase } from '../../lib/url';
+import type { Tool } from '../../data/types';
+
+export function getStaticPaths() {
+  return tools.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+const platforms = toolPlatforms(tool);
+
+const groups = platformOrder
+  .map((platform) => ({
+    platform,
+    items: tool.downloads.filter((item) => item.platform === platform),
+  }))
+  .filter((group) => group.items.length > 0);
+
+const downloadRows = groups.flatMap((group) => group.items);
+
+const related = tools
+  .filter((item) => item.slug !== tool.slug && item.recommended)
+  .slice(0, 3);
+---
+
+<BaseLayout title={`${tool.name} — 客户端下载`} description={`${tool.name}：${tool.tagline}。版本 ${tool.version}，支持 ${platforms.join('、')}，提供官方安装包下载。`}>
+  <div class="container">
+    <a class="back-link" href={withBase('/tools')}>
+      <Icon name="chevron-left" />
+      返回代理工具
+    </a>
+
+    <div class="detail-hero">
+      <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="lg" />
+
+      <div class="detail-hero__main">
+        <p class="detail-kicker">{tool.license === 'open' ? '开源客户端' : '商店客户端'} · 代理工具</p>
+        <h1 class="detail-title">{tool.name}</h1>
+        <p class="detail-tagline">{tool.tagline}</p>
+
+        <div class="detail-extra">
+          <span class="chip chip--blue">{tool.version}</span>
+          <span class="chip">{tool.license === 'open' ? '开源' : '闭源 / 商店'}</span>
+          {platforms.map((platform) => <span class="chip chip--outline">{platform}</span>)}
+        </div>
+
+        <div class="detail-actions">
+          {
+            tool.repo && (
+              <a class="btn btn--primary" href={tool.repo} target="_blank" rel="noopener noreferrer">
+                GitHub 仓库
+                <Icon name="external" class="icon-arrow" />
+              </a>
+            )
+          }
+          {
+            tool.homepage && (
+              <a class="btn" href={tool.homepage} target="_blank" rel="noopener noreferrer">
+                官方网站
+              </a>
+            )
+          }
+          <a class="btn btn--link" href="#downloads">直接下载 ↓</a>
+        </div>
+      </div>
+
+      <aside class="detail-aside">
+        <div class="version">
+          最新版本
+          <strong>{tool.version}</strong>
+        </div>
+      </aside>
+    </div>
+
+    <div class="detail-body">
+      <div class="prose">
+        <section class="block">
+          <h2>关于 {tool.name}</h2>
+          <p>{tool.description}</p>
+
+          <ul class="points">
+            {
+              tool.highlights.map((highlight) => (
+                <li>
+                  <Icon name="check" />
+                  <span>{highlight}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section class="block" id="downloads">
+          <div class="block-head">
+            <h2>下载与版本</h2>
+            <span class="hint">共 {tool.downloads.length} 个安装包</span>
+          </div>
+
+          <div class="dl-list">
+            {
+              downloadRows.map((item) => (
+                <div class="dl-row">
+                  <span class="dl-row__os">
+                    <OsIcon platform={item.platform} />
+                  </span>
+                  <div class="dl-row__main">
+                    <div class="dl-row__label">
+                      {item.platform}
+                      <span class="fmt">{item.format}</span>
+                    </div>
+                    <p class="dl-row__file">
+                      {item.file ? item.file : '前往应用商店页面获取安装包'}
+                    </p>
+                  </div>
+                  <div class="dl-row__action">
+                    <a
+                      class="btn btn--sm btn--primary"
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {item.format.includes('Store') ? '前往商店' : '下载'}
+                      <Icon name="download" class="icon-arrow" />
+                    </a>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+
+          <p class="download-note">
+            安装包均指向官方 GitHub Release 或应用商店，本站不托管文件。若某条链接失效，请前往仓库 Releases 页面选择最新版本。
+          </p>
+        </section>
+
+        <section class="block">
+          <div class="block-head">
+            <h2>兼容性</h2>
+            <span class="hint">{platforms.length} 个平台</span>
+          </div>
+          <dl class="facts facts--two">
+            <div class="fact">
+              <dt>支持平台</dt>
+              <dd>{platforms.join(' / ')}</dd>
+            </div>
+            <div class="fact">
+              <dt>安装包</dt>
+              <dd>{tool.downloads.length} 个文件 · 按官方 Release 标注</dd>
+            </div>
+            <div class="fact">
+              <dt>授权方式</dt>
+              <dd>{tool.license === 'open' ? '开源软件' : '闭源 / 应用商店'}</dd>
+            </div>
+            <div class="fact">
+              <dt>信息更新</dt>
+              <dd>{formatCnDate(tool.updated)}</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <aside>
+        <div class="aside-card">
+          <h3>项目信息</h3>
+          <dl>
+            <div class="row">
+              <dt>版本</dt>
+              <dd>{tool.version}</dd>
+            </div>
+            <div class="row">
+              <dt>更新</dt>
+              <dd>{tool.updated}</dd>
+            </div>
+            <div class="row">
+              <dt>授权</dt>
+              <dd>{tool.license === 'open' ? '开源' : '闭源'}</dd>
+            </div>
+            <div class="row">
+              <dt>平台</dt>
+              <dd>{platforms.join(' / ')}</dd>
+            </div>
+            <div class="row">
+              <dt>仓库</dt>
+              <dd>
+                {tool.repo ? <a href={tool.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a> : '无公开仓库'}
+              </dd>
+            </div>
+          </dl>
+
+          <p class="aside-note">
+            版本号来自项目最新 Release。客户端仅提供代理能力，不附带任何节点，请自行准备订阅。
+          </p>
+
+          {
+            tool.repo && (
+              <a
+                class="btn btn--primary"
+                href={tool.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                style="width: 100%; margin-top: 16px;"
+              >
+                打开项目主页
+                <Icon name="external" class="icon-arrow" />
+              </a>
+            )
+          }
+        </div>
+      </aside>
+    </div>
+
+    {
+      related.length > 0 && (
+        <section class="section section--tight">
+          <div class="section-head">
+            <div class="section-head__text">
+              <span class="eyebrow">More</span>
+              <h2 class="section-title">其他推荐客户端</h2>
+            </div>
+            <a class="btn btn--link" href={withBase('/tools')}>
+              查看全部 <Icon name="arrow-right" class="icon-arrow" />
+            </a>
+          </div>
+          <div class="grid grid--3">
+            {related.map((item) => <ToolCard tool={item} />)}
+          </div>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

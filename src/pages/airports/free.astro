@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirportCard from '../../components/AirportCard.astro';
+import Icon from '../../components/Icon.astro';
+import { freeAirports } from '../../data/airports';
+import { withBase } from '../../lib/url';
+---
+
+<BaseLayout
+  title="免费机场 — 临时备用与试用"
+  description="整理需要优惠码的免费机场，适合临时应急与轻量使用。免费节点不保证稳定性与安全性。"
+>
+  <div class="container">
+    <header class="page-head">
+      <a class="back-link" href={withBase('/airports')}>
+        <Icon name="chevron-left" />
+        返回机场推荐
+      </a>
+      <span class="eyebrow">Free Airports</span>
+      <h1 class="page-title">免费机场</h1>
+      <p class="page-sub">
+        免费机场通常需要在官方频道或群组领取优惠码，节点数量与带宽有限。适合临时应急，不建议长期依赖，更不要用于重要账号。
+      </p>
+    </header>
+
+    <div class="tip" style="margin: 24px 0 32px;">
+      <Icon name="shield" />
+      <p style="margin: 0;">
+        <strong>使用提醒：</strong>免费节点可能随时关闭、限速或更换域名；跑测速、刷流量等滥用行为通常会被封 IP。请只用于正常访问，并自行评估隐私与安全风险。
+      </p>
+    </div>
+
+    <div class="grid grid--2">
+      {
+        freeAirports.map((airport) => (
+          <AirportCard
+            airport={airport}
+            searchText={[airport.name, airport.tagline, airport.tags.join(' '), airport.description.join(' ')].join(' ')}
+          />
+        ))
+      }
+    </div>
+
+    <p class="small muted" style="margin-top: 28px;">
+      以上机场按公开信息整理，链接含邀请码。若无法注册，通常是机场临时关闭了注册入口。
+    </p>
+  </div>
+</BaseLayout>

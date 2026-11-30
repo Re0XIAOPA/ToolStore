@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { isActivePath, withBase } from '../lib/url';
+
+const links = [
+  { href: '/airports', label: '机场推荐' },
+  { href: '/airports/free', label: '免费机场' },
+  { href: '/tools', label: '代理工具' },
+  { href: '/nav', label: '网址导航' },
+  { href: '/changelog', label: '更新日志' },
+];
+
+const base = import.meta.env.BASE_URL;
+const prefix = base.endsWith('/') ? base.slice(0, -1) : base;
+const currentPath = Astro.url.pathname;
+const path =
+  prefix && currentPath.startsWith(prefix)
+    ? currentPath.slice(prefix.length) || '/'
+    : currentPath;
+---
+
+<header class="site-header">
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href={withBase('/')} aria-label="ToolStore 首页">
+      <Icon name="bag" />
+      <span>ToolStore</span>
+    </a>
+
+    <div class="nav-links" id="nav-links">
+      {
+        links.map((link) => (
+          <a
+            class:list={['nav-link', isActivePath(path, link.href) && 'is-active']}
+            href={withBase(link.href)}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="打开菜单"
+      aria-expanded="false"
+      aria-controls="nav-links"
+    >
+      <Icon name="menu" />
+    </button>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const menu = document.getElementById('nav-links');
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

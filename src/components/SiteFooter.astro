@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a class="footer-brand" href={withBase('/')}>
+        <Icon name="bag" />
+        <span>ToolStore</span>
+      </a>
+      <p class="footer-desc">
+        整理可用的机场、代理客户端与常用网站，把分散的信息收进一个干净、克制的目录。
+      </p>
+      <p class="footer-desc" style="margin-top: 14px;">
+        本站仅整理公开信息，不提供任何代理或加速服务。请遵守所在地区的法律法规，合理使用网络工具。
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>内容</h4>
+      <ul>
+        <li><a href={withBase('/airports')}>机场推荐</a></li>
+        <li><a href={withBase('/airports/free')}>免费机场</a></li>
+        <li><a href={withBase('/tools')}>代理工具</a></li>
+        <li><a href={withBase('/nav')}>网址导航</a></li>
+        <li><a href={withBase('/changelog')}>更新日志</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>资源</h4>
+      <ul>
+        <li>
+          <a href="https://github.com/Re0XIAOPA/ToolStore" target="_blank" rel="noopener noreferrer">
+            GitHub 仓库
+          </a>
+        </li>
+        <li>
+          <a href="https://ygpy.net/" target="_blank" rel="noopener noreferrer">友链 · 一个朋友</a>
+        </li>
+        <li>
+          <a href="https://github.com/Re0XIAOPA/ToolStore/issues" target="_blank" rel="noopener noreferrer">
+            反馈与建议
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-bottom__inner">
+      <span>Copyright © 2026–{year} ToolStore. All rights reserved.</span>
+      <span>Astro · TypeScript · 静态部署</span>
+    </div>
+  </div>
+</footer>

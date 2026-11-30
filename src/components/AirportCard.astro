@@ -1,0 +1,47 @@
+---
+import AppIcon from './AppIcon.astro';
+import Icon from './Icon.astro';
+import { lineLabels } from '../data/airports';
+import { withBase } from '../lib/url';
+import type { Airport } from '../data/types';
+
+interface Props {
+  airport: Airport;
+  searchText?: string;
+}
+
+const { airport, searchText = '' } = Astro.props;
+const lineChips = airport.category === 'paid' ? airport.lines.slice(0, 2) : [];
+const planCount = airport.plans.length;
+const placeCount = airport.nodes.length;
+---
+
+<a
+  class="card airport-card"
+  href={withBase(`/airports/${airport.slug}`)}
+  data-lines={airport.lines.join(' ')}
+  data-search={searchText.toLocaleLowerCase('zh-CN')}
+>
+  <div class="airport-card__top">
+    <AppIcon name={airport.name} logo={airport.logo} mark={airport.mark} size="md" />
+    <div class="airport-card__heading">
+      <h3 class="airport-card__name">
+        {airport.name}
+      </h3>
+      <p class="airport-card__tagline">{airport.tagline}</p>
+    </div>
+  </div>
+
+  <p class="airport-card__desc">{airport.description[0]}</p>
+
+  <div class="chip-row">
+    {lineChips.map((line) => <span class="chip chip--blue">{lineLabels[line]}</span>)}
+    <span class="chip">{placeCount} 个地区</span>
+    <span class="chip">{airport.protocols.length} 种协议</span>
+  </div>
+
+  <div class="airport-card__foot">
+    <span class="meta">套餐 {planCount} 档 · 更新 {airport.updated}</span>
+    <span class="more">查看详情 <Icon name="chevron-right" class="icon-arrow" /></span>
+  </div>
+</a>

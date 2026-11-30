@@ -1,0 +1,41 @@
+---
+import { siAndroid, siApple, siLinux } from 'simple-icons';
+import type { Platform } from '../data/types';
+
+interface Props {
+  platform: Platform;
+  class?: string;
+  showLabel?: boolean;
+}
+
+const { platform, class: className = '', showLabel = false } = Astro.props;
+
+const brandIcon =
+  platform === 'macOS' || platform === 'iOS'
+    ? siApple
+    : platform === 'Android'
+      ? siAndroid
+      : platform === 'Linux'
+        ? siLinux
+        : null;
+---
+
+<span class:list={['os-icon', className]} title={platform} aria-label={platform}>
+  {platform === 'Windows' ? (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="3.5" y="4.8" width="7.6" height="6.5" rx="1" />
+      <rect x="12.9" y="4.8" width="7.6" height="6.5" rx="1" />
+      <rect x="3.5" y="12.8" width="7.6" height="6.5" rx="1" />
+      <rect x="12.9" y="12.8" width="7.6" height="6.5" rx="1" />
+    </svg>
+  ) : brandIcon ? (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={brandIcon.path} />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" />
+    </svg>
+  )}
+  {showLabel && <span>{platform}</span>}
+</span>

@@ -1,0 +1,27 @@
+---
+import { withBase } from '../lib/url';
+
+interface Props {
+  name: string;
+  logo?: string;
+  mark?: { text: string; from: string; to: string };
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { name, logo, mark, size = 'md', class: className = '' } = Astro.props;
+const sizeClass = size === 'sm' ? 'app-icon--sm' : size === 'lg' ? 'app-icon--lg' : 'app-icon--md';
+const markStyle = !logo && mark ? `--from: ${mark.from}; --to: ${mark.to};` : undefined;
+const fallback = mark?.text ?? name.slice(0, 1);
+---
+
+<div
+  class:list={['app-icon', sizeClass, !logo && 'app-icon--mark', className]}
+  style={markStyle}
+>
+  {logo ? (
+    <img src={withBase(logo)} alt="" loading="lazy" decoding="async" />
+  ) : (
+    <span aria-hidden="true">{fallback}</span>
+  )}
+</div>

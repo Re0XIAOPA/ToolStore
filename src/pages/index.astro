@@ -1,0 +1,258 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AirportCard from '../components/AirportCard.astro';
+import AppIcon from '../components/AppIcon.astro';
+import Icon from '../components/Icon.astro';
+import { paidAirports, freeAirports } from '../data/airports';
+import { tools } from '../data/tools';
+import { navCategories, navItemCount } from '../data/nav';
+import { changelog } from '../data/changelog';
+import { formatCnDateShort } from '../lib/date';
+import { withBase } from '../lib/url';
+
+const featuredAirports = [...paidAirports]
+  .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+  .slice(0, 6);
+
+const hotSites = navCategories
+  .flatMap((category) => category.items.map((item) => ({ ...item, category })))
+  .filter((item) =>
+    ['ChatGPT', 'Gemini', 'YouTube', 'Netflix', 'X', 'Telegram', 'Gmail', 'Cloudflare Status'].includes(
+      item.name,
+    ),
+  )
+  .slice(0, 6);
+
+const recentLogs = changelog.slice(0, 4);
+const featuredTools = tools.filter((tool) => tool.recommended).slice(0, 4);
+---
+
+<BaseLayout title="ToolStore — 机场、代理工具与网址导航">
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__badge">
+        <span class="dot"></span>
+        <b>持续校对</b>
+        <span>·</span>
+        <span>{paidAirports.length + freeAirports.length} 个机场 · {tools.length} 款客户端</span>
+      </div>
+
+      <h1>
+        把出海工具，<br />
+        收进一个<span class="grad">干净目录</span>。
+      </h1>
+
+      <p class="hero__sub">
+        机场套餐、节点协议、客户端与常用网站，按苹果式的克制整理。少一点堆砌，多一点确定性。
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={withBase('/airports')}>
+          浏览机场推荐
+          <Icon name="arrow-right" class="icon-arrow" />
+        </a>
+        <a class="btn" href={withBase('/tools')}>下载代理工具</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <strong>{paidAirports.length}</strong>
+          <span>付费机场</span>
+        </div>
+        <div class="hero__stat">
+          <strong>{tools.length}</strong>
+          <span>代理客户端</span>
+        </div>
+        <div class="hero__stat">
+          <strong>{navItemCount}</strong>
+          <span>导航站点</span>
+        </div>
+        <div class="hero__stat">
+          <strong>{changelog.length}</strong>
+          <span>条更新记录</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="portal-grid">
+      <a class="portal portal--blue" href={withBase('/airports')}>
+        <span class="portal__tag">Airports</span>
+        <Icon name="compass" class="portal__icon" />
+        <h3>机场推荐</h3>
+        <p>一线、专线、直连、中转，按线路分类挑选。套餐、节点与协议一次看全。</p>
+        <span class="portal__more">进入机场目录 <Icon name="chevron-right" class="icon-arrow" /></span>
+      </a>
+
+      <a class="portal portal--violet" href={withBase('/tools')}>
+        <span class="portal__tag">Clients</span>
+        <Icon name="box" class="portal__icon" />
+        <h3>代理工具</h3>
+        <p>Clash、sing-box、Shadowrocket 等客户端，按平台列出官方安装包与版本号。</p>
+        <span class="portal__more">查看客户端 <Icon name="chevron-right" class="icon-arrow" /></span>
+      </a>
+
+      <a class="portal portal--teal" href={withBase('/nav')}>
+        <span class="portal__tag">Directory</span>
+        <Icon name="grid" class="portal__icon" />
+        <h3>网址导航</h3>
+        <p>AI、流媒体、社交媒体、邮箱与网络监控，收好每天都要打开的站点。</p>
+        <span class="portal__more">打开导航 <Icon name="chevron-right" class="icon-arrow" /></span>
+      </a>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Featured Airports</span>
+          <h2 class="section-title">本期值得看的机场</h2>
+          <p class="section-sub">优先展示长期在线、线路类型明确、信息可核对的机场。套餐与节点仅供整理参考。</p>
+        </div>
+        <a class="btn btn--link" href={withBase('/airports')}>
+          全部 {paidAirports.length} 个 <Icon name="arrow-right" class="icon-arrow" />
+        </a>
+      </div>
+
+      <div class="grid grid--3">
+        {featuredAirports.map((airport) => <AirportCard airport={airport} />)}
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section class="section section--tight">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head__text">
+            <span class="eyebrow">Getting Started</span>
+            <h2 class="section-title">三步开始使用</h2>
+          </div>
+          <a class="btn btn--link" href={withBase('/tools')}>
+            挑选客户端 <Icon name="arrow-right" class="icon-arrow" />
+          </a>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step__num">01</span>
+            <h3>选择机场</h3>
+            <p>按线路类型与预算挑一个机场，注册后购买合适的套餐。免费机场只建议临时备用。</p>
+          </div>
+          <div class="step">
+            <span class="step__num">02</span>
+            <h3>导入订阅</h3>
+            <p>在机场仪表盘复制订阅链接，粘贴到客户端的订阅页，更新节点。</p>
+          </div>
+          <div class="step">
+            <span class="step__num">03</span>
+            <h3>开启代理</h3>
+            <p>选择规则模式，开启系统代理，浏览器访问即可。异常时先切换节点再排查。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Clients</span>
+          <h2 class="section-title">常用代理客户端</h2>
+          <p class="section-sub">版本同步自官方 Release。详情页按 Windows、macOS、Linux、Android、iOS 标注安装包格式。</p>
+        </div>
+        <a class="btn btn--link" href={withBase('/tools')}>
+          全部 {tools.length} 款 <Icon name="arrow-right" class="icon-arrow" />
+        </a>
+      </div>
+
+      <div class="tool-strip">
+        {
+          tools.slice(0, 12).map((tool) => (
+            <a class="tool-strip__item" href={withBase(`/tools/${tool.slug}`)}>
+              <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="sm" />
+              <span class="tool-strip__name">{tool.name}</span>
+              <span class="tool-strip__version">{tool.version}</span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="grid grid--4" style="margin-top: 12px;">
+        {featuredTools.map((tool) => (
+          <a class="card" href={withBase(`/tools/${tool.slug}`)} style="padding: 18px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="sm" />
+              <div style="min-width:0;">
+                <h3 style="margin:0;font-size:14px;font-weight:600;">{tool.name}</h3>
+                <p style="margin:2px 0 0;color:var(--muted);font-size:11.5px;">{tool.version} · {tool.license === 'open' ? '开源' : '商店版'}</p>
+              </div>
+              <Icon name="chevron-right" class="icon-arrow" />
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Directory</span>
+          <h2 class="section-title">每天都会打开的站点</h2>
+        </div>
+        <a class="btn btn--link" href={withBase('/nav')}>
+          全部 {navItemCount} 个 <Icon name="arrow-right" class="icon-arrow" />
+        </a>
+      </div>
+
+      <div class="grid grid--3">
+        {
+          hotSites.map((site) => (
+            <a class="nav-card" href={site.url} target="_blank" rel="noopener noreferrer">
+              <AppIcon name={site.name} logo={site.logo} mark={site.mark} size="sm" class="nav-card__icon" />
+              <div class="nav-card__text">
+                <h3 class="nav-card__name">{site.name}</h3>
+                <p class="nav-card__desc">{site.category.title} · {site.desc}</p>
+              </div>
+              <Icon name="external" class="nav-card__arrow" />
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__text">
+          <span class="eyebrow">Changelog</span>
+          <h2 class="section-title">最近的更新</h2>
+        </div>
+        <a class="btn btn--link" href={withBase('/changelog')}>
+          完整日志 <Icon name="arrow-right" class="icon-arrow" />
+        </a>
+      </div>
+
+      <div class="log-mini">
+        {
+          recentLogs.map((entry) => {
+            const d = formatCnDateShort(entry.date);
+            return (
+              <a class="log-mini__row" href={withBase('/changelog')}>
+                <span class="log-mini__date">{d.year} · {d.rest}</span>
+                <span class="log-mini__title">{entry.title}</span>
+                <Icon name="chevron-right" class="log-mini__arrow" />
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

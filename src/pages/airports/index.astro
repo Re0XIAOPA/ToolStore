@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AirportCard from '../../components/AirportCard.astro';
+import Icon from '../../components/Icon.astro';
+import { paidAirports, freeAirports, lineLabels, lineOrder } from '../../data/airports';
+import { withBase } from '../../lib/url';
+---
+
+<BaseLayout
+  title="机场推荐 — 一线、专线、直连与中转"
+  description="按一线大机场、专线机场、直连机场、中转机场分类整理付费机场，包含套餐、节点、协议、官网与测试报告。"
+>
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Airports</span>
+      <h1 class="page-title">机场推荐</h1>
+      <p class="page-sub">
+        按线路类型分成一线大机场、专线、直连与中转四类。每个机场都整理套餐、节点、协议与官网入口，先看差异，再决定注册。
+      </p>
+      <p class="small muted" style="margin-top: 12px;">
+        另有 {freeAirports.length} 个免费机场，适合临时备用 ——
+        <a href={withBase('/airports/free')} style="color: var(--blue);">前往免费机场 →</a>
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="按线路筛选">
+        <button type="button" class="is-active" data-line="all">全部</button>
+        {
+          lineOrder.map((line) => (
+            <button type="button" data-line={line}>
+              {lineLabels[line]}
+            </button>
+          ))
+        }
+      </div>
+
+      <label class="search">
+        <Icon name="search" />
+        <input id="airport-search" type="search" placeholder="搜索机场名称、地区或标签" autocomplete="off" />
+      </label>
+    </div>
+
+    <p class="small muted" style="margin: -8px 0 20px;">
+      当前显示 <strong id="airport-count" style="color: var(--ink);">{paidAirports.length}</strong> 个机场。套餐与节点为整理参考，实际以官网为准。
+    </p>
+
+    <div class="grid grid--3 airport-grid" id="airport-grid">
+      {
+        paidAirports.map((airport) => (
+          <AirportCard
+            airport={airport}
+            searchText={[airport.name, airport.tagline, airport.tags.join(' '), airport.description.join(' '), airport.nodes.map((node) => node.region).join(' ')].join(' ')}
+          />
+        ))
+      }
+    </div>
+
+    <div class="empty-state" id="airport-empty">
+      没有匹配的机场，试试其他线路分类或关键词。
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const grid = document.getElementById('airport-grid');
+  const cards = Array.from(grid?.querySelectorAll<HTMLElement>('[data-lines]') ?? []);
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-line]'));
+  const input = document.querySelector<HTMLInputElement>('#airport-search');
+  const countEl = document.getElementById('airport-count');
+  const empty = document.getElementById('airport-empty');
+
+  let activeLine = 'all';
+  let keyword = '';
+
+  const apply = () => {
+    let visible = 0;
+    cards.forEach((card) => {
+      const lines = (card.dataset.lines ?? '').split(' ').filter(Boolean);
+      const matchesLine = activeLine === 'all' || lines.includes(activeLine);
+      const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
+      const show = matchesLine && matchesKeyword;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (countEl) countEl.textContent = String(visible);
+    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      buttons.forEach((item) => item.classList.remove('is-active'));
+      button.classList.add('is-active');
+      activeLine = button.dataset.line ?? 'all';
+      apply();
+    });
+  });
+
+  input?.addEventListener('input', () => {
+    keyword = input.value.trim().toLocaleLowerCase('zh-CN');
+    apply();
+  });
+
+  apply();
+</script>

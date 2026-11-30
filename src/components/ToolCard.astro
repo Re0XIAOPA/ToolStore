@@ -1,0 +1,46 @@
+---
+import AppIcon from './AppIcon.astro';
+import Icon from './Icon.astro';
+import OsIcon from './OsIcon.astro';
+import { toolPlatforms } from '../data/tools';
+import { withBase } from '../lib/url';
+import type { Tool } from '../data/types';
+
+interface Props {
+  tool: Tool;
+  searchText?: string;
+}
+
+const { tool, searchText = '' } = Astro.props;
+const platforms = toolPlatforms(tool);
+---
+
+<a
+  class="card tool-card"
+  href={withBase(`/tools/${tool.slug}`)}
+  data-platforms={platforms.join(' ')}
+  data-search={searchText.toLocaleLowerCase('zh-CN')}
+>
+  <div class="tool-card__top">
+    <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="md" />
+    <div class="tool-card__heading">
+      <h3 class="tool-card__name">{tool.name}</h3>
+      <p class="tool-card__tagline">{tool.tagline}</p>
+    </div>
+    <span class="tool-card__version">{tool.version}</span>
+  </div>
+
+  <p class="tool-card__desc">{tool.description}</p>
+
+  <div class="os-row">
+    {platforms.map((platform) => <OsIcon platform={platform} />)}
+    <span class="os-icon muted" style="margin-left: auto;">{tool.downloads.length} 个安装包</span>
+  </div>
+
+  <div class="tool-card__foot">
+    <span class:list={['license', tool.license === 'closed' && 'license--closed']}>
+      <i></i>{tool.license === 'open' ? '开源' : '闭源 / 商店'}
+    </span>
+    <span class="more">下载与版本 <Icon name="chevron-right" class="icon-arrow" /></span>
+  </div>
+</a>

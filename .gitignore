@@ -1,55 +1,25 @@
-# 忽略vscode的配置文件
-.vscode
-
-# 依赖目录
-node_modules/
-npm-debug.log
-yarn-debug.log
-yarn-error.log
-
-# Docusaurus
-docs/node_modules/
-docs/.docusaurus/
-docs/.cache-loader/
-
-# 环境配置
-.env
-.env.local
-.env.*.local
-
-# 编辑器配置
-.idea/
-.vscode/
-*.swp
-*.swo
-.DS_Store
-
-# 构建输出
+# build output
 dist/
-build/
-out/
+.astro/
 
-# Docusaurus 构建输出 - 由 GitHub Actions 自动生成
-# 本地不需要追踪,远程通过 CI/CD 自动构建
-public/newDocs/
+# dependencies
+node_modules/
 
-# 日志文件
-*.log
-logs/
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# 临时文件
-.tmp/
-.temp/
-.cache/
+# environment
+.env
+.env.production
 
-# 系统文件
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
 Thumbs.db
-desktop.ini
 
-# 构建产物 —— 机场在线状态数据
-# 由构建流程（npm run check-airports）在部署时生成，不进源码分支，
-# 重新构建后部署分支自动同步。本地预览可手动执行该命令生成
-public/assets/data/
-
-# WorkBuddy 工作记录（仅本地使用，不进版本库）
-.workbuddy/
+# system temp
+.TEMP/

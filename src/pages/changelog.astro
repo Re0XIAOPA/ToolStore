@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { changelog } from '../data/changelog';
+import { formatCnDate, formatCnDateShort } from '../lib/date';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="更新日志 — 站点与内容变动"
+  description="按年月日记录 ToolStore 的站点重构、机场信息与客户端版本变动。"
+>
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Changelog</span>
+      <h1 class="page-title">更新日志</h1>
+      <p class="page-sub">
+        站点结构、机场资料与客户端版本的每次调整都记在这里，按年月日倒序排列。
+      </p>
+    </header>
+
+    <div class="log">
+      {
+        changelog.map((entry) => {
+          const d = formatCnDateShort(entry.date);
+          return (
+            <article class="log-item">
+              <div class="log-date">
+                <strong>{d.year}</strong>
+                <span>{d.rest}</span>
+              </div>
+              <div class="log-content">
+                <h3>{entry.title}</h3>
+                <ul>
+                  {entry.items.map((item) => <li>{item}</li>)}
+                </ul>
+                {
+                  entry.tags && (
+                    <div class="log-tags">
+                      {entry.tags.map((tag) => <span class="chip">{tag}</span>)}
+                    </div>
+                  )
+                }
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+
+    <div class="tip" style="margin: 40px 0;">
+      <Icon name="calendar" />
+      <p style="margin: 0;">
+        <strong>最近一次更新：</strong>{formatCnDate(changelog[0]?.date ?? '2026-11-30')}。想参与校对或提交新机场，欢迎到 GitHub 仓库提 Issue。
+      </p>
+    </div>
+
+    <a class="btn" href={withBase('/')}>
+      <Icon name="chevron-left" class="icon-arrow" />
+      返回首页
+    </a>
+  </div>
+</BaseLayout>
