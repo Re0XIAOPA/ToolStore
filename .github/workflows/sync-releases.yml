@@ -3,8 +3,9 @@ name: Sync GitHub Releases
 # 每 2 小时一轮：串行 + ETag + 限流保护，一次性遍历全部仓库（默认上限 50，可改）
 on:
   schedule:
-    # UTC 时间，每 2 小时整点（北京时间落在偶数小时的 08 分左右，GitHub 排队会有几分钟延迟）
-    - cron: '0 */2 * * *'
+    # 每 30 分钟叫醒一次，由下面「距上次同步不足 2 小时就跳过」的闸门保证真正 2 小时一轮。
+    # GitHub 的 cron 是尽力而为：会迟到、也会被丢，所以频次给足、间隔由数据自己判断。
+    - cron: '*/30 * * * *'
   # 改了工具清单就立刻同步一次，不等下一个 2 小时窗口。
   # 机器人只改 releases.json / stores.json，不会命中下面的 paths，不会自己触发自己。
   push:
@@ -38,7 +39,27 @@ jobs:
         with:
           node-version: 22
 
+      # GitHub 的 schedule 会迟到、也会整轮丢掉，所以用「上次同步时间」自己算间隔：
+      # 定时触发时只要距今不到 2 小时就直接跳过，到点后的第一次叫醒就会真正同步。
+      # 手动触发（workflow_dispatch）和改 tools.ts 的 push 不受这个闸门限制。
+      - name: 距上次同步不足 2 小时则跳过
+        id: gate
+        if: github.event_name == 'schedule'
+        run: |
+          node -e '
+            const fs = require("fs");
+            let last = 0;
+            try {
+              last = new Date(JSON.parse(fs.readFileSync("src/data/releases.json", "utf8")).generatedAt || 0).getTime();
+            } catch (e) {}
+            const gapH = (Date.now() - last) / 3600000;
+            const skip = last > 0 && gapH < 2;
+            console.log(`上次同步距今 ${gapH.toFixed(2)} 小时${skip ? "，本轮跳过" : "，开始同步"}`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `skip=${skip}\n`);
+          '
+
       - name: 轮询 GitHub Releases
+        if: steps.gate.outputs.skip != 'true'
         run: node scripts/sync-releases.mjs
         env:
           # 默认用内置 GITHUB_TOKEN（5000 次/小时）；配了 SYNC_TOKEN 则优先用 PAT
