@@ -3,10 +3,35 @@ import Icon from './Icon.astro';
 import BrandMark from './BrandMark.astro';
 import { isActivePath, withBase } from '../lib/url';
 
-const links = [
-  { href: '/airports', label: '机场推荐' },
-  { href: '/airports/free', label: '免费机场' },
-  { href: '/tools', label: '代理工具' },
+interface NavChild {
+  href: string;
+  label: string;
+}
+
+interface NavLink {
+  href: string;
+  label: string;
+  /** 有子项时渲染成下拉菜单，父项本身仍可点击进入总览页 */
+  children?: NavChild[];
+}
+
+const links: NavLink[] = [
+  {
+    href: '/airports',
+    label: '机场推荐',
+    children: [
+      { href: '/airports', label: '付费机场' },
+      { href: '/airports/free', label: '免费机场' },
+    ],
+  },
+  {
+    href: '/tools',
+    label: '软件工具',
+    children: [
+      { href: '/tools', label: '代理工具' },
+      { href: '/speedtest', label: '测速工具' },
+    ],
+  },
   { href: '/nav', label: '网址导航' },
   { href: '/changelog', label: '更新日志' },
 ];
@@ -18,6 +43,9 @@ const path =
   prefix && currentPath.startsWith(prefix)
     ? currentPath.slice(prefix.length) || '/'
     : currentPath;
+
+const isInGroup = (link: NavLink) =>
+  Boolean(link.children?.some((child) => isActivePath(path, child.href)));
 ---
 
 <header class="site-header">
@@ -29,14 +57,36 @@ const path =
 
     <div class="nav-links" id="nav-links">
       {
-        links.map((link) => (
-          <a
-            class:list={['nav-link', isActivePath(path, link.href) && 'is-active']}
-            href={withBase(link.href)}
-          >
-            {link.label}
-          </a>
-        ))
+        links.map((link) =>
+          link.children ? (
+            <div class:list={['nav-group', isInGroup(link) && 'is-active']}>
+              <a
+                class:list={['nav-link', 'nav-link--parent']}
+                href={withBase(link.href)}
+              >
+                {link.label}
+                <Icon name="chevron-down" class="nav-caret" />
+              </a>
+              <div class="nav-menu">
+                {link.children.map((child) => (
+                  <a
+                    class:list={['nav-menu__item', isActivePath(path, child.href) && 'is-active']}
+                    href={withBase(child.href)}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a
+              class:list={['nav-link', isActivePath(path, link.href) && 'is-active']}
+              href={withBase(link.href)}
+            >
+              {link.label}
+            </a>
+          ),
+        )
       }
     </div>
 

@@ -305,9 +305,9 @@ button {
 
 .site-header.is-scrolled {
   border-bottom-color: rgba(0, 0, 0, 0.08);
-  background: rgba(251, 251, 253, 0.8);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
+  background: rgba(251, 251, 253, 0.86);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  backdrop-filter: saturate(160%) blur(12px);
 }
 
 .nav {
@@ -357,6 +357,84 @@ button {
 }
 
 .nav-link.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.nav-group {
+  position: relative;
+}
+
+.nav-group .nav-link--parent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-caret {
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+  transition: transform 0.2s var(--ease);
+}
+
+.nav-group:hover .nav-caret,
+.nav-group:focus-within .nav-caret {
+  transform: rotate(180deg);
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 156px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0.18s;
+  z-index: 70;
+}
+
+/* 鼠标从父项移向下拉时中间有 8px 间隙，加一层透明桥接避免菜单闪掉 */
+.nav-menu::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+.nav-group:hover .nav-menu,
+.nav-group:focus-within .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.nav-menu__item {
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.18s var(--ease), background 0.18s var(--ease);
+}
+
+.nav-menu__item:hover {
+  color: var(--blue);
+  background: rgba(0, 113, 227, 0.06);
+}
+
+.nav-menu__item.is-active {
   color: var(--ink);
   font-weight: 600;
 }
@@ -414,6 +492,39 @@ button {
   .nav-link {
     padding: 14px;
     font-size: 14px;
+  }
+
+  /* 移动端展开成两级列表，不靠 hover */
+  .nav-group {
+    display: block;
+  }
+
+  .nav-group .nav-link--parent {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .nav-menu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 4px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-menu::before {
+    display: none;
+  }
+
+  .nav-menu__item {
+    padding: 11px 14px 11px 26px;
+    color: var(--muted);
+    font-size: 13px;
   }
 }
 
@@ -2904,6 +3015,10 @@ button {
 }
 
 /* App Store 式页面 / 软件截图 */
+.gallery-block {
+  margin-top: 44px;
+}
+
 .gallery {
   display: flex;
   flex-direction: column;
@@ -2965,13 +3080,14 @@ button {
 }
 .gallery-card {
   position: relative;
-  flex: 0 0 calc((100% - 24px) / 3);
-  max-width: 420px;
+  /* 大图：一屏两张，接近 App Store 商品页的截图尺寸 */
+  flex: 0 0 calc((100% - 14px) / 2);
+  max-width: 620px;
   aspect-ratio: 16 / 10;
   padding: 0;
   overflow: hidden;
   border: 1px solid rgba(0, 0, 0, 0.1);
-  border-radius: 14px;
+  border-radius: 18px;
   background: #f6f7f9;
   cursor: zoom-in;
   scroll-snap-align: start;

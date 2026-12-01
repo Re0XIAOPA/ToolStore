@@ -54,7 +54,10 @@ const naixi: Airport = {
     shots: [
       { src: '/images/airports-imgs/naixi-plans.webp', alt: '基础服务：Smart Access 月付 / 半年付 / 年付三档' },
       { src: '/images/airports-imgs/naixi-air.webp', alt: '轻量级基础服务：Smart Access Air 三档套餐' },
-      { src: '/images/airports-imgs/naixi-addon.webp', alt: '附加服务与流媒体会员套餐' },
+      { src: '/images/airports-imgs/naixi-addon.webp', alt: '附加服务：Premium Access X12 与 Group Access' },
+      { src: '/images/airports-imgs/naixi-netflix.webp', alt: 'Netflix 会员：30 / 180 / 360 天三档' },
+      { src: '/images/airports-imgs/naixi-media.webp', alt: '流媒体会员：YouTube、Spotify、Disney+ 360 天' },
+      { src: '/images/airports-imgs/naixi-account.webp', alt: '账号服务：ChatGPT、Prime、Office365' },
     ],
   },
   planShots: [

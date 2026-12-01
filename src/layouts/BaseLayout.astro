@@ -50,5 +50,39 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     </main>
     <SiteFooter />
     <ImageZoom />
+    <script>
+      // 站内页预取：鼠标移到链接上（或键盘聚焦）时提前把目标 HTML 拉进浏览器缓存，
+      // 点击后不用等网络往返。只预取同源、非当前的页面，重复点击不会多发请求。
+      const origin = window.location.origin;
+      const done = new Set<string>();
+
+      const prefetch = (href: string | null) => {
+        if (!href || href.startsWith('#') || href.startsWith('mailto:')) return;
+        let url: URL;
+        try {
+          url = new URL(href, window.location.href);
+        } catch {
+          return;
+        }
+        if (url.origin !== origin) return;
+        if (url.pathname === window.location.pathname) return;
+        if (done.has(url.pathname)) return;
+        done.add(url.pathname);
+
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.as = 'document';
+        link.href = url.pathname;
+        document.head.append(link);
+      };
+
+      document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((anchor) => {
+        if (anchor.target === '_blank') return;
+        const href = anchor.getAttribute('href');
+        const trigger = () => prefetch(href);
+        anchor.addEventListener('pointerenter', trigger, { once: true });
+        anchor.addEventListener('focus', trigger, { once: true });
+      });
+    </script>
   </body>
 </html>
