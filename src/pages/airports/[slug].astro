@@ -43,7 +43,7 @@ const promos = [airport.promo, ...(airport.promos ?? [])].filter((promo): promo 
 const promoWindow = (promo: (typeof promos)[number]) => {
   const start = promo.start?.trim();
   const end = (promo.end ?? promo.until)?.trim();
-  if (start && end) return `${start} 起 · ${end} 截止`;
+  if (start && end) return `${start} 启始 · ${end} 截止`;
   if (start) return `${start} 起长期有效`;
   if (end) return `有效期至 ${end}`;
   return '';
@@ -148,7 +148,6 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         {
           promos.length > 0 && (
             <div class="aside-promos" data-promo-list>
-              <div class="aside-promos__head">优惠码</div>
               {promos.map((promo) => (
                 <div
                   class="aside-promo"
@@ -157,7 +156,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                   data-end={promo.end ?? promo.until ?? ''}
                 >
                   <div class="aside-promo__top">
-                    <span class="aside-promo__name">{promo.name ?? '优惠码'}</span>
+                    <span class="aside-promo__name">{promo.name?.trim() || '优惠码'}</span>
                     <code class="aside-promo__code">{promo.code}</code>
                     <span class="aside-promo__state" data-promo-state hidden />
                   </div>
