@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-01T03:20:46.443Z",
-  "limit": 0,
+  "generatedAt": "2026-12-01T03:56:13.153Z",
+  "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"54c9aab01503ab62d54d0f8d432998d97def7d7708a83c09a49d7da21502a2b2\"",
+      "etag": "W/\"3575948fb2af4e7ec9b576f345b0f60671811def43fcdc2e219d1f93c9c0a013\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -197,10 +197,11 @@
           "size": 9452,
           "browser_download_url": "https://github.com/libnyanpasu/clash-nyanpasu/releases/download/v2.0.1/sourceforge-mirrors.json"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "mihomo-party-org/mihomo-party": {
-      "etag": "W/\"45c8174fd171ee0ece3ce65f92fc2c39ebb248e13b3ad651407daec680d77a24\"",
+      "etag": "W/\"ecd078dd2c7c776a0397269796acf18597f608d0b57282862532d7adeb80ed52\"",
       "tag": "v2.0.5",
       "publishedAt": "2026-11-20T04:09:45Z",
       "assets": [
@@ -649,10 +650,11 @@
           "size": 64,
           "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-x64-setup.exe.sha256"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"07bf7b679f01f45ac3cbd7060cf0f9da9efcef4a6c5b1448d6cb4f523c3007a3\"",
+      "etag": "W/\"6c179f53022e44f2e014b461b9ec231947f01c2b00cfea24b0c749ba2ba8ca73\"",
       "tag": "v2.11.37",
       "publishedAt": "2026-11-11T06:52:15Z",
       "assets": [
@@ -686,10 +688,11 @@
           "size": 2552,
           "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/output-metadata.json"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"6ac219bce86590721bd2f8f3cedd65a6caed737207e9f2ada007a7a7b434a682\"",
+      "etag": "W/\"1dca7d678a97f1fa35c0bcb7e4457bd99622cba824e6facd97a31bdc99b6f680\"",
       "tag": "v0.9.5",
       "publishedAt": "2026-11-26T08:31:49Z",
       "assets": [
@@ -808,10 +811,11 @@
           "size": 5628,
           "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.5/manifest.json"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"e707b2c65cba396b3481994e377515083f643b79b0f6270cdd0c416d5548dcff\"",
+      "etag": "W/\"79f536a237815e236dd4736644f2f87d390bbd7e133ee3dc0a9e2a0cebb7442c\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -910,10 +914,11 @@
           "size": 13740,
           "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/install.sh"
         }
-      ]
+      ],
+      "license": ""
     },
     "karingx/karing": {
-      "etag": "W/\"2ee3cad09a714cc69236c6547d79fb340515c15ca5e86ee74cc5cb6e78822037\"",
+      "etag": "W/\"e570280bd1ead71d027d8810f3b13f60e6202ac27f1a531e03b0484c28d9aa9f\"",
       "tag": "v1.2.26.2934",
       "publishedAt": "2026-11-19T03:17:40Z",
       "assets": [
@@ -967,10 +972,11 @@
           "size": 75023225,
           "browser_download_url": "https://github.com/KaringX/karing/releases/download/v1.2.26.2934/karing_1.2.26.2934_windows_x64.zip"
         }
-      ]
+      ],
+      "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"af4cd37be34c845b9de9c48375ef4a3603067f2b1b015c611c6c609f59127569\"",
+      "etag": "W/\"645e9ea0f223f4e2be9614d1b805bc860607215d0297bc989f400ac8c5489e99\"",
       "tag": "v1.0.33.1905",
       "publishedAt": "2026-11-22T06:38:43Z",
       "assets": [
@@ -1024,10 +1030,11 @@
           "size": 67218011,
           "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_windows_x64.zip"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"9214681994ffa23e9e847ffe4495c848aa8170e8a33928ef961b49b418437fcd\"",
+      "etag": "W/\"12b2b5a0f48a77aa7febaad6d7a4cd509120cb6536a6f18671963ea09a2a1187\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1236,10 +1243,11 @@
           "size": 297,
           "browser_download_url": "https://github.com/2dust/v2rayN/releases/download/7.25.6/v2rayN-windows-arm64.zip.sig"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"b00267b87384a9369c0b76be9b347d9997466db58e3c4fa556b07591066e9df5\"",
+      "etag": "W/\"c6aca16eeaf1337438c0fb9e89410aa7c4eb7472ca374221f2f8fe9a25b83139\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1348,10 +1356,11 @@
           "size": 171,
           "browser_download_url": "https://github.com/2dust/v2rayNG/releases/download/2.3.15/v2rayNG_2.3.15_x86_64.apk.sig"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"0721f0f3d498c079b6916f32fd41203f06e6c85b8f7b48f94eca24e9768cc4a6\"",
+      "etag": "W/\"e19d7a1816eede20c0fe7fce24458092b5aea492f871dcec1863c042c985f9d6\"",
       "tag": "v1.14.6",
       "publishedAt": "2026-11-28T00:57:36Z",
       "assets": [
@@ -2195,10 +2204,11 @@
           "size": 32563088,
           "browser_download_url": "https://github.com/SagerNet/sing-box/releases/download/v1.14.6/sing-box_1.14.6_openwrt_x86_64.ipk"
         }
-      ]
+      ],
+      "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"9dbe86422f1f19a5aea322c7b06a30faf33403e6d9a8d8483a80f9884e697a47\"",
+      "etag": "W/\"3de3d58a835e7dd269b9233278005d9510880c3c276963b019969f909679aec9\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2242,10 +2252,11 @@
           "size": 5921239,
           "browser_download_url": "https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/download/v1.29.0/GUI.for.SingBox-windows-arm64.zip"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"a60180f23b7a72b6fe42cee4f10d1306e9d63c900119cfe1f5eb5ab3eb2b8e61\"",
+      "etag": "W/\"ff6feb34d15d601b893a7767f04012d6fa8f943fb735041a2cce5d3aedfd1ae4\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2284,10 +2295,11 @@
           "size": 6043828,
           "browser_download_url": "https://github.com/GUI-for-Cores/GUI.for.Clash/releases/download/v1.29.0/GUI.for.Clash-windows-arm64.zip"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"f10fe4d7a6f18b805bcd46f7e4cc36e0a75fbaf9e725e90a40dcf275bcb6927d\"",
+      "etag": "W/\"6b0344a5f75b252f95f6098310ce241f8f8175dd7ccb9902fb90d077e2adc2e5\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2311,10 +2323,11 @@
           "size": 15934699,
           "browser_download_url": "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases/download/1.4.2/NekoBox-1.4.2-x86_64.apk"
         }
-      ]
+      ],
+      "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"3028920a672e926c3f420d39f304f6ecba84530a8045316aa0c3c09343ced5a3\"",
+      "etag": "W/\"2832f8a2bf2a5973f562ca8513c8f255b90b51fa49f9e77810532c3573b739c9\"",
       "tag": "mobile-2.36.0",
       "publishedAt": "2026-11-21T11:45:24Z",
       "assets": [
@@ -2343,10 +2356,11 @@
           "size": 26680533,
           "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.36.0/mobile-x86_64-release.apk"
         }
-      ]
+      ],
+      "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"26fe7a058a0f2daa1a21a54c92bdf334b24cb0dd61495c9f1a9e5eb546610341\"",
+      "etag": "W/\"fc2b8d33e13b36071737e0a643825d35723846ac4d5ed19c15bd3acaf02cb107\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2365,10 +2379,11 @@
           "size": 38420505,
           "browser_download_url": "https://github.com/yanue/V2rayU/releases/download/v5.4.1/V2rayU-dSYM.zip"
         }
-      ]
+      ],
+      "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"e4c57b8a1b56f046e68edc4933de20fe942ebb75809e60c3fbb918a761db8d38\"",
+      "etag": "W/\"f7314921cff18ad759c4a2eb2c910abb5c53648db4e502c342b8b82eba06184b\"",
       "tag": "v2.5.10",
       "publishedAt": "2026-11-03T10:04:21Z",
       "assets": [
@@ -2487,7 +2502,8 @@
           "size": 6712,
           "browser_download_url": "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v2.5.10/latest.json"
         }
-      ]
+      ],
+      "license": "GPL-3.0"
     }
   }
 }

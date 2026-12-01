@@ -42,13 +42,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- src/data/releases.json; then
+          if git diff --quiet -- src/data/releases.json src/data/stores.json; then
             echo "快照无变化，跳过提交"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git add src/data/releases.json
-          git commit -m "chore(data): 同步 GitHub Releases $(date -u +%Y-%m-%dT%H:%MZ)"
+          git add src/data/releases.json src/data/stores.json
+          git commit -m "chore(data): 同步 Releases / App Store $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

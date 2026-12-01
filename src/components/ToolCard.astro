@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import OsIcon from './OsIcon.astro';
 import { toolPlatforms } from '../data/tools';
 import { storeInfo } from '../lib/price';
+import { toolStatusLabels } from '../lib/auto';
 import { withBase } from '../lib/url';
 import type { Tool } from '../data/types';
 
@@ -46,7 +47,12 @@ const paidPrice = store?.paid ? store.price : undefined;
       <span class:list={['license', tool.license === 'closed' && 'license--closed']}>
         <i></i>{tool.license === 'open' ? '开源' : '闭源 / 商店'}
       </span>
-      <span class="tool-card__version">{tool.version}</span>
+      {
+        tool.status === 'stopped' && (
+          <span class="tool-card__status">{toolStatusLabels.stopped}</span>
+        )
+      }
+      {tool.version && <span class="tool-card__version">{tool.version}</span>}
     </span>
     <span class="more">下载与版本 <Icon name="chevron-right" class="icon-arrow" /></span>
   </div>

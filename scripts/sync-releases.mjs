@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS_FILE = path.join(ROOT, 'src', 'data', 'tools.ts');
 const OUT_FILE = path.join(ROOT, 'src', 'data', 'releases.json');
+const STORES_FILE = path.join(ROOT, 'src', 'data', 'stores.json');
 const CONFIG_FILE = path.join(ROOT, 'scripts', 'release-sync.json');
 
 const DEFAULTS = { limit: 50, delayMs: 900, maxRetries: 3, api: 'https://api.github.com' };
@@ -98,6 +99,59 @@ async function readCache() {
     /* 文件不存在或坏掉时重建 */
   }
   return { generatedAt: null, limit: DEFAULTS.limit, repos: {} };
+}
+
+/** App Store 缓存：{ generatedAt, apps: { <id>: {...} } } */
+async function readStoreCache() {
+  try {
+    const parsed = JSON.parse(await readFile(STORES_FILE, 'utf8'));
+    if (parsed && typeof parsed === 'object' && parsed.apps) return parsed;
+  } catch {
+    /* 重建 */
+  }
+  return { generatedAt: null, apps: {} };
+}
+
+/** 从 tools.ts 里抽出所有 apps.apple.com 链接里的数字 id */
+function extractAppIds(source) {
+  const ids = new Set();
+  for (const match of source.matchAll(/apps\.apple\.com\/[^'"\s]*\/id(\d{6,})/g)) {
+    ids.add(match[1]);
+  }
+  return [...ids];
+}
+
+/** iTunes lookup 一次拿一批 App 的版本与价格，不需要 token */
+async function lookupApps(ids) {
+  if (!ids.length) return { ok: [], failed: 0 };
+
+  const country = process.env.STORE_COUNTRY || 'us';
+  const url = `https://itunes.apple.com/lookup?id=${ids.join(',')}&country=${country}&entity=software`;
+
+  let response;
+  try {
+    response = await fetch(url, { headers: { 'User-Agent': 'ToolStore-release-sync' }, redirect: 'follow' });
+  } catch (error) {
+    log(`App Store 查询失败：${error.message}`);
+    return { ok: [], failed: ids.length };
+  }
+
+  if (!response.ok) {
+    log(`App Store 查询失败：HTTP ${response.status}`);
+    return { ok: [], failed: ids.length };
+  }
+
+  const body = await response.json();
+  const apps = (body.results ?? []).map((app) => ({
+    id: String(app.trackId ?? ''),
+    version: String(app.version ?? ''),
+    price: Number(app.price) === 0 ? '免费' : String(app.formattedPrice ?? ''),
+    currency: String(app.currency ?? ''),
+    releasedAt: String(app.currentVersionReleaseDate ?? app.releaseDate ?? '').slice(0, 10),
+    url: String(app.trackViewUrl ?? '').replace(/[?&]uo=\d+$/, ''),
+  }));
+
+  return { ok: apps.filter((app) => app.id), failed: ids.length - apps.length };
 }
 
 function rateLimitGuard(headers) {
@@ -194,6 +248,19 @@ async function fetchLatest(repo, etag, cfg) {
   return { kind: 'error', detail: '未知错误' };
 }
 
+/** 拉仓库协议：/repos/{repo} 的 license.spdx_id，查过就存下来，不会反复占配额 */
+async function fetchLicense(repo, cfg) {
+  try {
+    const response = await request(`/repos/${repo}`, undefined, cfg);
+    if (!response.ok) return { kind: 'error', detail: `HTTP ${response.status}` };
+    const body = await response.json();
+    const spdx = String(body.license?.spdx_id ?? '').trim();
+    return { kind: 'ok', license: spdx === 'NOASSERTION' ? '' : spdx, pauseMs: rateLimitGuard(response.headers) };
+  } catch (error) {
+    return { kind: 'error', detail: error.message };
+  }
+}
+
 async function main() {
   const cfg = await loadConfig();
   await setupProxy();
@@ -268,6 +335,22 @@ async function main() {
         if (previous) nextRepos[target.repo] = previous;
         log(`${target.slug} 失败：${result.detail}`);
     }
+
+    // 协议只在没查过时拉一次（快照里存成字符串，查不到就存空串），之后一直复用
+    const current = nextRepos[target.repo];
+    if (typeof current?.license !== 'string') {
+      await sleep(cfg.delayMs);
+      const licenseResult = await fetchLicense(target.repo, cfg);
+      if (licenseResult.kind === 'ok') {
+        const base = current ?? { etag: '', tag: '', publishedAt: '', assets: [] };
+        nextRepos[target.repo] = { ...base, license: licenseResult.license };
+        log(`${target.slug} 协议：${licenseResult.license || '未声明'}`);
+        const waitMs = licenseResult.pauseMs ?? 0;
+        if (waitMs) await sleep(waitMs);
+      } else {
+        log(`${target.slug} 协议获取失败：${licenseResult.detail}`);
+      }
+    }
   }
 
   const next = {
@@ -286,16 +369,38 @@ async function main() {
 
   if (!changed) {
     log('快照没有变化，不写文件（避免无意义提交）');
-    return;
-  }
-
-  if (cfg.dryRun) {
+  } else if (cfg.dryRun) {
     log('DRY_RUN=1，跳过写入');
-    return;
+  } else {
+    await writeFile(OUT_FILE, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
+    log(`已写入 ${path.relative(ROOT, OUT_FILE)}`);
   }
 
-  await writeFile(OUT_FILE, `${JSON.stringify(next, null, 2)}\n`, 'utf8');
-  log(`已写入 ${path.relative(ROOT, OUT_FILE)}`);
+  // ---- App Store：版本号与美区价格，一次批量查询全部商店条目 ----
+  const storeCache = await readStoreCache();
+  const appIds = extractAppIds(source);
+  log(`商店条目 ${appIds.length} 个，开始查询 App Store`);
+  const storeResult = await lookupApps(appIds);
+
+  const nextApps = { ...storeCache.apps };
+  for (const app of storeResult.ok) nextApps[app.id] = app;
+
+  const storeChanged = JSON.stringify(storeCache.apps) !== JSON.stringify(nextApps);
+  if (storeResult.ok.length) {
+    log(`App Store 成功 ${storeResult.ok.length}，未返回 ${storeResult.failed}`);
+  }
+  if (!storeChanged) {
+    log('商店快照没有变化');
+  } else if (cfg.dryRun) {
+    log('DRY_RUN=1，跳过写入商店快照');
+  } else {
+    await writeFile(
+      STORES_FILE,
+      `${JSON.stringify({ generatedAt: new Date().toISOString(), apps: nextApps }, null, 2)}\n`,
+      'utf8',
+    );
+    log(`已写入 ${path.relative(ROOT, STORES_FILE)}`);
+  }
 
   if (ok === 0 && failed === targets.length && targets.length > 0) {
     process.exit(1);
@@ -306,3 +411,4 @@ main().catch((error) => {
   console.error('[sync] 崩了：', error);
   process.exit(1);
 });
+

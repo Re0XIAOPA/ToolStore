@@ -1,5 +1,5 @@
 import releasesData from '../data/releases.json';
-import type { Platform, Tool, ToolDownload } from '../data/types';
+import type { Platform, ToolDownload } from '../data/types';
 
 /** GitHub Releases 里的一件产物 */
 export interface ReleaseAsset {
@@ -15,6 +15,8 @@ export interface ReleaseRecord {
   tag: string;
   publishedAt: string;
   assets: ReleaseAsset[];
+  /** 仓库开源协议（SPDX），空字符串表示查过但没有协议 */
+  license?: string;
 }
 
 export interface ReleaseCache {
@@ -162,39 +164,27 @@ function formatOf(assetName: string, fallback: string): string {
   return EXT_FORMAT[ext] ?? fallback;
 }
 
-function repoKey(tool: Tool): string | undefined {
-  if (!tool.repo) return undefined;
-  const match = tool.repo.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
+/** https://github.com/owner/repo → owner/repo（小写，去掉 .git 与尾斜杠） */
+export function repoKeyFromUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  const match = url.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
   if (!match) return undefined;
-  return `${match[1]}/${match[2].replace(/\.git$/, '')}`.toLowerCase();
+  return `${match[1]}/${match[2].replace(/\.git$/, '').replace(/\/+$/, '')}`.toLowerCase();
 }
 
-/** 没有产物能对上的时候，至少把文件名与链接里的旧版本号替换成新版本号 */
-function rewriteVersion(text: string, oldVersion: string, newTag: string): string {
-  if (!oldVersion || oldVersion === newTag) return text;
-  const bare = oldVersion.replace(/^v/i, '');
-  return text.split(oldVersion).join(newTag).split(bare).join(newTag.replace(/^v/i, ''));
+/** 取某个仓库的最新发布快照（没有就返回 undefined） */
+export function releaseRecord(url?: string): ReleaseRecord | undefined {
+  const key = repoKeyFromUrl(url);
+  if (!key) return undefined;
+  const record = cache.repos[key];
+  return record?.tag ? record : undefined;
 }
 
-function resolveDownload(download: ToolDownload, record: ReleaseRecord, oldVersion: string): ToolDownload {
-  const asset = pickAsset(download.platform, record.assets, download.assetMatch);
-  if (asset) {
-    return {
-      platform: download.platform,
-      format: formatOf(asset.name, download.format),
-      file: asset.name,
-      url: asset.browser_download_url,
-    };
-  }
-
-  // 商店链接（App Store / Play Store）本就没有产物，保持原样
-  if (!download.file) return download;
-
-  return {
-    ...download,
-    file: rewriteVersion(download.file, oldVersion, record.tag),
-    url: rewriteVersion(download.url, oldVersion, record.tag),
-  };
+/** 取某个仓库的最新版本号（已去掉 mobile- 之类的平台前缀） */
+export function releaseTag(url?: string): string | undefined {
+  const record = releaseRecord(url);
+  if (!record) return undefined;
+  return cleanTag(record.tag);
 }
 
 /** 有些仓库 tag 会带平台前缀（如 surfboard 的 mobile-2.36.0），展示时只留版本号 */
@@ -206,24 +196,56 @@ function cleanTag(tag: string): string {
   return stripped || raw;
 }
 
-/** 把轮询到的发布快照合并进静态目录 */
-export function applyReleases(tools: Tool[]): Tool[] {
-  return tools.map((tool) => {
-    const key = repoKey(tool);
-    if (!key) return tool;
-
-    const record = cache.repos[key];
-    if (!record || !record.tag) return tool;
-
-    const publishedAt = record.publishedAt?.slice(0, 10);
-    return {
-      ...tool,
-      version: cleanTag(record.tag),
-      updated: publishedAt && publishedAt > tool.updated ? publishedAt : tool.updated,
-      downloads: tool.downloads.map((download) => resolveDownload(download, record, tool.version)),
-    };
-  });
+/** 取某个仓库的开源协议（SPDX 标识，如 MIT / GPL-3.0）；闭源或没查到返回 undefined */
+export function repoLicense(url?: string): string | undefined {
+  const key = repoKeyFromUrl(url);
+  if (!key) return undefined;
+  const license = cache.repos[key]?.license;
+  return license ? license.trim() || undefined : undefined;
 }
 
 /** 供构建期/调试查看：缓存最近一次轮询时间 */
 export const releasesGeneratedAt = cache.generatedAt;
+
+/**
+ * tools.ts 里声明的下载意图：只写平台（可选兜底格式 / 挑包正则 / 商店地址），
+ * 真正的文件名与链接在构建时从 Releases 快照生成。
+ */
+export interface DownloadSpec {
+  platform: Platform;
+  /** 兜底格式标签，自动挑到产物后按产物后缀覆盖 */
+  format?: string;
+  /** 从产物里挑包的正则片段 */
+  assetMatch?: string;
+  /** 商店页地址（iOS），表示不参与产物挑包 */
+  storeUrl?: string;
+  store?: 'us';
+}
+
+/** 把一份声明解析成真正可用的下载行；挑不到就返回 undefined，调用方直接丢掉这一行 */
+export function resolveSpecDownload(
+  repoUrl: string | undefined,
+  spec: DownloadSpec,
+): ToolDownload | undefined {
+  if (spec.storeUrl) {
+    return {
+      platform: spec.platform,
+      format: spec.format ?? 'App Store',
+      url: spec.storeUrl,
+      store: spec.store ?? 'us',
+    };
+  }
+
+  const record = releaseRecord(repoUrl);
+  if (!record) return undefined;
+
+  const asset = pickAsset(spec.platform, record.assets, spec.assetMatch);
+  if (!asset) return undefined;
+
+  return {
+    platform: spec.platform,
+    format: formatOf(asset.name, spec.format ?? ''),
+    file: asset.name,
+    url: asset.browser_download_url,
+  };
+}

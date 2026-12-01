@@ -176,7 +176,7 @@ const recentLogs = changelog.slice(0, 4);
               <span class="tool-tile__text">
                 <span class="tool-tile__name">{tool.name}</span>
                 <span class="tool-tile__meta">
-                  {tool.version} · {tool.license === 'open' ? '开源' : '商店版'}
+                  {tool.version ? `${tool.version} · ` : ''}{tool.license === 'open' ? '开源' : '商店版'}
                 </span>
               </span>
             </a>

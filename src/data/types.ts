@@ -116,12 +116,16 @@ export interface Airport {
 
 export interface ToolDownload {
   platform: Platform;
-  /** 安装包格式：EXE、MSI、DMG、PKG、ZIP、APK、DEB、App Store */
+  /** 安装包格式：EXE、MSI、DMG、PKG、ZIP、APK、DEB、App Store；自动挑包后会被产物后缀覆盖 */
   format: string;
-  /** 安装包文件名 */
+  /** 安装包文件名：由 Releases 快照生成，手写只作兜底 */
   file?: string;
-  url: string;
-  /** 商店标价，如 US$2.99；免费应用写“免费” */
+  /**
+   * 下载地址。GitHub 平台的链接由 Releases 快照在构建时生成，手写会变旧，建议不写；
+   * iOS 商店条目必须手写商店页地址（脚本会解析里面的 id 去查版本与价格）。
+   */
+  url?: string;
+  /** 商店标价，如 US$2.99；iOS 由 App Store 自动回填，手写只作兜底 */
   price?: string;
   /** 商店区域，目前 iOS 统一标注美区 */
   store?: 'us';
@@ -131,6 +135,9 @@ export interface ToolDownload {
    */
   assetMatch?: string;
 }
+
+/** 客户端维护状态 */
+export type ToolStatus = 'active' | 'stopped';
 
 export interface Tool {
   slug: string;
@@ -142,7 +149,12 @@ export interface Tool {
   repo?: string;
   homepage?: string;
   license: 'open' | 'closed';
-  version: string;
+  /** 开源协议标识，如 MIT / GPL-3.0 / Apache-2.0；由 GitHub 仓库自动获取，闭源为空 */
+  licenseSpdx?: string;
+  /** 维护状态，默认维护中；停更的写 'stopped'，卡片与详情页会标注 */
+  status?: ToolStatus;
+  /** 版本号：由 Releases 快照 / App Store 自动写入，手写只作兜底 */
+  version?: string;
   /** 信息同步日期 */
   updated: string;
   downloads: ToolDownload[];

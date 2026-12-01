@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-01T03:38:40.786Z",
+  "apps": {
+    "932747118": {
+      "id": "932747118",
+      "version": "2.2.93",
+      "price": "$2.99",
+      "currency": "USD",
+      "releasedAt": "2026-10-29",
+      "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+    },
+    "1442620678": {
+      "id": "1442620678",
+      "version": "6.0.1",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-11-19",
+      "url": "https://apps.apple.com/us/app/surge-6/id1442620678"
+    },
+    "1443988620": {
+      "id": "1443988620",
+      "version": "1.8.1",
+      "price": "$9.99",
+      "currency": "USD",
+      "releasedAt": "2026-10-07",
+      "url": "https://apps.apple.com/us/app/quantumult-x/id1443988620"
+    },
+    "1545555197": {
+      "id": "1545555197",
+      "version": "2.5.0",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2022-01-22",
+      "url": "https://apps.apple.com/us/app/oneclick-safe-easy-fast/id1545555197"
+    },
+    "1596063349": {
+      "id": "1596063349",
+      "version": "5.0.0",
+      "price": "$5.99",
+      "currency": "USD",
+      "releasedAt": "2026-11-14",
+      "url": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349"
+    },
+    "1629465476": {
+      "id": "1629465476",
+      "version": "57.2",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-10-02",
+      "url": "https://apps.apple.com/us/app/npv-tunnel/id1629465476"
+    },
+    "6596777532": {
+      "id": "6596777532",
+      "version": "5.9.15",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-11-25",
+      "url": "https://apps.apple.com/us/app/hiddify-proxy-vpn/id6596777532"
+    },
+    "6472431552": {
+      "id": "6472431552",
+      "version": "1.2.26.2934",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-11-25",
+      "url": "https://apps.apple.com/us/app/karing/id6472431552"
+    },
+    "6744321968": {
+      "id": "6744321968",
+      "version": "1.0.33.1905",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-11-24",
+      "url": "https://apps.apple.com/us/app/clash-mi/id6744321968"
+    },
+    "6450534064": {
+      "id": "6450534064",
+      "version": "1.7.1",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-11-11",
+      "url": "https://apps.apple.com/us/app/streisand/id6450534064"
+    },
+    "6446814690": {
+      "id": "6446814690",
+      "version": "10.2.1",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-11-30",
+      "url": "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690"
+    }
+  }
+}

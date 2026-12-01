@@ -33,8 +33,9 @@ export const lineLabels: Record<LineType, string> = {
 /** 筛选顺序按线路优先级：专线 > 中转 > 直连 */
 export const lineOrder: LineType[] = ['dedicated', 'relay', 'direct'];
 
-/** 全站默认校对日期：条目里不写 updated 时用它 */
-export const SITE_UPDATED = '2026-12-01';
+/** 全站默认校对日期：条目里不写 updated 时用它（机场/工具共用一份） */
+import { SITE_UPDATED } from '../site';
+export { SITE_UPDATED };
 
 /** 没写 logo / mark 时，按名字散列自动取一组渐变色，配置新机场不用再想配什么色 */
 const MARK_PALETTE: Array<[string, string]> = [

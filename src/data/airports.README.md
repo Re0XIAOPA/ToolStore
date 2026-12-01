@@ -5,9 +5,16 @@
 
 **总原则：必填只有 5 项，其余字段不写就不显示。**不要写 `''`、`[]` 或“暂无数据”“暂未整理”之类的占位文案——页面会整块跳过。
 
-## 新增机场
+## 新增机场（完整流程）
 
-1. 新建 `src/data/airports/<slug>.ts`，默认导出一个带类型的对象：
+1. **准备素材**：图标放 `public/images/airports/<slug>.png`（正方形、最长边 512）；套餐截图/测速报告放 `public/images/airports-imgs/`，文件名带 slug 便于对照。
+2. **确定主线类**：先判断这家机场属于哪一档，`lines` **只写一种**（专线 > 中转 > 直连）：
+   - `dedicated` 专线：IEPL / IPLC / BGP 专线传输
+   - `relay` 中转：国内中转落地境外
+   - `direct` 直连：三网直连 / CN2GIA / 9929 / CMIN2 / 海外直连
+   免费机场写 `lines: []`（不显示线路标签）。
+3. **节点与文案对齐**：`nodes[].route` 必须与主线路同档，别出现「专线机场 + 中转节点」这种自相矛盾；`tags` 里不要再写「中转 / 专线 / 一线机场」这类和 `lines` 重复的词。
+4. **新建文件**：`src/data/airports/<slug>.ts`，默认导出一个带类型的对象：
 
 ```ts
 import type { Airport } from '../types';
@@ -15,15 +22,39 @@ import type { Airport } from '../types';
 const example: Airport = {
   slug: 'example',
   name: '示例机场',
-  // ...
+  tagline: '一句话定位',
+  description: ['第一段介绍', '第二段介绍'],
+  logo: '/images/airports/example.png',
+  mark: { text: '示', from: '#4b6cb7', to: '#182848' },
+  category: 'paid',
+  lines: ['relay'],
+  site: 'https://example.com/?code=xxx',
+  updated: '2026-12-01',
+  nodes: [
+    { code: 'HK', region: '香港', count: 20, route: '中转', multiplier: '1x' },
+    { code: 'JP', region: '日本', count: 10, route: '中转', multiplier: '1x' },
+  ],
+  plans: [{ name: '基础版', traffic: '200 GB / 月', price: '¥ 25 起', billing: ['月付', '季付'], devices: '3 台' }],
 };
 
 export default example;
 ```
 
-2. 在 `src/data/airports/index.ts` 顶部 `import example from './example';`
-3. 在 `airportList` 数组里插到想要的展示位置（付费在前、免费在后）
-4. 删除机场：删文件 + 删 import + 删数组里那一行
+5. **接入索引**：在 `src/data/airports/index.ts` 顶部 `import example from './example';`，再把 `example` 插进 `airportList` 想要的展示位置（付费在前、免费在后）。
+6. **验收**：
+   - `npm run check` 0 error
+   - `npm run dev` 打开 `/airports/example`：标题、线路标签、节点国旗与数量、套餐、截图折叠区都正常
+   - 打开 `/airports`：卡片出现在预期位置，`featured` 只影响「站长推荐」角标，不影响排序
+7. **删除机场**：删文件 → 删 `index.ts` 里的 import → 删 `airportList` 里那一行。
+
+## 新增机场常见坑
+
+- **`updated` 不参与排序**，只是「最近校对」；排序只认 `airportList`，不要再给数据加 `sort` 字段。
+- **不要写空占位**：`description: []`、`tags: []`、「暂无数据」都会让页面白占一块，直接不写。
+- **截图折叠默认收起**，想让某个机场默认展开，写 `planShotsOpen: true` / `reportsOpen: true`；报告没有数据时折叠区不出现。
+- **节点 `count`** 是「该地区这一类节点有多少条」，不写按 1 条显示；国旗由 `code`（ISO 两位码）驱动，写错就不显示国旗。
+- **免费机场** `category: 'free'` 且 `lines: []`，别在 `/airports` 付费列表里混入。
+
 
 ## 字段速查
 

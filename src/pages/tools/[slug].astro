@@ -7,6 +7,7 @@ import ToolCard from '../../components/ToolCard.astro';
 import { tools, toolPlatforms, platformOrder } from '../../data/tools';
 import { formatCnDate } from '../../lib/date';
 import { formatPrice, storeInfo } from '../../lib/price';
+import { toolStatusLabels } from '../../lib/auto';
 import { withBase } from '../../lib/url';
 import type { Tool } from '../../data/types';
 
@@ -39,9 +40,12 @@ const related = tools
   .slice(0, 3);
 
 const store = storeInfo(tool);
+const versionText = tool.version ? `版本 ${tool.version}，` : '';
+/** 授权文案：开源带协议，闭源不写协议 */
+const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${tool.licenseSpdx}` : '开源') : '闭源 / 商店';
 ---
 
-<BaseLayout title={`${tool.name} — 客户端下载`} description={`${tool.tagline ? `${tool.name}：${tool.tagline}。` : ``}版本 ${tool.version}，支持 ${platforms.join('、')}，提供官方安装包下载。`}>
+<BaseLayout title={`${tool.name} — 客户端下载`} description={`${tool.tagline ? `${tool.name}：${tool.tagline}。` : ``}${versionText}支持 ${platforms.join('、')}，提供官方安装包下载。`}>
   <div class="container">
     <a class="back-link" href={withBase('/tools')}>
       <Icon name="chevron-left" />
@@ -57,8 +61,11 @@ const store = storeInfo(tool);
         {tool.tagline && <p class="detail-tagline">{tool.tagline}</p>}
 
         <div class="detail-extra">
-          <span class="chip chip--blue">{tool.version}</span>
-          <span class="chip">{tool.license === 'open' ? '开源' : '闭源 / 商店'}</span>
+          {tool.version && <span class="chip chip--blue">{tool.version}</span>}
+          <span class:list={['chip', tool.status === 'stopped' ? 'chip--muted' : 'chip--ok']}>
+            {toolStatusLabels[tool.status ?? 'active']}
+          </span>
+          <span class="chip">{licenseText}</span>
           {store?.paid && <span class="chip chip--outline">{store.price}</span>}
         </div>
 
@@ -86,10 +93,14 @@ const store = storeInfo(tool);
       </div>
 
       <aside class="detail-aside">
-        <div class="version">
-          最新版本
-          <strong>{tool.version}</strong>
-        </div>
+        {
+          tool.version && (
+            <div class="version">
+              最新版本
+              <strong>{tool.version}</strong>
+            </div>
+          )
+        }
       </aside>
     </div>
 
@@ -206,10 +217,10 @@ const store = storeInfo(tool);
             </div>
             <div class="fact">
               <dt>授权方式</dt>
-              <dd>{tool.license === 'open' ? '开源软件' : '闭源 / 应用商店'}</dd>
+              <dd>{licenseText}</dd>
             </div>
             <div class="fact">
-              <dt>信息更新</dt>
+              <dt>最近更新</dt>
               <dd>{formatCnDate(tool.updated)}</dd>
             </div>
           </dl>
@@ -222,15 +233,19 @@ const store = storeInfo(tool);
           <dl>
             <div class="row">
               <dt>版本</dt>
-              <dd>{tool.version}</dd>
+              <dd>{tool.version ?? '—'}</dd>
             </div>
             <div class="row">
-              <dt>更新</dt>
+              <dt>最近更新</dt>
               <dd>{tool.updated}</dd>
             </div>
             <div class="row">
               <dt>授权</dt>
-              <dd>{tool.license === 'open' ? '开源' : '闭源'}</dd>
+              <dd>{tool.license === 'open' ? '开源' : '闭源'}{tool.licenseSpdx ? ` · ${tool.licenseSpdx}` : ''}</dd>
+            </div>
+            <div class="row">
+              <dt>维护状态</dt>
+              <dd>{toolStatusLabels[tool.status ?? 'active']}</dd>
             </div>
             <div class="row">
               <dt>价格</dt>
