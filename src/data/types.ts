@@ -1,5 +1,5 @@
-/** 机场线路类型：一线大机场 / 专线 / 直连 / 中转 */
-export type LineType = 'premium' | 'dedicated' | 'direct' | 'relay';
+/** 机场线路类型：专线 / 中转 / 直连（每个机场只取一种主线路） */
+export type LineType = 'dedicated' | 'relay' | 'direct';
 
 /** 客户端平台 */
 export type Platform = 'Windows' | 'macOS' | 'Linux' | 'Android' | 'iOS';
@@ -12,7 +12,11 @@ export interface Mark {
 }
 
 export interface AirportNode {
-  /** 地区，如 香港、日本、美国（必填，是这一行的主信息） */
+  /** ISO 3166-1 alpha-2 地区代码，如 HK / JP / US，大小写不限；不写则不显示国旗 */
+  code?: string;
+  /** 该地区这一类节点有多少条，如 23；不写按 1 条处理 */
+  count?: number;
+  /** 地区名称，如 香港、日本、美国（必填，是这一行的主信息） */
   region: string;
   /** 接入方式，如 IEPL 专线、中转、直连 */
   route?: string;
@@ -70,11 +74,19 @@ export interface Airport {
   logo?: string;
   /** 图标兜底（字母 + 渐变色）；有 logo 时可不写，无 logo 时必填 */
   mark?: Mark;
-  category: 'paid' | 'free';
-  /** 线路类型，可多选；不写则详情页只显示「付费机场 / 免费机场」 */
+  /** 机场分类；放在 paid/free 数组里时可以省略，加载时按所在数组补默认值 */
+  category?: 'paid' | 'free';
+  /** 线路类型，只写一种：专线 / 中转 / 直连；不写则详情页只显示「付费机场 / 免费机场」 */
   lines?: LineType[];
   /** 站长推荐 */
   featured?: boolean;
+  /**
+   * 优惠年付：站长人工判定（年付折合月价明显划算），不做自动识别。
+   * 满足「性价比 + 年付」两条才开，宁缺勿滥。
+   */
+  deal?: boolean;
+  /** 优惠年付的依据，一句话，如「年付 ¥15.6/月 · 200G」 */
+  dealNote?: string;
   /** 标签；不写则不显示标签行（站长推荐另由 featured 控制） */
   tags?: string[];
   site?: string;
@@ -92,10 +104,14 @@ export interface Airport {
   plans?: AirportPlan[];
   /** 套餐截图 */
   planShots?: Shot[];
+  /** 套餐截图折叠区默认展开；不写或 false 则默认收起 */
+  planShotsOpen?: boolean;
   /** 测试报告 / 测速截图 */
   reports?: Shot[];
-  /** 最近校对的日期，必填 */
-  updated: string;
+  /** 测试报告折叠区默认展开；不写或 false 则默认收起 */
+  reportsOpen?: boolean;
+  /** 最近校对的日期，YYYY-MM-DD；不写则用全站默认日期 */
+  updated?: string;
 }
 
 export interface ToolDownload {
@@ -157,5 +173,7 @@ export interface ChangelogEntry {
   items?: string[];
   tags?: string[];
 }
+
+
 
 

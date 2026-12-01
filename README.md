@@ -49,14 +49,17 @@ public/
 
 编辑 `src/data/airports.ts`。一个机场包含：
 
-- `name` / `tagline` / `description`
-- `lines`：`first`（一线大机场）、`dedicated`（专线）、`direct`（直连）、`transit`（中转）
-- `nodes`：地区、接入方式、倍率
+- `slug` / `name`（必填，其余大多可省）
+- `tagline` / `description`
+- `lines`：`dedicated`（专线）、`relay`（中转）、`direct`（直连），只写一种主线路；不写则不显示线路标签
+- `nodes`：地区、条数、接入方式、倍率（`code` 写国家代码才会显示国旗）
 - `protocols`
 - `site` / `channel` / `group`
-- `plans`：名称、流量、购买方式（可多选月付 / 季付 / 半年付 / 年付 / 一次性 / 按量）、速率、设备、参考价格
-- `planShots`：套餐截图路径
-- `reports`：测试报告截图路径
+- `plans`：名称、流量、购买方式（可多选月付 / 季付 / 半年付 / 年付 / 两年付 / 一次性 / 按量）、速率、设备、参考价格
+- `planShots` / `reports`：套餐截图与测试报告路径
+- `deal` / `dealNote`：优惠年付开关与一句依据，**人工判定**（性价比 + 年付），不做自动识别
+
+可省字段会自动补齐：`category` 按所在数组补 `paid` / `free`，`updated` 缺省用 `SITE_UPDATED`，有 logo 时 `mark` 不必写、没有 logo 时按名字散列自动配渐变色，`lines` 缺省为空。也就是说新增机场最少只写 `slug` + `name` + `site` + `nodes` + `plans` 就能上线。
 
 套餐在桌面端显示为表格，移动端自动切换为卡片列表；截图放在可折叠区。图片放入 `public/images/airports-imgs/`，路径写 `/images/airports-imgs/xxx.png`，渲染时会自动加部署前缀。
 

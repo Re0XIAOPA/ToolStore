@@ -26,6 +26,7 @@ const metaParts = [
   class="card airport-card"
   href={withBase(`/airports/${airport.slug}`)}
   data-lines={lines.join(' ')}
+  data-deal={String(Boolean(airport.deal))}
   data-search={searchText.toLocaleLowerCase('zh-CN')}
 >
   <div class="airport-card__top">
@@ -41,8 +42,9 @@ const metaParts = [
   {description.length > 0 && <p class="airport-card__desc">{description[0]}</p>}
 
   {
-    lineChips.length > 0 && (
+    (airport.deal || lineChips.length > 0) && (
       <div class="chip-row">
+        {airport.deal && <span class="chip chip--deal">优惠年付</span>}
         {lineChips.map((line) => <span class="chip chip--blue">{lineLabels[line]}</span>)}
       </div>
     )

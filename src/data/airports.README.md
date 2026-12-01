@@ -17,7 +17,7 @@
 | `mark` | 条件必填 | 字母色块兜底，`{ text, from, to }`。**有 `logo` 可以不写**；没 `logo` 就写，否则退回名称首字 + 中性灰 |
 | `tagline` | 可选 | 一句话定位，显示在卡片副标题与详情页副标题 |
 | `description` | 可选 | 说明段落数组，每项一段。卡片摘要取第一段，详情页整段渲染 |
-| `lines` | 可选 | 线路类型，可多选：`'premium'` 一线 / `'dedicated'` 专线 / `'direct'` 直连 / `'relay'` 中转。不写则只显示“付费机场/免费机场” |
+| `lines` | 可选 | 线路类型，只写一种：`'dedicated'` 专线 / `'relay'` 中转 / `'direct'` 直连（优先级 专线 > 中转 > 直连）。不写则只显示“付费机场/免费机场” |
 | `featured` | 可选 | `true` = 站长推荐，卡片加推荐角标 |
 | `tags` | 可选 | 标签数组，显示为 chip。与 `featured` 互相独立，推荐不依赖 tags |
 | `promo` | 可选 | 官方优惠码，见下文。**没有官方码就不要写这个字段** |
@@ -27,7 +27,9 @@
 | `protocols` | 可选 | 协议数组（Shadowsocks / VMess / Trojan / Hysteria2 / VLESS / TUIC 等）。页面只在“基本信息”与“快速信息”里各显示一次，**不要额外再写 chip 行** |
 | `plans` | 可选 | 套餐数组，不写则不显示“套餐信息”区块 |
 | `planShots` | 可选 | 套餐价目表截图，`{ src, alt? }` |
+| `planShotsOpen` | 可选 | 套餐截图折叠区默认是否展开，`true` 展开；不写或 `false` 都默认收起 |
 | `reports` | 可选 | 测速 / 测试报告截图，`{ src, alt? }`，不写则不显示“测试报告”区块 |
+| `reportsOpen` | 可选 | 测试报告折叠区默认是否展开，`true` 展开；不写或 `false` 都默认收起 |
 
 ## 子字段
 
@@ -35,9 +37,43 @@
 
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
-| `region` | ✅ | 地区，如 `香港`、`日本`、`美国`，是这一行的主信息 |
+| `code` | 可选 | ISO 3166-1 alpha-2 地区代码，如 `HK`、`JP`、`US`，大小写不限（`hk`/`HK`/`Hk` 都认）。写了就在地区名前显示国旗；不写则只显示名称。代码必须在 `public/images/flags/` 里有同名 SVG，否则不显示（不会破图） |
+| `region` | ✅ | 地区名称，如 `香港`、`日本`、`美国`，是这一行的主信息 |
+| `count` | 可选 | 这一行代表多少条节点。香港 23 条就写 `count: 23`，表格里显示「香港 × 23」，不用把 23 条逐个列出来；不写按 1 条处理。**不同线路/倍率要分开写行**（例如香港 IEPL 1x 与香港中转 2x 是两行，各自带 count） |
 | `route` | 可选 | 接入方式，如 `IEPL 专线`、`中转`、`直连`。不写显示 `—` |
 | `multiplier` | 可选 | 倍率，如 `'1x'`、`'1.5x'`。不写按 `1x` |
+
+> 国旗资源：`public/images/flags/` 下已内置 `flag-icons` 全套 4:3 SVG（271 个，覆盖 ISO 国家/地区代码，另有 `eu`、`un`、`asean` 等标识）。合法代码清单在 `src/data/flags.ts`，工具函数 `src/lib/flag.ts`，**全部 271 个代码的中英文对照见 `src/data/flags.README.md`**。常用对照：`CN` 中国、`HK` 香港、`TW` 台湾、`MO` 澳门、`JP` 日本、`KR` 韩国、`SG` 新加坡、`US` 美国、`GB` 英国、`DE` 德国、`NL` 荷兰、`CA` 加拿大、`AU` 澳大利亚、`MY` 马来西亚、`TH` 泰国、`VN` 越南、`TR` 土耳其、`RU` 俄罗斯、`IN` 印度。
+> 「全球多地区」这类聚合节点没有单一国旗，直接不写 `code`。
+
+### 倍率怎么写
+
+倍率是**字符串**，照官方后台写多少就是多少，不加单位也不换算：
+
+```ts
+{ code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x' },
+{ code: 'HK', region: '香港', route: '中转', multiplier: '2x' },
+{ code: 'US', region: '美国', route: 'CN2GIA', multiplier: '1.5x' },
+{ code: 'JP', region: '日本', route: '直连', multiplier: '0.5x' },
+{ code: 'SG', region: '新加坡', route: 'IEPL 专线' },     // 不写 = 按 1x 显示
+```
+
+- 标准值：`'1x'`、`'1.5x'`、`'2x'`、`'0.5x'`（0.5 一般不写 `0.5` 而是 `0.5x`）。
+- 区间写法照官方，如 `'1x — 3x'`。
+- 不写 `multiplier` 时页面按 `1x` 显示；写数字不加 `x`（如 `1.5`）不算错，但建议统一带 `x`。
+
+## 排序规则
+
+列表和详情页都**完全按 `airports` 数组里的书写顺序**，没有按日期或字母自动排序：
+
+1. 最常用 / 最主推的排最前：`naixi`（奶昔机场）第一位。
+2. `tag`（顶级机场）紧随其后。
+3. 新添加的机场跟在常用项后面，例如最近加进来的 `kuromis`、`kitty`、`ronancat`。
+4. 其余按历史顺序往后排。
+
+当前前五：`naixi` → `tag` → `kuromis` → `kitty` → `ronancat`。新增条目直接插到数组靠前位置，**不要追加到末尾**；`updated` 只是“最近校对日期”，不参与排序。
+
+`featured: true` 只控制“站长推荐”角标，不影响列表顺序。
 
 `plans[]`：
 
@@ -75,15 +111,15 @@
   logo: '/images/airports/naixi.png',
   mark: { text: '奶', from: '#f8a5c2', to: '#e0567e' },
   category: 'paid',
-  lines: ['dedicated', 'relay'],
+  lines: ['dedicated'],
   featured: true,
-  tags: ['高端机场', '一线机场', '稳定', '高速', '中转', '专线'],
+  tags: ['高端机场', '稳定', '高速'],
   site: 'https://naiixi.com/signupbyemail.aspx?MemberCode=xxxx',
   promo: { code: 'NAIXI10', note: '首单 9 折', until: '2026-12-31' },
   nodes: [
-    { region: '香港', route: 'IEPL 专线', multiplier: '1x' },
-    { region: '日本', route: '中转', multiplier: '1x' },
-    { region: '美国', route: '中转', multiplier: '1.5x' },
+    { code: 'HK', region: '香港', route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'JP', region: '日本', route: '中转', multiplier: '1x' },
+    { code: 'US', region: '美国', route: '中转', multiplier: '1.5x' },
   ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
   plans: [
@@ -153,8 +189,9 @@
   logo: '/images/airports/partial.png',
   site: 'https://example.com/',
   nodes: [
-    { region: '新加坡' },                       // 不写 route 显示 —
-    { region: '美国', route: '中转', multiplier: '1.5x' },
+    { code: 'SG', region: '新加坡' },                  // 不写 route 显示 —
+    { code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x' },  // 23 条同规格节点合成一行
+    { code: 'US', region: '美国', route: '中转', multiplier: '1.5x' },
   ],
   plans: [
     { name: '基础版', price: '¥ 20 / 月' },     // 流量/速率/设备不写就不显示
@@ -169,3 +206,7 @@
 - 图标统一放 `public/images/airports/`，PNG，正方形 256×256，主体居中（去白边）。
 - 价目表 / 测速截图放 `public/images/airports-imgs/`，宽度 1000px 左右即可。
 - 页面里所有路径都写以 `/images/...` 开头的站点相对路径，构建时自动加 `base` 前缀。
+
+
+
+

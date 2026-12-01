@@ -2,20 +2,22 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
-import { paidAirports, freeAirports, lineLabels, lineOrder } from '../../data/airports';
+import { paidAirports, freeAirports, dealAirports, lineLabels, lineOrder } from '../../data/airports';
 import { withBase } from '../../lib/url';
+
+const dealCount = dealAirports().length;
 ---
 
 <BaseLayout
-  title="机场推荐 — 一线、专线、直连与中转"
-  description="按一线大机场、专线机场、直连机场、中转机场分类整理付费机场，包含套餐、节点、协议、官网与测试报告。"
+  title="机场推荐 — 专线、中转与直连"
+  description="按专线机场、中转机场、直连机场分类整理付费机场，包含套餐、节点、协议、官网与测试报告。"
 >
   <div class="container">
     <header class="page-head">
       <span class="eyebrow">Airports</span>
       <h1 class="page-title">机场推荐</h1>
       <p class="page-sub">
-        按线路类型分成一线大机场、专线、直连与中转四类。每个机场都整理套餐、节点、协议与官网入口，先看差异，再决定注册。
+        按线路类型分成专线、中转与直连三类，每台机场只归一种主线路。每个机场都整理套餐、节点、协议与官网入口，先看差异，再决定注册。
       </p>
       <p class="small muted" style="margin-top: 12px;">
         另有 {freeAirports.length} 个免费机场，适合临时备用 ——
@@ -33,6 +35,7 @@ import { withBase } from '../../lib/url';
             </button>
           ))
         }
+        <button type="button" data-line="deal">优惠年付 {dealCount}</button>
       </div>
 
       <label class="search">
@@ -50,7 +53,7 @@ import { withBase } from '../../lib/url';
         paidAirports.map((airport) => (
           <AirportCard
             airport={airport}
-            searchText={[airport.name, airport.tagline, (airport.tags ?? []).join(' '), (airport.description ?? []).join(' '), (airport.nodes ?? []).map((node) => node.region).join(' ')].join(' ')}
+            searchText={[airport.name, airport.tagline, airport.dealNote, (airport.tags ?? []).join(' '), (airport.description ?? []).join(' '), (airport.nodes ?? []).map((node) => node.region).join(' ')].join(' ')}
           />
         ))
       }
@@ -77,7 +80,9 @@ import { withBase } from '../../lib/url';
     let visible = 0;
     cards.forEach((card) => {
       const lines = (card.dataset.lines ?? '').split(' ').filter(Boolean);
-      const matchesLine = activeLine === 'all' || lines.includes(activeLine);
+      const isDeal = card.dataset.deal === 'true';
+      const matchesLine =
+        activeLine === 'all' || (activeLine === 'deal' ? isDeal : lines.includes(activeLine));
       const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
       const show = matchesLine && matchesKeyword;
       card.hidden = !show;

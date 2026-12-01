@@ -969,6 +969,13 @@ button {
   color: var(--green);
 }
 
+/* 优惠年付：琥珀色，和其他线路标签区分开 */
+.chip--deal {
+  background: rgba(255, 159, 10, 0.14);
+  color: #9a5b00;
+  font-weight: 500;
+}
+
 .chip--outline {
   border: 1px solid var(--line);
   background: transparent;
@@ -1713,6 +1720,11 @@ button {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* 折叠区里的普通内容（测试报告等） */
+.acc-body {
+  padding: 4px 22px 22px;
 }
 
 @media (max-width: 640px) {
@@ -2561,36 +2573,94 @@ button {
   display: grid;
   place-items: center;
   padding: 0;
+  overflow: hidden;
   background: rgba(8, 10, 14, 0.92);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+  transition: opacity 0.22s ease, visibility 0s linear 0.22s;
   cursor: zoom-out;
   overscroll-behavior: contain;
+  touch-action: none;
 }
 
 .zoom-layer.is-open {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.18s ease, visibility 0s linear 0s;
+  transition: opacity 0.22s ease, visibility 0s linear 0s;
+}
+
+.zoom-layer.is-space,
+.zoom-layer.is-zoomed {
+  cursor: grab;
+}
+
+.zoom-layer.is-panning {
+  cursor: grabbing;
 }
 
 .zoom-layer .zoom-img {
   display: block;
-  width: 100vw;
-  height: 100vh;
   max-width: none;
   max-height: none;
-  object-fit: contain;
   border: 0;
   border-radius: 0;
   box-shadow: none;
   background: transparent;
   user-select: none;
   -webkit-user-drag: none;
+  pointer-events: none;
   transform-origin: 50% 50%;
   backface-visibility: hidden;
-  will-change: transform, opacity;
+  will-change: transform;
+}
+
+.zoom-hud {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.zoom-layer.is-open .zoom-hud {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.25s ease 0.15s, transform 0.25s var(--ease) 0.15s;
+}
+
+.zoom-badge {
+  min-width: 42px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(12, 14, 18, 0.55);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+.zoom-hint {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(12, 14, 18, 0.5);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 11px;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.4s ease;
+}
+
+/* 打开后提示停留几秒自动淡出，只留倍率，不长期挡住画面 */
+.zoom-hud.is-quiet .zoom-hint {
+  opacity: 0;
 }
 
 .zoom-close {
@@ -2619,6 +2689,15 @@ button {
   .zoom-close {
     top: 10px;
     right: 10px;
+  }
+
+  .zoom-hud {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .zoom-hint {
+    display: none;
   }
 }
 
@@ -2691,4 +2770,30 @@ button {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 13px;
   letter-spacing: 0.06em;
+}
+
+/* 节点地区：国旗 + 名称（国旗可选，由 node.code 决定） */
+.node-region {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.node-flag {
+  width: 20px;
+  height: 15px;
+  margin-right: 8px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+/* 同一地区聚集多条节点时的条数标记 */
+.node-count {
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--blue);
+  background: rgba(0, 122, 255, 0.08);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
 }

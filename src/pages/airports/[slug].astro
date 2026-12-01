@@ -3,9 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
-import { airports, lineLabels } from '../../data/airports';
+import { airports, lineLabels, SITE_UPDATED } from '../../data/airports';
 import { formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
+import { flagSrc } from '../../lib/flag';
 import type { Airport } from '../../data/types';
 
 export function getStaticPaths() {
@@ -32,6 +33,7 @@ const tags = airport.tags ?? [];
 const description = airport.description ?? [];
 const planShots = airport.planShots ?? [];
 const reports = airport.reports ?? [];
+const checkedAt = airport.updated ?? SITE_UPDATED;
 
 const lineText = isFree
   ? '免费机场'
@@ -48,12 +50,13 @@ const related = airports
   .slice(0, 3);
 
 const hasSite = Boolean(airport.site);
+const nodesTotal = nodes.reduce((sum, node) => sum + (node.count ?? 1), 0);
 const nodeSummary =
   nodes.length === 0
     ? ''
     : nodes.length === 1
-      ? nodes[0].region
-      : `${nodes.length} 个地区`;
+      ? `${nodes[0].region}${nodesTotal > 1 ? ` · 共 ${nodesTotal} 条` : ''}`
+      : `${nodes.length} 个地区${nodesTotal > nodes.length ? ` · 共 ${nodesTotal} 条` : ''}`;
 const metaDescription = `${airport.name}${airport.tagline ? `：${airport.tagline}` : ''}。包含套餐、节点、协议、官网与测试报告。`;
 ---
 
@@ -73,8 +76,9 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         {airport.tagline && <p class="detail-tagline">{airport.tagline}</p>}
 
         {
-          (airport.featured || tags.length > 0) && (
+          (airport.featured || airport.deal || tags.length > 0) && (
             <div class="detail-extra">
+              {airport.deal && <span class="chip chip--deal">优惠年付</span>}
               {airport.featured && <span class="chip chip--blue">站长推荐</span>}
               {tags.map((tag) => (
                 <span class="chip">{tag}</span>
@@ -129,7 +133,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
       <aside class="detail-aside">
         <div class="version">
           最近校对
-          <strong>{formatCnDate(airport.updated)}</strong>
+          <strong>{formatCnDate(checkedAt)}</strong>
         </div>
       </aside>
     </div>
@@ -218,11 +222,6 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
               )
             }
           </dl>
-          {
-            !lineText && !nodeSummary && protocols.length === 0 && plans.length === 0 && !hasSite && !airport.channel && !airport.group && (
-              <p class="aside-note">暂无更多信息。</p>
-            )
-          }
         </section>
 
         {
@@ -249,7 +248,23 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                     {
                       nodes.map((node) => (
                         <tr>
-                          <td class="plan-name">{node.region}</td>
+                          <td class="plan-name">
+                            <span class="node-region">
+                              {
+                                flagSrc(node.code) && (
+                                  <img
+                                    class="node-flag"
+                                    src={withBase(flagSrc(node.code)!)}
+                                    alt=""
+                                    loading="lazy"
+                                    decoding="async"
+                                  />
+                                )
+                              }
+                              <span>{node.region}</span>
+                              {(node.count ?? 1) > 1 && <span class="node-count">× {node.count}</span>}
+                            </span>
+                          </td>
                           <td>{node.route ?? '—'}</td>
                           <td>{node.multiplier ?? '1x'}</td>
                         </tr>
@@ -364,7 +379,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
 
               {
                 planShots.length > 0 && (
-                  <details class="shot-acc">
+                  <details class="shot-acc" open={airport.planShotsOpen}>
                     <summary>
                       <span>套餐截图（{planShots.length}）</span>
                       <span class="plus" aria-hidden="true"></span>
@@ -386,18 +401,21 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         {
           reports.length > 0 && (
             <section class="block">
-              <div class="block-head">
-                <h2>测试报告</h2>
-                <span class="hint">测速截图与线路表现</span>
-              </div>
-
-              <div class="report-grid">
-                {reports.map((report) => (
-                  <a href={withBase(report.src)} target="_blank" rel="noopener noreferrer">
-                    <img src={withBase(report.src)} alt={report.alt ?? ''} loading="lazy" decoding="async" />
-                  </a>
-                ))}
-              </div>
+              <details class="shot-acc" open={airport.reportsOpen}>
+                <summary>
+                  <span>测试报告（{reports.length}）</span>
+                  <span class="plus" aria-hidden="true"></span>
+                </summary>
+                <div class="acc-body">
+                  <div class="report-grid">
+                    {reports.map((report) => (
+                      <a href={withBase(report.src)} target="_blank" rel="noopener noreferrer">
+                        <img src={withBase(report.src)} alt={report.alt ?? ''} loading="lazy" decoding="async" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </details>
             </section>
           )
         }
@@ -441,8 +459,16 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
             }
             <div class="row">
               <dt>更新</dt>
-              <dd>{airport.updated}</dd>
+              <dd>{checkedAt}</dd>
             </div>
+            {
+              airport.deal && (
+                <div class="row">
+                  <dt>优惠年付</dt>
+                  <dd>{airport.dealNote ?? '年付更划算'}</dd>
+                </div>
+              )
+            }
             {
               airport.promo && (
                 <div class="row">
@@ -525,3 +551,6 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
     }, 1600);
   });
 </script>
+
+
+
