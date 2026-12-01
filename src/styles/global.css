@@ -3065,9 +3065,9 @@ button {
   display: inline;
   padding: 2px 7px;
   border-radius: 6px;
-  background: var(--bg-soft);
-  box-shadow: inset 0 0 0 1px rgba(17, 24, 39, 0.06);
-  color: #111827;
+  background: rgba(255, 159, 10, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 159, 10, 0.24);
+  color: #8a4b00;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
   font-weight: 600;

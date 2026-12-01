@@ -14,10 +14,6 @@ const naixi: Airport = {
   rank: 1,
   lines: ['dedicated'],
   featured: true,
-  promos: [
-    { name: '8 折优惠码', code: 'WUHADSK', note: '全场套餐通用', end: '2026-11-30' },
-    { name: '9 折优惠码', code: 'WUaDSK', note: '续费可用', start: '2026-12-01', end: '2027-01-31' },
-  ],
   tags: ['高端机场', '老牌机场', '稳定', '高速'],
   site: 'https://naiixi.com/signupbyemail.aspx?MemberCode=b185bb15b4504ae7873ceb635488b0b820250906194555',
   nodes: [
