@@ -1,8 +1,29 @@
-# airports.ts 配置说明
+# airports 数据说明
 
-机场数据全部写在 `src/data/airports.ts` 的 `airports` 数组里，类型定义见 `types.ts` 的 `Airport`。
+机场数据按 slug 拆成一机场一文件：`src/data/airports/<slug>.ts`，类型定义见 `types.ts` 的 `Airport`。
+所有文件在 `src/data/airports/index.ts` 里按顺序汇总，页面统一从 `src/data/airports.ts`（barrel）导入，不用改页面。
 
 **总原则：必填只有 5 项，其余字段不写就不显示。**不要写 `''`、`[]` 或“暂无数据”“暂未整理”之类的占位文案——页面会整块跳过。
+
+## 新增机场
+
+1. 新建 `src/data/airports/<slug>.ts`，默认导出一个带类型的对象：
+
+```ts
+import type { Airport } from '../types';
+
+const example: Airport = {
+  slug: 'example',
+  name: '示例机场',
+  // ...
+};
+
+export default example;
+```
+
+2. 在 `src/data/airports/index.ts` 顶部 `import example from './example';`
+3. 在 `airportList` 数组里插到想要的展示位置（付费在前、免费在后）
+4. 删除机场：删文件 + 删 import + 删数组里那一行
 
 ## 字段速查
 
@@ -64,14 +85,9 @@
 
 ## 排序规则
 
-列表和详情页都**完全按 `airports` 数组里的书写顺序**，没有按日期或字母自动排序：
+列表和详情页都**完全按 `src/data/airports/index.ts` 里 `airportList` 的顺序**，没有按日期、文件名或字母自动排序。想置顶就把那行 import 对应的变量往上挪。
 
-1. 最常用 / 最主推的排最前：`naixi`（奶昔机场）第一位。
-2. `tag`（顶级机场）紧随其后。
-3. 新添加的机场跟在常用项后面，例如最近加进来的 `kuromis`、`kitty`、`ronancat`。
-4. 其余按历史顺序往后排。
-
-当前前五：`naixi` → `tag` → `kuromis` → `kitty` → `ronancat`。新增条目直接插到数组靠前位置，**不要追加到末尾**；`updated` 只是“最近校对日期”，不参与排序。
+当前前五：`naixi` → `tag` → `kuromis` → `kitty` → `ronancat`。新增条目插到靠前位置，**不要追加到末尾**；`updated` 只是“最近校对日期”，不参与排序。不要再给数据加 `sort` 字段，顺序只认 `airportList` 一个源。
 
 `featured: true` 只控制“站长推荐”角标，不影响列表顺序。
 
@@ -100,13 +116,16 @@
 ## 示例 1：信息很全的机场
 
 ```ts
-{
+// src/data/airports/naixi.ts
+import type { Airport } from '../types';
+
+const naixi: Airport = {
   slug: 'naixi',
   name: '奶昔机场',
-  tagline: '全线中转的高端机场',
+  tagline: 'BGP 接入 + 专线传输的高端机场',
   description: [
-    '佩奇家主站机场，一家全线中转线路的高端机场，成立已有三年多。机场主比较佛系，机场是公司副业，因此整体风格偏稳健，长期在线。',
-    '线路以中转为主，另有专线接入，晚高峰表现稳定。套餐按流量分档，支持 2 台设备起，适合日常流媒体与办公使用。如需更激进的线路，可关注他们家的副机场 AmyTelecom。',
+    '佩奇家主站机场，一家以 IEPL 专线传输为主的高端机场，成立已有三年多。机场主比较佛系，机场是公司副业，因此整体风格偏稳健，长期在线。',
+    '国内走 BGP 多线接入，出口为 IEPL 专线传输，晚高峰表现稳定。套餐按流量分档，支持 2 台设备起，适合日常流媒体与办公使用。如需更激进的线路，可关注他们家的副机场 AmyTelecom。',
   ],
   logo: '/images/airports/naixi.png',
   mark: { text: '奶', from: '#f8a5c2', to: '#e0567e' },
@@ -118,8 +137,8 @@
   promo: { code: 'NAIXI10', note: '首单 9 折', until: '2026-12-31' },
   nodes: [
     { code: 'HK', region: '香港', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: '中转', multiplier: '1x' },
-    { code: 'US', region: '美国', route: '中转', multiplier: '1.5x' },
+    { code: 'JP', region: '日本', route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'US', region: '美国', route: 'IEPL 专线', multiplier: '1.5x' },
   ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
   plans: [
@@ -146,10 +165,14 @@
   ],
   reports: [],
   updated: '2026-11-30',
-}
+};
+
+export default naixi;
 ```
 
 上面的 `reports: []` 其实可以直接删掉，效果一样（不显示）。同理 `planShots` 若没有图就省掉。
+
+下面几个示例只写对象本体，落成文件时套上 `import type { Airport } from '../types'`、`const <slug>: Airport = { ... }` 和 `export default <slug>`。
 
 ## 示例 2：最小可用的机场（只写必填）
 

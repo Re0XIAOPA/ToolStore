@@ -1,0 +1,87 @@
+import type { Airport } from '../types';
+
+const dingji: Airport = {
+  slug: 'dingji',
+  name: '顶级机场',
+  tagline: '三网高质量线路，稳定流媒体解锁',
+  description: [
+    '稳定流媒体解锁，三网运营商高质量线路，总线路接入 100 Gbps 以上带宽，单日限制总套餐流量的 10%。',
+    '套餐同时提供月付、年付与不限时一次性方案，不限制客户端数量，适合有多设备、长期使用需求的用户。',
+  ],
+  logo: '/images/airports/dingjijichang.jpg',
+  mark: { text: '顶', from: '#f7971e', to: '#ffd200' },
+  category: 'paid',
+  lines: ['direct'],
+  featured: true,
+  deal: true,
+  dealNote: '年付 ¥15.6/月 · 200 GB',
+  tags: ['稳定', '高速', '性价比', '流媒体'],
+  site: 'https://xn--mes358a9urctx.com/#/register?code=fY6Y8I3k',
+  channel: 'https://t.me/dingjijichangchat',
+  group: 'https://t.me/dingjijichangchat',
+  nodes: [
+    { code: 'HK', region: '香港', route: '三网直连', multiplier: '1x' },
+    { code: 'JP', region: '日本', route: '直连', multiplier: '1x' },
+    { code: 'SG', region: '新加坡', route: '直连', multiplier: '1x' },
+    { code: 'US', region: '美国', route: '直连', multiplier: '1x' },
+  ],
+  protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
+  plans: [
+    {
+      name: '年付 200G',
+      traffic: '200 GB / 月',
+      price: '¥ 15.60 / 月',
+      billing: ['年付'],
+      speed: '100 Gbps 总线路',
+      devices: '不限制',
+    },
+    {
+      name: '月付 1000G',
+      traffic: '1000 GB / 月',
+      price: '¥ 6.50 / 月',
+      billing: ['月付'],
+      speed: '100 Gbps 总线路',
+      devices: '不限制',
+      recommended: true,
+    },
+    {
+      name: '月付 3000G 高级',
+      traffic: '3000 GB / 月',
+      price: '¥ 13.00 / 月',
+      billing: ['月付'],
+      speed: '100 Gbps 总线路',
+      devices: '不限制',
+    },
+    {
+      name: '不限时 200G',
+      traffic: '200 GB 不限时',
+      price: '¥ 12.00',
+      billing: ['一次性'],
+      speed: '100 Gbps 总线路',
+      devices: '不限制',
+    },
+    {
+      name: '不限时 2000G',
+      traffic: '2000 GB 不限时',
+      price: '¥ 45.00',
+      billing: ['一次性'],
+      speed: '100 Gbps 总线路',
+      devices: '不限制',
+    },
+    {
+      name: '不限时 6000G',
+      traffic: '6000 GB 不限时',
+      price: '¥ 90.00',
+      billing: ['一次性'],
+      speed: '100 Gbps 总线路',
+      devices: '不限制',
+    },
+  ],
+  planShots: [
+    { src: '/images/airports-imgs/dingji-plan.png', alt: '顶级机场月付、年付与不限时套餐' },
+  ],
+  reports: [],
+  updated: '2026-11-30',
+};
+
+export default dingji;
