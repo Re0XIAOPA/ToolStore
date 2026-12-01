@@ -11,6 +11,8 @@ const peiqian: Airport = {
   logo: '/images/airports/peiqian.png',
   mark: { text: '赔', from: '#0ea5e9', to: '#2563eb' },
   category: 'paid',
+  deal: true,
+  dealNote: '年付 ¥68.99 · 1000 GB（合 ¥5.75/月）',
   lines: ['direct'],
   tags: ['超低价', '0.1x 节点', '大流量', '流媒体解锁'],
   site: 'https://xn--mes358aby2apfg.com/register?code=FC57D902&cover=sfw',

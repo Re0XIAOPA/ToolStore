@@ -91,7 +91,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         {
           (airport.featured || airport.deal || tags.length > 0) && (
             <div class="detail-extra">
-              {airport.deal && <span class="chip chip--deal">优惠年付</span>}
+              {airport.deal && <span class="chip chip--deal">特惠年付</span>}
               {airport.featured && <span class="chip chip--blue">站长推荐</span>}
               {tags.map((tag) => (
                 <span class="chip">{tag}</span>
@@ -486,7 +486,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
             {
               airport.deal && (
                 <div class="row">
-                  <dt>优惠年付</dt>
+                  <dt>特惠年付</dt>
                   <dd>{airport.dealNote ?? '年付更划算'}</dd>
                 </div>
               )

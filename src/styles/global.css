@@ -1129,7 +1129,7 @@ button {
   color: var(--green);
 }
 
-/* 优惠年付：琥珀色，和其他线路标签区分开 */
+/* 特惠年付：琥珀色，和其他线路标签区分开 */
 .chip--deal {
   background: rgba(255, 159, 10, 0.14);
   color: #9a5b00;

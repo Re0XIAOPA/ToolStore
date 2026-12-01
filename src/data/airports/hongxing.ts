@@ -12,8 +12,6 @@ const hongxing: Airport = {
   mark: { text: '红', from: '#dc2626', to: '#f97316' },
   category: 'paid',
   lines: ['dedicated'],
-  deal: true,
-  dealNote: '年付 ¥288.80 · 折合 ¥24.07/月',
   tags: ['EMBY 影视库', '流媒体解锁', '不限时流量包', '企业套餐'],
   site: 'https://hongxingdl.one/web/#/login?code=tClqjqkX',
   plans: [

@@ -72,8 +72,8 @@ export default example;
 | `lines` | 可选 | 线路类型，只写一种：`'dedicated'` 专线 / `'relay'` 中转 / `'direct'` 直连（优先级 专线 > 中转 > 直连）。不写则只显示“付费机场/免费机场” |
 | `featured` | 可选 | `true` = 站长推荐，卡片加推荐角标 |
 | `rank` | 可选 | 常用权重，数字越小越靠前（如 `rank: 1`）。不写就走 A-Z 自动排序 |
-| `deal` | 可选 | `true` = 进入「优惠年付」筛选，需人工确认年付折合月价明显划算 |
-| `dealNote` | 可选 | 优惠年付依据，一句话，如 `年付 ¥15.6/月 · 200G` |
+| `deal` | 可选 | `true` = 进入「特惠年付」筛选，需人工确认年付折合月价明显划算 |
+| `dealNote` | 可选 | 特惠年付依据，一句话，如 `年付 ¥15.6/月 · 200G` |
 | `tags` | 可选 | 标签数组，显示为 chip。与 `featured` 互相独立，推荐不依赖 tags |
 | `promo` | 可选 | 官方优惠码，见下文。**没有官方码就不要写这个字段** |
 | `channel` | 可选 | 官方 Telegram 频道链接 |
@@ -290,7 +290,7 @@ const demo: Airport = {
   category: 'paid',
   lines: ['dedicated'], // 只选一种：dedicated / relay / direct；节点的 route 要同档
   featured: true,
-  deal: true, // true 才进入列表的「优惠年付」筛选
+  deal: true, // true 才进入列表的「特惠年付」筛选
   dealNote: '年付 ¥15.6/月 · 200 GB',
   tags: ['IEPL', '流媒体', 'ChatGPT'],
 

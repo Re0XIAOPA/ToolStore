@@ -3,6 +3,15 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '「优惠年付」改名「特惠年付」',
+    tags: ['站点', '内容'],
+    items: [
+      '筛选按钮、卡片角标、详情页与字段说明统一改成「特惠年付」，含义不变，仍是人工开关。',
+      '红杏云移出该筛选：年付 ¥288.80 折合 ¥24.07/月，比月付 ¥28.80 只省约 16%，达不到特惠线。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '免费机场图标补齐',
     tags: ['站点'],
     items: [

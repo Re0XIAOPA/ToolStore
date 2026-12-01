@@ -186,7 +186,7 @@ export function getAirport(slug: string): Airport | undefined {
   return airports.find((airport) => airport.slug === slug);
 }
 
-/** 优惠年付：人工开关，年付折合月价明显划算的机场 */
+/** 特惠年付：人工开关，年付折合月价明显划算的机场 */
 export function dealAirports(): Airport[] {
   return paidAirports.filter((airport) => airport.deal);
 }
