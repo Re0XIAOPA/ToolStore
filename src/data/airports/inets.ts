@@ -12,7 +12,6 @@ const inets: Airport = {
   mark: { text: 'iN', from: '#0a84ff', to: '#5ac8fa' },
   category: 'paid',
   lines: ['direct'],
-  featured: true,
   tags: ['Reality 协议', '不限制连接', '不限速'],
   site: 'https://inets.io/#/register?code=EquCu65T',
   protocols: ['VLESS Reality', 'Hysteria2', 'Trojan'],
