@@ -139,11 +139,31 @@ const isExact = (href: string) => {
       // 移动端是静态两级列表，菜单一直可见，不需要开关
       if (window.matchMedia('(max-width: 900px)').matches) return;
 
-      const open = group.classList.toggle('is-open');
-      document.querySelectorAll('.nav-group').forEach((item) => {
-        if (item !== group) item.classList.remove('is-open');
-      });
+      const wasOpen = group.classList.contains('is-open');
+      const open = !wasOpen;
+      if (open) {
+        document.querySelectorAll('.nav-group.is-open').forEach((item) => {
+          if (item === group) return;
+          item.classList.remove('is-open');
+          item.querySelector('.nav-link--parent')?.setAttribute('aria-expanded', 'false');
+        });
+        group.classList.add('is-open');
+      } else {
+        group.classList.remove('is-open');
+        trigger.blur();
+      }
       trigger.setAttribute('aria-expanded', String(open));
+    });
+
+    // 鼠标移出整组（含菜单）就复位，避免点击展开后一直挂着
+    document.querySelectorAll<HTMLElement>('.nav-group').forEach((group) => {
+      group.addEventListener('pointerleave', () => {
+        if (window.matchMedia('(max-width: 900px)').matches) return;
+        group.classList.remove('is-open');
+        const trigger = group.querySelector<HTMLElement>('.nav-link--parent');
+        trigger?.setAttribute('aria-expanded', 'false');
+        if (trigger && trigger === document.activeElement) trigger.blur();
+      });
     });
 
     document.addEventListener('keydown', (event) => {

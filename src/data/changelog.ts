@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-02',
+    title: '修复导航一级项字号与下拉收起',
+    tags: ['站点'],
+    items: [
+      '「机场推荐」「软件工具」改按钮后字体被 button 的 font 简写重置成 16px，比旁边的普通导航项大一号；去掉简写、只继承字体族，恢复 13.5px。',
+      '下拉展开原先靠 :focus-within 维持，点过之后按钮一直带着焦点，鼠标移开也不会收；改成只认键盘焦点（:has(:focus-visible)），并在指针离开整组时清掉展开状态。',
+      '点到菜单里的链接、点空白处、按 Esc 依然会收起，移动端维持静态两级列表不受影响。',
+    ],
+  },
+  {
+    date: '2026-12-02',
     title: '新增魔戒、红叶、M78星云',
     tags: ['内容'],
     items: [

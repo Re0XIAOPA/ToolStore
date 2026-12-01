@@ -382,7 +382,7 @@ button {
   gap: 5px;
   border: 0;
   background: transparent;
-  font: inherit;
+  font-family: inherit;
   color: inherit;
   cursor: pointer;
 }
@@ -395,7 +395,7 @@ button {
 }
 
 .nav-group:hover .nav-caret,
-.nav-group:focus-within .nav-caret,
+.nav-group:has(:focus-visible) .nav-caret,
 .nav-group.is-open .nav-caret {
   transform: rotate(180deg);
 }
@@ -430,7 +430,7 @@ button {
 }
 
 .nav-group:hover .nav-menu,
-.nav-group:focus-within .nav-menu,
+.nav-group:has(:focus-visible) .nav-menu,
 .nav-group.is-open .nav-menu {
   opacity: 1;
   visibility: visible;
