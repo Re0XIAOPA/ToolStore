@@ -45,7 +45,18 @@ const path =
     : currentPath;
 
 const isInGroup = (link: NavLink) =>
-  Boolean(link.children?.some((child) => isActivePath(path, child.href)));
+  Boolean(
+    link.children?.some((child) =>
+      isActivePath(path, child.href),
+    ) || isActivePath(path, link.href),
+  );
+
+/** 子项用精确匹配，避免 /airports 把 /airports/free 也算作选中 */
+const isExact = (href: string) => {
+  const clean = (value: string) =>
+    value.length > 1 ? value.replace(/\/+$/, '') : value;
+  return clean(path) === clean(href);
+};
 ---
 
 <header class="site-header">
@@ -61,7 +72,7 @@ const isInGroup = (link: NavLink) =>
           link.children ? (
             <div class:list={['nav-group', isInGroup(link) && 'is-active']}>
               <a
-                class:list={['nav-link', 'nav-link--parent']}
+                class:list={['nav-link', 'nav-link--parent', isInGroup(link) && 'is-active']}
                 href={withBase(link.href)}
               >
                 {link.label}
@@ -70,7 +81,7 @@ const isInGroup = (link: NavLink) =>
               <div class="nav-menu">
                 {link.children.map((child) => (
                   <a
-                    class:list={['nav-menu__item', isActivePath(path, child.href) && 'is-active']}
+                    class:list={['nav-menu__item', isExact(child.href) && 'is-active']}
                     href={withBase(child.href)}
                   >
                     {child.label}

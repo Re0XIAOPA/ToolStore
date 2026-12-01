@@ -7,6 +7,7 @@ interface SpeedItem {
   name: string;
   desc: string;
   url: string;
+  logo: string;
   tags: string[];
   mark: { text: string; from: string; to: string };
 }
@@ -16,6 +17,7 @@ const webTests: SpeedItem[] = [
     name: 'Cloudflare Speed Test',
     desc: '测延迟、抖动与上下行带宽，节点走 Cloudflare 边缘网络。',
     url: 'https://speed.cloudflare.com/',
+    logo: '/images/software/speedtest/cloudflare.png',
     tags: ['综合', '低延迟'],
     mark: { text: 'CF', from: '#f6821f', to: '#fdb813' },
   },
@@ -23,6 +25,7 @@ const webTests: SpeedItem[] = [
     name: 'Ookla Speedtest',
     desc: '全球节点最多的老牌测速站，适合对比不同线路的峰值带宽。',
     url: 'https://www.speedtest.net/',
+    logo: '/images/software/speedtest/ookla.png',
     tags: ['综合', '全球节点'],
     mark: { text: 'OK', from: '#0f1b2d', to: '#2b4a6f' },
   },
@@ -30,6 +33,7 @@ const webTests: SpeedItem[] = [
     name: 'Fast.com',
     desc: 'Netflix 出品，打开即测下载速度，界面最干净。',
     url: 'https://fast.com/',
+    logo: '/images/software/speedtest/fast.png',
     tags: ['下载'],
     mark: { text: 'F', from: '#e50914', to: '#8b0000' },
   },
@@ -37,6 +41,7 @@ const webTests: SpeedItem[] = [
     name: 'LibreSpeed',
     desc: '开源自建方案，可挑就近节点，也能部署到自己的服务器。',
     url: 'https://librespeed.org/',
+    logo: '/images/software/speedtest/librespeed.png',
     tags: ['开源', '可自建'],
     mark: { text: 'LS', from: '#2f6f4f', to: '#4fae7a' },
   },
@@ -44,6 +49,7 @@ const webTests: SpeedItem[] = [
     name: 'Speedtest.cn',
     desc: '国内节点测速，访问快，适合看本地宽带的实际上限。',
     url: 'https://www.speedtest.cn/',
+    logo: '/images/software/speedtest/speedtestcn.png',
     tags: ['国内节点'],
     mark: { text: 'CN', from: '#1f5fd0', to: '#4a8cf7' },
   },
@@ -54,6 +60,7 @@ const localTests: SpeedItem[] = [
     name: 'Speedtest CLI',
     desc: 'Ookla 官方命令行版本，适合在服务器上跑脚本测速。',
     url: 'https://www.speedtest.net/apps/cli',
+    logo: '/images/software/speedtest/ookla.png',
     tags: ['命令行', 'Linux'],
     mark: { text: 'CLI', from: '#0f1b2d', to: '#3a5c85' },
   },
@@ -61,6 +68,7 @@ const localTests: SpeedItem[] = [
     name: 'iperf3',
     desc: '点对点吞吐测试，配合自建节点可验证真实带宽与丢包。',
     url: 'https://iperf.fr/',
+    logo: '/images/software/speedtest/iperf3.png',
     tags: ['点对点', '自建'],
     mark: { text: 'i3', from: '#3b4a5a', to: '#6b8098' },
   },
@@ -68,6 +76,7 @@ const localTests: SpeedItem[] = [
     name: 'LibreSpeed CLI',
     desc: '开源测速服务端 + 客户端，输出 JSON，方便接到监控面板。',
     url: 'https://github.com/librespeed/speedtest-cli',
+    logo: '/images/software/speedtest/librespeed.png',
     tags: ['开源', '脚本'],
     mark: { text: 'LS', from: '#2f6f4f', to: '#4fae7a' },
   },
@@ -100,7 +109,7 @@ const localTests: SpeedItem[] = [
         {
           webTests.map((item) => (
             <a class="nav-card" href={item.url} target="_blank" rel="noopener noreferrer">
-              <AppIcon name={item.name} mark={item.mark} size="sm" class="nav-card__icon" bare />
+              <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="nav-card__icon" bare />
               <div class="nav-card__text">
                 <h3 class="nav-card__name">{item.name}</h3>
                 <p class="nav-card__desc">{item.desc}</p>
@@ -125,7 +134,7 @@ const localTests: SpeedItem[] = [
         {
           localTests.map((item) => (
             <a class="nav-card" href={item.url} target="_blank" rel="noopener noreferrer">
-              <AppIcon name={item.name} mark={item.mark} size="sm" class="nav-card__icon" bare />
+              <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="nav-card__icon" bare />
               <div class="nav-card__text">
                 <h3 class="nav-card__name">{item.name}</h3>
                 <p class="nav-card__desc">{item.desc}</p>

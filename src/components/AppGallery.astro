@@ -178,6 +178,54 @@ const groups =
       track.addEventListener('scroll', sync, { passive: true });
       window.addEventListener('resize', sync);
       sync();
+
+      // 鼠标拖动横向翻看：拖超过 6px 就当成拖动，不触发点开大图
+      let dragging = false;
+      let startX = 0;
+      let startLeft = 0;
+      let moved = 0;
+
+      track.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch' || event.button !== 0) return;
+        if (track.scrollWidth - track.clientWidth <= 4) return;
+        dragging = true;
+        moved = 0;
+        startX = event.clientX;
+        startLeft = track.scrollLeft;
+      });
+
+      track.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        const dx = event.clientX - startX;
+        if (!moved && Math.abs(dx) < 4) return;
+        moved = Math.abs(dx);
+        track.classList.add('is-dragging');
+        track.scrollLeft = startLeft - dx;
+      });
+
+      const endDrag = (event: PointerEvent) => {
+        if (!dragging) return;
+        dragging = false;
+        track.classList.remove('is-dragging');
+        if (event.type === 'pointerup') sync();
+      };
+
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointerleave', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+
+      // 拖动结束后的那次 click 直接拦掉，避免误开大图
+      track.addEventListener(
+        'click',
+        (event) => {
+          if (moved > 6) {
+            event.preventDefault();
+            event.stopPropagation();
+            moved = 0;
+          }
+        },
+        true,
+      );
     });
   };
 
