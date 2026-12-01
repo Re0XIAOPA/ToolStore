@@ -13,7 +13,7 @@ interface Props {
 
 const { name, logo, mark, size = 'md', class: className = '', bare = false } = Astro.props;
 const sizeClass = size === 'sm' ? 'app-icon--sm' : size === 'lg' ? 'app-icon--lg' : 'app-icon--md';
-const markStyle = !logo && mark ? `--from: ${mark.from}; --to: ${mark.to};` : undefined;
+const markStyle = `--from: ${mark?.from ?? '#94a3b8'}; --to: ${mark?.to ?? '#475569'};`;
 const fallback = mark?.text ?? name.slice(0, 1);
 const isBare = bare && Boolean(logo);
 ---

@@ -12,11 +12,11 @@ export interface Mark {
 }
 
 export interface AirportNode {
-  /** 地区，如 香港、日本、美国 */
+  /** 地区，如 香港、日本、美国（必填，是这一行的主信息） */
   region: string;
   /** 接入方式，如 IEPL 专线、中转、直连 */
-  route: string;
-  /** 倍率，如 1x */
+  route?: string;
+  /** 倍率，如 1x；不写则页面按 1x 显示 */
   multiplier?: string;
 }
 
@@ -24,22 +24,27 @@ export interface AirportNode {
 export type BillingCycle = '月付' | '季付' | '半年付' | '年付' | '两年付' | '一次性' | '按量';
 
 export interface AirportPlan {
+  /** 套餐名称，必填 */
   name: string;
   /** 流量额度，如 200 GB / 月 */
-  traffic: string;
+  traffic?: string;
   /** 参考价格，如 ¥ 25 起 */
   price?: string;
-  billing: BillingCycle[];
+  /** 支持的购买周期；不写则页面不显示「购买方式」这一格 */
+  billing?: BillingCycle[];
   /** 网络速率 */
   speed?: string;
   /** 支持设备数 */
   devices?: string;
+  /** 是否标「推荐」 */
   recommended?: boolean;
 }
 
 export interface Shot {
+  /** 图片路径，必填 */
   src: string;
-  alt: string;
+  /** 图片说明，可选 */
+  alt?: string;
 }
 
 /** 优惠码：只在确有官方优惠码时才写 */
@@ -53,20 +58,25 @@ export interface Promo {
 }
 
 export interface Airport {
+  /** URL 片段，必填，如 naixi → /airports/naixi */
   slug: string;
+  /** 中文名称，必填 */
   name: string;
-  /** 一句话定位，用于卡片与详情页副标题 */
-  tagline: string;
-  /** 机场说明，每条为一个自然段 */
-  description: string[];
+  /** 一句话定位，用于卡片与详情页副标题；不写就不显示 */
+  tagline?: string;
+  /** 机场说明，每条为一个自然段；不写整段说明与卡片摘要都不显示 */
+  description?: string[];
+  /** 官方图标；不写则用 mark 渐变字母块 */
   logo?: string;
-  mark: Mark;
+  /** 图标兜底（字母 + 渐变色）；有 logo 时可不写，无 logo 时必填 */
+  mark?: Mark;
   category: 'paid' | 'free';
-  /** 线路类型，可多选；免费机场为 ['free'] */
-  lines: LineType[];
+  /** 线路类型，可多选；不写则详情页只显示「付费机场 / 免费机场」 */
+  lines?: LineType[];
   /** 站长推荐 */
   featured?: boolean;
-  tags: string[];
+  /** 标签；不写则不显示标签行（站长推荐另由 featured 控制） */
+  tags?: string[];
   site?: string;
   /** 官方优惠码（没有就不要写这个字段） */
   promo?: Promo;
@@ -74,14 +84,17 @@ export interface Airport {
   channel?: string;
   /** 官方群组 */
   group?: string;
-  nodes: AirportNode[];
-  protocols: string[];
-  plans: AirportPlan[];
+  /** 节点列表；不写则不显示「节点与线路」与「节点」信息 */
+  nodes?: AirportNode[];
+  /** 支持协议；不写则不显示协议相关信息 */
+  protocols?: string[];
+  /** 套餐列表；不写则不显示「套餐信息」 */
+  plans?: AirportPlan[];
   /** 套餐截图 */
-  planShots: Shot[];
+  planShots?: Shot[];
   /** 测试报告 / 测速截图 */
-  reports: Shot[];
-  /** 最近校对的日期 */
+  reports?: Shot[];
+  /** 最近校对的日期，必填 */
   updated: string;
 }
 
@@ -106,10 +119,10 @@ export interface ToolDownload {
 export interface Tool {
   slug: string;
   name: string;
-  tagline: string;
-  description: string;
+  tagline?: string;
+  description?: string;
   logo?: string;
-  mark: Mark;
+  mark?: Mark;
   repo?: string;
   homepage?: string;
   license: 'open' | 'closed';
@@ -123,17 +136,17 @@ export interface Tool {
 
 export interface NavItem {
   name: string;
-  desc: string;
+  desc?: string;
   url: string;
   logo?: string;
-  mark: Mark;
+  mark?: Mark;
   tags?: string[];
 }
 
 export interface NavCategory {
   id: string;
   title: string;
-  subtitle: string;
+  subtitle?: string;
   items: NavItem[];
 }
 
@@ -141,6 +154,8 @@ export interface ChangelogEntry {
   /** YYYY-MM-DD */
   date: string;
   title: string;
-  items: string[];
+  items?: string[];
   tags?: string[];
 }
+
+

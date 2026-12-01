@@ -2,7 +2,7 @@ import type { Airport, LineType } from './types';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
-  premium: '一线大机场',
+  premium: '一线机场',
   dedicated: '专线机场',
   direct: '直连机场',
   relay: '中转机场',
@@ -1144,5 +1144,6 @@ export function getAirport(slug: string): Airport | undefined {
 }
 
 export function airportsByLine(line: LineType): Airport[] {
-  return paidAirports.filter((airport) => airport.lines.includes(line));
+  return paidAirports.filter((airport) => (airport.lines ?? []).includes(line));
 }
+

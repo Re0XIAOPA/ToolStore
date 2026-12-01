@@ -41,7 +41,7 @@ const related = tools
 const store = storeInfo(tool);
 ---
 
-<BaseLayout title={`${tool.name} — 客户端下载`} description={`${tool.name}：${tool.tagline}。版本 ${tool.version}，支持 ${platforms.join('、')}，提供官方安装包下载。`}>
+<BaseLayout title={`${tool.name} — 客户端下载`} description={`${tool.tagline ? `${tool.name}：${tool.tagline}。` : ``}版本 ${tool.version}，支持 ${platforms.join('、')}，提供官方安装包下载。`}>
   <div class="container">
     <a class="back-link" href={withBase('/tools')}>
       <Icon name="chevron-left" />
@@ -54,7 +54,7 @@ const store = storeInfo(tool);
       <div class="detail-hero__main">
         <p class="detail-kicker">{tool.license === 'open' ? '开源客户端' : '商店客户端'} · 代理工具</p>
         <h1 class="detail-title">{tool.name}</h1>
-        <p class="detail-tagline">{tool.tagline}</p>
+        {tool.tagline && <p class="detail-tagline">{tool.tagline}</p>}
 
         <div class="detail-extra">
           <span class="chip chip--blue">{tool.version}</span>
@@ -97,7 +97,7 @@ const store = storeInfo(tool);
       <div class="prose">
         <section class="block">
           <h2>关于 {tool.name}</h2>
-          <p>{tool.description}</p>
+          {tool.description && <p>{tool.description}</p>}
 
           <ul class="points">
             {
@@ -365,3 +365,6 @@ const store = storeInfo(tool);
     });
   }
 </script>
+
+
+

@@ -11,15 +11,21 @@ interface Props {
 }
 
 const { airport, searchText = '' } = Astro.props;
-const lineChips = airport.category === 'paid' ? airport.lines.slice(0, 2) : [];
-const planCount = airport.plans.length;
-const placeCount = airport.nodes.length;
+const lines = airport.lines ?? [];
+const plans = airport.plans ?? [];
+const nodes = airport.nodes ?? [];
+const description = airport.description ?? [];
+const lineChips = airport.category === 'paid' ? lines.slice(0, 2) : [];
+const metaParts = [
+  nodes.length > 0 ? `${nodes.length} 个地区` : '',
+  plans.length > 0 ? `套餐 ${plans.length} 档` : '',
+].filter(Boolean);
 ---
 
 <a
   class="card airport-card"
   href={withBase(`/airports/${airport.slug}`)}
-  data-lines={airport.lines.join(' ')}
+  data-lines={lines.join(' ')}
   data-search={searchText.toLocaleLowerCase('zh-CN')}
 >
   <div class="airport-card__top">
@@ -28,11 +34,11 @@ const placeCount = airport.nodes.length;
       <h3 class="airport-card__name">
         {airport.name}
       </h3>
-      <p class="airport-card__tagline">{airport.tagline}</p>
+      {airport.tagline && <p class="airport-card__tagline">{airport.tagline}</p>}
     </div>
   </div>
 
-  <p class="airport-card__desc">{airport.description[0]}</p>
+  {description.length > 0 && <p class="airport-card__desc">{description[0]}</p>}
 
   {
     lineChips.length > 0 && (
@@ -43,7 +49,7 @@ const placeCount = airport.nodes.length;
   }
 
   <div class="airport-card__foot">
-    <span class="meta">{placeCount} 个地区 · 套餐 {planCount} 档</span>
+    {metaParts.length > 0 && <span class="meta">{metaParts.join(' · ')}</span>}
     <span class="more">查看详情 <Icon name="chevron-right" class="icon-arrow" /></span>
   </div>
 </a>

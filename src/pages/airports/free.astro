@@ -35,7 +35,7 @@ import { withBase } from '../../lib/url';
         freeAirports.map((airport) => (
           <AirportCard
             airport={airport}
-            searchText={[airport.name, airport.tagline, airport.tags.join(' '), airport.description.join(' ')].join(' ')}
+            searchText={[airport.name, airport.tagline, (airport.tags ?? []).join(' '), (airport.description ?? []).join(' ')].join(' ')}
           />
         ))
       }
@@ -46,3 +46,4 @@ import { withBase } from '../../lib/url';
     </p>
   </div>
 </BaseLayout>
+

@@ -31,9 +31,15 @@ import { withBase } from '../lib/url';
               </div>
               <div class="log-content">
                 <h3>{entry.title}</h3>
-                <ul>
-                  {entry.items.map((item) => <li>{item}</li>)}
-                </ul>
+                {
+                  entry.items?.length && (
+                    <ul>
+                      {entry.items.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  )
+                }
                 {
                   entry.tags && (
                     <div class="log-tags">

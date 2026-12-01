@@ -23,19 +23,41 @@ const { airport } = Astro.props;
 const isFree = airport.category === 'free';
 const backHref = isFree ? '/airports/free' : '/airports';
 const backLabel = isFree ? '返回免费机场' : '返回机场推荐';
-const lineText = isFree ? '免费机场' : airport.lines.map((line) => lineLabels[line]).join(' · ');
+
+const lines = airport.lines ?? [];
+const plans = airport.plans ?? [];
+const nodes = airport.nodes ?? [];
+const protocols = airport.protocols ?? [];
+const tags = airport.tags ?? [];
+const description = airport.description ?? [];
+const planShots = airport.planShots ?? [];
+const reports = airport.reports ?? [];
+
+const lineText = isFree
+  ? '免费机场'
+  : lines
+      .map((line) => lineLabels[line])
+      .filter(Boolean)
+      .join(' · ');
+const kicker = [isFree ? '免费机场' : '付费机场', lineText === (isFree ? '免费机场' : '') ? '' : lineText]
+  .filter(Boolean)
+  .join(' · ');
 
 const related = airports
   .filter((item) => item.slug !== airport.slug && item.category === airport.category)
   .slice(0, 3);
 
-const planShots = airport.planShots;
 const hasSite = Boolean(airport.site);
 const nodeSummary =
-  airport.nodes.length === 1 ? airport.nodes[0].region : `${airport.nodes.length} 个地区`;
+  nodes.length === 0
+    ? ''
+    : nodes.length === 1
+      ? nodes[0].region
+      : `${nodes.length} 个地区`;
+const metaDescription = `${airport.name}${airport.tagline ? `：${airport.tagline}` : ''}。包含套餐、节点、协议、官网与测试报告。`;
 ---
 
-<BaseLayout title={`${airport.name} — 机场详情`} description={`${airport.name}：${airport.tagline}。包含套餐、节点、协议、官网与测试报告。`}>
+<BaseLayout title={`${airport.name} — 机场详情`} description={metaDescription}>
   <div class="container">
     <a class="back-link" href={withBase(backHref)}>
       <Icon name="chevron-left" />
@@ -46,14 +68,20 @@ const nodeSummary =
       <AppIcon name={airport.name} logo={airport.logo} mark={airport.mark} size="lg" bare />
 
       <div class="detail-hero__main">
-        <p class="detail-kicker">{isFree ? '免费机场' : '付费机场'} · {lineText}</p>
+        <p class="detail-kicker">{kicker}</p>
         <h1 class="detail-title">{airport.name}</h1>
-        <p class="detail-tagline">{airport.tagline}</p>
+        {airport.tagline && <p class="detail-tagline">{airport.tagline}</p>}
 
-        <div class="detail-extra">
-          {airport.featured && <span class="chip chip--blue">站长推荐</span>}
-          {airport.tags.map((tag) => <span class="chip">{tag}</span>)}
-        </div>
+        {
+          (airport.featured || tags.length > 0) && (
+            <div class="detail-extra">
+              {airport.featured && <span class="chip chip--blue">站长推荐</span>}
+              {tags.map((tag) => (
+                <span class="chip">{tag}</span>
+              ))}
+            </div>
+          )
+        }
 
         <div class="detail-actions">
           {
@@ -108,10 +136,16 @@ const nodeSummary =
 
     <div class="detail-body">
       <div class="prose">
-        <section class="block">
-          <h2>机场说明</h2>
-          {airport.description.map((paragraph) => <p>{paragraph}</p>)}
-        </section>
+        {
+          description.length > 0 && (
+            <section class="block">
+              <h2>机场说明</h2>
+              {description.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </section>
+          )
+        }
 
         <section class="block">
           <div class="block-head">
@@ -119,231 +153,292 @@ const nodeSummary =
             <span class="hint">以官网实时信息为准</span>
           </div>
           <dl class="facts">
-            <div class="fact">
-              <dt>线路类型</dt>
-              <dd>{lineText}</dd>
-            </div>
-            <div class="fact">
-              <dt>节点地区</dt>
-              <dd>{nodeSummary}</dd>
-            </div>
-            <div class="fact">
-              <dt>支持协议</dt>
-              <dd>{airport.protocols.join(' / ')}</dd>
-            </div>
-            <div class="fact">
-              <dt>套餐档位</dt>
-              <dd>{airport.plans.length} 档</dd>
-            </div>
-            <div class="fact">
-              <dt>官方网站</dt>
-              <dd>
-                {hasSite ? <a href={airport.site} target="_blank" rel="noopener noreferrer">打开官网 ↗</a> : '未公开'}
-              </dd>
-            </div>
-            <div class="fact">
-              <dt>官方社群</dt>
-              <dd>
-                {
-                  airport.channel || airport.group ? (
-                    <>
-                      {airport.channel && (
-                        <a href={airport.channel} target="_blank" rel="noopener noreferrer">
-                          频道 ↗
-                        </a>
-                      )}
-                      {airport.channel && airport.group && airport.group !== airport.channel && ' · '}
-                      {airport.group && airport.group !== airport.channel && (
-                        <a href={airport.group} target="_blank" rel="noopener noreferrer">
-                          群组 ↗
-                        </a>
-                      )}
-                    </>
-                  ) : (
-                    '以官网公告为准'
-                  )
-                }
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <section class="block">
-          <div class="block-head">
-            <h2>节点与线路</h2>
-            <span class="hint">{nodeSummary} · {airport.protocols.length} 种协议</span>
-          </div>
-
-          <div class="table-wrap">
-            <table class="plan-table node-table">
-              <thead>
-                <tr>
-                  <th>地区</th>
-                  <th>接入方式</th>
-                  <th>倍率</th>
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  airport.nodes.map((node) => (
-                    <tr>
-                      <td class="plan-name">{node.region}</td>
-                      <td>{node.route}</td>
-                      <td>{node.multiplier ?? '1x'}</td>
-                    </tr>
-                  ))
-                }
-              </tbody>
-            </table>
-          </div>
-
-          <div class="chip-row" style="margin-top: 16px;">
-            {airport.protocols.map((protocol) => <span class="chip chip--outline">{protocol}</span>)}
-          </div>
-        </section>
-
-        <section class="block">
-          <div class="block-head">
-            <h2>套餐信息</h2>
-            <span class="hint">共 {airport.plans.length} 档 · 价格为参考</span>
-          </div>
-
-          <div class="table-wrap plan-table-desktop">
-            <table class="plan-table">
-              <thead>
-                <tr>
-                  <th>套餐</th>
-                  <th>流量</th>
-                  <th>购买方式</th>
-                  <th>网络速率</th>
-                  <th>支持设备</th>
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  airport.plans.map((plan) => (
-                    <tr>
-                      <td class="plan-name">
-                        {plan.name}
-                        {plan.recommended && <span class="rec">推荐</span>}
-                        <span class="plan-sub">{plan.price ?? '价格以官网为准'}</span>
-                      </td>
-                      <td>{plan.traffic}</td>
-                      <td>
-                        <span class="billing">
-                          {plan.billing.map((cycle) => <span>{cycle}</span>)}
-                        </span>
-                      </td>
-                      <td>{plan.speed ?? '—'}</td>
-                      <td>{plan.devices ?? '—'}</td>
-                    </tr>
-                  ))
-                }
-              </tbody>
-            </table>
-          </div>
-
-          <div class="plan-cards">
             {
-              airport.plans.map((plan) => (
-                <article class="plan-card">
-                  <div class="plan-card__head">
-                    <div>
-                      <h3 class="plan-card__name">
-                        {plan.name}
-                        {plan.recommended && <span class="rec">推荐</span>}
-                      </h3>
-                      <p class="plan-card__price">{plan.price ?? '价格以官网为准'}</p>
-                    </div>
-                    <span class="plan-card__traffic">{plan.traffic}</span>
-                  </div>
-                  <dl class="plan-card__meta">
-                    <div class="row">
-                      <dt>购买方式</dt>
-                      <dd>
-                        <span class="billing">
-                          {plan.billing.map((cycle) => <span>{cycle}</span>)}
-                        </span>
-                      </dd>
-                    </div>
-                    <div class="row">
-                      <dt>网络速率</dt>
-                      <dd>{plan.speed ?? '—'}</dd>
-                    </div>
-                    <div class="row">
-                      <dt>支持设备</dt>
-                      <dd>{plan.devices ?? '—'}</dd>
-                    </div>
-                  </dl>
-                </article>
-              ))
-            }
-          </div>
-
-          {
-            planShots.length > 0 && (
-              <details class="shot-acc">
-                <summary>
-                  <span>套餐截图（{planShots.length}）</span>
-                  <span class="plus" aria-hidden="true"></span>
-                </summary>
-                <div class="shot-acc__body">
-                  {planShots.map((shot) => (
-                    <a href={withBase(shot.src)} target="_blank" rel="noopener noreferrer">
-                      <img src={withBase(shot.src)} alt={shot.alt} loading="lazy" decoding="async" />
-                    </a>
-                  ))}
+              lineText && (
+                <div class="fact">
+                  <dt>线路类型</dt>
+                  <dd>{lineText}</dd>
                 </div>
-              </details>
+              )
+            }
+            {
+              nodeSummary && (
+                <div class="fact">
+                  <dt>节点地区</dt>
+                  <dd>{nodeSummary}</dd>
+                </div>
+              )
+            }
+            {
+              protocols.length > 0 && (
+                <div class="fact">
+                  <dt>支持协议</dt>
+                  <dd>{protocols.join(' / ')}</dd>
+                </div>
+              )
+            }
+            {
+              plans.length > 0 && (
+                <div class="fact">
+                  <dt>套餐档位</dt>
+                  <dd>{plans.length} 档</dd>
+                </div>
+              )
+            }
+            {
+              hasSite && (
+                <div class="fact">
+                  <dt>官方网站</dt>
+                  <dd>
+                    <a href={airport.site} target="_blank" rel="noopener noreferrer">
+                      打开官网 ↗
+                    </a>
+                  </dd>
+                </div>
+              )
+            }
+            {
+              (airport.channel || airport.group) && (
+                <div class="fact">
+                  <dt>官方社群</dt>
+                  <dd>
+                    {airport.channel && (
+                      <a href={airport.channel} target="_blank" rel="noopener noreferrer">
+                        频道 ↗
+                      </a>
+                    )}
+                    {airport.channel && airport.group && airport.group !== airport.channel && ' · '}
+                    {airport.group && airport.group !== airport.channel && (
+                      <a href={airport.group} target="_blank" rel="noopener noreferrer">
+                        群组 ↗
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+          {
+            !lineText && !nodeSummary && protocols.length === 0 && plans.length === 0 && !hasSite && !airport.channel && !airport.group && (
+              <p class="aside-note">暂无更多信息。</p>
             )
           }
         </section>
 
-        <section class="block">
-          <div class="block-head">
-            <h2>测试报告</h2>
-            <span class="hint">测速截图与线路表现</span>
-          </div>
+        {
+          nodes.length > 0 && (
+            <section class="block">
+              <div class="block-head">
+                <h2>节点与线路</h2>
+                <span class="hint">
+                  {nodeSummary}
+                  {protocols.length > 0 && ` · ${protocols.length} 种协议`}
+                </span>
+              </div>
 
-          {
-            airport.reports.length > 0 ? (
+              <div class="table-wrap">
+                <table class="plan-table node-table">
+                  <thead>
+                    <tr>
+                      <th>地区</th>
+                      <th>接入方式</th>
+                      <th>倍率</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      nodes.map((node) => (
+                        <tr>
+                          <td class="plan-name">{node.region}</td>
+                          <td>{node.route ?? '—'}</td>
+                          <td>{node.multiplier ?? '1x'}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )
+        }
+
+        {
+          plans.length > 0 && (
+            <section class="block">
+              <div class="block-head">
+                <h2>套餐信息</h2>
+                <span class="hint">共 {plans.length} 档 · 价格为参考</span>
+              </div>
+
+              <div class="table-wrap plan-table-desktop">
+                <table class="plan-table">
+                  <thead>
+                    <tr>
+                      <th>套餐</th>
+                      <th>流量</th>
+                      <th>购买方式</th>
+                      <th>网络速率</th>
+                      <th>支持设备</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {
+                      plans.map((plan) => (
+                        <tr>
+                          <td class="plan-name">
+                            {plan.name}
+                            {plan.recommended && <span class="rec">推荐</span>}
+                            {plan.price && <span class="plan-sub">{plan.price}</span>}
+                          </td>
+                          <td>{plan.traffic ?? '—'}</td>
+                          <td>
+                            {plan.billing?.length ? (
+                              <span class="billing">
+                                {plan.billing.map((cycle) => (
+                                  <span>{cycle}</span>
+                                ))}
+                              </span>
+                            ) : (
+                              '—'
+                            )}
+                          </td>
+                          <td>{plan.speed ?? '—'}</td>
+                          <td>{plan.devices ?? '—'}</td>
+                        </tr>
+                      ))
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="plan-cards">
+                {
+                  plans.map((plan) => (
+                    <article class="plan-card">
+                      <div class="plan-card__head">
+                        <div>
+                          <h3 class="plan-card__name">
+                            {plan.name}
+                            {plan.recommended && <span class="rec">推荐</span>}
+                          </h3>
+                          <p class="plan-card__price">{plan.price ?? '价格以官网为准'}</p>
+                        </div>
+                        {plan.traffic && <span class="plan-card__traffic">{plan.traffic}</span>}
+                      </div>
+                      <dl class="plan-card__meta">
+                        {
+                          plan.billing?.length && (
+                            <div class="row">
+                              <dt>购买方式</dt>
+                              <dd>
+                                <span class="billing">
+                                  {plan.billing.map((cycle) => (
+                                    <span>{cycle}</span>
+                                  ))}
+                                </span>
+                              </dd>
+                            </div>
+                          )
+                        }
+                        {
+                          plan.speed && (
+                            <div class="row">
+                              <dt>网络速率</dt>
+                              <dd>{plan.speed}</dd>
+                            </div>
+                          )
+                        }
+                        {
+                          plan.devices && (
+                            <div class="row">
+                              <dt>支持设备</dt>
+                              <dd>{plan.devices}</dd>
+                            </div>
+                          )
+                        }
+                      </dl>
+                    </article>
+                  ))
+                }
+              </div>
+
+              {
+                planShots.length > 0 && (
+                  <details class="shot-acc">
+                    <summary>
+                      <span>套餐截图（{planShots.length}）</span>
+                      <span class="plus" aria-hidden="true"></span>
+                    </summary>
+                    <div class="shot-acc__body">
+                      {planShots.map((shot) => (
+                        <a href={withBase(shot.src)} target="_blank" rel="noopener noreferrer">
+                          <img src={withBase(shot.src)} alt={shot.alt ?? ''} loading="lazy" decoding="async" />
+                        </a>
+                      ))}
+                    </div>
+                  </details>
+                )
+              }
+            </section>
+          )
+        }
+
+        {
+          reports.length > 0 && (
+            <section class="block">
+              <div class="block-head">
+                <h2>测试报告</h2>
+                <span class="hint">测速截图与线路表现</span>
+              </div>
+
               <div class="report-grid">
-                {airport.reports.map((report) => (
+                {reports.map((report) => (
                   <a href={withBase(report.src)} target="_blank" rel="noopener noreferrer">
-                    <img src={withBase(report.src)} alt={report.alt} loading="lazy" decoding="async" />
+                    <img src={withBase(report.src)} alt={report.alt ?? ''} loading="lazy" decoding="async" />
                   </a>
                 ))}
               </div>
-            ) : (
-              <div class="empty-note">
-                <Icon name="info" />
-                <span>暂未整理公开的测试报告。购买前建议先到机场官方频道查看最新测速与节点状态。</span>
-              </div>
-            )
-          }
-        </section>
+            </section>
+          )
+        }
       </div>
 
       <aside>
         <div class="aside-card">
           <h3>快速信息</h3>
           <dl>
-            <div class="row">
-              <dt>线路</dt>
-              <dd>{lineText}</dd>
-            </div>
-            <div class="row">
-              <dt>协议</dt>
-              <dd>{airport.protocols.length} 种</dd>
-            </div>
-            <div class="row">
-              <dt>节点</dt>
-              <dd>{nodeSummary}</dd>
-            </div>
-            <div class="row">
-              <dt>套餐</dt>
-              <dd>{airport.plans.length} 档</dd>
-            </div>
+            {
+              lineText && (
+                <div class="row">
+                  <dt>线路</dt>
+                  <dd>{lineText}</dd>
+                </div>
+              )
+            }
+            {
+              protocols.length > 0 && (
+                <div class="row">
+                  <dt>协议</dt>
+                  <dd>{protocols.length} 种</dd>
+                </div>
+              )
+            }
+            {
+              nodeSummary && (
+                <div class="row">
+                  <dt>节点</dt>
+                  <dd>{nodeSummary}</dd>
+                </div>
+              )
+            }
+            {
+              plans.length > 0 && (
+                <div class="row">
+                  <dt>套餐</dt>
+                  <dd>{plans.length} 档</dd>
+                </div>
+              )
+            }
             <div class="row">
               <dt>更新</dt>
               <dd>{airport.updated}</dd>

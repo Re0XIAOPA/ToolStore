@@ -50,7 +50,7 @@ import { withBase } from '../../lib/url';
         paidAirports.map((airport) => (
           <AirportCard
             airport={airport}
-            searchText={[airport.name, airport.tagline, airport.tags.join(' '), airport.description.join(' '), airport.nodes.map((node) => node.region).join(' ')].join(' ')}
+            searchText={[airport.name, airport.tagline, (airport.tags ?? []).join(' '), (airport.description ?? []).join(' '), (airport.nodes ?? []).map((node) => node.region).join(' ')].join(' ')}
           />
         ))
       }
@@ -104,3 +104,4 @@ import { withBase } from '../../lib/url';
 
   apply();
 </script>
+

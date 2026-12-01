@@ -29,11 +29,11 @@ const paidPrice = store?.paid ? store.price : undefined;
     <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="md" />
     <div class="tool-card__heading">
       <h3 class="tool-card__name">{tool.name}</h3>
-      <p class="tool-card__tagline">{tool.tagline}</p>
+      {tool.tagline && <p class="tool-card__tagline">{tool.tagline}</p>}
     </div>
   </div>
 
-  <p class="tool-card__desc">{tool.description}</p>
+  {tool.description && <p class="tool-card__desc">{tool.description}</p>}
 
   <div class="os-row">
     {platforms.map((platform) => <OsIcon platform={platform} />)}
@@ -51,3 +51,5 @@ const paidPrice = store?.paid ? store.price : undefined;
     <span class="more">下载与版本 <Icon name="chevron-right" class="icon-arrow" /></span>
   </div>
 </a>
+
+

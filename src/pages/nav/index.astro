@@ -47,7 +47,7 @@ import { navCategories, navItemCount } from '../../data/nav';
             <div class="nav-cat__head">
               <div>
                 <h2>{category.title}</h2>
-                <p>{category.subtitle}</p>
+                {category.subtitle && <p>{category.subtitle}</p>}
               </div>
               <span class="count">{category.items.length} 个站点</span>
             </div>
@@ -65,7 +65,7 @@ import { navCategories, navItemCount } from '../../data/nav';
                   <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="nav-card__icon" bare />
                   <div class="nav-card__text">
                     <h3 class="nav-card__name">{item.name}</h3>
-                    <p class="nav-card__desc">{item.desc}</p>
+                    {item.desc && <p class="nav-card__desc">{item.desc}</p>}
                   </div>
                   <Icon name="external" class="nav-card__arrow" />
                 </a>
@@ -132,3 +132,5 @@ import { navCategories, navItemCount } from '../../data/nav';
 
   apply();
 </script>
+
+
