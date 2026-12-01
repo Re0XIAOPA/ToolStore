@@ -3,6 +3,17 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '机场列表新增「未分类」筛选',
+    tags: ['站点'],
+    items: [
+      '线路筛选条多出「未分类」一档：`lines` 还没填的机场自动落进去，不再只能到「全部」里翻。',
+      '目前是 6 家：Hyw Cloud（何意味）、NovoNET、Phantom、老狗机场、良心云、一元机场 —— 官网没写清传输方式，先不猜，等确认后再补。',
+      '判定口径不变：IEPL / IPLC / BGP 专线写 `dedicated`，国内中转落地境外写 `relay`，三网直连 / CN2GIA / 9929 / CMIN2 写 `direct`。',
+      '「特惠年付」仍是叠加标签，和线路正交：一台机场可以同时出现在「专线」和「特惠年付」下。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '新增糖果云、良心云、吹雪云、乌龟加速、老狗机场',
     tags: ['内容'],
     items: [

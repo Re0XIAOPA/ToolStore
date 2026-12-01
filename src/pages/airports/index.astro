@@ -15,7 +15,7 @@ import { withBase } from '../../lib/url';
       <span class="eyebrow">Airports</span>
       <h1 class="page-title">机场推荐</h1>
       <p class="page-sub">
-        按线路类型分成专线、中转与直连三类，每台机场只归一种主线路。每个机场都整理套餐、节点、协议与官网入口，先看差异，再决定注册。
+        按线路类型分成专线、中转与直连三类，每台机场只归一种主线路；暂时没查清线路的收在「未分类」里。每个机场都整理套餐、节点、协议与官网入口，先看差异，再决定注册。
       </p>
       <p class="small muted" style="margin-top: 12px;">
         另有 {freeAirports.length} 个免费机场，适合临时备用 ——
@@ -34,6 +34,7 @@ import { withBase } from '../../lib/url';
           ))
         }
         <button type="button" data-line="deal">特惠年付</button>
+        <button type="button" data-line="unknown">未分类</button>
       </div>
 
       <label class="search">
@@ -84,7 +85,13 @@ import { withBase } from '../../lib/url';
         const lines = (card.dataset.lines ?? '').split(' ').filter(Boolean);
         const isDeal = card.dataset.deal === 'true';
         const matchesLine =
-          activeLine === 'all' || (activeLine === 'deal' ? isDeal : lines.includes(activeLine));
+          activeLine === 'all'
+            ? true
+            : activeLine === 'deal'
+              ? isDeal
+              : activeLine === 'unknown'
+                ? lines.length === 0
+                : lines.includes(activeLine);
         const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
         const show = matchesLine && matchesKeyword;
         card.hidden = !show;
