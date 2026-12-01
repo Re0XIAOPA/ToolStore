@@ -16,11 +16,11 @@ const naixi: Airport = {
   tags: ['高端机场', '老牌机场', '稳定', '高速'],
   site: 'https://naiixi.com/signupbyemail.aspx?MemberCode=b185bb15b4504ae7873ceb635488b0b820250906194555',
   nodes: [
-    { code: 'HK', region: '香港', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'TW', region: '台湾', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'SG', region: '新加坡', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'US', region: '美国', route: 'IEPL 专线', multiplier: '1.5x' },
+    { code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'JP', region: '日本', count: 27, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'TW', region: '台湾', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'SG', region: '新加坡', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'US', region: '美国', count: 24, route: 'IEPL 专线', multiplier: '1.5x' },
   ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
   plans: [

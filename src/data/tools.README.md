@@ -90,6 +90,30 @@
 }
 ```
 
+## 版本号与下载链接怎么更新
+
+`version` 和 `downloads[].url` 写在这里只是**兜底值**，页面真正展示的是 `src/data/releases.json` 快照合并后的结果（`src/lib/releases.ts` 的 `applyReleases()`）。流程：
+
+1. `scripts/sync-releases.mjs` 从本文件正则抽出 `slug` + `repo`（所以**不要把这个文件拆成多份**，否则脚本抽不到）
+2. 拉每个仓库的 `releases/latest`，带 ETag 条件请求，命中 304 不占配额
+3. 按平台给产物打分挑主包（`x64-setup.exe` > `.exe` > `.zip`；`dmg` > `pkg`；`deb` > `AppImage`；`universal` apk 优先，legacy / win7 / catalina 这类变体会扣分）
+4. 写回 `releases.json`，构建时覆盖 `version`、`updated`、每个平台的文件名与链接
+
+跑法：
+
+```bash
+npm run sync                    # 全量；仓库多时可用 REPO_LIMIT=0/3 控制
+DRY_RUN=1 npm run sync          # 只看挑了哪些包，不写文件
+```
+
+国内本机跑不通 `api.github.com` 时，按顺序试：
+
+- `HTTPS_PROXY=http://127.0.0.1:7897`
+- `GITHUB_MIRROR=https://gh-proxy.com/https://api.github.com`（覆盖 API 地址）
+- `GITHUB_TOKEN=<PAT>`（配额从 60/小时提到 5000/小时；配额耗尽时脚本默认直接失败，不再傻等几十分钟）
+
+GitHub Actions 上不用配这些，`.github/workflows/sync-releases.yml` 每 2 小时跑一轮、提交 `releases.json` 后自动触发部署。
+
 ## 素材约定
 
 图标放 `public/images/tools/`，必须是真 PNG（WebP 改后缀会被部分浏览器拒），正方形，最长边 512。

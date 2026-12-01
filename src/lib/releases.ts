@@ -29,12 +29,16 @@ const cache = releasesData as unknown as ReleaseCache;
 const NOISE = /symbols|checksums|shasums|sha256|\.sig$|\.asc$|\.txt$|\.json$|\.yml$|\.yaml$|\.md$/i;
 
 const PLATFORM_HINT: Record<Platform, RegExp> = {
-  Windows: /windows|win-|win64|win32|win_x64|\.exe$|\.msi$/i,
+  // 注意不要把 darwin 里的 "win-" 当成 Windows，所以这里不写裸的 win-
+  Windows: /\bwindows\b|win32|win64|win[-_](?:x64|x86|x86_64|amd64|arm64|32|64)|\.exe$|\.msi$/i,
   macOS: /macos|mac-os|mac_os|osx|darwin|\.dmg$|\.pkg$/i,
   Linux: /linux|\.deb$|\.appimage$|\.rpm$|\.tar\.gz$/i,
   Android: /android|\.apk$/i,
   iOS: /ios|iphone|ipad|\.ipa$/i,
 };
+
+/** macOS 专属关键词，用来把 Windows / Linux 的误判挡掉 */
+const APPLE_ONLY = /darwin|macos|osx|\.dmg$|\.pkg$/i;
 
 const EXT_FORMAT: Record<string, string> = {
   exe: 'EXE',
@@ -55,6 +59,12 @@ const EXT_FORMAT: Record<string, string> = {
 function scoreAsset(platform: Platform, rawName: string): number {
   const name = rawName.toLowerCase();
   if (NOISE.test(name)) return -1;
+  // iOS 只认 .ipa，别的产物（deb/zip）推到 App Store 页面更合适，交给 rewriteVersion 兜底
+  if (platform === 'iOS' && !name.endsWith('.ipa')) return -1;
+  // darwin / macos 产物别被 Windows 或 Linux 抢走
+  if ((platform === 'Windows' || platform === 'Linux' || platform === 'Android') && APPLE_ONLY.test(name)) {
+    return -1;
+  }
   if (!PLATFORM_HINT[platform].test(name)) return -1;
 
   let score = 0;
@@ -69,6 +79,9 @@ function scoreAsset(platform: Platform, rawName: string): number {
       if (/x64|amd64|x86_64/.test(name)) score += 6;
       if (/arm64|aarch64/.test(name)) score -= 10;
       if (/ia32|386|x86\./.test(name)) score -= 26;
+      // win7 兼容版、webview 修补版都是小众变体，默认主包优先
+      if (/win7|win8|legacy/.test(name)) score -= 30;
+      if (/fixed-webview|no-webview|webview-(fix|alt)/.test(name)) score -= 8;
       break;
 
     case 'macOS':
@@ -79,6 +92,8 @@ function scoreAsset(platform: Platform, rawName: string): number {
       if (/universal/.test(name)) score += 10;
       if (/arm64|aarch64/.test(name)) score += 5;
       if (/x64|amd64|x86_64|intel/.test(name)) score += 2;
+      // catalina 等旧系统专用包同理
+      if (/catalina|mojave|big-sur|monterey|legacy/.test(name)) score -= 30;
       break;
 
     case 'Linux':
@@ -97,6 +112,8 @@ function scoreAsset(platform: Platform, rawName: string): number {
         else if (/arm64-v8a|arm64/.test(name)) score = 92;
         else if (/armeabi|arm-v7a/.test(name)) score = 84;
         else score = 88;
+        // legacy 是给 Android 5 老机器的兜底包
+        if (/legacy/.test(name)) score -= 15;
       } else score = 30;
       if (/fdroid|f-droid/.test(name)) score -= 4;
       break;
@@ -127,6 +144,9 @@ function pickAsset(
     const score = scoreAsset(platform, asset.name);
     if (score > bestScore) {
       bestScore = score;
+      best = asset;
+    } else if (score === bestScore && best && asset.name.length < best.name.length) {
+      // 同分时取文件名更短的那个，通常是主包而不是带后缀的变体
       best = asset;
     }
   }
@@ -177,6 +197,15 @@ function resolveDownload(download: ToolDownload, record: ReleaseRecord, oldVersi
   };
 }
 
+/** 有些仓库 tag 会带平台前缀（如 surfboard 的 mobile-2.36.0），展示时只留版本号 */
+const TAG_PREFIX = /^(?:mobile|android|ios|desktop|release|stable)[-_]/i;
+
+function cleanTag(tag: string): string {
+  const raw = tag.trim();
+  const stripped = raw.replace(TAG_PREFIX, '');
+  return stripped || raw;
+}
+
 /** 把轮询到的发布快照合并进静态目录 */
 export function applyReleases(tools: Tool[]): Tool[] {
   return tools.map((tool) => {
@@ -189,7 +218,7 @@ export function applyReleases(tools: Tool[]): Tool[] {
     const publishedAt = record.publishedAt?.slice(0, 10);
     return {
       ...tool,
-      version: record.tag,
+      version: cleanTag(record.tag),
       updated: publishedAt && publishedAt > tool.updated ? publishedAt : tool.updated,
       downloads: tool.downloads.map((download) => resolveDownload(download, record, tool.version)),
     };

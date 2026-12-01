@@ -10,6 +10,9 @@
  *   REPO_LIMIT      本轮最多遍历多少个仓库，0 表示不限，默认 50
  *   SYNC_DELAY_MS   两次请求之间的间隔，默认 900ms
  *   GITHUB_TOKEN    有 token 时配额从 60 次/小时提到 5000 次/小时
+ *   GITHUB_MIRROR   反代地址，覆盖 GITHUB_API，例如 https://gh-proxy.com/https://api.github.com
+ *   HTTPS_PROXY     本地代理，如 http://127.0.0.1:7897；有就自动挂到 fetch 上
+ *   WAIT_ON_LIMIT=1 配额耗尽时硬等重置（默认直接失败退出，避免卡住半小时）
  *   DRY_RUN=1       只打印结果，不写 src/data/releases.json
  *
  * 用法：npm run sync
@@ -28,6 +31,26 @@ const DEFAULTS = { limit: 50, delayMs: 900, maxRetries: 3, api: 'https://api.git
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, Math.max(0, ms)));
 const log = (...args) => console.log('[sync]', ...args);
 
+/** 有代理就挂给全局 fetch；没有就用直连 */
+async function setupProxy() {
+  const proxy =
+    process.env.HTTPS_PROXY ||
+    process.env.https_proxy ||
+    process.env.ALL_PROXY ||
+    process.env.all_proxy ||
+    '';
+  if (!proxy) return;
+
+  try {
+    // undici 是 astro 的传递依赖，装好就有；用 EnvHttpProxyAgent 让它自己读 env
+    const { EnvHttpProxyAgent, setGlobalDispatcher } = await import('undici');
+    setGlobalDispatcher(new EnvHttpProxyAgent());
+    log(`已启用代理 ${proxy.replace(/\/\/.*@/, '//***@')}`);
+  } catch (error) {
+    log(`代理未启用（undici 不可用：${error.message}），继续直连`);
+  }
+}
+
 async function loadConfig() {
   let file = {};
   try {
@@ -43,9 +66,12 @@ async function loadConfig() {
     limit: Number.isFinite(limit) && limit >= 0 ? limit : DEFAULTS.limit,
     delayMs: Number(process.env.SYNC_DELAY_MS ?? file.delayMs ?? DEFAULTS.delayMs) || DEFAULTS.delayMs,
     maxRetries: Number(file.maxRetries ?? DEFAULTS.maxRetries) || DEFAULTS.maxRetries,
-    api: String(process.env.GITHUB_API ?? file.api ?? DEFAULTS.api).replace(/\/$/, ''),
+    api: String(
+      process.env.GITHUB_API ?? process.env.GITHUB_MIRROR ?? file.api ?? DEFAULTS.api,
+    ).replace(/\/$/, ''),
     token: process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '',
     dryRun: process.env.DRY_RUN === '1',
+    waitOnLimit: process.env.WAIT_ON_LIMIT === '1',
   };
 }
 
@@ -93,7 +119,7 @@ async function request(pathname, etag, cfg) {
   if (cfg.token) headers.Authorization = `Bearer ${cfg.token}`;
   if (etag) headers['If-None-Match'] = etag;
 
-  const response = await fetch(`${cfg.api}${pathname}`, { headers });
+  const response = await fetch(`${cfg.api}${pathname}`, { headers, redirect: 'follow' });
   return response;
 }
 
@@ -147,6 +173,14 @@ async function fetchLatest(repo, etag, cfg) {
       if (remaining === '0' && Number.isFinite(reset)) waitMs = Math.max(1000, reset + 5000 - Date.now());
       else if (Number.isFinite(retryAfter) && retryAfter > 0) waitMs = retryAfter * 1000;
 
+      // 配额耗尽往往要等几十分钟，默认不硬等，直接告诉用户换代理/镜像或加 token
+      if (waitMs > 5 * 60 * 1000 && !cfg.waitOnLimit) {
+        return {
+          kind: 'error',
+          detail: `HTTP ${status}，配额耗尽需等待 ${Math.round(waitMs / 60000)} 分钟；加 GITHUB_TOKEN 或 GITHUB_MIRROR，或设 WAIT_ON_LIMIT=1 硬等`,
+        };
+      }
+
       if (attempt > cfg.maxRetries) return { kind: 'error', detail: `HTTP ${status}，重试耗尽` };
       log(`命中限流（HTTP ${status}），等待 ${Math.round(waitMs / 1000)}s 后重试 ${repo}`);
       await sleep(waitMs);
@@ -162,6 +196,8 @@ async function fetchLatest(repo, etag, cfg) {
 
 async function main() {
   const cfg = await loadConfig();
+  await setupProxy();
+  if (cfg.api !== DEFAULTS.api) log(`接口：${cfg.api}`);
   const source = await readFile(TOOLS_FILE, 'utf8');
   const repos = extractRepos(source);
 
