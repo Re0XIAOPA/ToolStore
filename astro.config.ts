@@ -19,6 +19,10 @@ export default defineConfig({
   build: {
     format: flatUrls ? 'file' : 'directory',
   },
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   devToolbar: {
     enabled: false,
   },

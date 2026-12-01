@@ -3,6 +3,26 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '网址导航新增游戏平台与硬件驱动',
+    tags: ['内容', '导航'],
+    items: [
+      '新增「游戏平台」分类：Steam、Epic Games、Electronic Arts、战网（客户端下载）。',
+      '新增「硬件与驱动」分类：图吧工具箱、NVIDIA GeForce 驱动下载。',
+      '六个站点均配上本地图标（同目录 256px PNG），不依赖外站图片，离线也能正常显示。',
+    ],
+  },
+  {
+    date: '2026-12-01',
+    title: '站内导航加入悬停预取',
+    tags: ['站点', '性能'],
+    items: [
+      '站内链接悬停或键盘聚焦约 80ms 后，提前预取目标页 HTML；点击时大概率已经就绪，减少等待感。',
+      '只预取同源站内页面，外站链接不预取；不改变视觉，也不增加加载动画。',
+      'HTML 响应改为 60 秒 stale-while-revalidate：可以直接复用刚取回的页面，同时在后台校验新版本，不会长时间显示旧内容。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '站内换页改为客户端路由',
     tags: ['站点', '性能'],
     items: [
