@@ -5,6 +5,14 @@ on:
   schedule:
     # UTC 时间，每 2 小时整点（北京时间落在偶数小时的 08 分左右，GitHub 排队会有几分钟延迟）
     - cron: '0 */2 * * *'
+  # 改了工具清单就立刻同步一次，不等下一个 2 小时窗口。
+  # 机器人只改 releases.json / stores.json，不会命中下面的 paths，不会自己触发自己。
+  push:
+    branches: [master]
+    paths:
+      - 'src/data/tools.ts'
+      - 'scripts/sync-releases.mjs'
+      - '.github/workflows/sync-releases.yml'
   workflow_dispatch:
     inputs:
       repo_limit:
