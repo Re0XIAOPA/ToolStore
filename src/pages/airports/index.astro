@@ -4,8 +4,6 @@ import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
 import { paidAirports, freeAirports, dealAirports, lineLabels, lineOrder } from '../../data/airports';
 import { withBase } from '../../lib/url';
-
-const dealCount = dealAirports().length;
 ---
 
 <BaseLayout
@@ -35,7 +33,7 @@ const dealCount = dealAirports().length;
             </button>
           ))
         }
-        <button type="button" data-line="deal">优惠年付 {dealCount}</button>
+        <button type="button" data-line="deal">优惠年付</button>
       </div>
 
       <label class="search">

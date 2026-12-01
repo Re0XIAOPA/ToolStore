@@ -7,14 +7,6 @@ export const platformOrder: Platform[] = ['Windows', 'macOS', 'Linux', 'Android'
 export const tools: Tool[] = defineTools([
   {
     slug: 'clash-verge',
-    gallery: {
-      layout: 'platform',
-      shots: [
-        { src: '/images/airports-imgs/fscloud-1.png', alt: 'Windows 主界面', platform: 'Windows' },
-        { src: '/images/airports-imgs/fscloud-2.png', alt: 'Windows 设置', platform: 'Windows' },
-        { src: '/images/airports-imgs/fscloud-3.png', alt: 'macOS 主界面', platform: 'macOS' },
-      ],
-    },
     name: 'Clash Verge Rev',
     tagline: '跨平台 Mihomo 图形客户端',
     description:
@@ -26,6 +18,12 @@ export const tools: Tool[] = defineTools([
     status: 'active',
     version: '{version}',
     recommended: true,
+    gallery: {
+      shots: [
+        { src: '/images/software/clashverge-light.webp', alt: 'Clash Verge Rev 主界面（浅色）', platform: 'macOS' },
+        { src: '/images/software/clashverge-dark.webp', alt: 'Clash Verge Rev 主界面（深色）', platform: 'macOS' },
+      ],
+    },
     highlights: ['Tauri 架构，安装包轻量', '支持 Clash / Mihomo 内核切换', '订阅、规则、测速一站式管理'],
     downloads: [
       {
@@ -752,4 +750,5 @@ export function toolPlatforms(tool: Tool): Platform[] {
   const set = new Set(tool.downloads.map((download) => download.platform));
   return platformOrder.filter((platform) => set.has(platform));
 }
+
 

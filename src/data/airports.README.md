@@ -79,6 +79,7 @@ export default example;
 | `protocols` | 可选 | 协议数组（Shadowsocks / VMess / Trojan / Hysteria2 / VLESS / TUIC 等）。页面只在“基本信息”与“快速信息”里各显示一次，**不要额外再写 chip 行** |
 | `plans` | 可选 | 套餐数组，不写则不显示“套餐信息”区块 |
 | `planShots` | 可选 | 套餐价目表截图，`{ src, alt? }` |
+| gallery | 可选 | 页面截图（官网 / 后台预览，App Store 式一行），支持图片与视频、按系统分组。字段与示例见 [gallery.README.md](./gallery.README.md) |
 | `planShotsOpen` | 可选 | 套餐截图折叠区默认是否展开，`true` 展开；不写或 `false` 都默认收起 |
 | `reports` | 可选 | 测速 / 测试报告截图，`{ src, alt? }`，不写则不显示“测试报告”区块 |
 | `reportsOpen` | 可选 | 测试报告折叠区默认是否展开，`true` 展开；不写或 `false` 都默认收起 |
@@ -260,6 +261,7 @@ export default naixi;
 - 图标统一放 `public/images/airports/`，PNG，正方形 256×256，主体居中（去白边）。
 - 价目表 / 测速截图放 `public/images/airports-imgs/`，宽度 1000px 左右即可。
 - 页面里所有路径都写以 `/images/...` 开头的站点相对路径，构建时自动加 `base` 前缀。
+
 
 
 

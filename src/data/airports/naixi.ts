@@ -50,6 +50,13 @@ const naixi: Airport = {
       devices: '5 台',
     },
   ],
+  gallery: {
+    shots: [
+      { src: '/images/airports-imgs/naixi-plans.webp', alt: '基础服务：Smart Access 月付 / 半年付 / 年付三档' },
+      { src: '/images/airports-imgs/naixi-air.webp', alt: '轻量级基础服务：Smart Access Air 三档套餐' },
+      { src: '/images/airports-imgs/naixi-addon.webp', alt: '附加服务与流媒体会员套餐' },
+    ],
+  },
   planShots: [
     { src: '/images/airports-imgs/naixi-report.png', alt: '奶昔机场套餐与增值服务价目表' },
   ],

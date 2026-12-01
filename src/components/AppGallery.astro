@@ -63,49 +63,61 @@ const groups =
         {groups.map((group) => (
           <div class="gallery-group" data-group={group.key}>
             {group.label && <p class="gallery-group__label">{group.label}</p>}
-            <div class="gallery-track">
-              {group.shots.map((shot) =>
-                shot.video ? (
-                  <button
-                    type="button"
-                    class="gallery-card gallery-card--video"
-                    data-zoom-video
-                    data-video-src={withBase(shot.video)}
-                    data-poster={withBase(shot.poster ?? shot.src)}
-                    data-platform={platformKey(shot.platform) || 'any'}
-                    aria-label={shot.alt ?? '播放视频预览'}
-                  >
-                    <img
-                      src={withBase(shot.poster ?? shot.src)}
-                      alt={shot.alt ?? ''}
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                    <span class="gallery-card__play" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="22" height="22">
-                        <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
-                      </svg>
-                    </span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    class="gallery-card"
-                    data-zoom
-                    data-platform={platformKey(shot.platform) || 'any'}
-                    aria-label={shot.alt ?? '查看大图'}
-                  >
-                    <img
-                      src={withBase(shot.src)}
-                      alt={shot.alt ?? ''}
-                      loading="lazy"
-                      decoding="async"
-                      draggable="false"
-                    />
-                  </button>
-                )
-              )}
+            <div class="gallery-carousel">
+              <div class="gallery-track">
+                {group.shots.map((shot) =>
+                  shot.video ? (
+                    <button
+                      type="button"
+                      class="gallery-card gallery-card--video"
+                      data-zoom-video
+                      data-video-src={withBase(shot.video)}
+                      data-poster={withBase(shot.poster ?? shot.src)}
+                      data-platform={platformKey(shot.platform) || 'any'}
+                      aria-label={shot.alt ?? '播放视频预览'}
+                    >
+                      <img
+                        src={withBase(shot.poster ?? shot.src)}
+                        alt={shot.alt ?? ''}
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                      <span class="gallery-card__play" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22">
+                          <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+                        </svg>
+                      </span>
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      class="gallery-card"
+                      data-zoom
+                      data-platform={platformKey(shot.platform) || 'any'}
+                      aria-label={shot.alt ?? '查看大图'}
+                    >
+                      <img
+                        src={withBase(shot.src)}
+                        alt={shot.alt ?? ''}
+                        loading="lazy"
+                        decoding="async"
+                        draggable="false"
+                      />
+                    </button>
+                  )
+                )}
+              </div>
+              <button class="gallery-nav gallery-nav--prev" type="button" data-gallery-prev aria-label="看上一组">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
+              <button class="gallery-nav gallery-nav--next" type="button" data-gallery-next aria-label="看下一组">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </button>
             </div>
           </div>
         ))}
@@ -135,6 +147,37 @@ const groups =
         const keep = key === '' || key === device;
         group.hidden = !keep;
       });
+    });
+
+    // 截图横向浏览：用左右按钮翻页，不露出滚动条，也不做拖拽
+    document.querySelectorAll<HTMLElement>('.gallery-carousel').forEach((carousel) => {
+      const track = carousel.querySelector<HTMLElement>('.gallery-track');
+      const prev = carousel.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+      const next = carousel.querySelector<HTMLButtonElement>('[data-gallery-next]');
+      if (!track || !prev || !next) return;
+
+      const step = () => {
+        const card = track.querySelector<HTMLElement>('.gallery-card');
+        const gap = parseFloat(getComputedStyle(track).columnGap || '12') || 12;
+        return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      };
+
+      const sync = () => {
+        const scrollable = track.scrollWidth - track.clientWidth > 4;
+        carousel.classList.toggle('is-scrollable', scrollable);
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+
+      prev.addEventListener('click', () => {
+        track.scrollBy({ left: -step(), behavior: 'smooth' });
+      });
+      next.addEventListener('click', () => {
+        track.scrollBy({ left: step(), behavior: 'smooth' });
+      });
+      track.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
     });
   };
 

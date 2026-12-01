@@ -83,6 +83,7 @@ npm run sync
 | `mark` | 条件必填 | 无 `logo` 时的字母色块：`{ text, from, to }` |
 | `homepage` | 可选 | 官网地址 |
 | `highlights` | 可选 | 特点条目，详情页亮点区块 |
+| gallery | 可选 | 软件截图（App Store 式），可综合展示或按 Windows/macOS/Linux/Android/iOS 分组，支持视频。见 [gallery.README.md](./gallery.README.md) |
 | `recommended` | 可选 | `true` 进首页推荐位（不影响排序） |
 
 ---
@@ -172,3 +173,4 @@ npm run build                # 构建（会真正合并快照）
 ## 素材约定
 
 图标放 `public/images/tools/`，必须是真 PNG（WebP 改后缀会被部分浏览器拒），正方形，最长边 512。名字建议与 `slug` 对应，便于查找。
+

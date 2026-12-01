@@ -8,11 +8,14 @@ import { withBase } from '../lib/url';
 interface Props {
   title: string;
   description?: string;
+  /** 是否显示次级页顶部的渐变氛围背景 */
+  aurora?: boolean;
 }
 
 const {
   title,
   description = 'ToolStore 收录稳定可用的机场、代理客户端与常用网站，提供套餐信息、节点协议、版本下载与更新日志。',
+  aurora = true,
 } = Astro.props;
 
 const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`;
@@ -40,6 +43,7 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
   </head>
   <body>
+    {aurora && <div class="page-aurora" aria-hidden="true"></div>}
     <SiteHeader />
     <main>
       <slot />

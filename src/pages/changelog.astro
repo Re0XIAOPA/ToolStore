@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { changelog } from '../data/changelog';
 import { formatCnDate, formatCnDateShort } from '../lib/date';
-import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
@@ -60,10 +59,5 @@ import { withBase } from '../lib/url';
         <strong>最近一次更新：</strong>{formatCnDate(changelog[0]?.date ?? '2026-11-30')}。想参与校对或提交新机场，欢迎到 GitHub 仓库提 Issue。
       </p>
     </div>
-
-    <a class="btn" href={withBase('/')}>
-      <Icon name="chevron-left" class="icon-arrow" />
-      返回首页
-    </a>
   </div>
 </BaseLayout>

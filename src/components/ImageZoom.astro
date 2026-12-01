@@ -290,7 +290,11 @@
       zoomVideo.style.display = 'block';
       if (poster) zoomVideo.poster = poster;
       zoomVideo.src = src;
-      zoomVideo.currentTime = 0;
+      try {
+        zoomVideo.currentTime = 0;
+      } catch {
+        /* 元数据还没加载时设置 currentTime 可能报错，忽略即可 */
+      }
       open = true;
       layer.classList.add(OPEN);
       layer.setAttribute('aria-hidden', 'false');
