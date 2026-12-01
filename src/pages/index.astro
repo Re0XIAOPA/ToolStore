@@ -13,14 +13,11 @@ import { withBase } from '../lib/url';
 
 const featuredAirports = sortByRankThenName(paidAirports.filter((airport) => airport.featured)).slice(0, 6);
 
-const hotSites = navCategories
-  .flatMap((category) => category.items.map((item) => ({ ...item, category })))
-  .filter((item) =>
-    ['ChatGPT', 'Gemini', 'YouTube', 'Netflix', 'X', 'Telegram', 'Gmail', 'Cloudflare Status'].includes(
-      item.name,
-    ),
-  )
-  .slice(0, 6);
+const allNavSites = navCategories.flatMap((category) => category.items.map((item) => ({ ...item, category })));
+
+const hotSites = ['ChatGPT', 'Gemini', 'YouTube', 'Netflix', 'Steam', '图吧工具箱']
+  .map((name) => allNavSites.find((item) => item.name === name))
+  .filter((item) => item !== undefined);
 
 const recentLogs = changelog.slice(0, 6);
 ---
@@ -95,7 +92,7 @@ const recentLogs = changelog.slice(0, 6);
         <span class="portal__tag">Directory</span>
         <Icon name="grid" class="portal__icon" />
         <h3>网址导航</h3>
-        <p>AI、流媒体、社交媒体、邮箱与网络监控，收好每天都要打开的站点。</p>
+        <p>AI、流媒体、游戏、硬件与网络监控，收好每天都要打开的站点。</p>
         <span class="portal__more">打开导航 <Icon name="chevron-right" class="icon-arrow" /></span>
       </a>
     </div>
