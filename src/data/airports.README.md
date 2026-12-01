@@ -1,331 +1,629 @@
-# airports 数据说明
+# 机场数据配置文档（src/data/airports）
 
-机场数据按 slug 拆成一机场一文件：`src/data/airports/<slug>.ts`，类型定义见 `types.ts` 的 `Airport`。
-所有文件在 `src/data/airports/index.ts` 里按顺序汇总，页面统一从 `src/data/airports.ts`（barrel）导入，不用改页面。
+这份文档写给「往站里加一家机场 / 改一家机场」的人。照着读完，你应该能独立完成：建文件 → 写字段 → 接索引 → 本地验收 → 上线。
 
-**总原则：必填只有 5 项，其余字段不写就不显示。**不要写 `''`、`[]` 或“暂无数据”“暂未整理”之类的占位文案——页面会整块跳过。
+- 数据位置：一家机场一个文件，`src/data/airports/<slug>.ts`
+- 类型定义：`src/data/types.ts` 里的 `Airport`
+- 汇总入口：`src/data/airports/index.ts`（谁被收录、付费还是免费、排序权重）
+- 页面统一从 `src/data/airports.ts`（barrel）导入，**新增机场不用动页面**
 
-## 新增机场（完整流程）
+**总原则：必填的东西很少，其余字段「不写就不显示」，页面会整块跳过。** 不要写 `''`、`[]`、「暂无数据」「暂未整理」这类占位，它们只会让页面白占一块。
 
-1. **准备素材**：图标放 `public/images/airports/<slug>.png`（正方形、最长边 512）；套餐截图/测速报告放 `public/images/airports-imgs/`，文件名带 slug 便于对照。
+---
+
+## 目录
+
+1. [新增机场的完整流程](#1-新增机场的完整流程)
+2. [目录与文件结构](#2-目录与文件结构)
+3. [字段总表](#3-字段总表)
+4. [逐字段详解](#4-逐字段详解)
+5. [优惠码的时间机制](#5-优惠码的时间机制)
+6. [排序规则](#6-排序规则)
+7. [完整示例（逐行注释）](#7-完整示例逐行注释)
+8. [图标与截图素材](#8-图标与截图素材)
+9. [常见坑清单](#9-常见坑清单)
+
+---
+
+## 1. 新增机场的完整流程
+
+1. **收集信息**：官网 / 带邀请码的注册链接、套餐（流量、价格、周期、速率、设备数）、节点与协议、官方 Telegram 频道与群组、优惠码（含起止时间）、是否支持退款。
 2. **确定主线类**：先判断这家机场属于哪一档，`lines` **只写一种**（专线 > 中转 > 直连）：
    - `dedicated` 专线：IEPL / IPLC / BGP 专线传输
    - `relay` 中转：国内中转落地境外
    - `direct` 直连：三网直连 / CN2GIA / 9929 / CMIN2 / 海外直连
-   免费机场写 `lines: []`（不显示线路标签）。
-3. **节点与文案对齐**：`nodes[].route` 必须与主线路同档，别出现「专线机场 + 中转节点」这种自相矛盾；`tags` 里不要再写「中转 / 专线 / 一线机场」这类和 `lines` 重复的词。
-4. **新建文件**：`src/data/airports/<slug>.ts`，默认导出一个带类型的对象：
+   - 官方没写清楚传输类型就别猜，`lines` 整个字段不写（页面只显示「付费机场」）
+   - 免费机场写 `lines: []`，不显示线路标签
+3. **节点与文案对齐**：`nodes[].route` 必须和主线路同档，别出现「专线机场 + 中转节点」这种自相矛盾；`tags` 里不要再写「中转 / 专线 / 一线机场」这类和 `lines` 重复的词。
+4. **准备素材**：图标放 `public/images/airports/<slug>.png`（正方形，最长边 512，透明底优先）；套餐截图 / 测速报告放 `public/images/airports-imgs/`，文件名带 slug 便于对照。做法见[第 8 节](#8-图标与截图素材)。
+5. **新建文件**：`src/data/airports/<slug>.ts`，结构照抄[示例](#7-完整示例逐行注释)：
+   ```ts
+   import type { Airport } from '../types';
 
-```ts
-import type { Airport } from '../types';
+   const example: Airport = { /* ...字段... */ };
 
-const example: Airport = {
-  slug: 'example',
-  name: '示例机场',
-  tagline: '一句话定位',
-  description: ['第一段介绍', '第二段介绍'],
-  logo: '/images/airports/example.png',
-  mark: { text: '示', from: '#4b6cb7', to: '#182848' },
-  category: 'paid',
-  lines: ['relay'],
-  site: 'https://example.com/?code=xxx',
-  updated: '2026-12-01',
-  nodes: [
-    { code: 'HK', region: '香港', count: 20, route: '中转', multiplier: '1x' },
-    { code: 'JP', region: '日本', count: 10, route: '中转', multiplier: '1x' },
-  ],
-  plans: [{ name: '基础版', traffic: '200 GB / 月', price: '¥ 25 起', billing: ['月付', '季付'], devices: '3 台' }],
-};
+   export default example;
+   ```
+6. **接入索引**：在 `src/data/airports/index.ts` 顶部 `import example from './example';`，再把 `example` 插进 `airportList` 数组（**数组位置不影响展示顺序**，要置顶写 `rank`）。
+7. **本地验收**：
+   ```powershell
+   npm run check     # 期望 0 error
+   npm run dev       # 打开 /airports/example 与 /airports
+   ```
+   逐项确认：标题与副标题、线路标签、国旗与节点数量、套餐表格、截图折叠区、优惠码卡片、卡片标签。
+8. **删除机场**：删 `src/data/airports/<slug>.ts` → 删 `index.ts` 里的 `import` → 删 `airportList` 里那一行 → 顺手删 `public/images/airports/<slug>.png`（截图同理）。少删一步，构建就会报「找不到模块」。
 
-export default example;
+---
+
+## 2. 目录与文件结构
+
+```
+src/
+├─ data/
+│  ├─ airports/
+│  │  ├─ index.ts          # 汇总 + 排序 + 分类（paid/free/线路/特惠）
+│  │  ├─ <slug>.ts         # 一家机场一个文件 ← 你新增的都在这里
+│  │  └─ ...               # 现有条目，命名与 slug 一致
+│  ├─ airports.ts          # barrel：export * from './airports/index'
+│  ├─ types.ts             # Airport / AirportNode / AirportPlan / Promo 等类型
+│  ├─ flags.ts             # 合法国旗代码清单（271 个）
+│  └─ site.ts              # SITE_UPDATED：全站默认校对日期
+├─ lib/
+│  ├─ sort.ts              # rank + A-Z（英文优先、中文拼音）排序
+│  ├─ flag.ts              # 地区代码 → 国旗资源路径
+│  └─ url.ts               # withBase()，给 GitHub Pages 子目录部署加前缀
+├─ components/
+│  ├─ AirportCard.astro    # 列表页卡片
+│  └─ AppIcon.astro        # 图标（有 logo 走图片，没 logo 走字母渐变块）
+└─ pages/airports/
+   ├─ index.astro          # /airports：付费机场列表 + 线路筛选 + 搜索
+   ├─ free.astro           # /airports/free：免费机场
+   └─ [slug].astro         # /airports/<slug>：详情页
+public/images/
+├─ airports/<slug>.png     # 机场图标
+└─ airports-imgs/          # 套餐价目表、测速报告、官网/后台截图
 ```
 
-5. **接入索引**：在 `src/data/airports/index.ts` 顶部 `import example from './example';`，再把 `example` 插进 `airportList`（顺序不决定展示位置；要置顶写 `rank`）。
-6. **验收**：
-   - `npm run check` 0 error
-   - `npm run dev` 打开 `/airports/example`：标题、线路标签、节点国旗与数量、套餐、截图折叠区都正常
-   - 打开 `/airports`：写了 `rank` 的在最前，其余按 A-Z（英文/数字在中文前面，中文按拼音）；`featured` 只影响「站长推荐」角标，不影响排序
-7. **删除机场**：删文件 → 删 `index.ts` 里的 import → 删 `airportList` 里那一行。
+`index.ts` 对外导出这些东西，页面只认它们：
 
-## 新增机场常见坑
+| 导出 | 含义 |
+| --- | --- |
+| `paidAirports` | 付费机场（已排序，带默认值） |
+| `freeAirports` | 免费机场（已排序，带默认值） |
+| `airports` | 付费 + 免费 |
+| `getAirport(slug)` | 按 slug 查一台，详情页用 |
+| `dealAirports()` | `deal: true` 的付费机场 |
+| `airportsByLine(line)` | 某条主线路下的付费机场 |
+| `lineLabels` / `lineOrder` | 线路中文名与筛选顺序（专线 → 中转 → 直连） |
+| `SITE_UPDATED` | 全站默认校对日期 |
 
-- **`updated` 不参与排序**，只是「最近校对」；排序 = `rank`（常用，数字越小越靠前）+ A-Z 自动排序，不要再加 `sort` / `order` 字段。
-- **不要写空占位**：`description: []`、`tags: []`、「暂无数据」都会让页面白占一块，直接不写。
-- **截图折叠默认收起**，想让某个机场默认展开，写 `planShotsOpen: true` / `reportsOpen: true`；报告没有数据时折叠区不出现。
-- **节点 `count`** 是「该地区这一类节点有多少条」，不写按 1 条显示；国旗由 `code`（ISO 两位码）驱动，写错就不显示国旗。
-- **免费机场** `category: 'free'` 且 `lines: []`，别在 `/airports` 付费列表里混入。
+---
 
+## 3. 字段总表
 
-## 字段速查
+`✅` = 必须写；`—` = 不写就不显示，写空值等于没写。
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `slug` | ✅ | URL 片段，`/airports/naixi`。只能小写字母、数字、连字符，全局唯一 |
-| `name` | ✅ | 机场中文名，用于卡片标题、详情页 H1 |
-| `category` | ✅ | `'paid'` 付费 / `'free'` 免费，决定归类到 `/airports` 还是 `/airports/free` |
-| `site` | ✅ | 官网 / 带邀请码的注册链接，外链打开 |
-| `updated` | ✅ | 最近校对日期 `YYYY-MM-DD`，显示在“快速信息” |
-| `logo` | 可选 | 官方图标路径，如 `/images/airports/naixi.png`。有就用真图标（无边框圆角底板） |
-| `mark` | 条件必填 | 字母色块兜底，`{ text, from, to }`。**有 `logo` 可以不写**；没 `logo` 就写，否则退回名称首字 + 中性灰 |
-| `tagline` | 可选 | 一句话定位，显示在卡片副标题与详情页副标题 |
-| `description` | 可选 | 说明段落数组，每项一段。卡片摘要取第一段，详情页整段渲染 |
-| `lines` | 可选 | 线路类型，只写一种：`'dedicated'` 专线 / `'relay'` 中转 / `'direct'` 直连（优先级 专线 > 中转 > 直连）。不写则只显示“付费机场/免费机场” |
-| `featured` | 可选 | `true` = 站长推荐，卡片加推荐角标 |
-| `rank` | 可选 | 常用权重，数字越小越靠前（如 `rank: 1`）。不写就走 A-Z 自动排序 |
-| `deal` | 可选 | `true` = 进入「特惠年付」筛选，需人工确认年付折合月价明显划算 |
-| `dealNote` | 可选 | 特惠年付依据，一句话，如 `年付 ¥15.6/月 · 200G` |
-| `tags` | 可选 | 标签数组，显示为 chip。与 `featured` 互相独立，推荐不依赖 tags |
-| `promo` / `promos` | 可选 | 官方优惠码，单个写 `promo`、多个写 `promos`，见下文。**没有官方码就不要写这个字段** |
-| `channel` | 可选 | 官方 Telegram 频道链接 |
-| `group` | 可选 | 官方群组链接 |
-| `nodes` | 可选 | 节点列表，不写则不显示“节点与线路”区块及“节点”信息 |
-| `protocols` | 可选 | 协议数组（Shadowsocks / VMess / Trojan / Hysteria2 / VLESS / TUIC 等）。页面只在“基本信息”与“快速信息”里各显示一次，**不要额外再写 chip 行** |
-| `plans` | 可选 | 套餐数组，不写则不显示“套餐信息”区块 |
-| `planShots` | 可选 | 套餐价目表截图，`{ src, alt? }` |
-| `gallery` | 可选 | 页面截图（官网 / 后台预览，App Store 式一行），支持图片与视频、按系统分组。字段与示例见 [gallery.README.md](./gallery.README.md) |
-| `planShotsOpen` | 可选 | 套餐截图折叠区默认是否展开，`true` 展开；不写或 `false` 都默认收起 |
-| `reports` | 可选 | 测速 / 测试报告截图，`{ src, alt? }`，不写则不显示“测试报告”区块 |
-| `reportsOpen` | 可选 | 测试报告折叠区默认是否展开，`true` 展开；不写或 `false` 都默认收起 |
+| 字段 | 类型 | 必填 | 默认 / 不写时 | 影响位置 |
+| --- | --- | --- | --- | --- |
+| `slug` | string | ✅ | — | URL：`/airports/<slug>`，全局唯一 |
+| `name` | string | ✅ | — | 卡片标题、详情页 H1、排序依据 |
+| `tagline` | string | — | 不显示 | 卡片副标题、详情页副标题 |
+| `description` | string[] | — | 不显示 | 卡片摘要（取第 1 段）+ 详情页「机场说明」 |
+| `logo` | string | — | 退回 `mark` 字母块 | 卡片 / 详情页图标 |
+| `mark` | Mark | 条件必填 | 有 `logo` 可不写；都没写时按名字哈希取渐变 | 字母渐变块 |
+| `category` | `'paid' \| 'free'` | — | 按在 `paid`/`free` 数组里自动补 | 归类到 `/airports` 或 `/airports/free` |
+| `lines` | LineType[] | — | `[]`，只显示「付费机场」 | 卡片蓝色线路标签、详情页 kicker、筛选 |
+| `featured` | boolean | — | `false` | 卡片「站长推荐」角标（不影响排序） |
+| `rank` | number | — | 无限大（走 A-Z） | 列表排序权重 |
+| `deal` | boolean | — | `false` | 「特惠年付」标签与筛选 |
+| `dealNote` | string | — | 不显示 | 特惠年付依据（仅数据/搜索用，卡片不单独显示） |
+| `tags` | string[] | — | 不显示 | 卡片与详情页的灰色 chip |
+| `site` | string | 建议写 | 不显示「官方网站」 | 详情页「前往官网」按钮（外链） |
+| `promo` | Promo | — | 不显示 | 详情页优惠码清单 + 卡片「优惠码」标签 |
+| `promos` | Promo[] | — | 不显示 | 同上，可多条 |
+| `channel` | string | — | 不显示 | 详情页「官方频道」按钮、基本信息「官方社群」 |
+| `group` | string | — | 不显示 | 详情页「交流群组」按钮、基本信息「官方社群」 |
+| `nodes` | AirportNode[] | — | 不显示「节点与线路」，卡片不计「N 个地区」 | 节点表格、基本信息「节点地区」 |
+| `protocols` | string[] | — | 不显示 | 基本信息「支持协议」、卡片搜索 |
+| `plans` | AirportPlan[] | — | 不显示「套餐信息」，卡片不计「套餐 N 档」 | 套餐表格 / 移动端套餐卡片 |
+| `planShots` | Shot[] | — | 不显示「套餐截图」折叠区 | 套餐截图（**依赖 `plans` 存在**） |
+| `planShotsOpen` | boolean | — | `false`（收起） | 套餐截图默认展开 |
+| `reports` | Shot[] | — | 不显示「测试报告」折叠区 | 测速 / 测试报告 |
+| `reportsOpen` | boolean | — | `false`（收起） | 测试报告默认展开 |
+| `gallery` | Gallery | — | 不显示「页面截图」 | 官网 / 后台预览行 |
+| `updated` | string | 建议写 | `SITE_UPDATED`（`src/data/site.ts`） | 详情页「最近校对」 |
 
-## 子字段
+> 代码层面 `slug`、`name` 是唯一两个硬必填；`category`、`updated`、`lines` 由 `withDefaults()` 补齐。实际写作时把 `site` 和 `updated` 也一起写上，页面才完整。
 
-`nodes[]`：
+---
 
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `code` | 可选 | ISO 3166-1 alpha-2 地区代码，如 `HK`、`JP`、`US`，大小写不限（`hk`/`HK`/`Hk` 都认）。写了就在地区名前显示国旗；不写则只显示名称。代码必须在 `public/images/flags/` 里有同名 SVG，否则不显示（不会破图） |
-| `region` | ✅ | 地区名称，如 `香港`、`日本`、`美国`，是这一行的主信息 |
-| `count` | 可选 | 这一行代表多少条节点。香港 23 条就写 `count: 23`，表格里显示「香港 × 23」，不用把 23 条逐个列出来；不写按 1 条处理。**不同线路 / 协议 / 倍率要分开写行**（例如香港 IEPL 1x 与香港中转 2x 是两行，各自带 count） |
-| `route` | 可选 | 接入方式，如 `IEPL 专线`、`中转`、`直连`。不写显示 `—` |
-| `protocol` | 可选 | 该线路使用的协议，如 `Hysteria2`、`VLESS · XTLS-RPRX-VISION`。任一节点写了协议，表格会自动多出「协议」列 |
-| `multiplier` | 可选 | 倍率，如 `'1x'`、`'1.5x'`。不写按 `1x` |
+## 4. 逐字段详解
 
-> 国旗资源：`public/images/flags/` 下已内置 `flag-icons` 全套 4:3 SVG（271 个，覆盖 ISO 国家/地区代码，另有 `eu`、`un`、`asean` 等标识）。合法代码清单在 `src/data/flags.ts`，工具函数 `src/lib/flag.ts`，**全部 271 个代码的中英文对照见 `src/data/flags.README.md`**。常用对照：`CN` 中国、`HK` 香港、`TW` 台湾、`MO` 澳门、`JP` 日本、`KR` 韩国、`SG` 新加坡、`US` 美国、`GB` 英国、`DE` 德国、`NL` 荷兰、`CA` 加拿大、`AU` 澳大利亚、`MY` 马来西亚、`TH` 泰国、`VN` 越南、`TR` 土耳其、`RU` 俄罗斯、`IN` 印度。
-> 「全球多地区」这类聚合节点没有单一国旗，直接不写 `code`。
-
-### 倍率怎么写
-
-倍率是**字符串**，照官方后台写多少就是多少，不加单位也不换算：
+### 4.1 `slug` / `name` / `tagline` / `description`
 
 ```ts
-{ code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x' },
-{ code: 'HK', region: '香港', route: '中转', multiplier: '2x' },
-{ code: 'US', region: '美国', route: 'CN2GIA', multiplier: '1.5x' },
-{ code: 'JP', region: '日本', route: '直连', multiplier: '0.5x' },
-{ code: 'SG', region: '新加坡', route: 'IEPL 专线' },     // 不写 = 按 1x 显示
-```
-
-- 标准值：`'1x'`、`'1.5x'`、`'2x'`、`'0.5x'`（0.5 一般不写 `0.5` 而是 `0.5x`）。
-- 区间写法照官方，如 `'1x — 3x'`。
-- 不写 `multiplier` 时页面按 `1x` 显示；写数字不加 `x`（如 `1.5`）不算错，但建议统一带 `x`。
-
-## 排序规则
-
-排序在 `src/data/airports/index.ts` 导出时统一计算，实现见 `src/lib/sort.ts`，两级：
-
-1. **常用（手动权重）**：条目写 `rank: 1`、`rank: 2`……数字越小越靠前；不写 `rank` 的视为无限大，全部排在写了的后面。当前 `rank` 前五：`naixi` → `tag` → `kuromis` → `kitty` → `ronancat`。
-2. **自动排序（A-Z）**：`rank` 相同或都没写时按 `name` 排：
-   - 先分桶：**英文/数字整体排在中文前面**，不看首字母是否相同；
-   - 桶内英文按小写字符串比较（数字在字母前），中文按不带声调的全拼比较（`慈善 ci` < `顶级 ding` < `狗狗 gou` < `快雷 kuai` < `一元 yiyuan` < `游隼 you` < `云安 yun` < `早安 zao`）；
-   - 两边都参与排序时，"开开心心 (kai)" 与 "kuabi" 这种**同为首字母 k** 的情况，因为英文桶优先，结果固定是 `kuabi` 在前；只有同为中文条目（如 `快雷 kua` 与 `开开 kai`）才回到 `kai` < `kua` 的拼音比较。
-
-`airportList` 只决定「收录谁、付费还是免费」，数组位置不再影响顺序；付费与免费仍然各自排序、分两个页面。`featured: true` 只控制“站长推荐”角标，不影响列表顺序；`updated` 只是“最近校对日期”。
-
-> 不要用 `localeCompare('zh-CN')` 替代这套逻辑：实测 `'开开心心'.localeCompare('kuabi','zh-CN')` 返回 `-1`（走拼音，中文在前），与“英文优先”的预期相反，且中英混排在 Node 与浏览器间结果并不一致。
-
-`plans[]`：
-
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `name` | ✅ | 套餐名 |
-| `traffic` | 可选 | 流量，如 `200 GB / 31 天` |
-| `price` | 可选 | 参考价，如 `¥ 71 起 / 31 天`；不写显示“价格以官网为准” |
-| `billing` | 可选 | 购买周期数组：`月付 / 季付 / 半年付 / 年付 / 两年付 / 一次性 / 按量`。不写则“购买方式”整行/整格不显示 |
-| `speed` | 可选 | 速率，如 `最高 2000 Mbps` |
-| `devices` | 可选 | 设备数，如 `2 台` |
-| `recommended` | 可选 | `true` 加“推荐”角标 |
-
-`promo` / `promos`：
-
-| 字段 | 必填 | 说明 |
-| --- | --- | --- |
-| `code` | ✅ | 优惠码本身，如 `NAIXI10` |
-| `name` | 可选 | 优惠码名称，如 `8 折优惠码`；不写就显示「优惠码」 |
-| `note` | 可选 | 优惠说明，如 `首单 9 折` |
-| `start` | 可选 | 生效时间，`2026-12-01` 或 `2026-12-01 08:00`；不写表示立即可用 |
-| `end` | 可选 | 失效时间，`2026-12-31` 或 `2026-12-31 23:59`；只写日期时按当天 23:59:59 失效 |
-| `until` | 可选 | 旧字段，等同 `end` |
-
-- 一个优惠码写 `promo`，多个写 `promos: [{...}, {...}]`；两者可以同时写，页面会合并成一行一个。
-- 有效期是**纯静态 + 访问者本地时间**判断：构建时不做计算，页面打开后由一小段脚本比对当前时间，过期整行（名称、码、说明）加删除线并标「已过期」，还没到开始时间标「未开始」。页面停留超过一分钟会重新判定，无需部署。
-- 只写 `end` 不写 `start`：从现在起算，到 `end` 失效；只写 `start` 不写 `end`：到 `start` 才生效，之后长期有效。
-
-```ts
-promos: [
-  { name: '8 折优惠码', code: 'WUHADSK', note: '全场套餐通用', end: '2026-12-31' },
-  { name: '9 折优惠码', code: 'WUaDSK', note: '续费可用', start: '2026-12-20', end: '2027-01-31' },
+slug: 'candytally',                       // 只能小写字母、数字、连字符；一旦上线不要改，URL 会变
+name: '糖果云（CandyTally）',              // 中文名，括号补英文名；排序也用它
+tagline: '极速定制 IEPL 专线，送 EMBY 影库', // 一句话定位，建议 12–20 字，别写营销口号
+description: [
+  '第一段：背景、线路类型、带宽、是否送 EMBY、结算方式。',  // 卡片摘要只取这一段，写完整句子
+  '第二段：套餐结构、设备上限、退款 / 使用限制。',          // 详情页整段渲染，可写 2–4 段
 ],
 ```
 
-优惠码落在两处：详情页右上角「最近校对」下方的优惠码卡片（一条一个，含名称、码、说明与有效期），以及机场卡片上的「优惠码」小标签。
+- `slug` 与文件名保持一致，全局唯一；`CandyCloud`、`candy_cloud` 都不合法。
+- 卡片摘要取 `description[0]`，所以第一段要能单独成立（别用「如下」「另外」开头）。
+- 名称里带符号（`「」`、`🔥`）不影响排序，`sort.ts` 的 `cleanName()` 会先剥掉开头的符号。
 
-## 示例 1：信息很全的机场
+### 4.2 `logo` 与 `mark`
 
 ```ts
-// src/data/airports/naixi.ts
+logo: '/images/airports/candytally.png',  // 有官方图标就写，路径以 /images/ 开头
+mark: { text: '糖', from: '#f8a5c2', to: '#e0567e' }, // 没有 logo 才需要，否则可不写
+```
+
+- 有 `logo` 时图标**不加边框、不加底板**（`AppIcon` 的 `bare` 模式，`object-fit: contain` + 继承圆角）。
+- 透明底 PNG 效果最好；白底图会显示成一个白色圆角方块（项目里已有白底图，属于可接受范围）。
+- 没 `logo` 时用 `mark`：`text` 建议 1–2 字，`from`/`to` 是渐变起止色，白字要能读清（挑深色）。
+- 两个都不写时，`index.ts` 的 `autoMark()` 会按名称哈希从 56 组深色调里取一组，不会崩，但配色不可控。
+
+### 4.3 `category` 与 `lines`
+
+```ts
+category: 'paid',       // 放 paid 数组时可省略
+lines: ['dedicated'],   // 只选一种；免费机场写 []
+```
+
+| `lines` | 中文标签 | 判定依据 |
+| --- | --- | --- |
+| `dedicated` | 专线机场 | IEPL / IPLC / BGP 专线传输 |
+| `relay` | 中转机场 | 国内中转落地境外 |
+| `direct` | 直连机场 | 三网直连 / CN2GIA / 9929 / CMIN2 / 海外直连 |
+
+- 优先级固定「专线 > 中转 > 直连」，写两种会取第一个，不如只写一种。
+- 卡片最多显示 2 个线路标签（`lines.slice(0, 2)`），详情页 kicker 是「付费机场 · 专线机场」。
+- 免费机场：`category: 'free'` + `lines: []`，只出现在 `/airports/free`。
+
+### 4.4 `featured` 与 `rank`
+
+```ts
+featured: true,  // 卡片右上「站长推荐」角标，不改变顺序
+rank: 1,         // 数字越小越靠前；不写就交给 A-Z
+```
+
+- `featured` 只影响角标；**排序只看 `rank` + 名称**，见[第 6 节](#6-排序规则)。
+- 目前 `rank` 前五：`naixi` → `tag` → `kuromis` → `kitty` → `ronancat`。
+
+### 4.5 `deal` 与 `dealNote`（特惠年付）
+
+```ts
+deal: true,                            // 进入列表「特惠年付」筛选，卡片加琥珀色标签
+dealNote: '年付 ¥48 · 512G（折合 ¥4/月）', // 判定依据，一句话，用于自查和搜索关键词
+```
+
+- **人工判定，不做自动识别**：满足「年付折合月价明显划算」才开，宁缺勿滥。
+- `dealNote` 写法：`年付 ¥<总价> · <流量>（折合 ¥<月价>/月）`，不要写「超值」「性价比之王」这类形容词。
+- 卡片只显示「特惠年付」标签，`dealNote` 不单独显示，但会进入搜索文本（搜「512G」能搜到）。
+
+### 4.6 `tags` / `site` / `channel` / `group`
+
+```ts
+tags: ['IEPL', 'EMBY 影库', '流媒体'],                        // 3–4 个短词即可，别和 lines 重复
+site: 'https://candytally.cyou/web/#/login?code=JDepRAbM',    // 带邀请码的注册链接，原样贴
+channel: 'https://t.me/Candytally',                           // 官方频道（频道/群组一样时只写一个）
+group: 'https://t.me/liangxinyun_chat',                       // 官方交流群组
+```
+
+- `site` 是外链，详情页渲染成「前往官网 ↗」按钮；`channel` / `group` 渲染成「官方频道」「交流群组」两个按钮，两边相等时只显示一个。
+- 基本信息里的「官方社群」行只要有 `channel` 或 `group` 就会出现，所以没有官方社群就两个都别写。
+
+### 4.7 `promo` / `promos`（优惠码）
+
+```ts
+// 单个
+promo: { code: 'NAIXI10', name: '9 折优惠码', note: '首单有效', end: '2026-12-31' },
+
+// 多个（和 promo 可以同时写，页面会合并成一条一行）
+promos: [
+  { name: '全场 8.8 折', code: '糖果云全新升级2027', note: '全场套餐通用', start: '2026-11-04', end: '2026-12-10 23:59' },
+  { name: '续费 9 折', code: 'RENEW10', note: '续费可用', start: '2026-12-20', end: '2027-01-31' },
+],
+```
+
+| 子字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `code` | ✅ | 优惠码原文，允许中文（如「糖果云全新升级2027」），照官方复制 |
+| `name` | — | 卡片标签优先用它（如「全场 8.8 折」）；不写则详情页只显示 `code`，卡片兜底「优惠码」 |
+| `note` | — | 使用条件，如「全场通用 · 每账号限 3 次」 |
+| `start` | — | 生效时间，`2026-12-01` 或 `2026-12-01 08:00`；不写 = 立即生效 |
+| `end` | — | 失效时间，`2026-12-31` 或 `2026-12-31 23:59`；只写日期按当天 23:59:59 失效 |
+| `until` | — | 旧字段，等同 `end`，新数据别再用 |
+
+- **没有官方码就不要写这个字段**，不要为了「看起来有活动」编一个。
+- 卡片上的紫色标签：单条显示 `name`，多条显示「优惠码 N」，没 `name` 显示「优惠码」。
+- 时间判定见[第 5 节](#5-优惠码的时间机制)。
+
+### 4.8 `nodes`（节点与线路）
+
+```ts
+nodes: [
+  // 同地区 + 同线路 + 同倍率 + 同协议 才合并成一行，靠 count 表示条数
+  { code: 'HK', region: '香港', count: 31, route: '优选', multiplier: '1.75x', protocol: 'AnyTLS' },
+  { code: 'JP', region: '日本-东京', count: 10, route: '精品', multiplier: '2.5x' },
+  { code: 'US', region: '美国-洛杉矶', count: 10, route: '经济', multiplier: '1x' },
+  { region: '全球聚合', count: 5, route: 'IEPL 专线' },   // 没有单一国旗的聚合节点：不写 code
+],
+```
+
+| 子字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `region` | ✅ | 地区名称，这一行的主信息；城市可写「日本-东京」「菲律宾-马尼拉」 |
+| `code` | — | ISO 3166-1 alpha-2（`HK`/`jp`/`Us` 都认）。必须在 `public/images/flags/` 有同名 SVG，否则不显示国旗（不会破图） |
+| `count` | — | 这一行代表多少条节点，表格显示「香港 × 31」；不写按 1 条（不显示 ×N） |
+| `route` | — | 接入方式 / 线路档位，如 `IEPL 专线`、`中转`、`直连`、`优选`；不写显示 `—` |
+| `protocol` | — | 该线路协议；**任意一行写了，表格自动多出「协议」列**，其余行显示 `—` |
+| `multiplier` | — | 倍率字符串 `1x` / `1.5x` / `1.75x` / `2.5x` / `1x — 3x`；不写按 `1x` 显示 |
+
+- 「不同线路 / 协议 / 倍率要分开写行」：香港 IEPL 1x 和香港中转 2x 是两行，各自带 `count`。
+- 官方没给倍率时别猜，写 `multiplier: '—'` 让表格显示未知，比默认 1x 更诚实。
+- 详情页表头提示会统计成「8 个地区 · 共 96 条」，所以 `count` 要填对。
+- 常用国旗代码：`CN` 中国、`HK` 香港、`TW` 台湾、`MO` 澳门、`JP` 日本、`KR` 韩国、`SG` 新加坡、`US` 美国、`GB` 英国、`DE` 德国、`NL` 荷兰、`CA` 加拿大、`AU` 澳大利亚、`MY` 马来西亚、`TH` 泰国、`VN` 越南、`TR` 土耳其、`RU` 俄罗斯、`IN` 印度。全部 271 个代码见 [flags.README.md](./flags.README.md)。
+
+### 4.9 `protocols`（支持协议）
+
+```ts
+protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2', 'AnyTLS'],
+```
+
+只是「这家支持哪些协议」的清单，出现在基本信息「支持协议」里，**不要再单独写一行 chip**；节点表格的协议列由 `nodes[].protocol` 驱动。
+
+### 4.10 `plans`（套餐）
+
+```ts
+plans: [
+  {
+    name: '高级 · 600G',                       // 套餐名，必填
+    traffic: '600 GB / 月',                    // 流量口径与官方一致：/月、/31 天、一次性
+    price: '月付 ¥78.80 · 年付 ¥798.80',        // 多个周期就一次列完，用 · 分隔
+    billing: ['月付', '季付', '半年付', '年付', '两年付', '三年付'],
+    speed: '800 Mbps',                         // 速率，官方写 1000 Mbps 就写 1000 Mbps
+    devices: '5 台',                           // 设备数，不限就写「不限制」
+    recommended: true,                         // 加「推荐」角标，一家里最多标 1–2 档
+  },
+],
+```
+
+| 子字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `name` | ✅ | 套餐名 |
+| `traffic` | — | 流量，如 `200 GB / 月`、`800 GiB / 期`、`3000 GB（用完为止）` |
+| `price` | — | 参考价；不写则移动端卡片显示「价格以官网为准」 |
+| `billing` | — | 周期数组，取值只能是：`月付 / 季付 / 半年付 / 年付 / 两年付 / 三年付 / 一次性 / 按量` |
+| `speed` | — | 速率，如 `1000 Mbps`、`不限速` |
+| `devices` | — | 设备数，如 `5 台`、`100 台`、`独享 IP` |
+| `recommended` | — | `true` 加「推荐」角标 |
+
+- 桌面端是表格（套餐 / 流量 / 购买方式 / 网络速率 / 支持设备），移动端自动换成卡片。
+- 表格里 `price` 显示在套餐名下方（小字），所以价格可以写长一点，别指望表格列给它空间。
+- `billing` 写错值 TypeScript 会报错，这是故意的：周期只有这 8 个。
+
+### 4.11 截图：`planShots` / `reports` / `gallery`
+
+```ts
+planShots: [
+  { src: '/images/airports-imgs/cokecloud-plan.png', alt: '套餐价目表' },
+],
+planShotsOpen: true,      // 默认展开；不写默认收起
+
+reports: [
+  { src: '/images/airports-imgs/naixi-report.png', alt: '晚高峰测速' },
+],
+reportsOpen: false,       // 默认收起（可省略）
+
+gallery: {                // 官网 / 后台预览，一行横滑
+  layout: 'row',          // row = 不分系统一行；platform = 按系统分组
+  shots: [
+    { src: '/images/airports-imgs/fscloud-1.png', alt: '官网首页' },
+    { src: '/images/airports-imgs/fscloud-2.png', alt: '套餐页', video: '/images/airports-imgs/demo.mp4', poster: '/images/airports-imgs/fscloud-2.png' },
+  ],
+},
+```
+
+- **坑**：`planShots` 渲染在「套餐信息」区块内部，`plans` 为空时套餐截图也不会显示（即使写了 `planShots`）。
+- `reports` 独立成块，没有数据就整个字段删掉，别写 `[]`。
+- `gallery` 的详细字段（视频、按系统分组、`autoPlatform`）见 [gallery.README.md](./gallery.README.md)。
+
+### 4.12 `updated`
+
+```ts
+updated: '2026-12-01',   // 最近校对日期；不写就用 src/data/site.ts 的 SITE_UPDATED
+```
+
+只表示「最近校对」，**不参与排序**，显示在详情页右上角「最近校对」。改了价格、节点、优惠码就顺手更新这个日期。
+
+---
+
+## 5. 优惠码的时间机制
+
+判定是**纯静态 + 访问者本地时间**，构建时不算时间，页面打开后由脚本比对当前时间；页面停留超过一分钟会重新判定。所以过期后不用重新构建，刷新页面就生效。
+
+| 写法 | 含义 |
+| --- | --- |
+| 只写 `end` | 从现在起算，到 `end` 失效 |
+| 只写 `start` | 到 `start` 才生效，之后长期有效 |
+| 两个都写 | `start` ~ `end` 之间有效 |
+| 日期不带时间 | `start` 按当天 00:00，`end` 按当天 23:59:59 |
+| 什么都不写 | 永久有效（不推荐，除非官方确实长期有效） |
+| 日期写错（如 `2026-11-31`） | 自动夹到当月最后一天，避免解析失败后永远不失效 |
+
+两处表现：
+
+1. **详情页**（右上角「最近校对」下方）：过期整条（名称、优惠码、说明）加删除线并标「已过期」，还没到开始时间标「未开始」。
+2. **列表卡片**（紫色标签）：**所有优惠码都过期后整块隐藏**，卡片上不再出现「优惠码」标签；只要还有一条没到期就不隐藏（多条时标签显示「优惠码 N」）。
+
+实现位置：卡片标签的数据属性在 `src/components/AirportCard.astro`（`data-promo-chip` + `data-promos`），时间判定脚本在 `src/layouts/BaseLayout.astro` 的 `syncPromoChips()`，详情页那套在 `src/pages/airports/[slug].astro`。
+
+---
+
+## 6. 排序规则
+
+实现见 `src/lib/sort.ts`，两级：
+
+1. **常用（手动权重）**：`rank: 1`、`rank: 2`……数字越小越靠前；不写 `rank` 的一律排在写了的后面（视为无限大）。
+2. **自动排序（A-Z）**：`rank` 相同或都没写时按 `name`：
+   - 先分桶：**英文/数字整体排在中文前面**，不看首字母；
+   - 桶内英文按小写字符串比较（数字在字母前），中文按不带声调的全拼比较；
+   - 全拼相同时退回原字符比较，保证结果稳定可复现。
+
+实测举例（当前顺序）：`CokeCloud` → `FSCloud` → … → `Mitce` → `NovoNET` → `Phantom`（英文桶），然后 `吹雪云 chui` → `慈善 ci` → `顶级 ding` → `狗狗 gou` → `红杏 hong` → `快雷 kuai` → `老狗 lao` → `良心 liang` → `赔钱 pei` → `糖果 tang` → `乌龟 wu` → `一元 yiyuan` → `游隼 you` → `云安 yun` → `早安 zao`。
+
+> 不要用 `localeCompare('zh-CN')` 替代：`'开开心心'.localeCompare('kuabi','zh-CN')` 返回 `-1`（中文在前），与「英文优先」的预期相反，且 Node 与浏览器结果并不一致。
+
+`updated` 只是校对日期，`featured` 只是角标，`airportList` 的数组位置只在「收谁、付费还是免费」上有意义——三者都不影响顺序。
+
+---
+
+## 7. 完整示例（逐行注释）
+
+下面每段都只写对象本体，落成文件时套上：
+
+```ts
 import type { Airport } from '../types';
 
-const naixi: Airport = {
-  slug: 'naixi',
-  name: '奶昔机场',
-  tagline: 'BGP 接入 + 专线传输的高端机场',
+const <slug>: Airport = { /* 下面这些 */ };
+
+export default <slug>;
+```
+
+### 7.1 最小可用（只有必填）
+
+```ts
+{
+  slug: 'minimal',                          // 必填：URL 片段
+  name: '极简机场',                          // 必填：标题
+  category: 'paid',                         // 可不写（放 paid 数组时自动补）
+  site: 'https://example.com/register?code=xxxx', // 建议写，否则没「前往官网」
+  updated: '2026-12-01',                    // 建议写，否则用全站默认日期
+}
+```
+
+渲染结果：卡片只有图标（名称首字灰块）+ 名称；详情页只有 kicker、H1、官网按钮和「快速信息」里的校对日期一行。**信息不全的机场宁可这样写，也不要堆占位文案。**
+
+### 7.2 低价大流量 + 特惠年付（无图标、无节点）
+
+```ts
+{
+  slug: 'cheap-cloud',
+  name: '便宜云',
+  tagline: '¥2 起 / 100G，全节点 1.0 倍率',
   description: [
-    '佩奇家主站机场，一家以 IEPL 专线传输为主的高端机场，成立已有三年多。机场主比较佛系，机场是公司副业，因此整体风格偏稳健，长期在线。',
-    '国内走 BGP 多线接入，出口为 IEPL 专线传输，晚高峰表现稳定。套餐按流量分档，支持 2 台设备起，适合日常流媒体与办公使用。如需更激进的线路，可关注他们家的副机场 AmyTelecom。',
+    '主打低价大流量：所有节点统一 1.0 倍率、无高倍线路，带宽 1–10 Gbps，流媒体全面解锁。',
+    '套餐从 100G 到 100000G 按档选购，月付最低 ¥2，另有一次性流量包永久有效。',
   ],
-  logo: '/images/airports/naixi.png',
-  mark: { text: '奶', from: '#f8a5c2', to: '#e0567e' },
+  mark: { text: '便', from: '#11998e', to: '#38ef7d' }, // 没 logo 才需要
   category: 'paid',
-  lines: ['dedicated'],
-  featured: true,
-  tags: ['高端机场', '稳定', '高速'],
-  site: 'https://naiixi.com/signupbyemail.aspx?MemberCode=xxxx',
-  promo: { code: 'NAIXI10', name: '9 折优惠码', note: '首单 9 折', end: '2026-12-31' },
-  nodes: [
-    { code: 'HK', region: '香港', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'US', region: '美国', route: 'IEPL 专线', multiplier: '1.5x' },
-  ],
-  protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
+  deal: true,                                            // 进「特惠年付」筛选
+  dealNote: '年付 ¥72 · 1000G（折合 ¥6/月）',             // 判定依据
+  tags: ['低价', '大流量'],                                // 不要写「专线/中转」这类与 lines 重复的词
+  site: 'https://example.com/#/register?code=xxx',
+  group: 'https://t.me/example_chat',
   plans: [
     {
-      name: 'Smart Access Air',
-      traffic: '200 GB / 31 天',
-      price: '¥ 71 起 / 31 天',
-      billing: ['月付', '半年付', '年付'],
-      speed: '最高 2000 Mbps',
-      devices: '2 台',
+      name: '100G',
+      traffic: '100 GB / 月',
+      price: '月付 ¥2 · 季付 ¥6 · 半年付 ¥12 · 年付 ¥24 · 两年付 ¥48 · 三年付 ¥72',
+      billing: ['月付', '季付', '半年付', '年付', '两年付', '三年付'],
+      speed: '1 Gbps',
+      devices: '8 台',
     },
     {
-      name: 'Smart Access',
-      traffic: '500 GB / 31 天',
-      price: '¥ 117.46 起 / 31 天',
-      billing: ['月付', '半年付', '年付'],
-      speed: '最高 2000 Mbps',
-      devices: '2 台',
-      recommended: true,
+      name: '1000G（王牌套餐）',
+      traffic: '1000 GB / 月',
+      price: '月付 ¥6 · 年付 ¥72',
+      billing: ['月付', '年付'],
+      speed: '3 Gbps',
+      devices: '20 台',
+      recommended: true,                                 // 一家里标 1–2 档就够
+    },
+  ],
+  updated: '2026-12-01',
+}
+```
+
+### 7.3 专线 + 优惠码 + 套餐截图
+
+```ts
+{
+  slug: 'example-dedicated',
+  name: '示例专线',
+  tagline: '极速定制 IEPL 专线，送 EMBY 影库',
+  description: [
+    '走极速定制 IEPL 专线，个人套餐带宽 500–1000 Mbps，全套餐解锁流媒体并赠送 EMBY 影视库，连续包月。',
+    '个人档 200G / 600G / 1200G，另有两档企业套餐；仅限个人使用，暂不支持退款。',
+  ],
+  logo: '/images/airports/example-dedicated.png',   // 有官方图标
+  category: 'paid',
+  lines: ['dedicated'],                              // 只写一种：专线
+  tags: ['IEPL', 'EMBY 影库'],                        // 不重复写「专线」
+  site: 'https://example.com/web/#/login?code=xxx',
+  promo: {                                            // 单个优惠码
+    name: '全场 8.8 折',
+    code: '示例全新升级2027',
+    note: '全场套餐通用，每账号最多 3 次',
+    start: '2026-11-04',
+    end: '2026-12-10 23:59',
+  },
+  channel: 'https://t.me/example_channel',
+  plans: [
+    {
+      name: '冲浪 · 200G',
+      traffic: '200 GB / 月',
+      price: '月付 ¥28.80 · 年付 ¥288.80',
+      billing: ['月付', '季付', '半年付', '年付', '两年付', '三年付'],
+      speed: '500 Mbps',
+      devices: '5 台',
     },
   ],
   planShots: [
-    { src: '/images/airports-imgs/naixi-report.png', alt: '奶昔机场套餐与增值服务价目表' },
+    { src: '/images/airports-imgs/example-dedicated-plan.png', alt: '套餐价目表' },
   ],
-  reports: [],
-  updated: '2026-11-30',
-};
-
-export default naixi;
-```
-
-上面的 `reports: []` 其实可以直接删掉，效果一样（不显示）。同理 `planShots` 若没有图就省掉。
-
-下面几个示例只写对象本体，落成文件时套上 `import type { Airport } from '../types'`、`const <slug>: Airport = { ... }` 和 `export default <slug>`。
-
-## 示例 2：最小可用的机场（只写必填）
-
-```ts
-{
-  slug: 'minimal',
-  name: '极简机场',
-  category: 'paid',
-  site: 'https://example.com/register?code=xxxx',
+  planShotsOpen: false,                               // 默认收起，可省略
   updated: '2026-12-01',
 }
 ```
 
-渲染结果：卡片只有图标（名称首字灰块）+ 名称，没有副标题、没有摘要、没有底部“N 个地区 · 套餐 M 档”那行；详情页只有 kicker、H1、官网按钮和“快速信息”里的“更新”一行。
-
-## 示例 3：无 logo 用字母色块
+### 7.4 按量计费 + 节点 + 独享套餐（品类完全不同的一家）
 
 ```ts
 {
-  slug: 'kitty',
-  name: 'Kitty',
+  slug: 'example-payg',
+  name: '示例按量',
+  tagline: '按份买流量，30 天 / 90 天 / 永久',
+  description: [
+    '按「份」卖流量，每份独立生效、不按月重置；节点分经济、优选、精品三档，同一份流量按倍率折算。',
+    '另有独享线路与 AI 专用独享，独享线路不共享 IP，更适合账号隔离。',
+  ],
+  logo: '/images/airports/example-payg.png',
   category: 'paid',
-  site: 'https://kitty.fo/',
-  mark: { text: 'K', from: '#f9a8d4', to: '#db2777' },
-  updated: '2026-11-30',
-}
-```
-
-## 示例 4：只写部分字段（不写整个区块）
-
-```ts
-{
-  slug: 'partial',
-  name: '部分字段机场',
-  tagline: '只列节点，不列套餐',
-  category: 'paid',
-  logo: '/images/airports/partial.png',
-  site: 'https://example.com/',
+  // 官方没写清传输类型 → lines 整个不写，页面只显示「付费机场」
+  tags: ['按量计费', '独享 IP'],
+  site: 'https://example.com/register?ref=XXXX',
   nodes: [
-    { code: 'SG', region: '新加坡' },                  // 不写 route 显示 —
-    { code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x' },  // 23 条同规格节点合成一行
-    { code: 'US', region: '美国', route: '中转', multiplier: '1.5x' },
+    { code: 'HK', region: '香港', count: 31, route: '优选', multiplier: '1.75x' }, // 同档同倍率合并
+    { code: 'JP', region: '日本-东京', count: 10, route: '精品', multiplier: '2.5x' },
+    { code: 'US', region: '美国-洛杉矶', count: 10, route: '经济', multiplier: '1x' },
+    { code: 'SG', region: '新加坡', count: 5, route: '无优化', multiplier: '—' },  // 官方没给倍率就写 —
   ],
   plans: [
-    { name: '基础版', price: '¥ 20 / 月' },     // 流量/速率/设备不写就不显示
-    { name: '进阶版', traffic: '300 GB', billing: ['月付', '年付'] },
+    {
+      name: '30 天 · 250 GiB',
+      traffic: '250 GiB（经济节点，优选折算 142.85 GiB，精品 100 GiB）',
+      price: '¥44 / 30 天',
+      billing: ['月付'],                                // 30 天一份 ≈ 月付
+      recommended: true,
+    },
+    {
+      name: '永久 · 250 GiB',
+      traffic: '250 GiB（用完为止）',
+      price: '¥47.50',
+      billing: ['一次性'],                              // 永久有效 ≈ 一次性
+    },
+    {
+      name: '独享 · 香港 CN2GIA 800 GiB',
+      traffic: '800 GiB / 期 · 800 GiB / 月（90 天）',
+      price: '¥199 / 30 天 · ¥499 / 90 天',
+      billing: ['月付', '季付'],
+      speed: '200 Mbps 独享',
+      devices: '独享 IP',
+    },
   ],
   updated: '2026-12-01',
 }
 ```
 
-## 示例 5：全字段案例（Airport 的每个字段都出现一次）
-
-复制下面整段改成自己的文件即可。图片先用现有素材占位，实际替换成 `demo-*` 文件；字段顺序与 `types.ts` 保持一致，方便逐项对照。
+### 7.5 多优惠码（一家里有多个码）
 
 ```ts
-// src/data/airports/demo.ts
+{
+  slug: 'example-multi-promo',
+  name: '示例多码',
+  category: 'paid',
+  site: 'https://example.com/',
+  promos: [
+    { name: '全场 8.8 折', code: 'FULL88', note: '全场通用', end: '2026-12-10 23:59' },   // 已过期后卡片标签自动消失
+    { name: '续费 9 折', code: 'RENEW9', note: '续费可用', start: '2026-12-20', end: '2027-01-31' }, // 未到开始时间，详情页标「未开始」
+    { code: 'SILENT', note: '没写名称，详情页只显示码本身' },                                // 没时间 = 永久有效
+  ],
+  updated: '2026-12-01',
+}
+```
+
+三条码都在有效期内时，卡片标签显示「优惠码 3」；只剩一条有效时显示那条的 `name`；全部过期后标签整个隐藏，详情页三条都划掉标「已过期」。
+
+### 7.6 免费机场
+
+```ts
+{
+  slug: 'example-free',
+  name: '示例免费',
+  tagline: '每天签到领流量',
+  category: 'free',        // 归类到 /airports/free
+  lines: [],               // 免费机场不显示线路标签
+  site: 'https://example.com/register?code=xxx',
+  channel: 'https://t.me/example_free',
+  description: [
+    '免费节点，适合临时应急与轻量使用；不保证稳定性与安全性，不要用于重要账号。',
+  ],
+  updated: '2026-12-01',
+}
+```
+
+### 7.7 全字段案例（每个字段出现一次）
+
+复制这段改成自己的内容，字段顺序与 `types.ts` 一致，方便逐项对照。
+
+```ts
 import type { Airport } from '../types';
 
 const demo: Airport = {
-  slug: 'demo',
-  name: '示例机场',
-  tagline: '一句话写清线路与定位',
-  description: [
+  slug: 'demo',                                  // 必填：URL 片段，全局唯一
+  name: '示例机场',                                // 必填：中文名
+  tagline: '一句话写清线路与定位',                    // 可选：卡片与详情页副标题
+  description: [                                  // 可选：第 1 段进卡片摘要
     '第一段：背景、线路类型、成立时间、稳定性。',
     '第二段：适合谁、有什么限制、和同类相比的区别。',
   ],
 
-  // 图标：有 logo 时可以不写 mark；只有没有 logo 时才用 mark 渐变块兜底
-  logo: '/images/airports/naixi.png',
-  mark: { text: '示', from: '#4b6cb7', to: '#182848' },
+  logo: '/images/airports/naixi.png',             // 可选：官方图标
+  mark: { text: '示', from: '#4b6cb7', to: '#182848' }, // 条件必填：没 logo 时用
 
-  category: 'paid',
-  lines: ['dedicated'], // 只选一种：dedicated / relay / direct；节点的 route 要同档
-  featured: true,
-  deal: true, // true 才进入列表的「特惠年付」筛选
-  dealNote: '年付 ¥15.6/月 · 200 GB',
-  tags: ['IEPL', '流媒体', 'ChatGPT'],
+  category: 'paid',                               // 可选：paid / free
+  lines: ['dedicated'],                           // 可选：dedicated / relay / direct，只选一种
+  featured: true,                                 // 可选：站长推荐角标
+  rank: 1,                                        // 可选：常用权重，越小越靠前
+  deal: true,                                     // 可选：进「特惠年付」
+  dealNote: '年付 ¥15.6/月 · 200 GB',              // 可选：特惠依据
+  tags: ['IEPL', '流媒体', 'ChatGPT'],             // 可选：chip，别和 lines 重复
 
-  // 入口与官方联系方式；没有官方优惠码 / 群组就不要写 promo / channel / group
-  site: 'https://example.com/register?code=DEMO',
-  promo: { code: 'DEMO20', note: '首单 8 折', until: '2026-12-31' },
-  channel: 'https://t.me/example_channel',
-  group: 'https://t.me/example_group',
+  site: 'https://example.com/register?code=DEMO', // 建议：官网 / 邀请链接
+  promo: { code: 'DEMO20', note: '首单 8 折', until: '2026-12-31' }, // 可选：单个优惠码（until = end）
+  promos: [                                       // 可选：多个优惠码
+    { name: '8 折优惠码', code: 'WUHADSK', note: '全场通用', end: '2026-12-15' },
+    { name: '9 折优惠码', code: 'WUaDSK', note: '续费可用', start: '2026-12-20', end: '2027-01-31' },
+  ],
+  channel: 'https://t.me/example_channel',        // 可选：官方频道
+  group: 'https://t.me/example_group',            // 可选：官方群组
 
-  // 节点：同地区、同线路、同倍率才合并成一行；无单一国旗的聚合节点不写 code
-  nodes: [
+  nodes: [                                        // 可选：节点与线路
     { code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x', protocol: 'Hysteria2' },
     { code: 'JP', region: '日本', count: 10, route: 'IEPL 专线', multiplier: '1x', protocol: 'VLESS · XTLS-RPRX-VISION' },
     { code: 'US', region: '美国', count: 24, route: 'IEPL 专线', multiplier: '1.5x', protocol: 'Hysteria2' },
-    { region: '全球聚合', count: 5, route: 'IEPL 专线', multiplier: '1x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { region: '全球聚合', count: 5, route: 'IEPL 专线', multiplier: '1x' }, // 没有单一国旗，不写 code
   ],
 
-  protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
+  protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'], // 可选：支持协议
 
-  // 套餐：字段不写就不显示；billing 还可写「一次性」「按量」
-  plans: [
+  plans: [                                        // 可选：套餐
     {
       name: '基础版',
       traffic: '200 GB / 31 天',
@@ -341,53 +639,110 @@ const demo: Airport = {
       billing: ['月付', '年付'],
       speed: '最高 2000 Mbps',
       devices: '5 台',
-      recommended: true,
+      recommended: true,                           // 加「推荐」角标
     },
   ],
 
-  // 价目表长截图：默认收起，planShotsOpen 控制是否默认展开
-  planShots: [
+  planShots: [                                    // 可选：价目表长截图（依赖 plans 存在）
     { src: '/images/airports-imgs/naixi-plans.webp', alt: '套餐价目表（示例图）' },
   ],
-  planShotsOpen: true,
+  planShotsOpen: true,                            // 可选：默认展开
 
-  // 测速 / 测试报告：没有数据就整个字段删掉；reportsOpen 控制默认展开
-  reports: [
+  reports: [                                      // 可选：测速 / 测试报告
     { src: '/images/airports-imgs/naixi-report.png', alt: '晚高峰测速（示例图）' },
   ],
-  reportsOpen: true,
+  reportsOpen: true,                              // 可选：默认展开
 
-  // 页面截图：机场官网 / 套餐页 / 后台；视频卡加 video + poster
-  gallery: {
-    layout: 'row',
-    autoPlatform: false, // 只有 layout: 'platform' 时才需要这个开关
+  gallery: {                                      // 可选：官网 / 后台截图
+    layout: 'row',                                // row = 一行；platform = 按系统分组
     shots: [
-      { src: '/images/airports-imgs/fscloud-1.png', alt: '官网首页（示例图）' },
-      { src: '/images/airports-imgs/fscloud-2.png', alt: '套餐页（示例图）' },
-      { src: '/images/airports-imgs/fscloud-3.png', alt: '用户后台（示例图）' },
+      { src: '/images/airports-imgs/fscloud-1.png', alt: '官网首页' },
+      { src: '/images/airports-imgs/fscloud-2.png', alt: '套餐页' },
+      { src: '/images/airports-imgs/fscloud-3.png', alt: '用户后台' },
     ],
   },
 
-  updated: '2026-12-01',
+  updated: '2026-12-01',                          // 建议：最近校对日期
 };
 
 export default demo;
 ```
 
-几点补充：
+---
 
-- **视频卡**：把其中一条改成 `{ src: '/images/airports-imgs/demo-cover.webp', video: '/images/airports-imgs/demo.mp4', poster: '/images/airports-imgs/demo-cover.webp', alt: '后台演示' }`，点击后会在全屏层内联播放。
-- **按系统分组**：把 `gallery.layout` 改成 `'platform'`，再给需要归组的截图加 `platform: 'Windows'` / `'macOS'` / `'Linux'` / `'Android'` / `'iOS'`；`autoPlatform: true` 时只展示当前访问设备对应的组，以及「通用」组。
-- **优惠码 / 社群**：`promo`、`channel`、`group` 只在官方确实提供时写，没有就删掉整行，不要留空字符串。
-- **写完后**：仍然要在 `src/data/airports/index.ts` 里 `import demo from './demo';`，并把 `demo` 插进 `airportList`，文件才会出现在页面里。
+## 8. 图标与截图素材
 
-## 素材约定
+### 8.1 约定
 
-- 图标统一放 `public/images/airports/`，PNG，正方形，最长边 512，主体居中（去白边）。
-- 价目表 / 测速截图放 `public/images/airports-imgs/`，宽度 1000px 左右即可。
-- 页面里所有路径都写以 `/images/...` 开头的站点相对路径，构建时自动加 `base` 前缀。
+| 类型 | 目录 | 格式 | 尺寸 | 说明 |
+| --- | --- | --- | --- | --- |
+| 机场图标 | `public/images/airports/` | PNG（透明底优先） | 512×512 | 正方形、主体居中、去掉文字只留图形 |
+| 价目表 | `public/images/airports-imgs/` | PNG / WEBP | 宽约 1000px | 文件名带 slug，如 `naixi-plans.webp` |
+| 测速报告 | `public/images/airports-imgs/` | PNG | 宽约 1000px | 如 `naixi-report.png` |
+| 官网 / 后台截图 | `public/images/airports-imgs/` | PNG | 宽约 1000px | 视频用 mp4 + 封面图 |
 
+路径统一写站点相对路径 `/images/...`，构建时 `withBase()` 会自动加部署前缀，不要手写 `https://` 或子目录。
 
+### 8.2 抓官方图标
 
+1. 打开官网，看 `<head>` 里的 `rel="icon"`、`apple-touch-icon`，或页头 logo（多数是 `logo_light.png`、`logo.png`、`brand/xxx.png`）。
+2. 拿到的是整张 wordmark（文字 + 图形）时，裁出图形部分：按 alpha 通道或「非白像素」投影找边界，把图形裁成正方形再加白边（透明底图加透明边）。
+3. 页面打不开（403 / Cloudflare 拦截）时，用品牌站、App 图标或官方宣传图代替；**不要用 stock 素材或自己画的图标冒充官方**。
 
+一个最小可用的归一化脚本（放在项目根目录跑，用完删掉）：
 
+```js
+// node icon.mjs  ——  裁切 + 居中 + 输出 512×512 PNG
+import sharp from 'sharp';
+
+const [, , input, output, left, top, width, height, bg] = process.argv;
+const crop = { left: +left, top: +top, width: +width, height: +height };
+const inner = await sharp(input)
+  .extract(crop)
+  .resize(452, 452, { fit: 'inside', kernel: 'lanczos3' })
+  .sharpen({ sigma: 0.6, m1: 0.8, m2: 0.4 })
+  .toBuffer();
+const meta = await sharp(inner).metadata();
+const background = bg === 'white'
+  ? { r: 255, g: 255, b: 255, alpha: 1 }   // 白底图补白，别让边缘发灰
+  : { r: 0, g: 0, b: 0, alpha: 0 };        // 透明底图保持透明
+await sharp({ create: { width: 512, height: 512, channels: 4, background } })
+  .composite([{
+    input: inner,
+    left: Math.round((512 - meta.width) / 2),
+    top: Math.round((512 - meta.height) / 2),
+  }])
+  .png({ compressionLevel: 9, palette: true, quality: 92 })
+  .toFile(output);
+```
+
+`palette: true` 能把 512×512 的 PNG 压到 20–70 KB（项目现有图标基本都在这个区间），渐变图会有轻微色带，肉眼在 64px 卡片上看不出来。
+
+### 8.3 截图怎么截
+
+- 价目表：官网套餐页整块截，宽度 1000px 左右，别拼接。
+- 测速报告：只放一张最有代表性的（晚高峰 8K 播放 / 单线程测速），多图会把折叠区拉很长。
+- 官网 / 后台：`gallery` 一行 3 张最舒服，4 张以上会被横向滑动藏起来。
+
+---
+
+## 9. 常见坑清单
+
+1. **`updated` 不参与排序**，只是「最近校对」。排序 = `rank` + A-Z；不要再加 `sort` / `order` 字段。
+2. **不要写空占位**：`description: []`、`tags: []`、`reports: []`、「暂无数据」都会让页面白占一块，直接不写这个字段。
+3. **`planShots` 依赖 `plans`**：没有套餐就没有「套餐信息」区块，套餐截图也跟着不显示。
+4. **截图折叠默认收起**，要默认展开写 `planShotsOpen: true` / `reportsOpen: true`；没有数据时折叠区根本不出现。
+5. **节点 `count` 是条数**，不是地区数；不写按 1 条，页面显示「香港」而不是「香港 × 1」。
+6. **国旗由 `code` 驱动**，写错或不在 `public/images/flags/` 里就不显示（不会破图），也不会影响文字。
+7. **同地区不同线路 / 倍率 / 协议必须拆行**，否则表格会被一个 `count` 混掉。
+8. **免费机场 `category: 'free'` 且 `lines: []`**，否则会混进付费列表。
+9. **`lines` 只写一种**，写两种会取第一个；`tags` 里别重复「中转 / 专线」。
+10. **优惠码没有就不要写**，`promo`、`channel`、`group` 同理，空字符串 `''` 也会被当成有值处理（按钮会出现但点开是空白）。
+11. **`site` 用带邀请码的完整链接**，不要写裸域名；改了链接记得一起改 `updated`。
+12. **删机场要三处一起删**（文件 / `index.ts` 的 import / `airportList` 那一行），否则构建直接报错。
+13. **`slug` 上线后不要改**：URL、外链、搜索收录都绑在它上面。
+14. **改了结构就改文档**：新增字段或改了显示逻辑，回来更新这份 README 和 `types.ts` 注释，别让下一个人猜。
+
+---
+
+相关文档：[gallery.README.md](./gallery.README.md)（页面截图区块）、[flags.README.md](./flags.README.md)（国旗代码全表）、[tools.README.md](./tools.README.md)（软件工具数据）、[nav.README.md](./nav.README.md)（网址导航）、[changelog.README.md](./changelog.README.md)（更新日志）。
