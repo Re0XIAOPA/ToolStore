@@ -1,0 +1,86 @@
+import type { Airport } from '../types';
+
+const candytally: Airport = {
+  slug: 'candytally',
+  name: '糖果云（CandyTally）',
+  tagline: '极速定制 IEPL 专线，送 EMBY 影库',
+  description: [
+    '糖果云（Candytally）走极速定制 IEPL 专线，个人套餐带宽 500–1000 Mbps，全套餐解锁流媒体，并随套餐赠送 EMBY 影视库，连续包月，可选月付到三年付。',
+    '个人档为 200G / 600G / 1200G 三档，另有两档企业套餐（3500G、7000G）与两档不限时不限量包（3000G、6000G）；设备上限 5–100 台，企业档最多 50/100 台。仅限个人使用，暂不支持退款。',
+  ],
+  logo: '/images/airports/candytally.png',
+  category: 'paid',
+  lines: ['dedicated'],
+  tags: ['IEPL', 'EMBY 影库', '流媒体'],
+  site: 'https://candytally.cyou/web/#/login?code=JDepRAbM',
+  promo: {
+    name: '优惠码 8.8 折',
+    code: '糖果云全新升级2027',
+    note: '全场套餐通用',
+    start: '2026-11-04',
+    end: '2026-12-10 23:59',
+  },
+  channel: 'https://t.me/Candytally',
+  plans: [
+    {
+      name: '冲浪 · 200G',
+      traffic: '200 GB / 月',
+      price: '月付 ¥28.80 · 季付 ¥78.80 · 半年付 ¥148.80 · 年付 ¥288.80 · 两年付 ¥548.80 · 三年付 ¥768.80',
+      billing: ['月付', '季付', '半年付', '年付', '两年付', '三年付'],
+      speed: '500 Mbps',
+      devices: '5 台',
+    },
+    {
+      name: '高级 · 600G',
+      traffic: '600 GB / 月',
+      price: '月付 ¥78.80 · 季付 ¥218.80 · 半年付 ¥418.80 · 年付 ¥798.80 · 两年付 ¥1498.80 · 三年付 ¥2108.80',
+      billing: ['月付', '季付', '半年付', '年付', '两年付', '三年付'],
+      speed: '800 Mbps',
+      devices: '5 台',
+      recommended: true,
+    },
+    {
+      name: '豪华 · 1200G',
+      traffic: '1200 GB / 月',
+      price: '月付 ¥138.80 · 季付 ¥388.80 · 半年付 ¥738.80 · 年付 ¥1398.80 · 两年付 ¥2658.80 · 三年付 ¥3728.80',
+      billing: ['月付', '季付', '半年付', '年付', '两年付', '三年付'],
+      speed: '1000 Mbps',
+      devices: '10 台',
+    },
+    {
+      name: '企业 · 商务版 3500G',
+      traffic: '3500 GB / 月',
+      price: '月付 ¥378 · 季付 ¥1068 · 半年付 ¥2028 · 年付 ¥3788',
+      billing: ['月付', '季付', '半年付', '年付'],
+      speed: '2000 Mbps',
+      devices: '50 台',
+    },
+    {
+      name: '企业 · 旗舰版 7000G',
+      traffic: '7000 GB / 月',
+      price: '月付 ¥718 · 季付 ¥2028 · 半年付 ¥3868 · 年付 ¥7288',
+      billing: ['月付', '季付', '半年付', '年付'],
+      speed: '3000 Mbps',
+      devices: '100 台',
+    },
+    {
+      name: '高级 · 不限时 3000G',
+      traffic: '3000 GB（用完为止）',
+      price: '一次性 ¥498',
+      billing: ['一次性'],
+      speed: '1000 Mbps',
+      devices: '10 台',
+    },
+    {
+      name: '豪华 · 不限时 6000G',
+      traffic: '6000 GB（用完为止）',
+      price: '一次性 ¥938',
+      billing: ['一次性'],
+      speed: '1000 Mbps',
+      devices: '10 台',
+    },
+  ],
+  updated: '2026-12-01',
+};
+
+export default candytally;

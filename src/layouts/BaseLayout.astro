@@ -92,5 +92,62 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
         syncHeader();
       }
     </script>
+    <script>
+      /**
+       * 机场卡片上的「优惠码」标签：按访问者本地时间判定，全部过期就隐藏。
+       * 只隐藏、不删除，时间没到或者标签本来就没有有效期时保持原样；
+       * 页面停留超过一分钟会重新判定，部署后不用重新构建也能自动消失。
+       */
+      type PromoChipWindow = Window & { __toolstorePromoChipBound?: boolean };
+      type PromoWindowData = { start?: string; end?: string };
+
+      /** 解析 YYYY-MM-DD 或 YYYY-MM-DD HH:mm / :ss；只写日期时，start 取当天 00:00、end 取当天 23:59:59 */
+      const parseMoment = (value: string | undefined, edge: 'start' | 'end') => {
+        if (!value) return null;
+        const match = /^\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2}(?::\d{2})?)?$/.exec(value.trim());
+        if (!match) return null;
+        const [datePart, timePart = ''] = value.trim().split(/\s+/);
+        const [year, month, day] = datePart.split('-').map(Number);
+        const endOfDay = edge === 'end';
+        const clock = timePart
+          ? timePart.split(':').map(Number)
+          : [endOfDay ? 23 : 0, endOfDay ? 59 : 0, endOfDay ? 59 : 0];
+        const [hours = 0, minutes = 0, seconds = 0] = clock;
+        // 日期写错（比如 11-31）时夹到当月最后一天，避免解析失败后永远不失效
+        const lastDay = new Date(year, month, 0).getDate();
+        const safeDay = Math.min(Math.max(day, 1), lastDay);
+        return new Date(year, month - 1, safeDay, hours, minutes, seconds, 0).getTime();
+      };
+
+      const syncPromoChips = () => {
+        const now = Date.now();
+        document.querySelectorAll<HTMLElement>('[data-promo-chip]').forEach((chip) => {
+          let windows: PromoWindowData[] = [];
+          try {
+            windows = JSON.parse(chip.dataset.promos ?? '[]');
+          } catch {
+            windows = [];
+          }
+          if (windows.length === 0) {
+            chip.hidden = false;
+            return;
+          }
+          // 只要还有一个没写结束时间、或者还没到期，就继续显示
+          const alive = windows.some((promo) => {
+            const end = parseMoment(promo.end, 'end');
+            return end === null || now <= end;
+          });
+          chip.hidden = !alive;
+        });
+      };
+
+      const promoChipWindow = window as PromoChipWindow;
+      if (!promoChipWindow.__toolstorePromoChipBound) {
+        promoChipWindow.__toolstorePromoChipBound = true;
+        document.addEventListener('astro:page-load', syncPromoChips);
+        window.setInterval(syncPromoChips, 60000);
+      }
+      syncPromoChips();
+    </script>
   </body>
 </html>

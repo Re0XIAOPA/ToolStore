@@ -1136,6 +1136,18 @@ button {
   font-weight: 500;
 }
 
+/* 优惠码：紫色，与特惠年付的琥珀色分开 */
+.chip--promo {
+  background: rgba(122, 82, 220, 0.12);
+  color: #6040b8;
+  font-weight: 500;
+}
+
+/* 优惠码全部过期时由脚本隐藏；.chip 的 inline-flex 会盖掉 [hidden]，所以显式写一条 */
+.chip[hidden] {
+  display: none;
+}
+
 .chip--outline {
   border: 1px solid var(--line);
   background: transparent;

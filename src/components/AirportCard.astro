@@ -20,7 +20,21 @@ const metaParts = [
   nodes.length > 0 ? `${nodes.length} 个地区` : '',
   plans.length > 0 ? `套餐 ${plans.length} 档` : '',
 ].filter(Boolean);
-const hasPromo = Boolean(airport.promo?.code || airport.promos?.some((promo) => promo.code));
+const promoList = [
+  ...(airport.promo?.code ? [airport.promo] : []),
+  ...(airport.promos ?? []).filter((promo) => promo.code),
+];
+const hasPromo = promoList.length > 0;
+/** 卡片上的优惠码标签：单个取优惠码名称（如「全场 8.8 折」），多个显示数量，没名称退回「优惠码」 */
+const promoLabel =
+  promoList.length > 1 ? `优惠码 ${promoList.length}` : promoList[0]?.name?.trim() || '优惠码';
+/**
+ * 优惠码有效期，交给前端按访问者本地时间判定：
+ * 全部过期就把这个标签隐藏（数据见 BaseLayout 里的 syncPromoChips）。
+ */
+const promoWindowJson = JSON.stringify(
+  promoList.map((promo) => ({ start: promo.start ?? '', end: promo.end ?? promo.until ?? '' }))
+);
 ---
 
 <a
@@ -46,7 +60,11 @@ const hasPromo = Boolean(airport.promo?.code || airport.promos?.some((promo) => 
     (airport.deal || lineChips.length > 0 || hasPromo) && (
       <div class="chip-row">
         {airport.deal && <span class="chip chip--deal">特惠年付</span>}
-        {hasPromo && <span class="chip">优惠码</span>}
+        {hasPromo && (
+          <span class="chip chip--promo" data-promo-chip data-promos={promoWindowJson}>
+            {promoLabel}
+          </span>
+        )}
         {lineChips.map((line) => <span class="chip chip--blue">{lineLabels[line]}</span>)}
       </div>
     )
