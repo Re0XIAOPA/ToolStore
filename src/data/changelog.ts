@@ -3,6 +3,15 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '奶昔节点更新',
+    tags: ['内容'],
+    items: [
+      '奶昔机场节点细分为 29 个地区，共 138 条线路。',
+      '北美拆出西雅图、圣何塞与洛杉矶，台湾统一标注为中国台湾。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '导航改为分组下拉',
     tags: ['站点', '导航'],
     items: [

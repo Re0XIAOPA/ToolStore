@@ -17,10 +17,34 @@ const naixi: Airport = {
   site: 'https://naiixi.com/signupbyemail.aspx?MemberCode=b185bb15b4504ae7873ceb635488b0b820250906194555',
   nodes: [
     { code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'US', region: '美国西雅图', count: 9, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'US', region: '美国圣何塞', count: 8, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'US', region: '美国洛杉矶', count: 7, route: 'IEPL 专线', multiplier: '1x' },
     { code: 'JP', region: '日本', count: 27, route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'TW', region: '台湾', count: 1, route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'SG', region: '新加坡', count: 1, route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'US', region: '美国', count: 24, route: 'IEPL 专线', multiplier: '1.5x' },
+    { code: 'NL', region: '荷兰', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'RU', region: '俄罗斯圣彼得堡', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'RU', region: '俄罗斯莫斯科', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'DE', region: '德国', count: 5, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'FR', region: '法国', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'CH', region: '瑞士', count: 2, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'GB', region: '英国', count: 8, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'SE', region: '瑞典', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'BG', region: '保加利亚', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'AT', region: '奥地利', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'IE', region: '爱尔兰', count: 2, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'TR', region: '土耳其', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'HU', region: '匈牙利', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'KR', region: '韩国', count: 4, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'TW', region: '中国台湾', count: 10, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'CA', region: '加拿大', count: 3, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'AU', region: '澳大利亚悉尼', count: 2, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'AE', region: '阿联酋', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'IN', region: '印度', count: 2, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'ID', region: '印度尼西亚', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'BR', region: '巴西', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'AR', region: '阿根廷', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'CL', region: '智利', count: 1, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'SG', region: '新加坡', count: 12, route: 'IEPL 专线', multiplier: '1x' },
   ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
   plans: [
@@ -31,6 +55,7 @@ const naixi: Airport = {
       billing: ['月付', '半年付', '年付'],
       speed: '最高 2000 Mbps',
       devices: '2 台',
+      recommended: true,
     },
     {
       name: 'Smart Access',
@@ -39,7 +64,6 @@ const naixi: Airport = {
       billing: ['月付', '半年付', '年付'],
       speed: '最高 2000 Mbps',
       devices: '2 台',
-      recommended: true,
     },
     {
       name: 'Premium Access',
@@ -50,21 +74,12 @@ const naixi: Airport = {
       devices: '5 台',
     },
   ],
-  gallery: {
-    shots: [
-      { src: '/images/airports-imgs/naixi-plans.webp', alt: '基础服务：Smart Access 月付 / 半年付 / 年付三档' },
-      { src: '/images/airports-imgs/naixi-air.webp', alt: '轻量级基础服务：Smart Access Air 三档套餐' },
-      { src: '/images/airports-imgs/naixi-addon.webp', alt: '附加服务：Premium Access X12 与 Group Access' },
-      { src: '/images/airports-imgs/naixi-netflix.webp', alt: 'Netflix 会员：30 / 180 / 360 天三档' },
-      { src: '/images/airports-imgs/naixi-media.webp', alt: '流媒体会员：YouTube、Spotify、Disney+ 360 天' },
-      { src: '/images/airports-imgs/naixi-account.webp', alt: '账号服务：ChatGPT、Prime、Office365' },
-    ],
-  },
+
   planShots: [
     { src: '/images/airports-imgs/naixi-report.png', alt: '奶昔机场套餐与增值服务价目表' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2026-12-01',
 };
 
 export default naixi;

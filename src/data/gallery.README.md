@@ -15,7 +15,9 @@ gallery: {
 },
 ```
 
-渲染结果：一行三列卡片，多于三张时右侧出现「下一组」箭头（无滚动条、不能拖拽），点任意一张进全屏预览。
+渲染结果：一行固定宽度的小卡（宽屏下能显示四张半），比例跟素材走 —— 16:9、16:10 的横图各自短一点，9:16 的竖图自然变高，卡片顶部对齐。多于可视宽度时出现左右箭头，也可以按住鼠标左右拖动；点任意一张进全屏预览。
+
+当前没有条目带截图（奶昔、Clash Verge 的示例图已清理），写 `gallery` 就会自动出现这个区块。
 
 ## 字段
 
@@ -42,9 +44,9 @@ gallery: {
 ```ts
 gallery: {
   shots: [
-    { src: '/images/airports-imgs/naixi-plans.webp', alt: '基础服务三档套餐' },
-    { src: '/images/airports-imgs/naixi-air.webp', alt: '轻量级基础服务' },
-    { src: '/images/airports-imgs/naixi-addon.webp', alt: '附加服务与流媒体会员' },
+    { src: '/images/airports-imgs/<slug>-home.webp', alt: '官网首页' },
+    { src: '/images/airports-imgs/<slug>-plans.webp', alt: '套餐与价目表' },
+    { src: '/images/airports-imgs/<slug>-dash.webp', alt: '用户后台' },
   ],
 },
 ```
@@ -57,10 +59,10 @@ gallery: {
 gallery: {
   layout: 'platform',
   shots: [
-    { src: '/images/software/clashverge-win-1.png', alt: 'Windows 主界面', platform: 'Windows' },
-    { src: '/images/software/clashverge-win-2.png', alt: 'Windows 设置页', platform: 'Windows' },
-    { src: '/images/software/clashverge-mac-1.png', alt: 'macOS 主界面', platform: 'macOS' },
-    { src: '/images/software/clashverge-linux-1.png', alt: 'Linux 主界面', platform: 'Linux' },
+    { src: '/images/software/<slug>-win-1.webp', alt: 'Windows 主界面', platform: 'Windows' },
+    { src: '/images/software/<slug>-win-2.webp', alt: 'Windows 设置页', platform: 'Windows' },
+    { src: '/images/software/<slug>-mac-1.webp', alt: 'macOS 主界面', platform: 'macOS' },
+    { src: '/images/software/<slug>-linux-1.webp', alt: 'Linux 主界面', platform: 'Linux' },
   ],
 },
 ```
@@ -83,14 +85,14 @@ Windows 用户只看到 Windows 组（+ 通用组），iOS 用户只看到 iOS �
 
 - 图片：点卡片 → 全屏预览，支持滚轮/双指缩放；**普通拖动不会移动图片**，只有按住空格或缩放后才可以平移，避免误触。
 - 视频：点卡片 → 同一层内联播放，`disablepictureinpicture` + `playsinline`，**不会弹小窗、不做画中画**，关闭时自动暂停并清掉 `src`。
-- 卡片行本身：不显示滚动条、不能拖拽翻页，只用左右箭头翻一页。
+- 卡片行本身：不显示滚动条；可左右箭头翻页，也可以按住鼠标拖动；拖超过 6px 会拦掉点击，不会误开大图。
 - 收起：点背景、点右上角 ×、按 Esc。
 
 ## 素材建议
 
-- 图片放 `public/images/airports-imgs/`（机场）或 `public/images/software/`（工具），文件名用 `slug-用途.png`。
-- 尺寸：宽 1600px 左右，比例 16:10 或 16:9；单张控制在 300KB 内，用 PNG/WebP。
-- 卡片容器是 16:10，图片按 contain 缩放，**比例差太多会留灰边**，所以截图尽量统一比例。
-- 视频：mp4（H.264）优先，≤10MB，配一张同尺寸封面；不建议放 gif（体积大且不能暂停）。
+- 图片放 `public/images/airports-imgs/`（机场）或 `public/images/software/`（工具），文件名用 `slug-用途.webp`。
+- 尺寸：横图宽 1600px 左右即可；比例不必统一，16:9 / 16:10 / 9:16 都能放，卡片按素材比例显示，不会留灰边。
+- 单张控制在 300KB 内，用 WebP 最省。
+- 视频：mp4（H.264）优先，≤10MB，配一张同比例封面；不支持播放的设备会退回封面图。
 - 只放真实截图，不要用占位图或示意图冒充。
 
