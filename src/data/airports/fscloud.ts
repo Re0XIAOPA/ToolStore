@@ -61,7 +61,17 @@ const fscloud: Airport = {
     { src: '/images/airports-imgs/fscloud-3.png', alt: 'FSCloud 套餐页面截图' },
   ],
   reports: [],
+  gallery: {
+    shots: [
+      { src: '/images/airports-imgs/fscloud-1.png', alt: '官网首页' },
+      { src: '/images/airports-imgs/fscloud-2.png', alt: '套餐列表' },
+      { src: '/images/airports-imgs/fscloud-3.png', alt: '用户后台' },
+      { src: '/images/airports-imgs/mitce-1.png', alt: '视频预览测试', video: '/images/airports-imgs/mitce-1.png', poster: '/images/airports-imgs/mitce-1.png' },
+    ],
+  },
+
   updated: '2026-11-30',
 };
 
 export default fscloud;
+

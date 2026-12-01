@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
+import AppGallery from '../../components/AppGallery.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
 import { airports, lineLabels, SITE_UPDATED } from '../../data/airports';
@@ -137,6 +138,8 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         </div>
       </aside>
     </div>
+
+    <AppGallery gallery={airport.gallery} title="页面截图" hint="官网与后台界面预览 · 点击查看" />
 
     <div class="detail-body">
       <div class="prose">
@@ -551,6 +554,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
     }, 1600);
   });
 </script>
+
 
 
 

@@ -1,0 +1,146 @@
+---
+import { withBase } from '../lib/url';
+import type { Gallery, GalleryShot, Platform } from '../data/types';
+
+interface Props {
+  gallery?: Gallery;
+  /** 区块标题，默认「页面截图」 */
+  title?: string;
+  /** 副标题提示 */
+  hint?: string;
+  class?: string;
+}
+
+const { gallery, title = '页面截图', hint = '点击查看大图', class: className = '' } = Astro.props;
+
+const shots: GalleryShot[] = gallery?.shots ?? [];
+const visible = shots.filter((shot) => Boolean(shot.src || shot.video));
+const layout = gallery?.layout === 'platform' ? 'platform' : 'row';
+const autoPlatform = Boolean(gallery?.autoPlatform);
+
+const PLATFORM_LABEL: Record<string, string> = {
+  windows: 'Windows',
+  macos: 'macOS',
+  linux: 'Linux',
+  android: 'Android',
+  ios: 'iOS',
+};
+
+/** 归一化平台名：兼容 Windows / macOS / iOS 这类大写写法 */
+const platformKey = (value?: Platform | string): string => {
+  const key = (value ?? '').trim().toLowerCase();
+  if (key === 'windows' || key === 'win') return 'windows';
+  if (key === 'macos' || key === 'mac' || key === 'osx') return 'macos';
+  if (key === 'linux') return 'linux';
+  if (key === 'android') return 'android';
+  if (key === 'ios' || key === 'iphone' || key === 'ipad') return 'ios';
+  return '';
+};
+
+const groups =
+  layout === 'platform'
+    ? [
+        { key: '', label: '通用' },
+        ...Object.entries(PLATFORM_LABEL).map(([key, label]) => ({ key, label })),
+      ]
+        .map((group) => ({
+          ...group,
+          shots: visible.filter((shot) => platformKey(shot.platform) === group.key),
+        }))
+        .filter((group) => group.shots.length > 0)
+    : [{ key: '', label: '', shots: visible }];
+---
+
+{
+  visible.length > 0 && (
+    <section class:list={['block gallery-block', className]} data-gallery>
+      <div class="block-head">
+        <h2>{title}</h2>
+        {visible.length > 1 && hint && <span class="hint">{hint}</span>}
+      </div>
+
+      <div class="gallery" data-auto-platform={autoPlatform ? 'true' : undefined}>
+        {groups.map((group) => (
+          <div class="gallery-group" data-group={group.key}>
+            {group.label && <p class="gallery-group__label">{group.label}</p>}
+            <div class="gallery-track">
+              {group.shots.map((shot) =>
+                shot.video ? (
+                  <button
+                    type="button"
+                    class="gallery-card gallery-card--video"
+                    data-zoom-video
+                    data-video-src={withBase(shot.video)}
+                    data-poster={withBase(shot.poster ?? shot.src)}
+                    data-platform={platformKey(shot.platform) || 'any'}
+                    aria-label={shot.alt ?? '播放视频预览'}
+                  >
+                    <img
+                      src={withBase(shot.poster ?? shot.src)}
+                      alt={shot.alt ?? ''}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                    <span class="gallery-card__play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="22" height="22">
+                        <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+                      </svg>
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    class="gallery-card"
+                    data-zoom
+                    data-platform={platformKey(shot.platform) || 'any'}
+                    aria-label={shot.alt ?? '查看大图'}
+                  >
+                    <img
+                      src={withBase(shot.src)}
+                      alt={shot.alt ?? ''}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                    />
+                  </button>
+                )
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<script>
+  /** 按访问设备过滤截图：只在 gallery.autoPlatform 打开时生效，默认全部显示 */
+  const detect = (ua: string): string => {
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    if (/Windows/i.test(ua)) return 'windows';
+    if (/Mac OS X|Macintosh/i.test(ua)) return 'macos';
+    if (/Linux/i.test(ua)) return 'linux';
+    return '';
+  };
+
+  const init = () => {
+    const device = detect(navigator.userAgent || '');
+    document.querySelectorAll<HTMLElement>('.gallery[data-auto-platform="true"]').forEach((root) => {
+      if (!device) return;
+      root.querySelectorAll<HTMLElement>('.gallery-group').forEach((group) => {
+        const key = group.dataset.group || '';
+        // 通用组永远保留；其它组只留与当前设备一致的
+        const keep = key === '' || key === device;
+        group.hidden = !keep;
+      });
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+</script>

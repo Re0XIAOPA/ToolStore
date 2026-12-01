@@ -61,7 +61,7 @@ public/
 最短路径：
 
 - **机场**：新建 `src/data/airports/<slug>.ts` → 在 `airports/index.ts` 里 import 并插进 `airportList`。`lines` 只写一种主线路（专线 / 中转 / 直连），`nodes[].route` 要和它同档；展示顺序只由 `airportList` 决定。
-- **客户端**：在 `src/data/tools.ts` 的 `defineTools([...])` 里追加一条，`repo` 填完整仓库地址，`downloads` 用 `gh('Windows', 'EXE')` / `app('https://apps.apple.com/us/app/id…')` 声明平台，然后跑 `npm run sync`。**版本号和下载链接不要手写**，写了就会过期。
+- **客户端**：在 `src/data/tools.ts` 的 `defineTools([...])` 里追加一条，`repo` 填完整仓库地址，`downloads` 里每个平台写成完整对象（`file: '{file}'`、`url: '{url}'`），iOS 商店版写成 `store: 'us'` + 真实商店地址 + `price: '{price}'`，然后跑 `npm run sync`。**版本号、文件名、链接、价格都由占位符在上游快照里取值，不要写死**，写了就会过期。
 - **导航站**：往 `nav.ts` 对应分类的 `items` 里追加一条，`url` 必须 https。
 
 ### 版本与下载链接的自动同步
@@ -94,7 +94,7 @@ npm run sync
 $env:DRY_RUN="1"; npm run sync    # 只看挑了哪些包，不写文件
 ```
 
-某个工具的包名太乱、关键词匹配不准时，在声明里加正则：`gh('Windows', 'EXE', 'x64-setup\\.exe$')`。
+某个工具的包名太乱、关键词匹配不准时，在对应下载对象里加挑包正则：`assetMatch: 'x64-setup\\.exe$'`。
 
 
 ## 部署

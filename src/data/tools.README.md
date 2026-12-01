@@ -8,7 +8,7 @@
 | `src/data/releases.json` | `npm run sync` | GitHub Releases 最新 tag + 全部产物 |
 | `src/data/stores.json` | `npm run sync` | App Store 版本、美区价格、上架日期 |
 
-页面使用的终态由 `src/lib/auto.ts` 的 `defineTool()` 在**构建时**生成：版本号、文件名、下载链接、价格都不写在这个文件里，避免写了就过期。
+页面使用的终态由 `src/lib/auto.ts` 的 `defineTool()` 在**构建时**生成：配置里字段都写全，但值是占位符（`'{version}'`、`'{file}'`、`'{url}'`、`'{price}'`），构建时替换成上游真实数据，所以不会写过期的版本号或链接。
 
 ---
 
@@ -28,14 +28,27 @@
   repo: 'https://github.com/owner/new-client',            // 有仓库就会自动抓版本与安装包
   license: 'open',                                        // open 开源 / closed 闭源或商店版；有仓库协议时可省
   status: 'active',                                       // 维护中；停更改 'stopped'
+  version: '{version}',                                   // 占位符，由构建时填
   licenseSpdx: 'GPL-3.0',                                 // 可选：LICENSE 带附加条款、GitHub 给不出 SPDX 时才写
   highlights: ['特点一', '特点二'],
   downloads: [
-    gh('Windows', 'EXE'),
-    gh('macOS', 'DMG'),
-    gh('Linux', 'DEB'),
+    { platform: 'Windows', format: 'EXE', file: '{file}', url: '{url}' },
+    { platform: 'macOS',   format: 'DMG', file: '{file}', url: '{url}' },
+    { platform: 'Linux',   format: 'DEB', file: '{file}', url: '{url}' },
   ],
 }
+```
+
+如果有 iOS 商店版，再补一行（**只有商店地址是写死的**）：
+
+```ts
+    {
+      platform: 'iOS',
+      format: 'App Store',
+      store: 'us',
+      url: 'https://apps.apple.com/us/app/id000000000',   // 换成真实商店页地址
+      price: '{price}',
+    },
 ```
 
 3. **跑一次同步**（第一次必须，否则缓存里没有这个仓库，下载区会是空的）：
@@ -62,8 +75,8 @@ npm run sync
 | `downloads` | ✅ | 下载声明数组，见下一节；可以只有一个平台 |
 | `status` | ✅ | `'active'` 维护中 / `'stopped'` 停止维护；默认 `active`，停更必须显式写 |
 | `repo` | 强烈建议 | 完整仓库地址（`https://github.com/owner/repo`）。有它才能自动抓版本与安装包 |
-| `updated` | 可选 | 人工兜底日期；正常情况下由发布日 / 上架日自动填充 |
-| `version` | 不要写 | 由 Releases tag / App Store 版本自动注入；缓存查不到时才会用到手写值 |
+| `updated` | **不要写** | 由 Release 发布日 / App Store 上架日自动取最新；都没有才退回全站默认日期 |
+| `version` | 写占位符 | 写 `'{version}'`，构建时替换为 Releases tag / App Store 版本；占位符不是空值，能看出这里配了版本 |
 | `tagline` | 可选 | 一句话定位 |
 | `description` | 可选 | 简介，供卡片摘要与详情页正文 |
 | `logo` | 可选 | 图标路径 |
@@ -74,32 +87,37 @@ npm run sync
 
 ---
 
-## 下载声明：`gh()` 与 `app()`
+## 下载声明：字段写全，值用占位符
 
-`downloads` 里不放成品链接，只放「要哪个平台」的声明，构建时解析出真实文件与链接。
+`downloads` 里每条都写成完整对象，字段一个都不省，值用占位符交给构建时填：
 
 ```ts
-gh('Windows', 'EXE')                        // 从该工具 repo 的产物里挑 Windows 主包
-gh('macOS', 'DMG')
-gh('Linux', 'DEB')
-gh('Android', 'APK')
-gh('iOS', 'IPA')                            // 仓库自己发 ipa 时才用
-gh('Windows', 'EXE', 'x64-setup\\.exe')      // 第三个参数是挑包正则，精确锁定某个产物
-app('https://apps.apple.com/us/app/id932747118')   // App Store 条目，只需这一条地址
+{ platform: 'Windows', format: 'EXE', file: '{file}', url: '{url}' }
+{ platform: 'macOS',   format: 'DMG', file: '{file}', url: '{url}' }
+{ platform: 'Android', format: 'APK', file: '{file}', url: '{url}' }
+{ platform: 'iOS',     format: 'IPA', file: '{file}', url: '{url}' }   // 仓库自己发 ipa 时才用
+{ platform: 'Windows', format: 'EXE', file: '{file}', url: '{url}', assetMatch: 'x64-setup\\.exe$' }
+{ platform: 'iOS', format: 'App Store', store: 'us', url: 'https://apps.apple.com/us/app/id932747118', price: '{price}' }
 ```
 
-| 写法 | 版本来源 | 链接来源 | 人工要维护的东西 |
-| --- | --- | --- | --- |
-| `gh(平台, 格式)` | repo 的最新 tag | releases.json 里该 tag 的产物 | 只要仓库地址 |
-| `app(商店地址)` | App Store 当前版本 | 商店地址本身 | 只要这条地址（含 id） |
+| 占位符 | 会被替换成 | 来源 |
+| --- | --- | --- |
+| `'{version}'` | `v2.5.10` / `2.2.93` | Releases 最新 tag，或 App Store 当前版本 |
+| `'{file}'` | `Clash.Verge_2.5.10_x64-setup.exe` | releases.json 里该 tag 的产物文件名 |
+| `'{url}'` | `https://github.com/.../releases/download/v2.5.10/...` | 同一个产物的下载地址 |
+| `'{price}'` | `US$2.99` / `免费` | stores.json（美区 iTunes Lookup） |
+
+写死的只有两处：**GitHub 仓库地址**（`repo`）和 **App Store 商店页地址**（`url`）。前者不写就找不到发行版和产物，后者不写就查不到版本与价格。
 
 补充规则：
 
+- **占位符不是空值**：它明确表示「这里由程序填」，页面渲染前一定会被替换；配置里没有 `url: ''` 这种看着像漏填的写法。
 - **挑不到产物时整行丢弃**，不会渲染过期链接。所以新增工具后先跑 `npm run sync`。
-- `gh()` 的第二个参数只是「兜底格式标签」，挑到产物后按真实后缀显示（`.exe` → EXE、`.appimage` → AppImage）。
-- 同一平台想区分版本（比如旧系统专用包），用第三个参数写正则；不写就按下面这套评分自动挑。
-- iOS 商店条目的价格由 App 商店回填（`$2.99` / `免费`），不要手写。
+- `format` 只是兜底标签，挑到产物后按真实后缀显示（`.exe` → EXE、`.appimage` → AppImage）。
+- 同一平台想区分版本（比如旧系统专用包），加 `assetMatch` 写正则；不写就按下面这套评分自动挑。
+- iOS 商店条目的价格由 App Store 回填，不要手写成固定价格。
 - 商店地址写错或应用下架时：该条目降级为「无版本、无价格」，但商店入口仍然可用。
+- 缓存查不到版本、又必须显示时，才把 `'{version}'` 换成真实值兜底。
 
 ---
 
@@ -115,7 +133,7 @@ app('https://apps.apple.com/us/app/id932747118')   // App Store 条目，只需�
 - 通用排除：`symbols`、`checksums`、`sha256`、`.sig`、`.txt`、`.json`、`.yml`、`.md` 等不是安装包的文件。
 - 同分时取文件名更短的那个（通常是主包而不是变体）。
 
-**版本与日期**：`version` 取该仓库 `releases/latest` 的 `tag_name`（自动去掉 `mobile-`、`android-` 这类前缀）；`updated` 优先取软件自己的发布日期（Release 发布日 → App Store 上架日），都没有才用手填日期。**协议** 取 `/repos/{repo}` 的 `license.spdx_id`，轮询时抓一次就缓存，不会重复占配额。
+**版本与日期**：`version` 取该仓库 `releases/latest` 的 `tag_name`（自动去掉 `mobile-`、`android-` 这类前缀）；`updated` 自动取软件自己的发布日期（Release 发布日 → App Store 上架日），两者都没有才退回全站默认日期，**不需要手写**。**协议** 取 `/repos/{repo}` 的 `license.spdx_id`，轮询时抓一次就缓存，不会重复占配额。
 
 **价格**：iOS 由 `itunes.apple.com/lookup` 回填，`$` 开头的显示为付费标签。
 
@@ -136,7 +154,7 @@ app('https://apps.apple.com/us/app/id932747118')   // App Store 条目，只需�
 | --- | --- | --- |
 | 下载区是空的 | 缓存里没这个仓库 | `npm run sync`，或临时写 `version` 兜底 |
 | 版本号还是旧的 | 缓存是上一轮的 | 重跑 `npm run sync`；Actions 每 2 小时一轮 |
-| 挑到了奇怪的包 | 评分规则的边界情况 | 用 `gh(平台, 格式, '正则')` 精确锁定 |
+| 挑到了奇怪的包 | 评分规则的边界情况 | 在对应下载对象里加 `assetMatch: '正则'` 精确锁定 |
 | GitHub 接口 403 | 出口 IP 配额耗尽 | 加 `GITHUB_TOKEN`，或 `GITHUB_MIRROR=https://gh-proxy.com/https://api.github.com` |
 | 商店没版本/价格 | 应用下架或 id 写错 | 核对 `apps.apple.com/.../idXXXXXXXX` 里的数字 |
 

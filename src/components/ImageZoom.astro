@@ -14,6 +14,7 @@
 
 <div class="zoom-layer" id="zoom-layer" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true">
   <img class="zoom-img" alt="" draggable="false" />
+  <video class="zoom-video" controls playsinline disablepictureinpicture preload="metadata"></video>
   <div class="zoom-hud" aria-hidden="true">
     <span class="zoom-badge">100%</span>
     <span class="zoom-hint">滚轮缩放 · 空格拖动 · Esc 关闭</span>
@@ -28,6 +29,7 @@
 <script>
   const layer = document.getElementById('zoom-layer') as HTMLDivElement | null;
   const zoomImg = layer?.querySelector('.zoom-img') as HTMLImageElement | null;
+  const zoomVideo = layer?.querySelector('.zoom-video') as HTMLVideoElement | null;
 
   if (layer && zoomImg) {
     const OPEN = 'is-open';
@@ -48,6 +50,7 @@
     }
 
     let opener: HTMLImageElement | null = null;
+    let videoMode = false;
     let loadedSrc = '';
     let fitW = 1;
     let fitH = 1;
@@ -200,6 +203,23 @@
     const close = () => {
       if (!open) return;
 
+      // 视频预览走独立收尾：暂停、清掉 src，避免后台继续播放
+      if (videoMode) {
+        open = false;
+        window.clearTimeout(hudTimer);
+        if (zoomVideo) {
+          zoomVideo.pause();
+          zoomVideo.removeAttribute('src');
+          zoomVideo.load();
+          zoomVideo.style.display = 'none';
+        }
+        zoomImg.style.display = '';
+        videoMode = false;
+        layer.classList.remove(OPEN);
+        layer.setAttribute('aria-hidden', 'true');
+        return;
+      }
+
       open = false;
       transitioning = false;
       pointers.clear();
@@ -255,11 +275,36 @@
         });
     };
 
+    /**
+     * 视频预览：只在本层内联播放，禁用画中画，不弹小窗、不做缩放拖动，
+     * 避免和桌面播放器抢窗口。
+     */
+    const openVideo = (trigger: HTMLElement) => {
+      if (open || !zoomVideo) return;
+      const src = trigger.dataset.videoSrc || '';
+      if (!src) return;
+
+      const poster = trigger.dataset.poster || '';
+      videoMode = true;
+      zoomImg.style.display = 'none';
+      zoomVideo.style.display = 'block';
+      if (poster) zoomVideo.poster = poster;
+      zoomVideo.src = src;
+      zoomVideo.currentTime = 0;
+      open = true;
+      layer.classList.add(OPEN);
+      layer.setAttribute('aria-hidden', 'false');
+
+      void zoomVideo.play().catch(() => {
+        /* 自动播放被拦时保留原生控制条，让用户自己点 */
+      });
+    };
+
     layer.addEventListener(
       'wheel',
       (event) => {
         event.preventDefault();
-        if (!open || transitioning) return;
+        if (!open || transitioning || videoMode) return;
         const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? layer.clientHeight : 1;
         zoomTo(scale * Math.exp(-event.deltaY * unit * 0.0018), event.clientX, event.clientY);
       },
@@ -267,7 +312,7 @@
     );
 
     layer.addEventListener('pointerdown', (event) => {
-      if (!open || transitioning) return;
+      if (!open || transitioning || videoMode) return;
       if (event.pointerType === 'mouse' && event.button !== 0) return;
       if ((event.target as HTMLElement | null)?.closest('[data-zoom-close]')) return;
 
@@ -355,7 +400,11 @@
     layer.addEventListener('pointerup', endPointer);
     layer.addEventListener('pointercancel', endPointer);
 
-    layer.addEventListener('click', () => {
+    layer.addEventListener('click', (event) => {
+      // 视频预览时，点播放器本身（控制条、进度条）不该关闭，只有点背景/关闭按钮才收
+      if (videoMode && zoomVideo && event.target instanceof Node && zoomVideo.contains(event.target)) {
+        return;
+      }
       if (suppressClick) {
         suppressClick = false;
         return;
@@ -423,6 +472,13 @@
       if (target.closest('[data-zoom-close]')) {
         event.preventDefault();
         close();
+        return;
+      }
+
+      const videoTrigger = target.closest('[data-zoom-video]') as HTMLElement | null;
+      if (videoTrigger) {
+        event.preventDefault();
+        openVideo(videoTrigger);
         return;
       }
 

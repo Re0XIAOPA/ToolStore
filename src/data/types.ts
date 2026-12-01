@@ -61,6 +61,29 @@ export interface Promo {
   until?: string;
 }
 
+/** 页面 / 软件截图条目：图片、动图（gif/webp）或视频 */
+export interface GalleryShot {
+  /** 图片地址；视频条目也要写，作为封面兜底 */
+  src: string;
+  /** 视频文件地址（mp4 / webm），写了就按视频渲染 */
+  video?: string;
+  /** 视频封面（不写则用 src） */
+  poster?: string;
+  /** 无障碍说明 */
+  alt?: string;
+  /** 分类截图时归属的系统 */
+  platform?: Platform;
+}
+
+/** 页面截图区块（App Store 式预览），整体可选 */
+export interface Gallery {
+  /** row = 综合截图（不分系统，一行）；platform = 按系统分组 */
+  layout?: 'row' | 'platform';
+  /** true = 按访问设备只显示对应系统的截图；默认 false，全部显示 */
+  autoPlatform?: boolean;
+  shots: GalleryShot[];
+}
+
 export interface Airport {
   /** URL 片段，必填，如 naixi → /airports/naixi */
   slug: string;
@@ -110,6 +133,8 @@ export interface Airport {
   reports?: Shot[];
   /** 测试报告折叠区默认展开；不写或 false 则默认收起 */
   reportsOpen?: boolean;
+  /** 页面截图（机场官网 / 用户后台长什么样），可选 */
+  gallery?: Gallery;
   /** 最近校对的日期，YYYY-MM-DD；不写则用全站默认日期 */
   updated?: string;
 }
@@ -157,6 +182,8 @@ export interface Tool {
   version?: string;
   /** 信息同步日期 */
   updated: string;
+  /** 软件截图，可选 */
+  gallery?: Gallery;
   downloads: ToolDownload[];
   highlights: string[];
   recommended?: boolean;
@@ -185,6 +212,7 @@ export interface ChangelogEntry {
   items?: string[];
   tags?: string[];
 }
+
 
 
 
