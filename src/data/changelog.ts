@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '网址导航 AI 分类补到 13 个站点',
+    tags: ['内容', '导航'],
+    items: [
+      '新增 DeepSeek、DeepSeek Harness、Kimi、千问、MiniMax、BigModel（智谱）、MiMo（小米）七个 AI 站点。',
+      '七个图标均取自各自官网 favicon / apple-touch-icon / PWA 图标，统一裁成 256px PNG 放本地，不挂外链。',
+      'AI 分类现在从 6 个扩到 13 个，筛选与搜索关键词一并生效。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '网址导航新增游戏平台与硬件驱动',
     tags: ['内容', '导航'],
     items: [
