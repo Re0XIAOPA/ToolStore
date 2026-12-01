@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '导航一级改成下拉开关，不再跳转',
+    tags: ['站点'],
+    items: [
+      '「机场推荐」「软件工具」这两个一级项改成纯触发器：点击只展开 / 收起下拉，不再跳到总览页。',
+      '进入页面统一走二级「付费机场 / 免费机场」「代理工具 / 测速工具」，配合箭头翻转和 Esc、点空白处收起。',
+      '桌面端依旧支持悬停展开，触屏点一下就能开，不用再靠 hover。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '机场列表新增「未分类」筛选',
     tags: ['站点'],
     items: [

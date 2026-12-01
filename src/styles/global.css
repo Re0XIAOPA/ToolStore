@@ -380,6 +380,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
 .nav-caret {
@@ -390,7 +395,8 @@ button {
 }
 
 .nav-group:hover .nav-caret,
-.nav-group:focus-within .nav-caret {
+.nav-group:focus-within .nav-caret,
+.nav-group.is-open .nav-caret {
   transform: rotate(180deg);
 }
 
@@ -424,7 +430,8 @@ button {
 }
 
 .nav-group:hover .nav-menu,
-.nav-group:focus-within .nav-menu {
+.nav-group:focus-within .nav-menu,
+.nav-group.is-open .nav-menu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
