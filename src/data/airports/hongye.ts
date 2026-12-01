@@ -8,11 +8,12 @@ const hongye: Airport = {
     '红叶分两条产品线：EIP&BGP 走独有 EIP 高速 BGP 线路，80G 到 1000G 六档；EIP&IPLC 走跨境金融专线，318G 起，最高 2048G，节点按 IPLC1 / IPLC2 双线部署。',
     '带宽按档位从 300 Mbps 到不限速，全系解锁常见流媒体，年付打折、邀请最高 30% 循环返利。另有独享节点（1024G，月付 ¥1000 起）与企业 SVIP（238888G / 年付 ¥2388，指定地区服务器、18×7 支持）。',
   ],
+  logo: '/images/airports/hongye.png',
   mark: { text: '红', from: '#7f1d1d', to: '#dc2626' },
   category: 'paid',
   lines: ['dedicated'],
   tags: ['IPLC', '金融专线', 'EIP', '流媒体'],
-  site: 'https://www.xn--19zu2m.site/auth/register?code=eo72f5yl',
+  site: 'https://ghi.redleaf.one/auth/register?code=eo72f5yl',
   channel: 'https://t.me/hongyetongzhi',
   group: 'https://t.me/hongyechat',
   nodes: [

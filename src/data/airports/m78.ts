@@ -8,10 +8,11 @@ const m78: Airport = {
     'M78星云走三网 BGP 入口，最高 2000 Mbps，套餐从 150G 到 1000G 按月重置，另有 300G 不过期流量包。覆盖 20 多个国家与地区，含部分稀有地区节点，并自带 Emby 影库（上万部 4K）。',
     '只能用官方客户端，支持苹果、安卓、Apple TV、OpenWrt、Linux 与 PC；无退款政策。年付的高级 500G 送迪士尼车位、650G 送奈飞车位（需发工单，用了优惠码就不送账号）。官网没写清出口传输类型，暂收在「未分类」。',
   ],
+  logo: '/images/airports/m78.png',
   mark: { text: 'M78', from: '#0b1e4b', to: '#3b82f6' },
   category: 'paid',
   tags: ['BGP 入口', '官方客户端', 'EMBY 影库', '流媒体解锁'],
-  site: 'https://invite.m78star.cn/#/register?code=NAzEMfp7',
+  site: 'https://m78star.cloud/#/register?code=NAzEMfp7',
   promos: [
     { name: '季付 85 折', code: 'season85', note: '季付可用', end: '2026-12-16' },
     { name: '半年付 82 折', code: 'halfyear82', note: '半年付可用', end: '2026-12-16' },
