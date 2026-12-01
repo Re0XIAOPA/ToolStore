@@ -3,6 +3,17 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '新增 APT加速（IEPL 专线）',
+    tags: ['内容'],
+    items: [
+      'APT加速：IEPL 三网入口，高级及以上叠加 BGP 入口、专业档再加备用线路，归为专线机场。',
+      '轻量 50G（1 台设备、50 Mbps）、标准 500G、高级 1000G、专业 2000G 四档月付，年付 4.13–7.56 折；另有 ¥320 的 3000G 永久流量包。',
+      '全系标注解锁 Netflix、Disney+、HBO、YouTube Premium 与 OpenAI、Gemini、Midjourney 等 AI 站点，不限设备数（轻量档除外）。',
+      '图标取官网 favicon.svg 原始矢量，渲染成 512px PNG，保留品牌深蓝圆角方块。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '导航一级改成下拉开关，不再跳转',
     tags: ['站点'],
     items: [
