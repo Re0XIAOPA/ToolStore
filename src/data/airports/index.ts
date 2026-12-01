@@ -33,6 +33,9 @@ import chuixueyun from './chuixueyun';
 import wuguijiasu from './wuguijiasu';
 import laogou from './laogou';
 import aptvpn from './aptvpn';
+import mojie from './mojie';
+import hongye from './hongye';
+import m78 from './m78';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
@@ -177,6 +180,9 @@ const airportList: Airport[] = [
   wuguijiasu,
   laogou,
   aptvpn,
+  mojie,
+  hongye,
+  m78,
 ];
 
 export const paidAirports: Airport[] = sortByRankThenName(

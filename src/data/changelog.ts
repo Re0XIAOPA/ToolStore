@@ -2,6 +2,18 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-02',
+    title: '新增魔戒、红叶、M78星云',
+    tags: ['内容'],
+    items: [
+      '红叶：EIP&BGP 与 EIP&IPLC 两条线，IPLC 跨境金融专线 + IPLC1 / IPLC2 双线节点，13 档套餐（含独享节点与企业 SVIP），归为专线机场。',
+      '魔戒：只卖一次性流量包，1G ¥1 到 10T ¥888，共 9 档，不限时间、不限设备、不限速；官网没写线路类型，先收进「未分类」。',
+      'M78星云：三网 BGP 入口，150G–1000G 五档月付加 300G 不过期包，只能用官方客户端，年付送迪士尼 / 奈飞车位；同样暂列「未分类」。',
+      'M78星云挂上三条限时优惠码：季付 85 折 season85、半年付 82 折 halfyear82、年付 8 折 year80，有效期到 2026-12-16，过期会自动划线。',
+      '图标：魔戒取官网 favicon（金色圆环），红叶与 M78 因官网被 Cloudflare 挡住拿不到原图，先用品牌色字母块占位。',
+    ],
+  },
+  {
     date: '2026-12-01',
     title: '新增 APT加速（IEPL 专线）',
     tags: ['内容'],
