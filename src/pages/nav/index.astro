@@ -87,50 +87,59 @@ import { navCategories, navItemCount } from '../../data/nav';
 </BaseLayout>
 
 <script>
-  const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('.nav-card[data-cat]'));
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-cat]'));
-  const input = document.querySelector<HTMLInputElement>('#nav-search');
-  const countEl = document.getElementById('nav-count');
-  const empty = document.getElementById('nav-empty');
+  const init = () => {
+    const grid = document.getElementById('nav-sections');
+    if (!grid || grid.dataset.filterReady === 'true') return;
+    grid.dataset.filterReady = 'true';
 
-  let activeCategory = 'all';
-  let keyword = '';
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.nav-card[data-cat]'));
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-cat]'));
+    const input = document.querySelector<HTMLInputElement>('#nav-search');
+    const countEl = document.getElementById('nav-count');
+    const empty = document.getElementById('nav-empty');
 
-  const apply = () => {
-    let visible = 0;
-    cards.forEach((card) => {
-      const matchesCategory = activeCategory === 'all' || card.dataset.cat === activeCategory;
-      const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
-      const show = matchesCategory && matchesKeyword;
-      card.hidden = !show;
-      if (show) visible += 1;
+    let activeCategory = 'all';
+    let keyword = '';
+
+    const apply = () => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const matchesCategory = activeCategory === 'all' || card.dataset.cat === activeCategory;
+        const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
+        const show = matchesCategory && matchesKeyword;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      sections.forEach((section) => {
+        const shown = section.querySelectorAll<HTMLElement>('.nav-card:not([hidden])').length;
+        section.hidden = shown === 0;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        activeCategory = button.dataset.cat ?? 'all';
+        apply();
+      });
     });
 
-    sections.forEach((section) => {
-      const shown = section.querySelectorAll<HTMLElement>('.nav-card:not([hidden])').length;
-      section.hidden = shown === 0;
-    });
-
-    if (countEl) countEl.textContent = String(visible);
-    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
-  };
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      buttons.forEach((item) => item.classList.remove('is-active'));
-      button.classList.add('is-active');
-      activeCategory = button.dataset.cat ?? 'all';
+    input?.addEventListener('input', () => {
+      keyword = input.value.trim().toLocaleLowerCase('zh-CN');
       apply();
     });
-  });
 
-  input?.addEventListener('input', () => {
-    keyword = input.value.trim().toLocaleLowerCase('zh-CN');
     apply();
-  });
+  };
 
-  apply();
+  init();
+  document.addEventListener('astro:page-load', init);
 </script>
 
 

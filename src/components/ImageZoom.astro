@@ -12,7 +12,7 @@
  */
 ---
 
-<div class="zoom-layer" id="zoom-layer" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true">
+<div class="zoom-layer" id="zoom-layer" role="dialog" aria-modal="true" aria-label="图片预览" aria-hidden="true" transition:persist>
   <img class="zoom-img" alt="" draggable="false" />
   <video class="zoom-video" controls playsinline disablepictureinpicture preload="metadata"></video>
   <div class="zoom-hud" aria-hidden="true">
@@ -31,7 +31,8 @@
   const zoomImg = layer?.querySelector('.zoom-img') as HTMLImageElement | null;
   const zoomVideo = layer?.querySelector('.zoom-video') as HTMLVideoElement | null;
 
-  if (layer && zoomImg) {
+  if (layer && zoomImg && layer.dataset.zoomReady !== 'true') {
+    layer.dataset.zoomReady = 'true';
     const OPEN = 'is-open';
     const MIN_SCALE = 1;
     const MAX_SCALE = 6;
@@ -274,6 +275,8 @@
           opener = null;
         });
     };
+
+    document.addEventListener('astro:before-swap', () => close());
 
     /**
      * 视频预览：只在本层内联播放，禁用画中画，不弹小窗、不做缩放拖动，

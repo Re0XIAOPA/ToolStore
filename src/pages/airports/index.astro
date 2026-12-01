@@ -64,47 +64,55 @@ import { withBase } from '../../lib/url';
 </BaseLayout>
 
 <script>
-  const grid = document.getElementById('airport-grid');
-  const cards = Array.from(grid?.querySelectorAll<HTMLElement>('[data-lines]') ?? []);
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-line]'));
-  const input = document.querySelector<HTMLInputElement>('#airport-search');
-  const countEl = document.getElementById('airport-count');
-  const empty = document.getElementById('airport-empty');
+  const init = () => {
+    const grid = document.getElementById('airport-grid');
+    if (!grid || grid.dataset.filterReady === 'true') return;
+    grid.dataset.filterReady = 'true';
 
-  let activeLine = 'all';
-  let keyword = '';
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-lines]'));
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-line]'));
+    const input = document.querySelector<HTMLInputElement>('#airport-search');
+    const countEl = document.getElementById('airport-count');
+    const empty = document.getElementById('airport-empty');
 
-  const apply = () => {
-    let visible = 0;
-    cards.forEach((card) => {
-      const lines = (card.dataset.lines ?? '').split(' ').filter(Boolean);
-      const isDeal = card.dataset.deal === 'true';
-      const matchesLine =
-        activeLine === 'all' || (activeLine === 'deal' ? isDeal : lines.includes(activeLine));
-      const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
-      const show = matchesLine && matchesKeyword;
-      card.hidden = !show;
-      if (show) visible += 1;
+    let activeLine = 'all';
+    let keyword = '';
+
+    const apply = () => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const lines = (card.dataset.lines ?? '').split(' ').filter(Boolean);
+        const isDeal = card.dataset.deal === 'true';
+        const matchesLine =
+          activeLine === 'all' || (activeLine === 'deal' ? isDeal : lines.includes(activeLine));
+        const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
+        const show = matchesLine && matchesKeyword;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        activeLine = button.dataset.line ?? 'all';
+        apply();
+      });
     });
 
-    if (countEl) countEl.textContent = String(visible);
-    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
-  };
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      buttons.forEach((item) => item.classList.remove('is-active'));
-      button.classList.add('is-active');
-      activeLine = button.dataset.line ?? 'all';
+    input?.addEventListener('input', () => {
+      keyword = input.value.trim().toLocaleLowerCase('zh-CN');
       apply();
     });
-  });
 
-  input?.addEventListener('input', () => {
-    keyword = input.value.trim().toLocaleLowerCase('zh-CN');
     apply();
-  });
+  };
 
-  apply();
+  init();
+  document.addEventListener('astro:page-load', init);
 </script>
 

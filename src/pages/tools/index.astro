@@ -69,45 +69,53 @@ import { tools, platformOrder } from '../../data/tools';
 </BaseLayout>
 
 <script>
-  const grid = document.getElementById('tool-grid');
-  const cards = Array.from(grid?.querySelectorAll<HTMLElement>('[data-platforms]') ?? []);
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-platform]'));
-  const input = document.querySelector<HTMLInputElement>('#tool-search');
-  const countEl = document.getElementById('tool-count');
-  const empty = document.getElementById('tool-empty');
+  const init = () => {
+    const grid = document.getElementById('tool-grid');
+    if (!grid || grid.dataset.filterReady === 'true') return;
+    grid.dataset.filterReady = 'true';
 
-  let activePlatform = 'all';
-  let keyword = '';
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-platforms]'));
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-platform]'));
+    const input = document.querySelector<HTMLInputElement>('#tool-search');
+    const countEl = document.getElementById('tool-count');
+    const empty = document.getElementById('tool-empty');
 
-  const apply = () => {
-    let visible = 0;
-    cards.forEach((card) => {
-      const platforms = (card.dataset.platforms ?? '').split(' ').filter(Boolean);
-      const matchesPlatform = activePlatform === 'all' || platforms.includes(activePlatform);
-      const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
-      const show = matchesPlatform && matchesKeyword;
-      card.hidden = !show;
-      if (show) visible += 1;
+    let activePlatform = 'all';
+    let keyword = '';
+
+    const apply = () => {
+      let visible = 0;
+      cards.forEach((card) => {
+        const platforms = (card.dataset.platforms ?? '').split(' ').filter(Boolean);
+        const matchesPlatform = activePlatform === 'all' || platforms.includes(activePlatform);
+        const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
+        const show = matchesPlatform && matchesKeyword;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        activePlatform = button.dataset.platform ?? 'all';
+        apply();
+      });
     });
 
-    if (countEl) countEl.textContent = String(visible);
-    if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
-  };
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      buttons.forEach((item) => item.classList.remove('is-active'));
-      button.classList.add('is-active');
-      activePlatform = button.dataset.platform ?? 'all';
+    input?.addEventListener('input', () => {
+      keyword = input.value.trim().toLocaleLowerCase('zh-CN');
       apply();
     });
-  });
 
-  input?.addEventListener('input', () => {
-    keyword = input.value.trim().toLocaleLowerCase('zh-CN');
     apply();
-  });
+  };
 
-  apply();
+  init();
+  document.addEventListener('astro:page-load', init);
 </script>
 

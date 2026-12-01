@@ -364,11 +364,13 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
     return null;
   };
 
-  const dataEl = document.getElementById('dl-data');
-  const downloadButton = document.querySelector<HTMLAnchorElement>('.js-os-download');
-  const label = downloadButton?.querySelector<HTMLElement>('.js-os-label');
+  const initDownload = () => {
+    const dataEl = document.getElementById('dl-data');
+    const downloadButton = document.querySelector<HTMLAnchorElement>('.js-os-download');
+    const label = downloadButton?.querySelector<HTMLElement>('.js-os-label');
 
-  if (dataEl && downloadButton && label) {
+    if (!dataEl || !downloadButton || !label) return;
+
     let items: DownloadItem[] = [];
     try {
       items = JSON.parse(dataEl.textContent || '[]') as DownloadItem[];
@@ -409,7 +411,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
       event.preventDefault();
       document.getElementById('downloads')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-  }
+  };
 
   // ---------- 镜像加速：前缀代理菜单 ----------
   interface Mirror {
@@ -488,38 +490,40 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
     return menu;
   };
 
-  document.querySelectorAll<HTMLButtonElement>('.js-mirror').forEach((button) => {
-    button.addEventListener('click', (event) => {
-      event.stopPropagation();
-      const url = button.dataset.url;
-      if (!url) return;
+  const initMirrors = () => {
+    document.querySelectorAll<HTMLButtonElement>('.js-mirror').forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const url = button.dataset.url;
+        if (!url) return;
 
-      if (openButton === button) {
+        if (openButton === button) {
+          closeMirrorMenu();
+          return;
+        }
+
         closeMirrorMenu();
-        return;
-      }
 
-      closeMirrorMenu();
+        const menu = buildMenu(url);
+        menu.classList.add('mirror-menu--fixed');
+        document.body.append(menu);
+        openMenu = menu;
+        openButton = button;
+        button.setAttribute('aria-expanded', 'true');
 
-      const menu = buildMenu(url);
-      menu.classList.add('mirror-menu--fixed');
-      document.body.append(menu);
-      openMenu = menu;
-      openButton = button;
-      button.setAttribute('aria-expanded', 'true');
-
-      // 下载列表有 overflow: hidden，菜单挂到 body 上用 fixed 定位，避免被裁切
-      const rect = button.getBoundingClientRect();
-      const width = menu.offsetWidth;
-      const height = menu.offsetHeight;
-      const gap = 8;
-      const left = Math.min(Math.max(12, rect.right - width), window.innerWidth - width - 12);
-      const below = rect.bottom + gap;
-      const fits = below + height <= window.innerHeight - 12;
-      menu.style.left = `${left}px`;
-      menu.style.top = `${fits ? below : Math.max(12, rect.top - height - gap)}px`;
+        // 下载列表有 overflow: hidden，菜单挂到 body 上用 fixed 定位，避免被裁切
+        const rect = button.getBoundingClientRect();
+        const width = menu.offsetWidth;
+        const height = menu.offsetHeight;
+        const gap = 8;
+        const left = Math.min(Math.max(12, rect.right - width), window.innerWidth - width - 12);
+        const below = rect.bottom + gap;
+        const fits = below + height <= window.innerHeight - 12;
+        menu.style.left = `${left}px`;
+        menu.style.top = `${fits ? below : Math.max(12, rect.top - height - gap)}px`;
+      });
     });
-  });
+  };
 
   document.addEventListener('click', () => closeMirrorMenu());
   document.addEventListener('keydown', (event) => {
@@ -527,6 +531,18 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
   });
   window.addEventListener('resize', () => closeMirrorMenu());
   document.addEventListener('scroll', () => closeMirrorMenu(), { passive: true });
+
+  const init = () => {
+    const main = document.querySelector('main');
+    if (!main || main.dataset.toolReady === 'true') return;
+    main.dataset.toolReady = 'true';
+    initDownload();
+    initMirrors();
+    closeMirrorMenu();
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
 </script>
 
 

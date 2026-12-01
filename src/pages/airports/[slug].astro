@@ -547,31 +547,38 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
 </BaseLayout>
 
 <script>
-  document.addEventListener('click', async (e) => {
-    const btn = (e.target as HTMLElement | null)?.closest('[data-copy]') as HTMLElement | null;
-    if (!btn) return;
-    const code = btn.dataset.copy || '';
-    if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch {
-      const input = document.createElement('textarea');
-      input.value = code;
-      input.style.position = 'fixed';
-      input.style.opacity = '0';
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      input.remove();
-    }
-    const label = btn.textContent;
-    btn.textContent = '已复制';
-    btn.classList.add('is-copied');
-    setTimeout(() => {
-      btn.textContent = label;
-      btn.classList.remove('is-copied');
-    }, 1600);
-  });
+  type CopyWindow = Window & { __toolstoreCopyBound?: boolean };
+  const copyWindow = window as CopyWindow;
+
+  if (!copyWindow.__toolstoreCopyBound) {
+    copyWindow.__toolstoreCopyBound = true;
+
+    document.addEventListener('click', async (e) => {
+      const btn = (e.target as HTMLElement | null)?.closest('[data-copy]') as HTMLElement | null;
+      if (!btn) return;
+      const code = btn.dataset.copy || '';
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        const input = document.createElement('textarea');
+        input.value = code;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+      }
+      const label = btn.textContent;
+      btn.textContent = '已复制';
+      btn.classList.add('is-copied');
+      setTimeout(() => {
+        btn.textContent = label;
+        btn.classList.remove('is-copied');
+      }, 1600);
+    });
+  }
 </script>
 
 

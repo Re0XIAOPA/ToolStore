@@ -155,6 +155,8 @@ const groups =
       const prev = carousel.querySelector<HTMLButtonElement>('[data-gallery-prev]');
       const next = carousel.querySelector<HTMLButtonElement>('[data-gallery-next]');
       if (!track || !prev || !next) return;
+      if (carousel.dataset.galleryReady === 'true') return;
+      carousel.dataset.galleryReady = 'true';
 
       const step = () => {
         const card = track.querySelector<HTMLElement>('.gallery-card');
@@ -229,9 +231,6 @@ const groups =
     });
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init, { once: true });
-  } else {
-    init();
-  }
+  init();
+  document.addEventListener('astro:page-load', init);
 </script>

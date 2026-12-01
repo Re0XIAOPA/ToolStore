@@ -3,6 +3,17 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '站内换页改为客户端路由',
+    tags: ['站点', '性能'],
+    items: [
+      '引入 Astro ClientRouter：站内链接点击后不再整页重载，等新页面内容就绪再替换当前页面。',
+      '不加过渡动画、不改现有视觉；不支持 View Transitions 的浏览器自动回退为普通整页加载。',
+      '页头菜单、列表筛选、下载镜像菜单等交互在换页后重新绑定，第二次进入页面仍然可用。',
+      '外站链接保持新窗口打开，不经过站内路由。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '补全慈善机场与何意味机场社群入口',
     tags: ['内容'],
     items: [

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ImageZoom from '../components/ImageZoom.astro';
@@ -29,6 +30,7 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#fbfbfd" />
     <meta name="generator" content={Astro.generator} />
+    <ClientRouter fallback="none" />
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -51,38 +53,44 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     <SiteFooter />
     <ImageZoom />
     <script>
-      // 站内页预取：鼠标移到链接上（或键盘聚焦）时提前把目标 HTML 拉进浏览器缓存，
-      // 点击后不用等网络往返。只预取同源、非当前的页面，重复点击不会多发请求。
-      const origin = window.location.origin;
-      const done = new Set<string>();
+      // 站内导航只绑定一次：ClientRouter 换页时会保留 document 上的监听，
+      // 避免每进一页就重复挂一份菜单和滚动逻辑。
+      type HeaderWindow = Window & { __toolstoreHeaderBound?: boolean };
+      const headerWindow = window as HeaderWindow;
 
-      const prefetch = (href: string | null) => {
-        if (!href || href.startsWith('#') || href.startsWith('mailto:')) return;
-        let url: URL;
-        try {
-          url = new URL(href, window.location.href);
-        } catch {
-          return;
-        }
-        if (url.origin !== origin) return;
-        if (url.pathname === window.location.pathname) return;
-        if (done.has(url.pathname)) return;
-        done.add(url.pathname);
+      if (!headerWindow.__toolstoreHeaderBound) {
+        headerWindow.__toolstoreHeaderBound = true;
 
-        const link = document.createElement('link');
-        link.rel = 'prefetch';
-        link.as = 'document';
-        link.href = url.pathname;
-        document.head.append(link);
-      };
+        const syncHeader = () => {
+          document
+            .querySelector<HTMLElement>('.site-header')
+            ?.classList.toggle('is-scrolled', window.scrollY > 8);
+        };
 
-      document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((anchor) => {
-        if (anchor.target === '_blank') return;
-        const href = anchor.getAttribute('href');
-        const trigger = () => prefetch(href);
-        anchor.addEventListener('pointerenter', trigger, { once: true });
-        anchor.addEventListener('focus', trigger, { once: true });
-      });
+        document.addEventListener('scroll', syncHeader, { passive: true });
+        document.addEventListener('astro:page-load', syncHeader);
+
+        document.addEventListener('click', (event) => {
+          const target = event.target as Element | null;
+          if (!target) return;
+
+          const toggle = target.closest('.nav-toggle') as HTMLButtonElement | null;
+          if (toggle) {
+            const menu = document.getElementById('nav-links');
+            if (!menu) return;
+            const open = menu.classList.toggle('is-open');
+            toggle.setAttribute('aria-expanded', String(open));
+            return;
+          }
+
+          if (target.closest('#nav-links a')) {
+            document.getElementById('nav-links')?.classList.remove('is-open');
+            document.querySelector('.nav-toggle')?.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        syncHeader();
+      }
     </script>
   </body>
 </html>
