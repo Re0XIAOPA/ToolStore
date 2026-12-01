@@ -24,6 +24,9 @@ import phantom from './phantom';
 import cishan from './cishan';
 import hywcloud from './hywcloud';
 import novonet from './novonet';
+import peiqian from './peiqian';
+import hongxing from './hongxing';
+import mujika from './mujika';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
@@ -39,16 +42,74 @@ export const lineOrder: LineType[] = ['dedicated', 'relay', 'direct'];
 import { SITE_UPDATED } from '../site';
 export { SITE_UPDATED };
 
-/** 没写 logo / mark 时，按名字散列自动取一组渐变色，配置新机场不用再想配什么色 */
+/**
+ * 没写 logo / mark 时，按名字散列自动取一组渐变色，配置新机场不用再想配什么色。
+ * 共 56 组，按色系排（蓝 → 紫 → 红粉 → 橙金 → 绿青 → 深灰），全部按白字可读挑的深色调。
+ * 已有条目都显式写了 mark，加色不会改变现有机场的配色；要加新色直接往后追加。
+ */
 const MARK_PALETTE: Array<[string, string]> = [
+  // 蓝
   ['#4b6cb7', '#182848'],
-  ['#f7971e', '#ffd200'],
-  ['#11998e', '#38ef7d'],
-  ['#654ea3', '#eaafc8'],
-  ['#ff5e62', '#ff9966'],
   ['#00c6ff', '#0072ff'],
-  ['#f8a5c2', '#e0567e'],
+  ['#1e3c72', '#2a5298'],
+  ['#16222a', '#3a6073'],
+  ['#000428', '#004e92'],
+  ['#0575e6', '#021b79'],
+  ['#2b5876', '#4e4376'],
+  ['#2c3e50', '#4ca1af'],
+  ['#355c7d', '#6c5b7b'],
+  ['#1a2980', '#26d0ce'],
+  ['#0f2027', '#2c5364'],
+  // 紫
+  ['#654ea3', '#eaafc8'],
   ['#5f2c82', '#49a09d'],
+  ['#41295a', '#2f0743'],
+  ['#8e2de2', '#4a00e0'],
+  ['#6a11cb', '#2575fc'],
+  ['#4568dc', '#b06ab3'],
+  ['#5b247a', '#1bcedf'],
+  ['#42275a', '#734b6d'],
+  ['#0f0c29', '#302b63'],
+  ['#ad5389', '#3c1053'],
+  ['#3a1c71', '#d76d77'],
+  ['#833ab4', '#fd1d1d'],
+  ['#8a2387', '#e94057'],
+  // 红 / 粉
+  ['#ff5e62', '#ff9966'],
+  ['#f8a5c2', '#e0567e'],
+  ['#c31432', '#240b36'],
+  ['#7b4397', '#dc2430'],
+  ['#cb2d3e', '#ef473a'],
+  ['#c94b4b', '#4b134f'],
+  ['#b24592', '#f15f79'],
+  ['#ff6a00', '#ee0979'],
+  ['#870000', '#190a05'],
+  ['#d31027', '#ea384d'],
+  // 橙 / 金
+  ['#f7971e', '#ffd200'],
+  ['#f12711', '#f5af19'],
+  ['#f2994a', '#f2c94c'],
+  ['#ffb75e', '#ed8f03'],
+  ['#e96443', '#904e95'],
+  ['#f46b45', '#eea849'],
+  ['#fc4a1a', '#f7b733'],
+  // 绿 / 青
+  ['#11998e', '#38ef7d'],
+  ['#1d976c', '#93f9b9'],
+  ['#56ab2f', '#a8e063'],
+  ['#00b09b', '#96c93d'],
+  ['#134e5e', '#71b280'],
+  ['#093028', '#237a57'],
+  ['#00467f', '#a5cc82'],
+  ['#00b4db', '#0083b0'],
+  ['#43cea2', '#185a9d'],
+  ['#02aab0', '#00cdac'],
+  // 墨色 / 深绿
+  ['#360033', '#0b8793'],
+  ['#141e30', '#243b55'],
+  ['#1f4037', '#99f2c8'],
+  ['#485563', '#29323c'],
+  ['#232526', '#414345'],
 ];
 
 function autoMark(name: string): Mark {
@@ -101,6 +162,9 @@ const airportList: Airport[] = [
   cishan,
   hywcloud,
   novonet,
+  peiqian,
+  hongxing,
+  mujika,
 ];
 
 export const paidAirports: Airport[] = sortByRankThenName(

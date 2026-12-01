@@ -8,6 +8,7 @@ const rustyun: Airport = {
     '免费档「白嫖套餐」每月 100 GB 流量、最多 3 台设备、限速 200 Mbps，流量每月 1 号重置。续费方式是在官方邀请下拉三个人购买该套餐，自动到账一个月。',
     '不想拉人的话可以买 ¥6/月 的 Go 套餐：不限流量、不限速、3 台在线设备，走更高级的线路。支持多平台使用，官方提供 7×24 小时技术支持。',
   ],
+  logo: '/images/airports/rustyun.svg',
   mark: { text: '秀云', from: '#00c6ff', to: '#0072ff' },
   category: 'free',
   lines: [],

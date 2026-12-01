@@ -8,6 +8,7 @@ const huaxia: Airport = {
     '2015 年起运营的老牌服务，同时提供永久免费套餐与付费档位。免费档走日港专线与越南普线，无限流量、不限设备，但禁止滥用与公开订阅链接，违者封号。',
     '付费档从体验套餐 ¥7/月 起，包含流媒体解锁、IPLC 游戏专线、不限设备数，按需选择月付到三年付；另有 1000 GB 不限时的一次性流量包。',
   ],
+  logo: '/images/airports/huaxia.svg',
   mark: { text: '华', from: '#ff512f', to: '#dd2476' },
   category: 'free',
   lines: [],

@@ -9,6 +9,7 @@ const lemao: Airport = {
     '赞助后可使用不限速的赞助节点；另有永久套餐，提供 VIP 节点与每 10 分钟刷新一次的随机节点，一次性买断，适合当备用翻墙节点。',
     '官方注明：无退款，不会用机场的小白别买。跑测速、滥用等行为会被封 IP。',
   ],
+  logo: '/images/airports/lemao.png',
   mark: { text: '🐱', from: '#f7971e', to: '#ffd200' },
   category: 'free',
   lines: [],

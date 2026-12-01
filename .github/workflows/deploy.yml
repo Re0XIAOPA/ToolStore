@@ -24,8 +24,15 @@ jobs:
       - run: npm ci
 
       # 1) 根路径构建 -> gh-pages 分支，供 Cloudflare Pages（toolstore.awafuns.cn）在根域名发布
+      #    FLAT_URLS=1：输出 xxx.html，URL 不带尾斜杠（/airports 而非 /airports/）
       - name: Build (root base)
         run: npm run build
+        env:
+          BASE_PATH: /
+          FLAT_URLS: 1
+      # 旧目录式地址 /xxx/ -> /xxx 301，保住已收录链接
+      - name: Generate _redirects
+        run: node scripts/gen-redirects.mjs
         env:
           BASE_PATH: /
       - name: Publish to gh-pages (Cloudflare Pages 源)
@@ -41,6 +48,7 @@ jobs:
           commit_message: "deploy: ${{ github.sha }}"
 
       # 2) 子路径构建 -> gh-pages-project 分支，供 GitHub Pages 项目页 /ToolStore/ 发布
+      #    这里保持 directory 格式（GitHub Pages 不支持无扩展名的目录外访问）
       - name: Build (project base)
         run: npm run build
         env:
