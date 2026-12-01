@@ -65,7 +65,7 @@ const tag: Airport = {
     { src: '/images/airports-imgs/tag-plan.png', alt: 'TAG 套餐与全套餐权益说明' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2026-12-01',
 };
 
 export default tag;

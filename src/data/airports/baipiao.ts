@@ -26,7 +26,7 @@ const baipiao: Airport = {
   ],
   planShots: [],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-08-19',
 };
 
 export default baipiao;

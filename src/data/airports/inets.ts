@@ -71,7 +71,7 @@ const inets: Airport = {
     { src: '/images/airports-imgs/inets-report.png', alt: 'iNets 五档套餐与线路说明' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-12-17',
 };
 
 export default inets;

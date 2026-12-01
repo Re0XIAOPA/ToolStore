@@ -62,7 +62,7 @@ const fscloud: Airport = {
   ],
   reports: [],
 
-  updated: '2026-11-30',
+  updated: '2025-10-08',
 };
 
 export default fscloud;

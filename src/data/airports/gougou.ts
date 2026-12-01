@@ -41,7 +41,7 @@ const gougou: Airport = {
     { src: '/images/airports-imgs/gougou-plan.png', alt: '狗狗加速套餐截图' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-06-27',
 };
 
 export default gougou;

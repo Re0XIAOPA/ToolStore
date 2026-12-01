@@ -14,18 +14,25 @@ const dingji: Airport = {
   lines: ['direct'],
   featured: true,
   deal: true,
-  dealNote: '年付 ¥15.6/月 · 200 GB',
+  dealNote: '年付 ¥15.6 · 200 GB',
   tags: ['稳定', '高速', '性价比', '流媒体'],
   site: 'https://xn--mes358a9urctx.com/#/register?code=fY6Y8I3k',
   channel: 'https://t.me/dingjijichangchat',
   group: 'https://t.me/dingjijichangchat',
   nodes: [
-    { code: 'HK', region: '香港', route: '三网直连', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: '直连', multiplier: '1x' },
-    { code: 'SG', region: '新加坡', route: '直连', multiplier: '1x' },
-    { code: 'US', region: '美国', route: '直连', multiplier: '1x' },
+    { code: 'US', region: '美国', count: 14, route: '直连', multiplier: '0.1x - 1x' },
+    { code: 'JP', region: '日本', count: 3, route: '直连', multiplier: '1x' },
+    { code: 'DE', region: '德国', count: 2, route: '直连', multiplier: '1x' },
+    { code: 'GB', region: '英国', count: 3, route: '直连', multiplier: '1x - 2x' },
+    { code: 'IN', region: '印度', count: 3, route: '直连', multiplier: '1.5x' },
+    { code: 'AE', region: '迪拜', count: 2, route: '直连', multiplier: '1.2x - 1.5x' },
+    { code: 'TW', region: '台湾', count: 1, route: '直连', multiplier: '1x' },
+    { code: 'BR', region: '巴西', count: 1, route: '直连', multiplier: '1.5x' },
+    { code: 'ZA', region: '南非', count: 1, route: '直连', multiplier: '1x' },
+    { code: 'SE', region: '瑞典', count: 1, route: '直连', multiplier: '1x' },
+    { code: 'MX', region: '墨西哥', count: 1, route: '直连', multiplier: '1x' },
   ],
-  protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
+  protocols: ['Hysteria2', 'VLESS'],
   plans: [
     {
       name: '年付 200G',
@@ -81,7 +88,7 @@ const dingji: Airport = {
     { src: '/images/airports-imgs/dingji-plan.png', alt: '顶级机场月付、年付与不限时套餐' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2026-12-01',
 };
 
 export default dingji;

@@ -42,7 +42,7 @@ const cokecloud: Airport = {
     { src: '/images/airports-imgs/cokecloud-plan.png', alt: 'CokeCloud 套餐截图' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-11-06',
 };
 
 export default cokecloud;

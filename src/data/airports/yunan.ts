@@ -40,7 +40,7 @@ const yunan: Airport = {
     { src: '/images/airports-imgs/yunan-plan.png', alt: '云安云套餐截图' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-06-08',
 };
 
 export default yunan;

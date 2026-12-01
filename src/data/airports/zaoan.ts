@@ -40,7 +40,7 @@ const zaoan: Airport = {
     { src: '/images/airports-imgs/zaoan-plan.png', alt: '早安云套餐截图' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-03-21',
 };
 
 export default zaoan;

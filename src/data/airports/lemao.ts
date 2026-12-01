@@ -26,7 +26,7 @@ const lemao: Airport = {
   ],
   planShots: [],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-05-30',
 };
 
 export default lemao;

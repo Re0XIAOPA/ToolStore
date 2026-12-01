@@ -25,7 +25,7 @@ const xiaofeiyun: Airport = {
   ],
   planShots: [],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-04-09',
 };
 
 export default xiaofeiyun;

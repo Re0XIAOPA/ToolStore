@@ -41,7 +41,7 @@ const needay: Airport = {
     { src: '/images/airports-imgs/needay-plan.png', alt: 'Needay 套餐长图' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-11-14',
 };
 
 export default needay;

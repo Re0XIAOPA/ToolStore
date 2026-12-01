@@ -42,7 +42,7 @@ const kuailei: Airport = {
     { src: '/images/airports-imgs/kuailei-plan.png', alt: '快雷GO 套餐截图' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-07-16',
 };
 
 export default kuailei;

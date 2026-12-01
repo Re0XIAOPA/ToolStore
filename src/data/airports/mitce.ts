@@ -42,7 +42,7 @@ const mitce: Airport = {
     { src: '/images/airports-imgs/mitce-2.png', alt: 'Mitce 套餐与节点说明' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-08-03',
 };
 
 export default mitce;

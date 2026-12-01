@@ -42,7 +42,7 @@ const magicat: Airport = {
     { src: '/images/airports-imgs/magicat-plan.png', alt: '魔法喵套餐截图' },
   ],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-10-21',
 };
 
 export default magicat;

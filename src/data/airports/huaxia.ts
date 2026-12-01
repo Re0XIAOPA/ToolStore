@@ -25,7 +25,7 @@ const huaxia: Airport = {
   ],
   planShots: [],
   reports: [],
-  updated: '2026-11-30',
+  updated: '2025-09-11',
 };
 
 export default huaxia;
