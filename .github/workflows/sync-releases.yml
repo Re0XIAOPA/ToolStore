@@ -78,6 +78,8 @@ jobs:
           fi
           git add src/data/releases.json src/data/stores.json
           git commit -m "chore(data): 同步 Releases / App Store $(date -u +%Y-%m-%dT%H:%MZ)"
+          # 期间如果有人手推了 master，这里先变基再推，避免 non-fast-forward 直接失败
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
