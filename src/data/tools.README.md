@@ -73,7 +73,7 @@ npm run sync
 | `license` | 可选 | `'open'` 开源 / `'closed'` 闭源（含商店版）；仓库有协议时自动判为开源 |
 | `licenseSpdx` | 可选 | 协议标识手动覆盖，如 LICENSE 带附加条款时的 `'GPL-3.0'` |
 | `downloads` | ✅ | 下载声明数组，见下一节；可以只有一个平台 |
-| `status` | ✅ | `'active'` 维护中 / `'stopped'` 停止维护；默认 `active`，停更必须显式写 |
+| `status` | 可选 | `'active'` 维护中 / `'stopped'` 停止维护；不写默认 `active`，停更必须显式写 |
 | `repo` | 强烈建议 | 完整仓库地址（`https://github.com/owner/repo`）。有它才能自动抓版本与安装包 |
 | `updated` | **不要写** | 由 Release 发布日 / App Store 上架日自动取最新；都没有才退回全站默认日期 |
 | `version` | 写占位符 | 写 `'{version}'`，构建时替换为 Releases tag / App Store 版本；占位符不是空值，能看出这里配了版本 |
@@ -82,8 +82,8 @@ npm run sync
 | `logo` | 可选 | 图标路径 |
 | `mark` | 条件必填 | 无 `logo` 时的字母色块：`{ text, from, to }` |
 | `homepage` | 可选 | 官网地址 |
-| `highlights` | 可选 | 特点条目，详情页亮点区块 |
-| gallery | 可选 | 软件截图（App Store 式），可综合展示或按 Windows/macOS/Linux/Android/iOS 分组，支持视频。见 [gallery.README.md](./gallery.README.md) |
+| `highlights` | ✅ | 特点条目数组，详情页亮点区块；至少写一条 |
+| `gallery` | 可选 | 软件截图（App Store 式），可综合展示或按 Windows/macOS/Linux/Android/iOS 分组，支持视频。见 [gallery.README.md](./gallery.README.md) |
 | `recommended` | 可选 | `true` 进首页推荐位（不影响排序） |
 
 ---
@@ -119,6 +119,68 @@ npm run sync
 - iOS 商店条目的价格由 App Store 回填，不要手写成固定价格。
 - 商店地址写错或应用下架时：该条目降级为「无版本、无价格」，但商店入口仍然可用。
 - 缓存查不到版本、又必须显示时，才把 `'{version}'` 换成真实值兜底。
+
+---
+
+## 示例：全字段工具配置
+
+下面这条把 `ToolSpec` 里可手写的字段全部写出来，含五个平台的下载声明、`assetMatch`、商店条目和 `gallery`。`updated` 故意不写，交给构建自动取。
+
+```ts
+{
+  slug: 'new-client',
+  name: 'New Client',
+  tagline: '一句话定位',
+  description: '两三百字的介绍，卡片摘要与详情页共用。',
+  logo: '/images/tools/ClashVerge.png', // 示例复用现有图，实际换成 /images/tools/NewClient.png
+  mark: { text: 'NC', from: '#4b6cb7', to: '#182848' },
+
+  repo: 'https://github.com/owner/new-client', // 换成真实仓库，才能抓 Release
+  homepage: 'https://example.com/new-client',
+  license: 'open', // 仓库有协议时可省，会按 SPDX 自动判
+  licenseSpdx: 'GPL-3.0', // 仅在 GitHub 给不出 SPDX 或带附加条款时手写
+  status: 'active', // 停更改成 'stopped'
+  version: '{version}',
+  recommended: true,
+  highlights: ['特点一', '特点二', '特点三'],
+
+  gallery: {
+    layout: 'platform',
+    autoPlatform: true,
+    shots: [
+      { src: '/images/software/clashverge-light.webp', alt: 'Windows 主界面', platform: 'Windows' },
+      { src: '/images/software/clashverge-dark.webp', alt: '深色模式', platform: 'Windows' },
+    ],
+  },
+
+  downloads: [
+    {
+      platform: 'Windows',
+      format: 'EXE',
+      file: '{file}',
+      url: '{url}',
+      assetMatch: 'x64-setup\\.exe$', // 可选：一个平台有多个包时精确锁定
+    },
+    { platform: 'macOS', format: 'DMG', file: '{file}', url: '{url}' },
+    { platform: 'Linux', format: 'AppImage', file: '{file}', url: '{url}' },
+    { platform: 'Android', format: 'APK', file: '{file}', url: '{url}' },
+    {
+      platform: 'iOS',
+      format: 'App Store',
+      store: 'us',
+      url: 'https://apps.apple.com/us/app/example/id000000000', // 换成真实商店页
+      price: '{price}',
+    },
+  ],
+}
+```
+
+说明：
+
+- `updated` 不写；`version` 写占位符，实际版本由 Releases / App Store 回填。
+- `downloads` 里 GitHub 平台字段统一用 `{file}` / `{url}`，只有 iOS 商店条目的 `url` 是真实商店页。
+- 没有 iOS 商店版就删掉 iOS 那一行；没有某个平台也直接删掉对应对象，不用留空。
+- `gallery` 不写就不显示截图区块；视频卡加 `video` / `poster`，写法见 [gallery.README.md](./gallery.README.md)。
 
 ---
 

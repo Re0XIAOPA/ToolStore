@@ -71,6 +71,8 @@ export default example;
 | `description` | 可选 | 说明段落数组，每项一段。卡片摘要取第一段，详情页整段渲染 |
 | `lines` | 可选 | 线路类型，只写一种：`'dedicated'` 专线 / `'relay'` 中转 / `'direct'` 直连（优先级 专线 > 中转 > 直连）。不写则只显示“付费机场/免费机场” |
 | `featured` | 可选 | `true` = 站长推荐，卡片加推荐角标 |
+| `deal` | 可选 | `true` = 进入「优惠年付」筛选，需人工确认年付折合月价明显划算 |
+| `dealNote` | 可选 | 优惠年付依据，一句话，如 `年付 ¥15.6/月 · 200G` |
 | `tags` | 可选 | 标签数组，显示为 chip。与 `featured` 互相独立，推荐不依赖 tags |
 | `promo` | 可选 | 官方优惠码，见下文。**没有官方码就不要写这个字段** |
 | `channel` | 可选 | 官方 Telegram 频道链接 |
@@ -79,7 +81,7 @@ export default example;
 | `protocols` | 可选 | 协议数组（Shadowsocks / VMess / Trojan / Hysteria2 / VLESS / TUIC 等）。页面只在“基本信息”与“快速信息”里各显示一次，**不要额外再写 chip 行** |
 | `plans` | 可选 | 套餐数组，不写则不显示“套餐信息”区块 |
 | `planShots` | 可选 | 套餐价目表截图，`{ src, alt? }` |
-| gallery | 可选 | 页面截图（官网 / 后台预览，App Store 式一行），支持图片与视频、按系统分组。字段与示例见 [gallery.README.md](./gallery.README.md) |
+| `gallery` | 可选 | 页面截图（官网 / 后台预览，App Store 式一行），支持图片与视频、按系统分组。字段与示例见 [gallery.README.md](./gallery.README.md) |
 | `planShotsOpen` | 可选 | 套餐截图折叠区默认是否展开，`true` 展开；不写或 `false` 都默认收起 |
 | `reports` | 可选 | 测速 / 测试报告截图，`{ src, alt? }`，不写则不显示“测试报告”区块 |
 | `reportsOpen` | 可选 | 测试报告折叠区默认是否展开，`true` 展开；不写或 `false` 都默认收起 |
@@ -256,9 +258,110 @@ export default naixi;
 }
 ```
 
+## 示例 5：全字段案例（Airport 的每个字段都出现一次）
+
+复制下面整段改成自己的文件即可。图片先用现有素材占位，实际替换成 `demo-*` 文件；字段顺序与 `types.ts` 保持一致，方便逐项对照。
+
+```ts
+// src/data/airports/demo.ts
+import type { Airport } from '../types';
+
+const demo: Airport = {
+  slug: 'demo',
+  name: '示例机场',
+  tagline: '一句话写清线路与定位',
+  description: [
+    '第一段：背景、线路类型、成立时间、稳定性。',
+    '第二段：适合谁、有什么限制、和同类相比的区别。',
+  ],
+
+  // 图标：有 logo 时可以不写 mark；只有没有 logo 时才用 mark 渐变块兜底
+  logo: '/images/airports/naixi.png',
+  mark: { text: '示', from: '#4b6cb7', to: '#182848' },
+
+  category: 'paid',
+  lines: ['dedicated'], // 只选一种：dedicated / relay / direct；节点的 route 要同档
+  featured: true,
+  deal: true, // true 才进入列表的「优惠年付」筛选
+  dealNote: '年付 ¥15.6/月 · 200 GB',
+  tags: ['IEPL', '流媒体', 'ChatGPT'],
+
+  // 入口与官方联系方式；没有官方优惠码 / 群组就不要写 promo / channel / group
+  site: 'https://example.com/register?code=DEMO',
+  promo: { code: 'DEMO20', note: '首单 8 折', until: '2026-12-31' },
+  channel: 'https://t.me/example_channel',
+  group: 'https://t.me/example_group',
+
+  // 节点：同地区、同线路、同倍率才合并成一行；无单一国旗的聚合节点不写 code
+  nodes: [
+    { code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'JP', region: '日本', count: 10, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'US', region: '美国', count: 24, route: 'IEPL 专线', multiplier: '1.5x' },
+    { region: '全球聚合', count: 5, route: 'IEPL 专线', multiplier: '1x' },
+  ],
+
+  protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
+
+  // 套餐：字段不写就不显示；billing 还可写「一次性」「按量」
+  plans: [
+    {
+      name: '基础版',
+      traffic: '200 GB / 31 天',
+      price: '¥ 25 / 月',
+      billing: ['月付', '季付', '半年付', '年付', '两年付'],
+      speed: '最高 1000 Mbps',
+      devices: '2 台',
+    },
+    {
+      name: '进阶版',
+      traffic: '500 GB / 31 天',
+      price: '¥ 55 / 月',
+      billing: ['月付', '年付'],
+      speed: '最高 2000 Mbps',
+      devices: '5 台',
+      recommended: true,
+    },
+  ],
+
+  // 价目表长截图：默认收起，planShotsOpen 控制是否默认展开
+  planShots: [
+    { src: '/images/airports-imgs/naixi-plans.webp', alt: '套餐价目表（示例图）' },
+  ],
+  planShotsOpen: true,
+
+  // 测速 / 测试报告：没有数据就整个字段删掉；reportsOpen 控制默认展开
+  reports: [
+    { src: '/images/airports-imgs/naixi-report.png', alt: '晚高峰测速（示例图）' },
+  ],
+  reportsOpen: true,
+
+  // 页面截图：机场官网 / 套餐页 / 后台；视频卡加 video + poster
+  gallery: {
+    layout: 'row',
+    autoPlatform: false, // 只有 layout: 'platform' 时才需要这个开关
+    shots: [
+      { src: '/images/airports-imgs/fscloud-1.png', alt: '官网首页（示例图）' },
+      { src: '/images/airports-imgs/fscloud-2.png', alt: '套餐页（示例图）' },
+      { src: '/images/airports-imgs/fscloud-3.png', alt: '用户后台（示例图）' },
+    ],
+  },
+
+  updated: '2026-12-01',
+};
+
+export default demo;
+```
+
+几点补充：
+
+- **视频卡**：把其中一条改成 `{ src: '/images/airports-imgs/demo-cover.webp', video: '/images/airports-imgs/demo.mp4', poster: '/images/airports-imgs/demo-cover.webp', alt: '后台演示' }`，点击后会在全屏层内联播放。
+- **按系统分组**：把 `gallery.layout` 改成 `'platform'`，再给需要归组的截图加 `platform: 'Windows'` / `'macOS'` / `'Linux'` / `'Android'` / `'iOS'`；`autoPlatform: true` 时只展示当前访问设备对应的组，以及「通用」组。
+- **优惠码 / 社群**：`promo`、`channel`、`group` 只在官方确实提供时写，没有就删掉整行，不要留空字符串。
+- **写完后**：仍然要在 `src/data/airports/index.ts` 里 `import demo from './demo';`，并把 `demo` 插进 `airportList`，文件才会出现在页面里。
+
 ## 素材约定
 
-- 图标统一放 `public/images/airports/`，PNG，正方形 256×256，主体居中（去白边）。
+- 图标统一放 `public/images/airports/`，PNG，正方形，最长边 512，主体居中（去白边）。
 - 价目表 / 测速截图放 `public/images/airports-imgs/`，宽度 1000px 左右即可。
 - 页面里所有路径都写以 `/images/...` 开头的站点相对路径，构建时自动加 `base` 前缀。
 

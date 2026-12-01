@@ -81,6 +81,31 @@ gallery: {
 
 Windows 用户只看到 Windows 组（+ 通用组），iOS 用户只看到 iOS 组。**不开这个开关就全显示**，适合官网/网页类产品（机场基本都用全显示）。
 
+## 示例 4：全字段案例（含视频卡）
+
+这个对象把 `Gallery` 与 `GalleryShot` 的所有字段都写出来：`layout`、`autoPlatform`、`src`、`alt`、`video`、`poster`、`platform`。
+
+```ts
+gallery: {
+  layout: 'platform',
+  autoPlatform: true,
+  shots: [
+    { src: '/images/software/clashverge-light.webp', alt: '主界面', platform: 'Windows' },
+    { src: '/images/software/clashverge-dark.webp', alt: '深色模式', platform: 'Windows' },
+    {
+      src: '/images/airports-imgs/fscloud-1.png',
+      video: '/images/airports-imgs/demo.mp4', // 换成真实视频；没有视频就删掉 video / poster
+      poster: '/images/airports-imgs/fscloud-1.png',
+      alt: '后台操作演示',
+      platform: 'Windows',
+    },
+  ],
+},
+```
+
+- 视频卡里的 `src` 仍然要写，作为封面兜底；有 `poster` 时优先用 `poster`。
+- 机场官网截图一般用 `layout: 'row'`，不需要 `autoPlatform` 和 `platform`；软件截图需要按系统分组时才用 `'platform'` 这套。
+
 ## 预览行为（已内置，不用额外配置）
 
 - 图片：点卡片 → 全屏预览，支持滚轮/双指缩放；**普通拖动不会移动图片**，只有按住空格或缩放后才可以平移，避免误触。

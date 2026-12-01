@@ -20,13 +20,13 @@
 | `name` | ✅ | 站点名 |
 | `url` | ✅ | 跳转地址，新窗口打开 |
 | `desc` | 可选 | 一句话说明，不写卡片只剩名称 |
-| `logo` | 可选 | 图标路径，`public/images/nav/xxx.png` |
+| `logo` | 可选 | 图标路径，`public/images/software/nav/xxx.png`，也可复用 `public/images/software/` 下的图标 |
 | `mark` | 条件必填 | 字母色块兜底，有 `logo` 可省，无 `logo` 建议写 |
 | `tags` | 可选 | 标签，参与站内搜索匹配（页面不显示） |
 
 ## 新增一个导航站（完整流程）
 
-1. **准备图标**：正方形 PNG 放 `public/images/nav/`，最长边 512，文件名英文；没有图就用 `mark` 色块。
+1. **准备图标**：正方形 PNG 放 `public/images/software/nav/`（也可复用 `public/images/software/` 下的现有图标），最长边 512，文件名英文；没有图就用 `mark` 色块。
 2. **选分类**：找到已有分类的 `items` 数组，把新条目追加到你想展示的位置（顺序即页面顺序）。没有合适的分类就新建一个分类对象，放到 `navCategories` 里想要的位置。
 
 ```ts
@@ -34,7 +34,7 @@
   name: '新站点',
   url: 'https://example.com/',          // 必须 https，外链新窗口打开
   desc: '一句话说明这个站点是干什么的',
-  logo: '/images/nav/example.png',
+  logo: '/images/software/nav/example.png',
   tags: ['订阅', '工具'],                 // 只参与站内搜索，不显示在卡片上
 }
 ```
@@ -53,6 +53,8 @@
 ## 示例
 
 ```ts
+import type { NavCategory } from './types';
+
 export const navCategories: NavCategory[] = [
   {
     id: 'official',
@@ -63,7 +65,7 @@ export const navCategories: NavCategory[] = [
         name: 'Mihomo',
         url: 'https://github.com/MetaCubeX/mihomo',
         desc: 'Clash 内核维护分支',
-        logo: '/images/nav/mihomo.png',
+        logo: '/images/software/nav/mihomo.png',
       },
       {
         name: 'sing-box',
@@ -85,3 +87,48 @@ export const navCategories: NavCategory[] = [
   },
 ];
 ```
+
+## 示例：全字段案例（分类 + 条目）
+
+下面两个分类把 `NavCategory` 与 `NavItem` 的所有字段都覆盖：第一个分类写全 `id` / `title` / `subtitle` / `items`，每个条目写全 `name` / `url` / `desc` / `logo` / `mark` / `tags`；第二个分类只写必填，演示省略可选字段。
+
+```ts
+import type { NavCategory } from './types';
+
+export const navCategories: NavCategory[] = [
+  {
+    id: 'demo',
+    title: '示例分类',
+    subtitle: '分类副标题，不写就只剩标题',
+    items: [
+      {
+        name: 'ChatGPT',
+        desc: 'OpenAI 对话助手',
+        url: 'https://chatgpt.com/',
+        logo: '/images/software/ChatGPT.png',
+        mark: { text: 'G', from: '#10a37f', to: '#1f8f72' },
+        tags: ['对话', 'AI', '订阅'],
+      },
+      {
+        name: 'Cloudflare Status',
+        desc: 'Cloudflare 服务状态',
+        url: 'https://www.cloudflarestatus.com/',
+        logo: '/images/software/nav/Cloudflare.png',
+        mark: { text: 'CF', from: '#f6821f', to: '#fdb813' },
+        tags: ['状态页', '网络监控'],
+      },
+    ],
+  },
+  {
+    id: 'demo-min',
+    title: '只写必填',
+    items: [
+      { name: 'Sub-Store', url: 'https://github.com/sub-store-org/Sub-Store' },
+    ],
+  },
+];
+```
+
+- `logo` 与 `mark` 可同时写；有 `logo` 时页面用真图标，`mark` 只作为无图标时的兜底。
+- `tags` 只参与站内搜索，不会渲染成卡片上的 chip。
+- 第二个分类的条目没有 `desc` / `logo` / `mark` / `tags`，卡片只显示名称，属于合法的最小写法。

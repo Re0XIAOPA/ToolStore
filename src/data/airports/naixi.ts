@@ -46,7 +46,7 @@ const naixi: Airport = {
     { code: 'CL', region: '智利', count: 1, route: 'IEPL 专线', multiplier: '1x' },
     { code: 'SG', region: '新加坡', count: 12, route: 'IEPL 专线', multiplier: '1x' },
   ],
-  protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
+  protocols: ['AnyTLS', 'Shadowsocks'],
   plans: [
     {
       name: 'Smart Access Air',
