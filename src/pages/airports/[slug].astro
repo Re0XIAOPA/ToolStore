@@ -36,6 +36,19 @@ const planShots = airport.planShots ?? [];
 const reports = airport.reports ?? [];
 const checkedAt = airport.updated ?? SITE_UPDATED;
 
+const promos = [airport.promo, ...(airport.promos ?? [])].filter((promo): promo is NonNullable<typeof promo> =>
+  Boolean(promo?.code),
+);
+
+const promoWindow = (promo: (typeof promos)[number]) => {
+  const start = promo.start?.trim();
+  const end = (promo.end ?? promo.until)?.trim();
+  if (start && end) return `${start} 起 · ${end} 截止`;
+  if (start) return `${start} 起长期有效`;
+  if (end) return `有效期至 ${end}`;
+  return '';
+};
+
 const lineText = isFree
   ? '免费机场'
   : lines
@@ -124,23 +137,6 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
             )
           }
         </div>
-
-        {
-          airport.promo && (
-            <div class="promo" data-promo>
-              <span class="promo__label">优惠码</span>
-              <code class="promo__code">{airport.promo.code}</code>
-              <button class="promo__copy" type="button" data-copy={airport.promo.code}>
-                复制
-              </button>
-              <span class="promo__meta">
-                {airport.promo.note}
-                {airport.promo.note && airport.promo.until && ' · '}
-                {airport.promo.until && `有效期至 ${airport.promo.until}`}
-              </span>
-            </div>
-          )
-        }
       </div>
 
       <aside class="detail-aside">
@@ -148,6 +144,35 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
           最近校对
           <strong>{formatCnDate(checkedAt)}</strong>
         </div>
+
+        {
+          promos.length > 0 && (
+            <div class="aside-promos" data-promo-list>
+              <div class="aside-promos__head">优惠码</div>
+              {promos.map((promo) => (
+                <div
+                  class="aside-promo"
+                  data-promo-item
+                  data-start={promo.start ?? ''}
+                  data-end={promo.end ?? promo.until ?? ''}
+                >
+                  <div class="aside-promo__top">
+                    <span class="aside-promo__name">{promo.name ?? '优惠码'}</span>
+                    <code class="aside-promo__code">{promo.code}</code>
+                    <span class="aside-promo__state" data-promo-state hidden />
+                  </div>
+                  {(promo.note || promoWindow(promo)) && (
+                    <p class="aside-promo__meta">
+                      {promo.note}
+                      {promo.note && promoWindow(promo) && ' · '}
+                      {promoWindow(promo)}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )
+        }
       </aside>
     </div>
 
@@ -491,16 +516,6 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                 </div>
               )
             }
-            {
-              airport.promo && (
-                <div class="row">
-                  <dt>优惠码</dt>
-                  <dd>
-                    <code>{airport.promo.code}</code>
-                  </dd>
-                </div>
-              )
-            }
           </dl>
 
           <p class="aside-note">
@@ -547,40 +562,53 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
 </BaseLayout>
 
 <script>
-  type CopyWindow = Window & { __toolstoreCopyBound?: boolean };
-  const copyWindow = window as CopyWindow;
+  type PromoWindow = Window & { __toolstorePromoBound?: boolean };
 
-  if (!copyWindow.__toolstoreCopyBound) {
-    copyWindow.__toolstoreCopyBound = true;
+  /** 解析 YYYY-MM-DD / YYYY-MM-DD HH:mm；只写日期时，起始取 00:00:00、截止取 23:59:59 */
+  const parseMoment = (value: string | undefined, edge: 'start' | 'end'): number | null => {
+    const raw = value?.trim();
+    if (!raw) return null;
+    const match = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+    if (!match) {
+      const fallback = new Date(raw.replace(' ', 'T')).getTime();
+      return Number.isNaN(fallback) ? null : fallback;
+    }
+    const year = Number(match[1]);
+    const month = Number(match[2]) - 1;
+    const day = Number(match[3]);
+    const endOfDay = edge === 'end';
+    const hours = match[4] ? Number(match[4]) : endOfDay ? 23 : 0;
+    const minutes = match[5] ? Number(match[5]) : endOfDay ? 59 : 0;
+    const seconds = match[6] ? Number(match[6]) : endOfDay ? 59 : 0;
+    // 日期写错（比如 11-31）时夹到当月最后一天，避免解析失败导致永远不失效
+    const lastDay = new Date(year, month + 1, 0).getDate();
+    const safeDay = Math.min(Math.max(day, 1), lastDay);
+    return new Date(year, month, safeDay, hours, minutes, seconds).getTime();
+  };
 
-    document.addEventListener('click', async (e) => {
-      const btn = (e.target as HTMLElement | null)?.closest('[data-copy]') as HTMLElement | null;
-      if (!btn) return;
-      const code = btn.dataset.copy || '';
-      if (!code) return;
-      try {
-        await navigator.clipboard.writeText(code);
-      } catch {
-        const input = document.createElement('textarea');
-        input.value = code;
-        input.style.position = 'fixed';
-        input.style.opacity = '0';
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        input.remove();
+  /** 按访问者本地时间判断优惠码状态：过期整条加删除线并标注，未生效标注「未开始」 */
+  const syncPromoState = () => {
+    const now = Date.now();
+    document.querySelectorAll<HTMLElement>('[data-promo-item]').forEach((item) => {
+      const start = parseMoment(item.dataset.start, 'start');
+      const end = parseMoment(item.dataset.end, 'end');
+      const expired = end !== null && now > end;
+      const pending = start !== null && now < start;
+      const state = item.querySelector<HTMLElement>('[data-promo-state]');
+      item.classList.toggle('is-expired', expired);
+      item.classList.toggle('is-pending', pending);
+      if (state) {
+        state.hidden = !expired && !pending;
+        state.textContent = expired ? '已过期' : pending ? '未开始' : '';
       }
-      const label = btn.textContent;
-      btn.textContent = '已复制';
-      btn.classList.add('is-copied');
-      setTimeout(() => {
-        btn.textContent = label;
-        btn.classList.remove('is-copied');
-      }, 1600);
     });
+  };
+
+  const promoWindow = window as PromoWindow;
+  syncPromoState();
+  if (!promoWindow.__toolstorePromoBound) {
+    promoWindow.__toolstorePromoBound = true;
+    document.addEventListener('astro:page-load', syncPromoState);
+    window.setInterval(syncPromoState, 60000);
   }
 </script>
-
-
-
-

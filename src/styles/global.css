@@ -1535,6 +1535,8 @@ button {
   }
 
   .detail-aside {
+    width: 100%;
+    min-width: 0;
     text-align: left;
   }
 
@@ -3031,67 +3033,81 @@ button {
   }
 }
 
-/* ---------- 优惠码 ---------- */
+/* ---------- 优惠码（右上角「最近校对」下方，无卡片、两行一条） ---------- */
 
-.promo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 10px;
-  margin-top: 16px;
-  padding: 10px 14px;
-  border: 1px dashed rgba(10, 132, 255, 0.32);
-  border-radius: 12px;
-  background: rgba(10, 132, 255, 0.05);
+.aside-promos {
+  margin-top: 22px;
+  text-align: left;
 }
 
-.promo__label {
-  font-size: 12px;
+.aside-promos__head {
+  color: var(--muted-2);
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--blue);
 }
 
-.promo__code {
-  padding: 3px 9px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fff;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13.5px;
+.aside-promo {
+  margin-top: 12px;
+}
+
+.aside-promo__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+
+.aside-promo__name {
+  color: var(--ink);
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #111827;
 }
 
-.promo__copy {
-  padding: 5px 12px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--blue);
-  font-size: 12.5px;
+.aside-promo__code {
+  display: inline;
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
   font-weight: 500;
-  cursor: pointer;
-  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+  letter-spacing: 0.06em;
 }
 
-.promo__copy:hover {
-  border-color: rgba(10, 132, 255, 0.45);
-  background: rgba(10, 132, 255, 0.06);
-}
-
-.promo__copy.is-copied {
-  border-color: rgba(52, 199, 89, 0.5);
-  background: rgba(52, 199, 89, 0.1);
-  color: #248a3d;
-}
-
-.promo__meta {
-  font-size: 12.5px;
+.aside-promo__meta {
+  margin: 2px 0 0;
   color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.55;
 }
 
+/* 状态只用 11px 文字，不加底色，简单一点 */
+.aside-promo__state {
+  margin-left: auto;
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* 过期：名称、优惠码、说明整条划掉，状态字不划 */
+.aside-promo.is-expired .aside-promo__name,
+.aside-promo.is-expired .aside-promo__code,
+.aside-promo.is-expired .aside-promo__meta {
+  opacity: 0.6;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(17, 24, 39, 0.35);
+}
+
+/* 未开始 */
+.aside-promo.is-pending .aside-promo__state,
+.aside-promo.is-pending .aside-promo__meta {
+  color: #a35c00;
+}
+.facts dd code.is-expired {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
 .detail-aside dd code,
 .facts dd code {
   padding: 2px 6px;

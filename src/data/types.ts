@@ -55,11 +55,17 @@ export interface Shot {
 
 /** 优惠码：只在确有官方优惠码时才写 */
 export interface Promo {
+  /** 优惠码名称，例如「8 折优惠码」「新用户首单 9 折」；不写则只显示 code */
+  name?: string;
   /** 优惠码本身，例如 NEW20 */
   code: string;
   /** 优惠说明，例如 首次下单 8 折 */
   note?: string;
-  /** 有效期截止，YYYY-MM-DD 或自然语言，例如 2026-12-31 */
+  /** 生效开始，YYYY-MM-DD 或 YYYY-MM-DD HH:mm；不写表示立即生效 */
+  start?: string;
+  /** 失效时间，YYYY-MM-DD 或 YYYY-MM-DD HH:mm；只写日期时按当天 23:59:59 失效 */
+  end?: string;
+  /** 兼容旧字段：等同 end */
   until?: string;
 }
 
@@ -120,8 +126,10 @@ export interface Airport {
   /** 标签；不写则不显示标签行（站长推荐另由 featured 控制） */
   tags?: string[];
   site?: string;
-  /** 官方优惠码（没有就不要写这个字段） */
+  /** 官方优惠码（单个；没有就不要写这个字段） */
   promo?: Promo;
+  /** 官方优惠码（多个，可写名称与有效期；与 promo 可以同时写，页面会合并展示） */
+  promos?: Promo[];
   /** 官方频道 */
   channel?: string;
   /** 官方群组 */

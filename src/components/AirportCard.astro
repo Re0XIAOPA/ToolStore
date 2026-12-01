@@ -20,6 +20,7 @@ const metaParts = [
   nodes.length > 0 ? `${nodes.length} 个地区` : '',
   plans.length > 0 ? `套餐 ${plans.length} 档` : '',
 ].filter(Boolean);
+const hasPromo = Boolean(airport.promo?.code || airport.promos?.some((promo) => promo.code));
 ---
 
 <a
@@ -42,9 +43,10 @@ const metaParts = [
   {description.length > 0 && <p class="airport-card__desc">{description[0]}</p>}
 
   {
-    (airport.deal || lineChips.length > 0) && (
+    (airport.deal || lineChips.length > 0 || hasPromo) && (
       <div class="chip-row">
         {airport.deal && <span class="chip chip--deal">特惠年付</span>}
+        {hasPromo && <span class="chip">优惠码</span>}
         {lineChips.map((line) => <span class="chip chip--blue">{lineLabels[line]}</span>)}
       </div>
     )
