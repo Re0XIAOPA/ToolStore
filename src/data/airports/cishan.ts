@@ -16,6 +16,7 @@ const cishan: Airport = {
   dealNote: '年付 ¥13.99 · 200 GB',
   tags: ['超低价', '直连', '1 倍率', '不限设备'],
   site: 'https://xn--30rs3bu7r87f.com/#/register?code=E76obvgn',
+  group: 'https://t.me/+zwwl7ZOVjl05YjA9',
   plans: [
     {
       name: '小杯',

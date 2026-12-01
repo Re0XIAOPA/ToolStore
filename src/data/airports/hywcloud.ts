@@ -15,6 +15,8 @@ const hywcloud: Airport = {
   dealNote: '年付 ¥45 · 260 GB（合 ¥3.75/月）',
   tags: ['专线', '不限速', '不限时套餐', '游戏加速'],
   site: 'https://hyvvcloud.online/#/register?code=cHH9R2PC',
+  channel: 'https://t.me/hyw_cloud_notice',
+  group: 'https://t.me/hywcloud_chat',
   plans: [
     {
       name: '家常饭 100GB',

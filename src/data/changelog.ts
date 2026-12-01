@@ -3,6 +3,15 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-01',
+    title: '补全慈善机场与何意味机场社群入口',
+    tags: ['内容'],
+    items: [
+      '慈善机场补上 TG 用户群组链接。',
+      '何意味机场补上通知频道与 TG 交流群链接。',
+    ],
+  },
+  {
+    date: '2026-12-01',
     title: '「优惠年付」改名「特惠年付」',
     tags: ['站点', '内容'],
     items: [
