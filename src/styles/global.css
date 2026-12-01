@@ -1624,6 +1624,13 @@ button {
   background: #fff;
 }
 
+/* 补齐空位：占住栅格宽度但不显示内容，也不留灰底 */
+.fact--empty {
+  padding: 0;
+  background: #fff;
+  pointer-events: none;
+}
+
 .fact dt {
   margin: 0 0 6px;
   color: var(--muted);
@@ -2765,6 +2772,10 @@ button {
 
 .node-table {
   min-width: 520px;
+}
+
+.node-table--protocol {
+  min-width: 680px;
 }
 
 .tip {

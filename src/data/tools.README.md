@@ -85,6 +85,18 @@ npm run sync
 | `highlights` | ✅ | 特点条目数组，详情页亮点区块；至少写一条 |
 | `gallery` | 可选 | 软件截图（App Store 式），可综合展示或按 Windows/macOS/Linux/Android/iOS 分组，支持视频。见 [gallery.README.md](./gallery.README.md) |
 | `recommended` | 可选 | `true` 进首页推荐位（不影响排序） |
+| `rank` | 可选 | 常用权重，数字越小越靠前（如 `rank: 1`）。不写就走 A-Z 自动排序 |
+
+---
+
+## 排序规则
+
+`tools.ts` 里数组的**位置不影响顺序**，导出时统一由 `src/lib/sort.ts` 的 `sortByRankThenName` 计算：
+
+1. **常用（手动权重）**：写 `rank: 1`、`rank: 2`……数字越小越靠前；不写视为无限大，排在所有写了的后面。当前前四：Clash Verge Rev → Mihomo Party → Clash Meta for Android → Shadowrocket。
+2. **自动排序（A-Z）**：`rank` 相同或都没写时按 `name` 排，先分桶（英文/数字整体在中文前面），桶内英文按小写字符串、中文按无声调全拼比较。
+
+`recommended` 只控制首页推荐位，不参与排序；新增工具直接追加到数组末尾也不会乱序。
 
 ---
 

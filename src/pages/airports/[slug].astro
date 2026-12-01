@@ -52,12 +52,24 @@ const related = airports
 
 const hasSite = Boolean(airport.site);
 const nodesTotal = nodes.reduce((sum, node) => sum + (node.count ?? 1), 0);
+const nodeRegions = new Set(nodes.map((node) => node.region)).size;
+const hasNodeProtocol = nodes.some((node) => node.protocol);
 const nodeSummary =
   nodes.length === 0
     ? ''
     : nodes.length === 1
       ? `${nodes[0].region}${nodesTotal > 1 ? ` · 共 ${nodesTotal} 条` : ''}`
-      : `${nodes.length} 个地区${nodesTotal > nodes.length ? ` · 共 ${nodesTotal} 条` : ''}`;
+      : `${nodeRegions} 个地区${nodesTotal > nodeRegions ? ` · 共 ${nodesTotal} 条` : ''}`;
+
+const factCount = [
+  lineText,
+  nodeSummary,
+  protocols.length > 0 ? 'protocols' : '',
+  plans.length > 0 ? 'plans' : '',
+  hasSite ? 'site' : '',
+  airport.channel || airport.group ? 'social' : '',
+].filter(Boolean).length;
+const factPad = (3 - (factCount % 3)) % 3;
 const metaDescription = `${airport.name}${airport.tagline ? `：${airport.tagline}` : ''}。包含套餐、节点、协议、官网与测试报告。`;
 ---
 
@@ -224,6 +236,11 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                 </div>
               )
             }
+            {
+              Array.from({ length: factPad }).map(() => (
+                <div class="fact fact--empty" aria-hidden="true" />
+              ))
+            }
           </dl>
         </section>
 
@@ -239,11 +256,12 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
               </div>
 
               <div class="table-wrap">
-                <table class="plan-table node-table">
+                <table class:list={['plan-table', 'node-table', hasNodeProtocol && 'node-table--protocol']}>
                   <thead>
                     <tr>
                       <th>地区</th>
                       <th>接入方式</th>
+                      {hasNodeProtocol && <th>协议</th>}
                       <th>倍率</th>
                     </tr>
                   </thead>
@@ -269,6 +287,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                             </span>
                           </td>
                           <td>{node.route ?? '—'}</td>
+                          {hasNodeProtocol && <td>{node.protocol ?? '—'}</td>}
                           <td>{node.multiplier ?? '1x'}</td>
                         </tr>
                       ))

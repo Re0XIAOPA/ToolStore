@@ -2,7 +2,7 @@ import type { Airport } from '../types';
 
 const cokecloud: Airport = {
   slug: 'cokecloud',
-  name: 'CokeCloud 可乐云',
+  name: 'CokeCloud（可乐云）',
   tagline: '便宜、专线、多设备不限速',
   description: [
     '便宜、稳定、专线高速，节点多、支持多设备、不限速。节点倍率 1x，解锁流媒体，覆盖港、欧美、东南亚等多地区。',
@@ -14,12 +14,6 @@ const cokecloud: Airport = {
   lines: ['dedicated'],
   tags: ['稳定', '高速', '性价比'],
   site: 'https://cokecloud.net/#/register?code=F7gWu5IA',
-  nodes: [
-    { code: 'HK', region: '香港', route: 'IPLC 专线', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: 'IPLC 专线', multiplier: '1x' },
-    { code: 'SG', region: '新加坡', route: 'IPLC 专线', multiplier: '1x' },
-    { code: 'US', region: '美国', route: 'IPLC 专线', multiplier: '1x' },
-  ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
   plans: [
     {

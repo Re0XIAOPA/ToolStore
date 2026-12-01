@@ -14,12 +14,6 @@ const kuailei: Airport = {
   lines: ['dedicated'],
   tags: ['稳定', '高速', '性价比'],
   site: 'https://kuailei.nnbhhxk.com/register?code=XVcVMy4e',
-  nodes: [
-    { code: 'HK', region: '香港', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'TW', region: '台湾', route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'US', region: '美国', route: 'IEPL 专线', multiplier: '1.5x' },
-  ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],
   plans: [
     {

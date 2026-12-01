@@ -11,12 +11,10 @@ const ronancat: Airport = {
   logo: '/images/airports/ronancat.png',
   mark: { text: 'R', from: '#f59e0b', to: '#ef4444' },
   category: 'paid',
+  rank: 5,
   lines: ['relay'],
   tags: ['分类套餐', '家宽', '公益', 'Demo 数据'],
   site: 'https://ronancat.com/r/toolstore',
-  nodes: [
-    { region: '全球多地区', route: '中转', multiplier: '1x' },
-  ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan'],
   plans: [
     {

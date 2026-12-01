@@ -11,6 +11,7 @@ const kitty: Airport = {
   logo: '/images/airports/kitty.png',
   mark: { text: 'K', from: '#ec4899', to: '#8b5cf6' },
   category: 'paid',
+  rank: 4,
   lines: ['direct'],
   deal: true,
   dealNote: '年付 ¥24 / 128 GB',

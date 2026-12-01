@@ -13,12 +13,6 @@ const gougou: Airport = {
   lines: ['dedicated'],
   tags: ['稳定', '高速', '性价比', '月付'],
   site: 'https://go.dginv.click/#/register?code=FdXt0gA2',
-  nodes: [
-    { code: 'HK', region: '香港', route: 'IPLC 专线', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: 'IPLC 专线', multiplier: '1x' },
-    { code: 'SG', region: '新加坡', route: 'IPLC 专线', multiplier: '1.5x' },
-    { code: 'US', region: '美国', route: 'IPLC 专线', multiplier: '1.5x' },
-  ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan'],
   plans: [
     {

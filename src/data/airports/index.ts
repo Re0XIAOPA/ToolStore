@@ -1,4 +1,5 @@
 import type { Airport, LineType, Mark } from '../types';
+import { sortByRankThenName } from '../../lib/sort';
 
 import naixi from './naixi';
 import tag from './tag';
@@ -11,17 +12,18 @@ import fscloud from './fscloud';
 import gougou from './gougou';
 import kuailei from './kuailei';
 import zaoan from './zaoan';
-import needay from './needay';
-import magicat from './magicat';
 import mitce from './mitce';
 import cokecloud from './cokecloud';
-import xingclouds from './xingclouds';
 import yunan from './yunan';
+import yiyuan from './yiyuan';
 import falco from './falco';
-import baipiao from './baipiao';
-import xiaofeiyun from './xiaofeiyun';
+import rustyun from './rustyun';
 import huaxia from './huaxia';
 import lemao from './lemao';
+import phantom from './phantom';
+import cishan from './cishan';
+import hywcloud from './hywcloud';
+import novonet from './novonet';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
@@ -70,9 +72,11 @@ function withDefaults(list: Airport[], category: 'paid' | 'free'): Airport[] {
   }));
 }
 
-// 唯一顺序源：这个数组的顺序就是页面展示顺序（付费在前、免费在后）。
-// 想置顶 / 调整优先级，直接改这里的位置；新增机场：新建 ./slug.ts → 上面 import → 在这里插入。
-// 约定：最常用/最主推的放最前（如 naixi），剩下的按历史顺序往后排。
+// 数据源：这个数组只决定「谁被收录、属于付费还是免费」，不再决定最终顺序。
+// 排序在导出时统一交给 sortByRankThenName：
+//   1) 写了 rank 的是「常用」，数字越小越靠前（如 naixi = 1）；
+//   2) 没写 rank 的走 A-Z 自动排序，英文/数字整体在中文前面，中文按拼音。
+// 新增机场：新建 ./slug.ts → 上面 import → 在这里插入即可，位置不再影响排序。
 const airportList: Airport[] = [
   naixi,
   tag,
@@ -85,26 +89,31 @@ const airportList: Airport[] = [
   gougou,
   kuailei,
   zaoan,
-  needay,
-  magicat,
   mitce,
   cokecloud,
-  xingclouds,
   yunan,
+  yiyuan,
   falco,
-  baipiao,
-  xiaofeiyun,
+  rustyun,
   huaxia,
   lemao,
+  phantom,
+  cishan,
+  hywcloud,
+  novonet,
 ];
 
-export const paidAirports: Airport[] = withDefaults(
-  airportList.filter((airport) => airport.category !== 'free'),
-  'paid'
+export const paidAirports: Airport[] = sortByRankThenName(
+  withDefaults(
+    airportList.filter((airport) => airport.category !== 'free'),
+    'paid'
+  )
 );
-export const freeAirports: Airport[] = withDefaults(
-  airportList.filter((airport) => airport.category === 'free'),
-  'free'
+export const freeAirports: Airport[] = sortByRankThenName(
+  withDefaults(
+    airportList.filter((airport) => airport.category === 'free'),
+    'free'
+  )
 );
 
 export const airports: Airport[] = [...paidAirports, ...freeAirports];

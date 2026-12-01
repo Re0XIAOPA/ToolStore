@@ -14,11 +14,6 @@ const mitce: Airport = {
   lines: ['direct'],
   tags: ['稳定', '高速', '性价比', '便宜'],
   site: 'https://mitce.net/aff.php?aff=3878',
-  nodes: [
-    { code: 'HK', region: '香港', route: '直连', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: '直连', multiplier: '1x' },
-    { code: 'US', region: '美国', route: '直连', multiplier: '1.5x' },
-  ],
   protocols: ['Shadowsocks', 'VMess', 'Trojan'],
   plans: [
     {

@@ -11,6 +11,7 @@ const naixi: Airport = {
   logo: '/images/airports/naixi.png',
   mark: { text: '奶', from: '#f8a5c2', to: '#e0567e' },
   category: 'paid',
+  rank: 1,
   lines: ['dedicated'],
   featured: true,
   tags: ['高端机场', '老牌机场', '稳定', '高速'],

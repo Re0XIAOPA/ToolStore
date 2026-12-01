@@ -8,11 +8,10 @@ import { tools } from '../data/tools';
 import { navCategories, navItemCount } from '../data/nav';
 import { changelog } from '../data/changelog';
 import { formatCnDateShort } from '../lib/date';
+import { sortByRankThenName } from '../lib/sort';
 import { withBase } from '../lib/url';
 
-const featuredAirports = [...paidAirports]
-  .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
-  .slice(0, 6);
+const featuredAirports = sortByRankThenName(paidAirports.filter((airport) => airport.featured)).slice(0, 6);
 
 const hotSites = navCategories
   .flatMap((category) => category.items.map((item) => ({ ...item, category })))

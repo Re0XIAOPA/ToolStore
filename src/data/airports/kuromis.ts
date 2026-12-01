@@ -11,12 +11,10 @@ const kuromis: Airport = {
   logo: '/images/airports/kuromis.png',
   mark: { text: 'K', from: '#1e1b4b', to: '#7c3aed' },
   category: 'paid',
+  rank: 3,
   lines: ['dedicated'],
   tags: ['个人套餐', '家庭共享', '企业套餐', '年付'],
   site: 'https://www.kuromis.com',
-  nodes: [
-    { region: '全球多地区', route: 'IEPL 专线', multiplier: '1x' },
-  ],
   protocols: ['AnyTLS'],
   plans: [
     {

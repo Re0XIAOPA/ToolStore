@@ -11,12 +11,10 @@ const tag: Airport = {
   ],
   mark: { text: 'TAG', from: '#ff5a5f', to: '#c9184a' },
   category: 'paid',
+  rank: 2,
   lines: ['dedicated'],
   tags: ['流媒体解锁', 'AI 解锁', '10 台设备'],
   site: 'https://user.tagss14.pro/#/auth/WLuA9Rbq',
-  nodes: [
-    { region: '全球 100+ 国家 / 地区', route: 'IEPL 专线', multiplier: '1x' },
-  ],
   protocols: ['Shadowsocks'],
   plans: [
     {

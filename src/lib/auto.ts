@@ -118,6 +118,7 @@ export function defineTool(spec: ToolSpec): Tool {
     licenseSpdx: spdx,
     highlights: spec.highlights,
     recommended: spec.recommended,
+    rank: spec.rank,
     gallery: spec.gallery,
     status: spec.status ?? 'active',
     version: tag ?? storeVersion ?? (isPlaceholder(spec.version) ? undefined : spec.version),

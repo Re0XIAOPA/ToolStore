@@ -40,16 +40,16 @@ const example: Airport = {
 export default example;
 ```
 
-5. **接入索引**：在 `src/data/airports/index.ts` 顶部 `import example from './example';`，再把 `example` 插进 `airportList` 想要的展示位置（付费在前、免费在后）。
+5. **接入索引**：在 `src/data/airports/index.ts` 顶部 `import example from './example';`，再把 `example` 插进 `airportList`（顺序不决定展示位置；要置顶写 `rank`）。
 6. **验收**：
    - `npm run check` 0 error
    - `npm run dev` 打开 `/airports/example`：标题、线路标签、节点国旗与数量、套餐、截图折叠区都正常
-   - 打开 `/airports`：卡片出现在预期位置，`featured` 只影响「站长推荐」角标，不影响排序
+   - 打开 `/airports`：写了 `rank` 的在最前，其余按 A-Z（英文/数字在中文前面，中文按拼音）；`featured` 只影响「站长推荐」角标，不影响排序
 7. **删除机场**：删文件 → 删 `index.ts` 里的 import → 删 `airportList` 里那一行。
 
 ## 新增机场常见坑
 
-- **`updated` 不参与排序**，只是「最近校对」；排序只认 `airportList`，不要再给数据加 `sort` 字段。
+- **`updated` 不参与排序**，只是「最近校对」；排序 = `rank`（常用，数字越小越靠前）+ A-Z 自动排序，不要再加 `sort` / `order` 字段。
 - **不要写空占位**：`description: []`、`tags: []`、「暂无数据」都会让页面白占一块，直接不写。
 - **截图折叠默认收起**，想让某个机场默认展开，写 `planShotsOpen: true` / `reportsOpen: true`；报告没有数据时折叠区不出现。
 - **节点 `count`** 是「该地区这一类节点有多少条」，不写按 1 条显示；国旗由 `code`（ISO 两位码）驱动，写错就不显示国旗。
@@ -71,6 +71,7 @@ export default example;
 | `description` | 可选 | 说明段落数组，每项一段。卡片摘要取第一段，详情页整段渲染 |
 | `lines` | 可选 | 线路类型，只写一种：`'dedicated'` 专线 / `'relay'` 中转 / `'direct'` 直连（优先级 专线 > 中转 > 直连）。不写则只显示“付费机场/免费机场” |
 | `featured` | 可选 | `true` = 站长推荐，卡片加推荐角标 |
+| `rank` | 可选 | 常用权重，数字越小越靠前（如 `rank: 1`）。不写就走 A-Z 自动排序 |
 | `deal` | 可选 | `true` = 进入「优惠年付」筛选，需人工确认年付折合月价明显划算 |
 | `dealNote` | 可选 | 优惠年付依据，一句话，如 `年付 ¥15.6/月 · 200G` |
 | `tags` | 可选 | 标签数组，显示为 chip。与 `featured` 互相独立，推荐不依赖 tags |
@@ -94,8 +95,9 @@ export default example;
 | --- | --- | --- |
 | `code` | 可选 | ISO 3166-1 alpha-2 地区代码，如 `HK`、`JP`、`US`，大小写不限（`hk`/`HK`/`Hk` 都认）。写了就在地区名前显示国旗；不写则只显示名称。代码必须在 `public/images/flags/` 里有同名 SVG，否则不显示（不会破图） |
 | `region` | ✅ | 地区名称，如 `香港`、`日本`、`美国`，是这一行的主信息 |
-| `count` | 可选 | 这一行代表多少条节点。香港 23 条就写 `count: 23`，表格里显示「香港 × 23」，不用把 23 条逐个列出来；不写按 1 条处理。**不同线路/倍率要分开写行**（例如香港 IEPL 1x 与香港中转 2x 是两行，各自带 count） |
+| `count` | 可选 | 这一行代表多少条节点。香港 23 条就写 `count: 23`，表格里显示「香港 × 23」，不用把 23 条逐个列出来；不写按 1 条处理。**不同线路 / 协议 / 倍率要分开写行**（例如香港 IEPL 1x 与香港中转 2x 是两行，各自带 count） |
 | `route` | 可选 | 接入方式，如 `IEPL 专线`、`中转`、`直连`。不写显示 `—` |
+| `protocol` | 可选 | 该线路使用的协议，如 `Hysteria2`、`VLESS · XTLS-RPRX-VISION`。任一节点写了协议，表格会自动多出「协议」列 |
 | `multiplier` | 可选 | 倍率，如 `'1x'`、`'1.5x'`。不写按 `1x` |
 
 > 国旗资源：`public/images/flags/` 下已内置 `flag-icons` 全套 4:3 SVG（271 个，覆盖 ISO 国家/地区代码，另有 `eu`、`un`、`asean` 等标识）。合法代码清单在 `src/data/flags.ts`，工具函数 `src/lib/flag.ts`，**全部 271 个代码的中英文对照见 `src/data/flags.README.md`**。常用对照：`CN` 中国、`HK` 香港、`TW` 台湾、`MO` 澳门、`JP` 日本、`KR` 韩国、`SG` 新加坡、`US` 美国、`GB` 英国、`DE` 德国、`NL` 荷兰、`CA` 加拿大、`AU` 澳大利亚、`MY` 马来西亚、`TH` 泰国、`VN` 越南、`TR` 土耳其、`RU` 俄罗斯、`IN` 印度。
@@ -119,11 +121,17 @@ export default example;
 
 ## 排序规则
 
-列表和详情页都**完全按 `src/data/airports/index.ts` 里 `airportList` 的顺序**，没有按日期、文件名或字母自动排序。想置顶就把那行 import 对应的变量往上挪。
+排序在 `src/data/airports/index.ts` 导出时统一计算，实现见 `src/lib/sort.ts`，两级：
 
-当前前五：`naixi` → `tag` → `kuromis` → `kitty` → `ronancat`。新增条目插到靠前位置，**不要追加到末尾**；`updated` 只是“最近校对日期”，不参与排序。不要再给数据加 `sort` 字段，顺序只认 `airportList` 一个源。
+1. **常用（手动权重）**：条目写 `rank: 1`、`rank: 2`……数字越小越靠前；不写 `rank` 的视为无限大，全部排在写了的后面。当前 `rank` 前五：`naixi` → `tag` → `kuromis` → `kitty` → `ronancat`。
+2. **自动排序（A-Z）**：`rank` 相同或都没写时按 `name` 排：
+   - 先分桶：**英文/数字整体排在中文前面**，不看首字母是否相同；
+   - 桶内英文按小写字符串比较（数字在字母前），中文按不带声调的全拼比较（`慈善 ci` < `顶级 ding` < `狗狗 gou` < `快雷 kuai` < `一元 yiyuan` < `游隼 you` < `云安 yun` < `早安 zao`）；
+   - 两边都参与排序时，"开开心心 (kai)" 与 "kuabi" 这种**同为首字母 k** 的情况，因为英文桶优先，结果固定是 `kuabi` 在前；只有同为中文条目（如 `快雷 kua` 与 `开开 kai`）才回到 `kai` < `kua` 的拼音比较。
 
-`featured: true` 只控制“站长推荐”角标，不影响列表顺序。
+`airportList` 只决定「收录谁、付费还是免费」，数组位置不再影响顺序；付费与免费仍然各自排序、分两个页面。`featured: true` 只控制“站长推荐”角标，不影响列表顺序；`updated` 只是“最近校对日期”。
+
+> 不要用 `localeCompare('zh-CN')` 替代这套逻辑：实测 `'开开心心'.localeCompare('kuabi','zh-CN')` 返回 `-1`（走拼音，中文在前），与“英文优先”的预期相反，且中英混排在 Node 与浏览器间结果并不一致。
 
 `plans[]`：
 
@@ -294,10 +302,10 @@ const demo: Airport = {
 
   // 节点：同地区、同线路、同倍率才合并成一行；无单一国旗的聚合节点不写 code
   nodes: [
-    { code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'JP', region: '日本', count: 10, route: 'IEPL 专线', multiplier: '1x' },
-    { code: 'US', region: '美国', count: 24, route: 'IEPL 专线', multiplier: '1.5x' },
-    { region: '全球聚合', count: 5, route: 'IEPL 专线', multiplier: '1x' },
+    { code: 'HK', region: '香港', count: 23, route: 'IEPL 专线', multiplier: '1x', protocol: 'Hysteria2' },
+    { code: 'JP', region: '日本', count: 10, route: 'IEPL 专线', multiplier: '1x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'US', region: '美国', count: 24, route: 'IEPL 专线', multiplier: '1.5x', protocol: 'Hysteria2' },
+    { region: '全球聚合', count: 5, route: 'IEPL 专线', multiplier: '1x', protocol: 'VLESS · XTLS-RPRX-VISION' },
   ],
 
   protocols: ['Shadowsocks', 'VMess', 'Trojan', 'Hysteria2'],

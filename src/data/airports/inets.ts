@@ -15,14 +15,6 @@ const inets: Airport = {
   featured: true,
   tags: ['Reality 协议', '不限制连接', '不限速'],
   site: 'https://inets.io/#/register?code=EquCu65T',
-  nodes: [
-    { code: 'HK', region: '香港', route: 'CN2GIA / 163PP', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: '9929 专线', multiplier: '1x' },
-    { code: 'SG', region: '新加坡', route: '直连', multiplier: '1x' },
-    { code: 'US', region: '美国', route: 'CN2GIA / CMIN2', multiplier: '1x' },
-    { code: 'DE', region: '德国', route: '直连', multiplier: '1.5x' },
-    { code: 'GB', region: '英国', route: '直连', multiplier: '1.5x' },
-  ],
   protocols: ['VLESS Reality', 'Hysteria2', 'Trojan'],
   plans: [
     {

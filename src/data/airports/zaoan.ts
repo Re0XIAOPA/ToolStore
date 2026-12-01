@@ -14,11 +14,25 @@ const zaoan: Airport = {
   tags: ['稳定', '高速', '性价比', '备用'],
   site: 'https://xn--9kqy92aw5h.net/#/register?code=O0Mcbu1C',
   nodes: [
-    { code: 'HK', region: '香港', route: '中转', multiplier: '1x' },
-    { code: 'JP', region: '日本', route: '中转', multiplier: '1x' },
-    { code: 'US', region: '美国', route: '中转', multiplier: '1.5x' },
+    { code: 'US', region: '美国芝加哥', route: '中转', multiplier: '0.5x', protocol: 'Hysteria2' },
+    { code: 'US', region: '美国洛杉矶', route: '中转', multiplier: '1.3x', protocol: 'Hysteria2' },
+    { code: 'US', region: '美国洛杉矶', route: '中转', multiplier: '1.3x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'US', region: '美国纽约', route: '中转', multiplier: '0.5x', protocol: 'Hysteria2' },
+    { code: 'US', region: '美国纽约', route: '中转', multiplier: '0.5x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'AU', region: '澳大利亚悉尼', route: '中转', multiplier: '1x', protocol: 'Hysteria2' },
+    { code: 'AU', region: '澳大利亚悉尼', route: '中转', multiplier: '1x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'GB', region: '英国伦敦', route: '中转', multiplier: '1x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'GB', region: '英国伦敦', route: '中转', multiplier: '1x', protocol: 'Hysteria2' },
+    { code: 'SG', region: '新加坡', route: '中转', multiplier: '1x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'SG', region: '新加坡', route: '中转', multiplier: '1x', protocol: 'Hysteria2' },
+    { code: 'HK', region: '香港', route: '中转', multiplier: '1x', count: 2, protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'HK', region: '香港', route: '中转', multiplier: '1x', count: 2, protocol: 'Hysteria2' },
+    { code: 'JP', region: '日本东京', route: '中转', multiplier: '1.2x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'JP', region: '日本东京', route: '中转', multiplier: '1.2x', protocol: 'Hysteria2' },
+    { code: 'JP', region: '日本东京', route: '中转', multiplier: '1x', protocol: 'VLESS · XTLS-RPRX-VISION' },
+    { code: 'JP', region: '日本东京', route: '中转', multiplier: '1x', count: 3, protocol: 'Hysteria2' },
   ],
-  protocols: ['Shadowsocks', 'VMess', 'Trojan'],
+  protocols: ['Hysteria2', 'VLESS'],
   plans: [
     {
       name: '月付小包',
@@ -40,7 +54,7 @@ const zaoan: Airport = {
     { src: '/images/airports-imgs/zaoan-plan.png', alt: '早安云套餐截图' },
   ],
   reports: [],
-  updated: '2025-03-21',
+  updated: '2026-12-01',
 };
 
 export default zaoan;

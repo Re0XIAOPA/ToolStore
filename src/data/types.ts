@@ -20,12 +20,14 @@ export interface AirportNode {
   region: string;
   /** 接入方式，如 IEPL 专线、中转、直连 */
   route?: string;
+  /** 该线路使用的协议，如 Hysteria2、VLESS | XTLS-RPRX-VISION；不写则不显示协议列 */
+  protocol?: string;
   /** 倍率，如 1x；不写则页面按 1x 显示 */
   multiplier?: string;
 }
 
-/** 购买周期：月付 / 季付 / 半年付 / 年付 / 两年付 / 一次性 / 按量 */
-export type BillingCycle = '月付' | '季付' | '半年付' | '年付' | '两年付' | '一次性' | '按量';
+/** 购买周期：月付 / 季付 / 半年付 / 年付 / 两年付 / 三年付 / 一次性 / 按量 */
+export type BillingCycle = '月付' | '季付' | '半年付' | '年付' | '两年付' | '三年付' | '一次性' | '按量';
 
 export interface AirportPlan {
   /** 套餐名称，必填 */
@@ -103,6 +105,11 @@ export interface Airport {
   lines?: LineType[];
   /** 站长推荐 */
   featured?: boolean;
+  /**
+   * 常用权重：数字越小越靠前；不写则交给 A-Z 自动排序。
+   * 排序模型是「常用(rank) > 自动(英文优先，再按拼音)」，见 src/lib/sort.ts。
+   */
+  rank?: number;
   /**
    * 优惠年付：站长人工判定（年付折合月价明显划算），不做自动识别。
    * 满足「性价比 + 年付」两条才开，宁缺勿滥。
@@ -187,6 +194,11 @@ export interface Tool {
   downloads: ToolDownload[];
   highlights: string[];
   recommended?: boolean;
+  /**
+   * 常用权重：数字越小越靠前；不写则交给 A-Z 自动排序。
+   * 排序模型是「常用(rank) > 自动(英文优先，再按拼音)」，见 src/lib/sort.ts。
+   */
+  rank?: number;
 }
 
 export interface NavItem {

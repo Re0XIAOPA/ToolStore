@@ -1,10 +1,17 @@
 import { defineTools } from '../lib/auto';
+import { sortByRankThenName } from '../lib/sort';
 import type { Tool, Platform } from './types';
 
 export const platformOrder: Platform[] = ['Windows', 'macOS', 'Linux', 'Android', 'iOS'];
 
-/** 人工维护的目录基线：只写文案、图标、仓库与平台清单，版本号和下载链接全部自动生成 */
-export const tools: Tool[] = defineTools([
+/**
+ * 人工维护的目录基线：只写文案、图标、仓库与平台清单，版本号和下载链接全部自动生成。
+ *
+ * 顺序不再取决于数组位置：写了 `rank`（数字越小越靠前）的算「常用」，排在最前；
+ * 其余走 A-Z 自动排序（英文/数字在中文前面，中文按拼音），见 src/lib/sort.ts。
+ */
+export const tools: Tool[] = sortByRankThenName(
+  defineTools([
   {
     slug: 'clash-verge',
     name: 'Clash Verge Rev',
@@ -17,6 +24,7 @@ export const tools: Tool[] = defineTools([
     license: 'open',
     status: 'active',
     version: '{version}',
+    rank: 1,
     recommended: true,
     highlights: ['Tauri 架构，安装包轻量', '支持 Clash / Mihomo 内核切换', '订阅、规则、测速一站式管理'],
     downloads: [
@@ -86,6 +94,7 @@ export const tools: Tool[] = defineTools([
     license: 'open',
     status: 'active',
     version: '{version}',
+    rank: 2,
     recommended: true,
     highlights: ['内置 Mihomo 内核', '一键导入订阅', '支持规则覆写与内核更新'],
     downloads: [
@@ -121,6 +130,7 @@ export const tools: Tool[] = defineTools([
     license: 'open',
     status: 'active',
     version: '{version}',
+    rank: 3,
     highlights: ['支持 Mihomo 内核', '分应用代理', '订阅与规则管理'],
     downloads: [
       {
@@ -554,6 +564,7 @@ export const tools: Tool[] = defineTools([
     license: 'closed',
     status: 'active',
     version: '{version}',
+    rank: 4,
     recommended: true,
     highlights: ['规则自动分流', '多协议支持', 'iCloud 同步配置'],
     downloads: [
@@ -732,8 +743,8 @@ export const tools: Tool[] = defineTools([
       },
     ],
   },
-]);
-
+  ])
+);
 
 export function getTool(slug: string): Tool | undefined {
   return tools.find((tool) => tool.slug === slug);
