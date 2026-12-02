@@ -2,6 +2,16 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-03',
+    title: '导航新增「社区」外链入口',
+    tags: ['站点'],
+    items: [
+      '顶部导航在「网址导航」之后新增「社区」，指向 ToolStore 社区（toolstore.flarum.cloud），新窗口打开，不打断当前页面浏览。',
+      '外链标识用站内统一的描线 SVG 图标挂在文字右侧（不是 emoji），随文字一起变主题蓝，键盘聚焦同样生效。',
+      '排在下拉项和普通项之间不影响原有的展开 / 收起逻辑；移动端展开菜单里也会出现，点完照常自动收起。',
+    ],
+  },
+  {
     date: '2026-12-02',
     title: '修复导航一级项字号与下拉收起',
     tags: ['站点'],
