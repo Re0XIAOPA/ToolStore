@@ -13,6 +13,8 @@ interface NavLink {
   label: string;
   /** 有子项时渲染成下拉菜单，父项本身仍可点击进入总览页 */
   children?: NavChild[];
+  /** 站外地址：新窗口打开，标题右侧挂一个描线外链图标 */
+  external?: boolean;
 }
 
 const links: NavLink[] = [
@@ -33,6 +35,11 @@ const links: NavLink[] = [
     ],
   },
   { href: '/nav', label: '网址导航' },
+  {
+    href: 'https://toolstore.flarum.cloud/',
+    label: '社区',
+    external: true,
+  },
   { href: '/changelog', label: '更新日志' },
 ];
 
@@ -91,6 +98,16 @@ const isExact = (href: string) => {
                 ))}
               </div>
             </div>
+          ) : link.external ? (
+            <a
+              class="nav-link nav-link--external"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label}
+              <Icon name="external" class="nav-external" />
+            </a>
           ) : (
             <a
               class:list={['nav-link', isActivePath(path, link.href) && 'is-active']}
@@ -178,3 +195,24 @@ const isExact = (href: string) => {
   bindNavGroups();
   document.addEventListener('astro:page-load', bindNavGroups);
 </script>
+
+<style is:global>
+  /* 站外导航项：文字右侧挂一个描线外链图标，不用 emoji */
+  .nav-link--external {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-external {
+    width: 12px;
+    height: 12px;
+    color: var(--muted);
+    transition: color 0.2s var(--ease);
+  }
+
+  .nav-link--external:hover .nav-external,
+  .nav-link--external:focus-visible .nav-external {
+    color: var(--blue);
+  }
+</style>
