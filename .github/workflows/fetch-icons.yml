@@ -1,0 +1,40 @@
+name: Fetch airport icons
+
+# 一次性工具：把用户给的品牌图裁成 512px PNG 提交进仓库。
+# 只在改动本文件时触发，跑完即可删除。
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/fetch-icons.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 下载并裁成 512×512
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/fetch-icons.py
+
+      - name: 提交图标
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/airports/falco.png public/images/airports/shenlong.png public/images/airports/yiyuan.png
+          if git diff --cached --quiet; then
+            echo "图标无变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(icons): 补全游隼云 / 神龙 / 一元机场图标"
+          git push
