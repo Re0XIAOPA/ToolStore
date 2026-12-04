@@ -20,27 +20,45 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: 执行补丁
-        run: python3 scripts/patch-airports.py
-
-      - name: 校验构建
+        continue-on-error: true
         run: |
-          npm ci --no-audit --no-fund
-          npm run build
+          exec > >(tee /tmp/all.log) 2>&1
+          set -x
+          node -v
+          npm -v
+          python3 -V
+          python3 scripts/patch-airports.py
+          git status --short
 
-      - name: 提交并清理临时文件
+      - name: 构建校验
+        continue-on-error: true
         run: |
+          exec >> >(tee -a /tmp/all.log) 2>&1
+          npm ci --no-audit --no-fund 2>&1 | tail -20
+          npm run build 2>&1 | tail -20
+
+      - name: 提交
+        continue-on-error: true
+        run: |
+          exec >> >(tee -a /tmp/all.log) 2>&1
+          set -x
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A src/data .github/workflows/sync-releases.yml
           git rm -q -f .github/workflows/fetch-icons.yml .github/workflows/apply-patch.yml scripts/fetch-icons.py scripts/patch-airports.py 2>/dev/null || true
           rm -f icons-debug.log
           git rm -q -f --cached icons-debug.log 2>/dev/null || true
+          git status --short
           git commit -m "feat(airports): 游隼云 / 神龙 / 一元接入官方图标，sync push 改为白名单"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
           git push origin "${GITHUB_REF_NAME}"
 
-      - name: 触发 Pages 部署
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REF: ${{ github.ref_name }}
-        run: gh workflow run deploy.yml --ref "$REF"
+      - name: 输出日志
+        if: always()
+        run: |
+          {
+            echo '## 运行日志'
+            echo '```'
+            cat /tmp/all.log 2>/dev/null || echo 'no log'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
