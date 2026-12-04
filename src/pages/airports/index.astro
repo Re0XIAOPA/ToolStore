@@ -88,6 +88,25 @@ import { withBase } from '../../lib/url';
     let activeLine = 'all';
     let keyword = '';
 
+    const validLines = new Set(['all', 'dedicated', 'relay', 'direct', 'deal', 'unknown', 'gone']);
+    const initialLine = new URLSearchParams(location.search).get('line') ?? 'all';
+    if (validLines.has(initialLine)) activeLine = initialLine;
+
+    /** 把当前分类同步进地址栏，并给所有卡片补上 from，详情页返回时能回到同一分类 */
+    const syncFilter = () => {
+      const url = new URL(location.href);
+      if (activeLine === 'all') url.searchParams.delete('line');
+      else url.searchParams.set('line', activeLine);
+      history.replaceState(history.state, '', url);
+
+      cards.forEach((card) => {
+        const anchor = card as HTMLAnchorElement;
+        const base = (anchor.getAttribute('href') ?? '').split('?')[0];
+        if (!base) return;
+        anchor.setAttribute('href', activeLine === 'all' ? base : `${base}?from=${activeLine}`);
+      });
+    };
+
     const apply = () => {
       let visible = 0;
       cards.forEach((card) => {
@@ -123,10 +142,12 @@ import { withBase } from '../../lib/url';
     };
 
     buttons.forEach((button) => {
+      button.classList.toggle('is-active', (button.dataset.line ?? 'all') === activeLine);
       button.addEventListener('click', () => {
         buttons.forEach((item) => item.classList.remove('is-active'));
         button.classList.add('is-active');
         activeLine = button.dataset.line ?? 'all';
+        syncFilter();
         apply();
       });
     });
@@ -136,6 +157,7 @@ import { withBase } from '../../lib/url';
       apply();
     });
 
+    syncFilter();
     apply();
   };
 

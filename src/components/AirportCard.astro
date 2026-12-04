@@ -9,19 +9,22 @@ import { isForeverEnd } from '../data/types';
 interface Props {
   airport: Airport;
   searchText?: string;
+  /** 从哪个筛选进入，详情页返回时带回对应分类（all 不用带） */
+  from?: string;
 }
 
-const { airport, searchText = '' } = Astro.props;
+const { airport, searchText = '', from = '' } = Astro.props;
 const isGone = airport.status === 'gone';
 const lines = airport.lines ?? [];
 const plans = airport.plans ?? [];
 const nodes = airport.nodes ?? [];
+const nodeRegions = new Set(nodes.map((node) => node.region)).size;
 const description = airport.description ?? [];
 const lineChips = isGone ? [] : airport.category === 'paid' ? lines.slice(0, 2) : [];
 const metaParts = isGone
   ? []
   : [
-      nodes.length > 0 ? `${nodes.length} 个地区` : '',
+      nodeRegions > 0 ? `${nodeRegions} 个地区` : '',
       plans.length > 0 ? `套餐 ${plans.length} 档` : '',
     ].filter(Boolean);
 const promoList = [
@@ -46,7 +49,7 @@ const promoWindowJson = JSON.stringify(
 
 <a
   class:list={['card', 'airport-card', isGone && 'airport-card--gone']}
-  href={withBase(`/airports/${airport.slug}`)}
+  href={withBase(`/airports/${airport.slug}${from && from !== 'all' ? `?from=${from}` : ''}`)}
   data-lines={lines.join(' ')}
   data-deal={String(Boolean(airport.deal))}
   data-gone={String(isGone)}

@@ -39,6 +39,7 @@ import hongye from './hongye';
 import m78 from './m78';
 import yuntu from './yuntu';
 import tapcloud from './tapcloud';
+import huahaiyun from './huahaiyun';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
@@ -188,6 +189,7 @@ const airportList: Airport[] = [
   m78,
   yuntu,
   tapcloud,
+  huahaiyun,
 ];
 
 /**

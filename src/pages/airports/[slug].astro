@@ -25,8 +25,16 @@ interface Props {
 const { airport } = Astro.props;
 const isFree = airport.category === 'free';
 const isGone = airport.status === 'gone';
-const backHref = isFree ? '/airports/free' : '/airports';
-const backLabel = isFree ? '返回免费机场' : '返回机场推荐';
+/** 从列表哪个筛选进来的，返回时要把分类带回去；all / 空值不带参数 */
+const FILTER_LINES = ['dedicated', 'relay', 'direct', 'deal', 'unknown', 'gone'];
+const fromLine = Astro.url.searchParams.get('from') ?? '';
+const fromQuery = FILTER_LINES.includes(fromLine) ? `?line=${fromLine}` : '';
+/** 已跑路只存在于 /airports 的「已跑路」筛选，免费机场也不能回 /airports/free */
+const backHref = isGone ? `/airports${fromQuery}` : isFree ? '/airports/free' : `/airports${fromQuery}`;
+const backLabel = isGone ? '返回已跑路' : isFree ? '返回免费机场' : '返回机场推荐';
+/** 静态构建时拿不到查询串，返回链接与同类卡片由页面脚本按 location.search 修正 */
+const listPath = withBase('/airports');
+const freePath = withBase('/airports/free');
 
 const lines = airport.lines ?? [];
 const plans = airport.plans ?? [];
@@ -93,7 +101,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
 
 <BaseLayout title={`${airport.name} — 机场详情`} description={metaDescription}>
   <div class="container">
-    <a class="back-link" href={withBase(backHref)}>
+    <a class="back-link" href={withBase(backHref)} data-back-list>
       <Icon name="chevron-left" />
       {backLabel}
     </a>
@@ -594,12 +602,12 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
               <span class="eyebrow">More</span>
               <h2 class="section-title">同类机场</h2>
             </div>
-            <a class="btn btn--link" href={withBase(backHref)}>
+            <a class="btn btn--link" href={withBase(backHref)} data-back-list>
               查看全部 <Icon name="arrow-right" class="icon-arrow" />
             </a>
           </div>
           <div class="grid grid--3">
-            {related.map((item) => <AirportCard airport={item} />)}
+            {related.map((item) => <AirportCard airport={item} from={isGone ? 'gone' : fromLine} />)}
           </div>
         </section>
       )
@@ -657,4 +665,35 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
     document.addEventListener('astro:page-load', syncPromoState);
     window.setInterval(syncPromoState, 60000);
   }
+</script>
+
+<script define:vars={{ isGone, isFree, listPath, freePath }}>
+  const FILTER_LINES = ['dedicated', 'relay', 'direct', 'deal', 'unknown', 'gone'];
+
+  /** 静态详情页在构建时读不到 ?from=，这里按当前地址修正返回链接和同类卡片链接 */
+  const syncBackLinks = () => {
+    const from = new URLSearchParams(location.search).get('from') ?? '';
+    const line = isGone ? 'gone' : FILTER_LINES.includes(from) ? from : '';
+    const back = isGone
+      ? `${listPath}?line=gone`
+      : isFree
+        ? freePath
+        : line
+          ? `${listPath}?line=${line}`
+          : listPath;
+
+    document.querySelectorAll('[data-back-list]').forEach((link) => {
+      link.href = back;
+    });
+
+    document.querySelectorAll('.airport-card').forEach((card) => {
+      const url = new URL(card.href, location.href);
+      if (line) url.searchParams.set('from', line);
+      else url.searchParams.delete('from');
+      card.href = url.pathname + url.search;
+    });
+  };
+
+  syncBackLinks();
+  document.addEventListener('astro:page-load', syncBackLinks);
 </script>
