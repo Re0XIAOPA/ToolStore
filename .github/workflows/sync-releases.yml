@@ -1,12 +1,12 @@
 name: Sync GitHub Releases
 
-# 每 2 小时一轮：串行 + ETag + 限流保护，一次性遍历全部仓库（默认上限 50，可改）
+# 默认每 6 小时一轮：串行 + ETag + 限流保护，一次性遍历全部仓库（默认上限 50，可改）
 on:
   schedule:
-    # 每 30 分钟叫醒一次，由「距上次同步不足 2 小时就跳过」的闸门保证真正 2 小时一轮。
+    # 每 30 分钟叫醒一次，由「距上次同步不足 6 小时就跳过」的闸门保证真正 6 小时一轮。
     # 注意：GitHub 的 cron 是尽力而为，这个仓库实测经常一天才被叫醒一两次，所以下面再加一条 push 兜底。
     - cron: '*/30 * * * *'
-  # 兜底：master 有提交就顺带检查一轮（闸门挡住 2 小时内的重复同步）。
+  # 兜底：master 有提交就顺带检查一轮（闸门挡住 6 小时内的重复同步）。
   # 机器人只改 releases.json / stores.json，被 paths-ignore 排除，不会自己触发自己。
   push:
     branches: [master]
@@ -39,9 +39,10 @@ jobs:
           node-version: 22
 
       # GitHub 的 schedule 会迟到、也会整轮丢掉，所以用「上次同步时间」自己算间隔：
-      # 定时触发时只要距今不到 2 小时就直接跳过，到点后的第一次叫醒就会真正同步。
+      # 定时触发时只要距今不到 6 小时就直接跳过，到点后的第一次叫醒就会真正同步。
       # push 兜底同理，但改了工具清单 / 同步脚本 / 本工作流的那次提交不拦，立即同步。
-      - name: 距上次同步不足 2 小时则跳过
+      # 6 小时是“发版延迟用户察觉不到”和“少跑 Pages 构建”的平衡点，要改就改下行那个 6。
+      - name: 距上次同步不足 6 小时则跳过
         id: gate
         if: github.event_name == 'schedule' || github.event_name == 'push'
         run: |
@@ -57,7 +58,7 @@ jobs:
               last = new Date(JSON.parse(fs.readFileSync("src/data/releases.json", "utf8")).generatedAt || 0).getTime();
             } catch (e) {}
             const gapH = (Date.now() - last) / 3600000;
-            const skip = !force && last > 0 && gapH < 2;
+            const skip = !force && last > 0 && gapH < 6;
             console.log(`上次同步距今 ${gapH.toFixed(2)} 小时${skip ? "，本轮跳过" : "，开始同步"}${force ? "（工具清单有改动，强制同步）" : ""}`);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `skip=${skip}\n`);
           '
