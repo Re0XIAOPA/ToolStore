@@ -1301,6 +1301,73 @@ button {
   font-weight: 500;
 }
 
+/* 已跑路详情页：存档内容统一打删除线，只留红色警告与「已停用」提示可读 */
+.detail-hero--gone .detail-extra .chip:not(.chip--gone),
+.detail-body--gone .prose p,
+.detail-body--gone .facts dd,
+.detail-body--gone .table-wrap td,
+.detail-body--gone .plan-card__name,
+.detail-body--gone .plan-card__price,
+.detail-body--gone .plan-card__traffic,
+.detail-body--gone .plan-card__meta dd,
+.aside-card--gone .row dd {
+  text-decoration: line-through;
+  text-decoration-color: rgba(185, 28, 28, 0.55);
+  text-decoration-thickness: 1px;
+}
+
+/* chip 是 inline-flex，text-decoration 不一定画得出来，补一条伪元素红线 */
+.detail-hero--gone .detail-extra .chip:not(.chip--gone) {
+  position: relative;
+}
+
+.detail-hero--gone .detail-extra .chip:not(.chip--gone)::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 50%;
+  height: 1px;
+  background: rgba(185, 28, 28, 0.6);
+}
+
+/* 带底色 / 边框的小标签（购买方式、推荐）同样补伪元素红线 */
+.detail-body--gone .billing span,
+.detail-body--gone .rec {
+  position: relative;
+}
+
+.detail-body--gone .billing span::after,
+.detail-body--gone .rec::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 50%;
+  height: 1px;
+  background: rgba(185, 28, 28, 0.6);
+}
+
+/* 截图没法划字，改用灰度 + 一条红色删除线压在上面 */
+.detail-body--gone .shot-acc__body a,
+.detail-body--gone .report-grid a {
+  position: relative;
+  display: inline-block;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.detail-body--gone .shot-acc__body a::after,
+.detail-body--gone .report-grid a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: rgba(185, 28, 28, 0.6);
+}
+
 /* ---------- 工具卡片 ---------- */
 
 .tool-card__top {

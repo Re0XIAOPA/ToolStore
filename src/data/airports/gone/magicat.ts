@@ -42,7 +42,7 @@ const magicat: Airport = {
     { src: '/images/airports-imgs/magicat-plan.png', alt: '魔法喵套餐截图' },
   ],
   reports: [],
-  goneNote: '2026-12 停止运营，官网关闭，订阅与套餐全部失效。',
+  goneNote: '2026-12-04 检查时发现已停止运营，官网关闭，订阅与套餐全部失效。',
   updated: '2025-10-21',
 };
 

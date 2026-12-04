@@ -41,7 +41,7 @@ const xingclouds: Airport = {
     { src: '/images/airports-imgs/xingclouds-plan.png', alt: '星舰云套餐截图' },
   ],
   reports: [],
-  goneNote: '2026-12 停止运营，官网与订阅失效，全部节点下线。',
+  goneNote: '2026-12-04 检查时发现已停止运营，官网与订阅失效，全部节点下线。',
   updated: '2025-09-26',
 };
 

@@ -115,7 +115,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
       )
     }
 
-    <div class="detail-hero">
+    <div class:list={['detail-hero', isGone && 'detail-hero--gone']}>
       <AppIcon name={airport.name} logo={airport.logo} mark={airport.mark} size="lg" bare />
 
       <div class="detail-hero__main">
@@ -206,7 +206,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
 
     <AppGallery gallery={airport.gallery} title="页面截图" hint="官网与后台界面预览 · 点击查看" />
 
-    <div class="detail-body">
+    <div class:list={['detail-body', isGone && 'detail-body--gone']}>
       <div class="prose">
         {
           description.length > 0 && (
@@ -507,7 +507,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
       </div>
 
       <aside>
-        <div class="aside-card">
+        <div class:list={['aside-card', isGone && 'aside-card--gone']}>
           <h3>快速信息</h3>
           <dl>
             {

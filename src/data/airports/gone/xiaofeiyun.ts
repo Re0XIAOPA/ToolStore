@@ -25,7 +25,7 @@ const xiaofeiyun: Airport = {
   ],
   planShots: [],
   reports: [],
-  goneNote: '2026-12 停止服务，官网与订阅失效，免费节点全部下线。',
+  goneNote: '2026-12-04 检查时发现已停止运营，官网与订阅失效，免费节点全部下线。',
   updated: '2025-04-09',
 };
 
