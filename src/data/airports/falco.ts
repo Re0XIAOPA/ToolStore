@@ -8,6 +8,7 @@ const falco: Airport = {
     '游隼云主打全中转高速节点与超低延迟，官方标注为三网优化线路中转，50+ 中转节点、倍率 1x — 3x，并单独优化了日本线路，机场已稳定运行两年以上。',
     '节点出口覆盖原生 / 双 ISP 的美国、日本、香港、台湾、新加坡等多国家地区，可解锁流媒体与 ChatGPT。VIP 与普通两条线并行：VIP 走原生双 ISP，普通版价格更低；月付套餐支持月 / 季 / 半年 / 年四种周期，另有一次性不限时套餐防失联。',
   ],
+  logo: '/images/airports/falco.png',
   mark: { text: 'F', from: '#0f766e', to: '#22c55e' },
   category: 'paid',
   lines: ['relay'],
