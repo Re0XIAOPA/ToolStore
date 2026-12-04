@@ -12,20 +12,23 @@ interface Props {
 }
 
 const { airport, searchText = '' } = Astro.props;
+const isGone = airport.status === 'gone';
 const lines = airport.lines ?? [];
 const plans = airport.plans ?? [];
 const nodes = airport.nodes ?? [];
 const description = airport.description ?? [];
-const lineChips = airport.category === 'paid' ? lines.slice(0, 2) : [];
-const metaParts = [
-  nodes.length > 0 ? `${nodes.length} 个地区` : '',
-  plans.length > 0 ? `套餐 ${plans.length} 档` : '',
-].filter(Boolean);
+const lineChips = isGone ? [] : airport.category === 'paid' ? lines.slice(0, 2) : [];
+const metaParts = isGone
+  ? []
+  : [
+      nodes.length > 0 ? `${nodes.length} 个地区` : '',
+      plans.length > 0 ? `套餐 ${plans.length} 档` : '',
+    ].filter(Boolean);
 const promoList = [
   ...(airport.promo?.code ? [airport.promo] : []),
   ...(airport.promos ?? []).filter((promo) => promo.code),
 ];
-const hasPromo = promoList.length > 0;
+const hasPromo = !isGone && promoList.length > 0;
 /** 卡片上的优惠码标签：单个取优惠码名称（如「全场 8.8 折」），多个显示数量，没名称退回「优惠码」 */
 const promoLabel =
   promoList.length > 1 ? `优惠码 ${promoList.length}` : promoList[0]?.name?.trim() || '优惠码';
@@ -42,27 +45,37 @@ const promoWindowJson = JSON.stringify(
 ---
 
 <a
-  class="card airport-card"
+  class:list={['card', 'airport-card', isGone && 'airport-card--gone']}
   href={withBase(`/airports/${airport.slug}`)}
   data-lines={lines.join(' ')}
   data-deal={String(Boolean(airport.deal))}
+  data-gone={String(isGone)}
   data-search={searchText.toLocaleLowerCase('zh-CN')}
+  hidden={isGone}
 >
   <div class="airport-card__top">
     <AppIcon name={airport.name} logo={airport.logo} mark={airport.mark} size="md" bare />
     <div class="airport-card__heading">
       <h3 class="airport-card__name">
         {airport.name}
+        {isGone && <span class="chip chip--gone">已跑路</span>}
       </h3>
       {airport.tagline && <p class="airport-card__tagline">{airport.tagline}</p>}
     </div>
   </div>
 
-  {description.length > 0 && <p class="airport-card__desc">{description[0]}</p>}
+  {isGone ? (
+    <p class="airport-card__desc airport-card__desc--gone">
+      {airport.goneNote ?? '该机场已停止运营，官网与订阅全部失效，请勿付款。'}
+    </p>
+  ) : (
+    description.length > 0 && <p class="airport-card__desc">{description[0]}</p>
+  )}
 
   {
-    (airport.deal || lineChips.length > 0 || hasPromo) && (
+    (isGone || airport.deal || lineChips.length > 0 || hasPromo) && (
       <div class="chip-row">
+        {isGone && <span class="chip chip--gone">停止运营 · 请勿付款</span>}
         {airport.deal && <span class="chip chip--deal">特惠年付</span>}
         {hasPromo && (
           <span class="chip chip--promo" data-promo-chip data-promos={promoWindowJson}>
@@ -76,6 +89,7 @@ const promoWindowJson = JSON.stringify(
 
   <div class="airport-card__foot">
     {metaParts.length > 0 && <span class="meta">{metaParts.join(' · ')}</span>}
+    {isGone && <span class="meta airport-card__meta--gone">仅存档 · 链接已停用</span>}
     <span class="more">查看详情 <Icon name="chevron-right" class="icon-arrow" /></span>
   </div>
 </a>

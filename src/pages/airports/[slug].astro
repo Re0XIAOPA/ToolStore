@@ -4,7 +4,7 @@ import AppIcon from '../../components/AppIcon.astro';
 import AppGallery from '../../components/AppGallery.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
-import { airports, lineLabels, SITE_UPDATED } from '../../data/airports';
+import { airports, allAirports, lineLabels, SITE_UPDATED } from '../../data/airports';
 import { formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
 import { flagSrc } from '../../lib/flag';
@@ -12,7 +12,7 @@ import type { Airport } from '../../data/types';
 import { isForeverEnd } from '../../data/types';
 
 export function getStaticPaths() {
-  return airports.map((airport) => ({
+  return allAirports.map((airport) => ({
     params: { slug: airport.slug },
     props: { airport },
   }));
@@ -24,6 +24,7 @@ interface Props {
 
 const { airport } = Astro.props;
 const isFree = airport.category === 'free';
+const isGone = airport.status === 'gone';
 const backHref = isFree ? '/airports/free' : '/airports';
 const backLabel = isFree ? '返回免费机场' : '返回机场推荐';
 
@@ -57,9 +58,11 @@ const lineText = isFree
       .map((line) => lineLabels[line])
       .filter(Boolean)
       .join(' · ');
-const kicker = [isFree ? '免费机场' : '付费机场', lineText === (isFree ? '免费机场' : '') ? '' : lineText]
-  .filter(Boolean)
-  .join(' · ');
+const kicker = isGone
+  ? '已停止运营'
+  : [isFree ? '免费机场' : '付费机场', lineText === (isFree ? '免费机场' : '') ? '' : lineText]
+      .filter(Boolean)
+      .join(' · ');
 
 const related = airports
   .filter((item) => item.slug !== airport.slug && item.category === airport.category)
@@ -95,6 +98,23 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
       {backLabel}
     </a>
 
+    {
+      isGone && (
+        <div class="gone-alert" role="alert">
+          <Icon name="alert" class="gone-alert__icon" />
+          <div>
+            <p class="gone-alert__title">该机场已跑路 · 停止运营</p>
+            <p class="gone-alert__note">
+              {airport.goneNote ?? '官网与订阅已全部失效，站长失联，请勿付款或续费。'}
+            </p>
+            <p class="gone-alert__tip">
+              本页仅作存档。官网、频道、群组等所有外链均已停用，页面里的套餐与价格是停运前的记录，不要再打款。
+            </p>
+          </div>
+        </div>
+      )
+    }
+
     <div class="detail-hero">
       <AppIcon name={airport.name} logo={airport.logo} mark={airport.mark} size="lg" bare />
 
@@ -104,8 +124,9 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         {airport.tagline && <p class="detail-tagline">{airport.tagline}</p>}
 
         {
-          (airport.featured || airport.deal || tags.length > 0) && (
+          (isGone || airport.featured || airport.deal || tags.length > 0) && (
             <div class="detail-extra">
+              {isGone && <span class="chip chip--gone">已跑路</span>}
               {airport.deal && <span class="chip chip--deal">特惠年付</span>}
               {airport.featured && <span class="chip chip--blue">站长推荐</span>}
               {tags.map((tag) => (
@@ -117,22 +138,28 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
 
         <div class="detail-actions">
           {
-            hasSite && (
-              <a class="btn btn--primary" href={airport.site} target="_blank" rel="noopener noreferrer">
-                前往官网
-                <Icon name="external" class="icon-arrow" />
-              </a>
+            isGone ? (
+              <span class="btn btn--disabled" aria-disabled="true">
+                官网已停用
+              </span>
+            ) : (
+              hasSite && (
+                <a class="btn btn--primary" href={airport.site} target="_blank" rel="noopener noreferrer">
+                  前往官网
+                  <Icon name="external" class="icon-arrow" />
+                </a>
+              )
             )
           }
           {
-            airport.channel && (
+            !isGone && airport.channel && (
               <a class="btn" href={airport.channel} target="_blank" rel="noopener noreferrer">
                 官方频道
               </a>
             )
           }
           {
-            airport.group && airport.group !== airport.channel && (
+            !isGone && airport.group && airport.group !== airport.channel && (
               <a class="btn" href={airport.group} target="_blank" rel="noopener noreferrer">
                 交流群组
               </a>
@@ -148,7 +175,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         </div>
 
         {
-          promos.length > 0 && (
+          !isGone && promos.length > 0 && (
             <div class="aside-promos" data-promo-list>
               {promos.map((promo) => (
                 <div
@@ -231,13 +258,17 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
               )
             }
             {
-              hasSite && (
+              (isGone || hasSite) && (
                 <div class="fact">
                   <dt>官方网站</dt>
                   <dd>
-                    <a href={airport.site} target="_blank" rel="noopener noreferrer">
-                      打开官网 ↗
-                    </a>
+                    {isGone ? (
+                      <span class="fact-gone">已停用 · 机场跑路</span>
+                    ) : (
+                      <a href={airport.site} target="_blank" rel="noopener noreferrer">
+                        打开官网 ↗
+                      </a>
+                    )}
                   </dd>
                 </div>
               )
@@ -247,16 +278,22 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                 <div class="fact">
                   <dt>官方社群</dt>
                   <dd>
-                    {airport.channel && (
-                      <a href={airport.channel} target="_blank" rel="noopener noreferrer">
-                        频道 ↗
-                      </a>
-                    )}
-                    {airport.channel && airport.group && airport.group !== airport.channel && ' · '}
-                    {airport.group && airport.group !== airport.channel && (
-                      <a href={airport.group} target="_blank" rel="noopener noreferrer">
-                        群组 ↗
-                      </a>
+                    {isGone ? (
+                      <span class="fact-gone">已停用 · 请勿据此联系</span>
+                    ) : (
+                      <>
+                        {airport.channel && (
+                          <a href={airport.channel} target="_blank" rel="noopener noreferrer">
+                            频道 ↗
+                          </a>
+                        )}
+                        {airport.channel && airport.group && airport.group !== airport.channel && ' · '}
+                        {airport.group && airport.group !== airport.channel && (
+                          <a href={airport.group} target="_blank" rel="noopener noreferrer">
+                            群组 ↗
+                          </a>
+                        )}
+                      </>
                     )}
                   </dd>
                 </div>
@@ -520,21 +557,29 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
           </dl>
 
           <p class="aside-note">
-            套餐、价格与节点信息为整理参考，可能随机场调整而变化；请以官网实时信息为准。链接含邀请码。
+            {isGone
+              ? '该机场已停止运营，以上套餐与价格只是停运前的存档，请勿付款。'
+              : '套餐、价格与节点信息为整理参考，可能随机场调整而变化；请以官网实时信息为准。链接含邀请码。'}
           </p>
 
           {
-            hasSite && (
-              <a
-                class="btn btn--primary"
-                href={airport.site}
-                target="_blank"
-                rel="noopener noreferrer"
-                style="width: 100%; margin-top: 16px;"
-              >
-                访问官网
-                <Icon name="external" class="icon-arrow" />
-              </a>
+            isGone ? (
+              <span class="btn btn--disabled" aria-disabled="true" style="width: 100%; margin-top: 16px;">
+                官网已停用
+              </span>
+            ) : (
+              hasSite && (
+                <a
+                  class="btn btn--primary"
+                  href={airport.site}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style="width: 100%; margin-top: 16px;"
+                >
+                  访问官网
+                  <Icon name="external" class="icon-arrow" />
+                </a>
+              )
             )
           }
         </div>

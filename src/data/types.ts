@@ -11,6 +11,9 @@ export interface Mark {
   to: string;
 }
 
+/** 机场运营状态：active 正常营业；gone 已停止运营（跑路） */
+export type AirportStatus = 'active' | 'gone';
+
 export interface AirportNode {
   /** ISO 3166-1 alpha-2 地区代码，如 HK / JP / US，大小写不限；不写则不显示国旗 */
   code?: string;
@@ -83,8 +86,9 @@ export interface Promo {
    */
   end?: string;
   /**
-   * 旧字段，效果与 end 完全相同（end 优先）。
-   * 例：until: '2026-12-31'；新数据请改用 end，不要两个都写。
+   * 旧字段，只是 end 的别名（历史数据用）：写了 end 就以 end 为准，没写 end 时按 until 当失效时间。
+   * 例：until: '2026-12-31' 与 end: '2026-12-31' 完全等价。
+   * 新数据统一写 end；也不要写 until: 'forever'，无限期请用 end: 'forever'。
    */
   until?: string;
 }
@@ -143,6 +147,13 @@ export interface Airport {
   deal?: boolean;
   /** 特惠年付的依据，一句话，如「年付 ¥15.6/月 · 200G」 */
   dealNote?: string;
+  /** 运营状态：不写 = 正常营业；写 'gone' 表示已跑路 / 停止运营 */
+  status?: AirportStatus;
+  /**
+   * 跑路说明，status 为 'gone' 时必填：
+   * 一句话写清发生了什么，如「2026-11 官网失联，订阅全部失效，站长失联」。
+   */
+  goneNote?: string;
   /** 标签；不写则不显示标签行（站长推荐另由 featured 控制） */
   tags?: string[];
   site?: string;

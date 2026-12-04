@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
-import { paidAirports, freeAirports, dealAirports, lineLabels, lineOrder } from '../../data/airports';
+import { paidAirports, freeAirports, goneAirports, lineLabels, lineOrder } from '../../data/airports';
 import { withBase } from '../../lib/url';
 ---
 
@@ -15,7 +15,7 @@ import { withBase } from '../../lib/url';
       <span class="eyebrow">Airports</span>
       <h1 class="page-title">机场推荐</h1>
       <p class="page-sub">
-        按线路类型分成专线、中转与直连三类，每台机场只归一种主线路；暂时没查清线路的收在「未分类」里。每个机场都整理套餐、节点、协议与官网入口，先看差异，再决定注册。
+        按线路类型分成专线、中转与直连三类，每台机场只归一种主线路；暂时没查清线路的收在「未分类」里。每个机场都整理套餐、节点、协议与官网入口，先看差异，再决定注册。已经停止运营的机场单独收进「已跑路」，只在那一栏出现，所有外链都会停用。
       </p>
       <p class="small muted" style="margin-top: 12px;">
         另有 {freeAirports.length} 个免费机场，适合临时备用 ——
@@ -35,6 +35,7 @@ import { withBase } from '../../lib/url';
         }
         <button type="button" data-line="deal">特惠年付</button>
         <button type="button" data-line="unknown">未分类</button>
+        <button type="button" data-line="gone">已跑路</button>
       </div>
 
       <label class="search">
@@ -53,6 +54,14 @@ import { withBase } from '../../lib/url';
           <AirportCard
             airport={airport}
             searchText={[airport.name, airport.tagline, airport.dealNote, (airport.tags ?? []).join(' '), (airport.description ?? []).join(' '), (airport.nodes ?? []).map((node) => node.region).join(' ')].join(' ')}
+          />
+        ))
+      }
+      {
+        goneAirports.map((airport) => (
+          <AirportCard
+            airport={airport}
+            searchText={[airport.name, airport.tagline, airport.goneNote, (airport.tags ?? []).join(' ')].join(' ')}
           />
         ))
       }
@@ -84,14 +93,19 @@ import { withBase } from '../../lib/url';
       cards.forEach((card) => {
         const lines = (card.dataset.lines ?? '').split(' ').filter(Boolean);
         const isDeal = card.dataset.deal === 'true';
+        const isGone = card.dataset.gone === 'true';
         const matchesLine =
-          activeLine === 'all'
-            ? true
-            : activeLine === 'deal'
-              ? isDeal
-              : activeLine === 'unknown'
-                ? lines.length === 0
-                : lines.includes(activeLine);
+          activeLine === 'gone'
+            ? isGone
+            : isGone
+              ? false
+              : activeLine === 'all'
+                ? true
+                : activeLine === 'deal'
+                  ? isDeal
+                  : activeLine === 'unknown'
+                    ? lines.length === 0
+                    : lines.includes(activeLine);
         const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
         const show = matchesLine && matchesKeyword;
         card.hidden = !show;
@@ -99,7 +113,13 @@ import { withBase } from '../../lib/url';
       });
 
       if (countEl) countEl.textContent = String(visible);
-      if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+      if (empty) {
+        empty.textContent =
+          activeLine === 'gone'
+            ? '目前还没有收录已跑路的机场。'
+            : '没有匹配的机场，试试其他线路分类或关键词。';
+        empty.style.display = visible === 0 ? 'block' : 'none';
+      }
     };
 
     buttons.forEach((button) => {

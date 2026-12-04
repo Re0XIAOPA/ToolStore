@@ -37,6 +37,7 @@ import mojie from './mojie';
 import hongye from './hongye';
 import m78 from './m78';
 import yuntu from './yuntu';
+import tapcloud from './tapcloud';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
@@ -185,25 +186,41 @@ const airportList: Airport[] = [
   hongye,
   m78,
   yuntu,
+  tapcloud,
 ];
+
+export const goneAirports: Airport[] = sortByRankThenName([
+  ...withDefaults(
+    airportList.filter((airport) => airport.status === 'gone' && airport.category !== 'free'),
+    'paid'
+  ),
+  ...withDefaults(
+    airportList.filter((airport) => airport.status === 'gone' && airport.category === 'free'),
+    'free'
+  ),
+]);
 
 export const paidAirports: Airport[] = sortByRankThenName(
   withDefaults(
-    airportList.filter((airport) => airport.category !== 'free'),
+    airportList.filter((airport) => airport.category !== 'free' && airport.status !== 'gone'),
     'paid'
   )
 );
 export const freeAirports: Airport[] = sortByRankThenName(
   withDefaults(
-    airportList.filter((airport) => airport.category === 'free'),
+    airportList.filter((airport) => airport.category === 'free' && airport.status !== 'gone'),
     'free'
   )
 );
 
+/** 正常运营的机场（不含已跑路） */
 export const airports: Airport[] = [...paidAirports, ...freeAirports];
 
+/** 全部机场，含已跑路；详情页静态路由要靠它，否则跑路页会 404 */
+export const allAirports: Airport[] = [...airports, ...goneAirports];
+
 export function getAirport(slug: string): Airport | undefined {
-  return airports.find((airport) => airport.slug === slug);
+  return allAirports.find((airport) => airport.slug === slug);
 }
 
 /** 特惠年付：人工开关，年付折合月价明显划算的机场 */

@@ -265,6 +265,20 @@ button {
   box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
 }
 
+/* 已跑路机场：外链全部停用，只留一个不可点的占位按钮 */
+.btn--disabled {
+  background: #f4f4f5;
+  color: #9ca3af;
+  border: 1px solid #e4e4e7;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn--disabled:hover {
+  background: #f4f4f5;
+  box-shadow: none;
+}
+
 .btn--sm {
   min-height: 38px;
   padding: 9px 18px;
@@ -1050,6 +1064,18 @@ button {
   position: relative;
 }
 
+/* 已跑路：红边 + 淡红底，整卡降饱和，视觉上就和正常机场分开 */
+.airport-card--gone {
+  border-color: rgba(220, 38, 38, 0.36);
+  background: linear-gradient(180deg, #fff7f7 0%, #fff 100%);
+  box-shadow: 0 1px 2px rgba(220, 38, 38, 0.08);
+}
+
+.airport-card--gone:hover {
+  border-color: rgba(220, 38, 38, 0.5);
+  box-shadow: 0 10px 28px rgba(220, 38, 38, 0.12);
+}
+
 .airport-card__top {
   display: flex;
   align-items: center;
@@ -1155,6 +1181,13 @@ button {
   display: none;
 }
 
+/* 已跑路标签：红色，比普通状态标签更重 */
+.chip--gone {
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  font-weight: 600;
+}
+
 .chip--outline {
   border: 1px solid var(--line);
   background: transparent;
@@ -1203,6 +1236,69 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+}
+
+/* 已跑路卡片里的说明与底栏，用红色替代常规灰/蓝 */
+.airport-card__desc--gone {
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.airport-card__meta--gone {
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+.airport-card--gone .airport-card__foot .more {
+  color: #b91c1c;
+}
+
+/* 已跑路详情页顶部警告横幅 */
+.gone-alert {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 18px 0 8px;
+  padding: 18px 22px;
+  border: 1px solid rgba(220, 38, 38, 0.36);
+  border-radius: 14px;
+  background: #fff5f5;
+}
+
+.gone-alert__icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 2px;
+  color: #dc2626;
+}
+
+.gone-alert__title {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.gone-alert__note {
+  margin: 6px 0 0;
+  color: #7f1d1d;
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.gone-alert__tip {
+  margin: 6px 0 0;
+  color: #9a3412;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* 基本信息里被停用的链接占位 */
+.fact-gone {
+  color: #b91c1c;
+  font-weight: 500;
 }
 
 /* ---------- 工具卡片 ---------- */

@@ -3,6 +3,17 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-04',
+    title: '新增 Tapcloud 与「已跑路」分类',
+    tags: ['内容', '站点'],
+    items: [
+      'Tapcloud：IPT（IP Transit）专线，Premium 500G ¥40/月、Standard 200G ¥20/月、Starter 100G ¥12/月，另有 1000G ¥180、300G ¥80、100G ¥40 三个一次性流量包，归为专线机场。',
+      '不限同时在线设备、可家庭共享，标称 5000 Mbps，周期套餐赠 Emby 影视库；解锁 Netflix / Disney+ / ChatGPT / HBO / BiliBili / Bahamut，禁共享、禁 BT、不退款。',
+      '机场列表新增「已跑路」分类：停运机场只在这一栏出现，不进「全部」和其他分类；卡片改为红色警告样式，详情页顶部加跑路警告横幅，官网、频道、群组、访问官网按钮全部停用。',
+      '数据层新增 status 与 goneNote 字段，README 补上归档写法与恢复方式；优惠码的 until 说明也写清了「只是 end 的别名」。',
+    ],
+  },
+  {
+    date: '2026-12-04',
     title: '新增云图机场',
     tags: ['内容'],
     items: [

@@ -19,7 +19,8 @@ interface Props {
     | 'check'
     | 'globe'
     | 'gauge'
-    | 'spark';
+    | 'spark'
+    | 'alert';
   class?: string;
 }
 
@@ -78,6 +79,12 @@ const { name, class: className } = Astro.props;
     <>
       <circle cx="12" cy="12" r="8.5" />
       <path d="M12 8.2v.2M12 11.5v4.3" />
+    </>
+  )}
+  {name === 'alert' && (
+    <>
+      <path d="M12 3.8 21 20H3L12 3.8Z" />
+      <path d="M12 9.2v4.6M12 16.8v.2" />
     </>
   )}
   {name === 'compass' && (
