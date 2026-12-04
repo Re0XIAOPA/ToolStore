@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-05',
+    title: '机场详情页新增反馈入口',
+    tags: ['站点'],
+    items: [
+      '机场详情页在官网、频道、群组旁边加了「反馈」按钮，点击新窗口打开 Google 表单，自动预填机场名称与官网链接，反馈类型留给访客自己选。',
+      '标题和链接都做了 encodeURIComponent，中文机场名不会乱码；表单托管在 Google，国内网络可能打不开，按钮上加了悬停提示。',
+      '已跑路机场不显示反馈入口。',
+    ],
+  },
+  {
+    date: '2026-12-05',
     title: '新增神龙与 Sailing·风帆',
     tags: ['内容'],
     items: [

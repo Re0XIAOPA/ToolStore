@@ -7,6 +7,7 @@ import Icon from '../../components/Icon.astro';
 import { airports, allAirports, lineLabels, SITE_UPDATED } from '../../data/airports';
 import { formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
+import { feedbackHref } from '../../lib/feedback';
 import { flagSrc } from '../../lib/flag';
 import type { Airport } from '../../data/types';
 import { isForeverEnd } from '../../data/types';
@@ -173,7 +174,28 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
               </a>
             )
           }
+          {
+            !isGone && hasSite && (
+              <a
+                class="btn btn--feedback"
+                href={feedbackHref(airport.name, airport.site!)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="信息有误或已失效？点这里提交反馈。表单托管在 Google，海外网络更稳定。"
+              >
+                反馈
+                <Icon name="external" class="icon-arrow" />
+              </a>
+            )
+          }
         </div>
+        {
+          !isGone && hasSite && (
+            <p class="detail-feedback-note">
+              发现信息有误？点「反馈」提交，表单托管在 Google，国内网络可能打不开。
+            </p>
+          )
+        }
       </div>
 
       <aside class="detail-aside">

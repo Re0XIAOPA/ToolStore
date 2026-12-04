@@ -8,6 +8,7 @@ const sailing: Airport = {
     'Sailing·风帆全线 IEPL 专线接入，标称 2000 Mbps Best-effort、动态低倍率，不限制 IP 与设备数；流媒体、ChatGPT、TikTok 均在解锁范围内。Tiny / Air / Basic / Premium 四档按月重置流量，25G 到 300G。',
     '另有 Light Pack 100G 一次性流量包，不限时、用完为止。官方说明写得很直白：只有基础客服，不提供技术售后，也不支持退款，购买前先读文档。300G 档价格以官网结算页为准。',
   ],
+  logo: '/images/airports/sailing.png',
   mark: { text: '帆', from: '#0c1b48', to: '#1e3a8a' },
   category: 'paid',
   lines: ['dedicated'],
