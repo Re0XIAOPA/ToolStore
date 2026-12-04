@@ -24,11 +24,13 @@ jobs:
 
       - name: 下载并裁成 512×512
         run: |
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 -c "import PIL; print('pillow', PIL.__version__)"
           python3 scripts/fetch-icons.py
 
       - name: 提交图标
         run: |
+          ls -l public/images/airports/falco.png public/images/airports/shenlong.png public/images/airports/yiyuan.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/images/airports/falco.png public/images/airports/shenlong.png public/images/airports/yiyuan.png
