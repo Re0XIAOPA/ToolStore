@@ -9,6 +9,7 @@ import { formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
 import { flagSrc } from '../../lib/flag';
 import type { Airport } from '../../data/types';
+import { isForeverEnd } from '../../data/types';
 
 export function getStaticPaths() {
   return airports.map((airport) => ({
@@ -43,8 +44,9 @@ const promos = [airport.promo, ...(airport.promos ?? [])].filter((promo): promo 
 const promoWindow = (promo: (typeof promos)[number]) => {
   const start = promo.start?.trim();
   const end = (promo.end ?? promo.until)?.trim();
+  if (isForeverEnd(end)) return start ? `${start} 起 · 无限期` : '无限期有效';
   if (start && end) return `${start} 启始 · ${end} 截止`;
-  if (start) return `${start} 起长期有效`;
+  if (start) return `${start} 起无限期有效`;
   if (end) return `有效期至 ${end}`;
   return '';
 };
@@ -153,7 +155,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                   class="aside-promo"
                   data-promo-item
                   data-start={promo.start ?? ''}
-                  data-end={promo.end ?? promo.until ?? ''}
+                  data-end={isForeverEnd(promo.end ?? promo.until) ? '' : promo.end ?? promo.until ?? ''}
                 >
                   <div class="aside-promo__top">
                     <span class="aside-promo__name">{promo.name?.trim() || '优惠码'}</span>

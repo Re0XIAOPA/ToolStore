@@ -4,6 +4,7 @@ import Icon from './Icon.astro';
 import { lineLabels } from '../data/airports';
 import { withBase } from '../lib/url';
 import type { Airport } from '../data/types';
+import { isForeverEnd } from '../data/types';
 
 interface Props {
   airport: Airport;
@@ -33,7 +34,10 @@ const promoLabel =
  * 全部过期就把这个标签隐藏（数据见 BaseLayout 里的 syncPromoChips）。
  */
 const promoWindowJson = JSON.stringify(
-  promoList.map((promo) => ({ start: promo.start ?? '', end: promo.end ?? promo.until ?? '' }))
+  promoList.map((promo) => ({
+    start: promo.start ?? '',
+    end: isForeverEnd(promo.end ?? promo.until) ? '' : promo.end ?? promo.until ?? '',
+  }))
 );
 ---
 

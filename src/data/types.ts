@@ -53,6 +53,12 @@ export interface Shot {
   alt?: string;
 }
 
+/** 优惠码 end 的哨兵值：写它表示无限期，页面显示「无限期」，且永远不会过期 */
+export const FOREVER_END = '9999-12-31';
+
+/** 判断 end / until 是否写了无限期哨兵（允许带时分秒，如 9999-12-31 23:59） */
+export const isForeverEnd = (value?: string) => Boolean(value?.trim().slice(0, 10) === FOREVER_END);
+
 /** 优惠码：只在确有官方优惠码时才写 */
 export interface Promo {
   /** 优惠码名称，例如「8 折优惠码」「新用户首单 9 折」；不写则只显示 code */
@@ -63,9 +69,13 @@ export interface Promo {
   note?: string;
   /** 生效开始，YYYY-MM-DD 或 YYYY-MM-DD HH:mm；不写表示立即生效 */
   start?: string;
-  /** 失效时间，YYYY-MM-DD 或 YYYY-MM-DD HH:mm；只写日期时按当天 23:59:59 失效 */
+  /**
+   * 失效时间，YYYY-MM-DD 或 YYYY-MM-DD HH:mm；只写日期时按当天 23:59:59 失效。
+   * 写 '9999-12-31' 表示无限期：页面显示「无限期」，不会过期、也不会被判定为已过期。
+   * 不写则同样不过期，但页面不显示任何有效期字样。
+   */
   end?: string;
-  /** 兼容旧字段：等同 end */
+  /** 兼容旧字段：等同 end，新数据别再用 */
   until?: string;
 }
 

@@ -14,6 +14,12 @@ const mitce: Airport = {
   lines: ['direct'],
   tags: ['稳定', '高速', '性价比', '便宜'],
   site: 'https://mitce.net/aff.php?aff=3878',
+  promos: [
+    { name: '普通套餐优惠码', code: 'like20', note: '基础套餐通用' },
+    // end 写 9999-12-31 表示无限期，页面显示「无限期」
+    { name: '优化线路优惠码', code: 'SAKURA2026', note: '优化线路通用', end: '9999-12-31' },
+  ],
+  channel: 'https://t.me/mitce',
   protocols: ['Shadowsocks', 'VMess', 'Trojan'],
   plans: [
     {
