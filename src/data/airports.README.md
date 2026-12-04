@@ -2,7 +2,7 @@
 
 这份文档写给「往站里加一家机场 / 改一家机场」的人。照着读完，你应该能独立完成：建文件 → 写字段 → 接索引 → 本地验收 → 上线。
 
-- 数据位置：一家机场一个文件，`src/data/airports/<slug>.ts`
+- 数据位置：一家机场一个文件，正常运营放 `src/data/airports/<slug>.ts`，已跑路放 `src/data/airports/gone/<slug>.ts`
 - 类型定义：`src/data/types.ts` 里的 `Airport`
 - 汇总入口：`src/data/airports/index.ts`（谁被收录、付费还是免费、排序权重）
 - 页面统一从 `src/data/airports.ts`（barrel）导入，**新增机场不用动页面**
@@ -51,7 +51,8 @@
    npm run dev       # 打开 /airports/example 与 /airports
    ```
    逐项确认：标题与副标题、线路标签、国旗与节点数量、套餐表格、截图折叠区、优惠码卡片、卡片标签。
-8. **删除机场**：删 `src/data/airports/<slug>.ts` → 删 `index.ts` 里的 `import` → 删 `airportList` 里那一行 → 顺手删 `public/images/airports/<slug>.png`（截图同理）。少删一步，构建就会报「找不到模块」。
+8. **机场停运（跑路）**：不要删文件。把 `src/data/airports/<slug>.ts` 移到 `src/data/airports/gone/`（import 路径改成 `../../types`），补一句 `goneNote`，再在 `gone/index.ts` 里 import 并加进数组。图标、套餐截图尽量保留，详情页只停外链、不删历史。<br>机场恢复运营：把文件移回 `airports/`，主索引 `airportList` 里 import，删掉 `goneNote`。
+9. **彻底不要的重复条目**（不是跑路，只是重复收录 / 错数据）：才走删除流程：删 `<slug>.ts` → 删 `index.ts` 里的 import 与数组行 → 删 `public/images/airports/<slug>.png`（截图同理）。少删一步，构建会报「找不到模块」。
 
 ---
 
@@ -62,7 +63,10 @@ src/
 ├─ data/
 │  ├─ airports/
 │  │  ├─ index.ts          # 汇总 + 排序 + 分类（paid/free/线路/特惠）
-│  │  ├─ <slug>.ts         # 一家机场一个文件 ← 你新增的都在这里
+│  │  ├─ <slug>.ts         # 一家机场一个文件 ← 正常运营的都放这里
+│  │  ├─ gone/             # 「已跑路」归档：文件放进来就自动标停运
+│  │  │  ├─ index.ts       # 归档数组，主索引从这里读
+│  │  │  └─ <slug>.ts      # 停运机场，保留历史数据 + goneNote
 │  │  └─ ...               # 现有条目，命名与 slug 一致
 │  ├─ airports.ts          # barrel：export * from './airports/index'
 │  ├─ types.ts             # Airport / AirportNode / AirportPlan / Promo 等类型
@@ -117,8 +121,8 @@ public/images/
 | `rank` | number | — | 无限大（走 A-Z） | 列表排序权重 |
 | `deal` | boolean | — | `false` | 「特惠年付」标签与筛选 |
 | `dealNote` | string | — | 不显示 | 特惠年付依据（仅数据/搜索用，卡片不单独显示） |
-| `status` | `'active' \| 'gone'` | — | 不写 = 正常营业 | 写 `gone` 归入「已跑路」：不进「全部」、卡片警告色、外链全停 |
-| `goneNote` | string | 条件必填 | — | `status: 'gone'` 时写清跑路情况，卡片与详情页横幅都会显示 |
+| `status` | `'active' \| 'gone'` | — | 不写 = 正常营业 | 兼容字段：旧数据写 `gone` 仍归「已跑路」；新数据直接放 `airports/gone/`，不用写 |
+| `goneNote` | string | 条件必填 | — | `airports/gone/` 里的机场必填，卡片与详情页横幅都会显示 |
 | `tags` | string[] | — | 不显示 | 卡片与详情页的灰色 chip |
 | `site` | string | 建议写 | 不显示「官方网站」 | 详情页「前往官网」按钮（外链） |
 | `promo` | Promo | — | 不显示 | 详情页优惠码清单 + 卡片「优惠码」标签 |
@@ -351,23 +355,33 @@ updated: '2026-12-01',   // 最近校对日期；不写就用 src/data/site.ts �
 
 只表示「最近校对」，**不参与排序**，显示在详情页右上角「最近校对」。改了价格、节点、优惠码就顺手更新这个日期。
 
-### 4.13 `status` / `goneNote`（已跑路）
+### 4.13 已跑路：`airports/gone/` 目录
 
-机场停止运营（跑路、长期失联、官网与订阅全废）时，**不要删数据**，改成归档：
+**推荐做法：文件放进 `src/data/airports/gone/`，不要只改一个 `status` 字段。**
+
+- 目录即状态：文件在 `gone/` 里就代表停止运营，主索引会自动补 `status: 'gone'`，文件里**不用重复写**。
+- 主索引的正常列表根本不 import `gone/`，所以跑路机场不可能漏进「全部」、专线 / 中转 / 直连 / 特惠 / 未分类。
+- 归档时 `goneNote` **必须写**：一句话说清时间与现象（官网失联 / 订阅失效 / 站长跑路 / 停止续费）。`description`、`plans`、`site` 等历史信息原样保留，别删。
+- 跑路机场的详情页照样生成（方便存档与搜索），表现是：红色警告横幅 + 官网 / 频道 / 群组 / 访问官网按钮全部变「已停用」，优惠码区隐藏。
+- 恢复运营：把文件移回 `airports/`，在主索引 `airportList` 里 import，删掉 `goneNote` 即可；文件不在 `gone/` 里就不会再算跑路。
 
 ```ts
-status: 'gone',
-goneNote: '2026-11 官网与订阅同时失联，站长退群，客服不再回复。',
+// src/data/airports/gone/example.ts
+import type { Airport } from '../../types';
+
+const example: Airport = {
+  slug: 'example',
+  name: '示例机场',
+  category: 'paid',              // 照旧写 paid / free
+  // ...原有字段全部保留...
+  goneNote: '2026-11 官网与订阅同时失联，站长退群，客服不再回复。',
+  updated: '2025-11-14',         // 保留最后一次校对日期，不要改成跑路日期
+};
+
+export default example;
 ```
 
-- `status` 只有两个值：不写 = 正常营业；`'gone'` = 已跑路。数据仍放 `paid` / `free` 数组里，`category` 照旧。
-- `goneNote` 在 `status: 'gone'` 时**必须写**：一句话说清时间与现象（官网失联 / 订阅失效 / 站长跑路 / 停止续费），卡片摘要和详情页顶部红色横幅都会用它。
-- 归档后的表现：
-  1. 只出现在 `/airports` 的「已跑路」筛选里，**不进「全部」，也不进专线 / 中转 / 直连 / 特惠 / 未分类**；
-  2. 卡片包红色警告边、`已跑路` 红色标签，底栏写「仅存档 · 链接已停用」；
-  3. 详情页顶部是红色警告横幅，官网 / 频道 / 群组 / 访问官网按钮**全部换成不可点的「已停用」**，优惠码区隐藏；
-  4. 详情页 URL 仍然生成（方便存档和搜索结果），只是所有外链都停用。
-- 机场恢复运营就把 `status` 和 `goneNote` 删掉，卡片会自动回到正常分类。
+旧数据如果还留在主目录、只写了 `status: 'gone'` 也仍然兼容，但新归档一律走 `gone/` 目录，避免「忘了写 status 就一直显示正常」。
 
 ---
 
@@ -632,8 +646,8 @@ const demo: Airport = {
   rank: 1,                                        // 可选：常用权重，越小越靠前
   deal: true,                                     // 可选：进「特惠年付」
   dealNote: '年付 ¥15.6/月 · 200 GB',              // 可选：特惠依据
-  // status: 'gone',                              // 可选：机场跑路才写，不写 = 正常营业
-  // goneNote: '2026-11 官网与订阅失联，站长跑路。',  // status 为 gone 时必填
+  // status: 'gone',                              // 兼容旧数据；新归档直接放 airports/gone/ 目录，不用写
+  // goneNote: '2026-11 官网与订阅失联，站长跑路。',  // 放 gone/ 目录时必填
   tags: ['IEPL', '流媒体', 'ChatGPT'],             // 可选：chip，别和 lines 重复
 
   site: 'https://example.com/register?code=DEMO', // 建议：官网 / 邀请链接

@@ -147,10 +147,13 @@ export interface Airport {
   deal?: boolean;
   /** 特惠年付的依据，一句话，如「年付 ¥15.6/月 · 200G」 */
   dealNote?: string;
-  /** 运营状态：不写 = 正常营业；写 'gone' 表示已跑路 / 停止运营 */
+  /**
+   * 运营状态：不写 = 正常营业；'gone' = 已跑路。
+   * 新归档请把文件放进 src/data/airports/gone/，主索引会自动补 'gone'，不用手写这个字段。
+   */
   status?: AirportStatus;
   /**
-   * 跑路说明，status 为 'gone' 时必填：
+   * 跑路说明，已跑路时必填：
    * 一句话写清发生了什么，如「2026-11 官网失联，订阅全部失效，站长失联」。
    */
   goneNote?: string;

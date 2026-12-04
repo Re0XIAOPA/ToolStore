@@ -1,6 +1,7 @@
 import type { Airport, LineType, Mark } from '../types';
 import { sortByRankThenName } from '../../lib/sort';
 
+import goneList from './gone';
 import naixi from './naixi';
 import tag from './tag';
 import kuromis from './kuromis';
@@ -189,13 +190,22 @@ const airportList: Airport[] = [
   tapcloud,
 ];
 
+/**
+ * 已跑路机场：主来源是 ./gone 目录（放在那里就代表停止运营），
+ * 额外兼容还留在主目录、只写了 status: 'gone' 的旧数据。
+ */
+const goneSource: Airport[] = [
+  ...goneList,
+  ...airportList.filter((airport) => airport.status === 'gone'),
+].map((airport) => ({ ...airport, status: 'gone' as const }));
+
 export const goneAirports: Airport[] = sortByRankThenName([
   ...withDefaults(
-    airportList.filter((airport) => airport.status === 'gone' && airport.category !== 'free'),
+    goneSource.filter((airport) => airport.category !== 'free'),
     'paid'
   ),
   ...withDefaults(
-    airportList.filter((airport) => airport.status === 'gone' && airport.category === 'free'),
+    goneSource.filter((airport) => airport.category === 'free'),
     'free'
   ),
 ]);
