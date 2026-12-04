@@ -7,13 +7,16 @@ on:
     # 叫醒间隔必须 ≤ 闸门阈值：如果叫醒是每 2 小时、闸门是 3 小时，实际会变成 4 小时一轮。
     # 注意：GitHub 的 cron 是尽力而为，这个仓库实测经常一天才被叫醒一两次，所以下面再加一条 push 兜底。
     - cron: '0 * * * *'
-  # 兜底：master 有提交就顺带检查一轮（闸门挡住 3 小时内的重复同步）。
-  # 机器人只改 releases.json / stores.json，被 paths-ignore 排除，不会自己触发自己。
+  # 兜底：只在这种真正影响数据的提交上顺带同步，其它提交不跑，免得每次 push 都留一条空运行。
+  #   - tools.ts 改了就说明工具清单变了，必须立刻重抓；
+  #   - 同步脚本 / 本工作流改了也一样，顺手验证一轮。
+  # 机器人只改 releases.json / stores.json，不在白名单里，不会自己触发自己。
   push:
     branches: [master]
-    paths-ignore:
-      - 'src/data/releases.json'
-      - 'src/data/stores.json'
+    paths:
+      - 'src/data/tools.ts'
+      - 'scripts/sync-releases.mjs'
+      - '.github/workflows/sync-releases.yml'
   workflow_dispatch:
     inputs:
       repo_limit:
@@ -60,7 +63,14 @@ jobs:
             } catch (e) {}
             const gapH = (Date.now() - last) / 3600000;
             const skip = !force && last > 0 && gapH < 3;
-            console.log(`上次同步距今 ${gapH.toFixed(2)} 小时${skip ? "，本轮跳过" : "，开始同步"}${force ? "（工具清单有改动，强制同步）" : ""}`);
+            const msg = `上次同步距今 ${gapH.toFixed(2)} 小时${skip ? "，本轮跳过" : "，开始同步"}${force ? "（工具清单有改动，强制同步）" : ""}`;
+            console.log(msg);
+            // 写进运行摘要：手动跑和 Actions 列表里都能直接看到「为什么没同步」，不用点进日志
+            const fs2 = require("fs");
+            fs2.appendFileSync(
+              process.env.GITHUB_STEP_SUMMARY,
+              `### ${skip ? "跳过" : "同步"}\n\n${msg}\n\n上次同步时间：${last ? new Date(last).toISOString() : "无记录"}\n`,
+            );
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `skip=${skip}\n`);
           '
 
