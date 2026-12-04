@@ -8,6 +8,7 @@ const yiyuan: Airport = {
     '主打低价的机场，年付 ¥12 起，折合每月约 ¥1，适合预算极紧或只需要备用线路的用户。地区覆盖香港、日本、新加坡、美国，解锁 Netflix、Disney+，不限速、不限连接数。',
     '需要自己配置客户端，官方有使用文档，上手前建议先读一遍。官方明确不提供退款服务，购买前请自行确认。',
   ],
+  logo: '/images/airports/yiyuan.png',
   mark: { text: '一元', from: '#f7971e', to: '#ffd200' },
   category: 'paid',
   deal: true,
