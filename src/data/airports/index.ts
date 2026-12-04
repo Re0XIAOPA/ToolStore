@@ -40,6 +40,8 @@ import m78 from './m78';
 import yuntu from './yuntu';
 import tapcloud from './tapcloud';
 import huahaiyun from './huahaiyun';
+import shenlong from './shenlong';
+import sailing from './sailing';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
@@ -190,6 +192,8 @@ const airportList: Airport[] = [
   yuntu,
   tapcloud,
   huahaiyun,
+  shenlong,
+  sailing,
 ];
 
 /**
