@@ -2,6 +2,7 @@
 """把用户提供的品牌图裁成 512×512 PNG，放到 public/images/airports/。"""
 import io
 import sys
+import time
 import urllib.request
 
 from PIL import Image
@@ -13,10 +14,18 @@ ICONS = [
 ]
 
 
-def fetch(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return resp.read()
+def fetch(url: str, attempts: int = 4) -> bytes:
+    last = None
+    for i in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read()
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            print(f"  第 {i + 1} 次失败：{exc!r}")
+            time.sleep(3 + i * 3)
+    raise RuntimeError(f"下载失败：{url} -> {last!r}")
 
 
 def main() -> int:
