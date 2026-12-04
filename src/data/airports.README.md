@@ -142,24 +142,24 @@ public/images/
 ### 4.1 `slug` / `name` / `tagline` / `description`
 
 ```ts
-slug: 'candytally',                       // 只能小写字母、数字、连字符；一旦上线不要改，URL 会变
-name: '糖果云（CandyTally）',              // 中文名，括号补英文名；排序也用它
-tagline: '极速定制 IEPL 专线，送 EMBY 影库', // 一句话定位，建议 12–20 字，别写营销口号
+slug: 'example-cloud',                     // 只能小写字母、数字、连字符；一旦上线不要改，URL 会变
+name: '示例机场（ExampleCloud）',           // 中文名，括号补英文名；排序也用它
+tagline: '一句话写清线路与定位，12–20 字即可', // 示例：别写营销口号
 description: [
   '第一段：背景、线路类型、带宽、是否送 EMBY、结算方式。',  // 卡片摘要只取这一段，写完整句子
   '第二段：套餐结构、设备上限、退款 / 使用限制。',          // 详情页整段渲染，可写 2–4 段
 ],
 ```
 
-- `slug` 与文件名保持一致，全局唯一；`CandyCloud`、`candy_cloud` 都不合法。
+- `slug` 与文件名保持一致，全局唯一；`ExampleCloud`、`example_cloud` 都不合法。
 - 卡片摘要取 `description[0]`，所以第一段要能单独成立（别用「如下」「另外」开头）。
 - 名称里带符号（`「」`、`🔥`）不影响排序，`sort.ts` 的 `cleanName()` 会先剥掉开头的符号。
 
 ### 4.2 `logo` 与 `mark`
 
 ```ts
-logo: '/images/airports/candytally.png',  // 有官方图标就写，路径以 /images/ 开头
-mark: { text: '糖', from: '#f8a5c2', to: '#e0567e' }, // 没有 logo 才需要，否则可不写
+logo: '/images/airports/example-cloud.png',  // 有官方图标就写，路径以 /images/ 开头
+mark: { text: '例', from: '#64748b', to: '#334155' }, // 没有 logo 才需要，否则可不写
 ```
 
 - 有 `logo` 时图标**不加边框、不加底板**（`AppIcon` 的 `bare` 模式，`object-fit: contain` + 继承圆角）。
@@ -221,27 +221,29 @@ group: 'https://t.me/liangxinyun_chat',                       // 官方交流群
 ### 4.7 `promo` / `promos`（优惠码）
 
 ```ts
-// 单个
-promo: { code: 'NAIXI10', name: '9 折优惠码', note: '首单有效', end: '2026-12-31' },
+// 单个（都是示例值，别照抄进真实数据）
+promo: { code: 'EXAMPLE10', name: '9 折优惠码', note: '首单有效', end: '2026-12-31' },
 
 // 多个（和 promo 可以同时写，页面会合并成一条一行）
 promos: [
-  { name: '全场 8.8 折', code: '糖果云全新升级2027', note: '全场套餐通用', start: '2026-11-04', end: '2026-12-10 23:59' },
-  { name: '续费 9 折', code: 'RENEW10', note: '续费可用', start: '2026-12-20', end: '2027-01-31' },
-  { name: '优化线路优惠码', code: 'SAKURA2026', note: '优化线路通用', end: '9999-12-31' }, // 无限期
+  { name: '全场 8.8 折', code: 'EXAMPLE88', note: '全场套餐通用', start: '2026-11-04', end: '2026-12-10 23:59' },
+  { name: '续费 9 折', code: 'RENEW9', note: '续费可用', start: '2026-12-20', end: '2027-01-31' },
+  { name: '长期 9 折', code: 'EXAMPLE9', note: '长期有效，不限期', end: 'forever' }, // 无限期
+  { name: '旧字段示例', code: 'EXAMPLEOLD', note: 'until 与 end 等价', until: '2026-12-31' },
 ],
 ```
 
 | 子字段 | 必填 | 说明 |
 | --- | --- | --- |
-| `code` | ✅ | 优惠码原文，允许中文（如「糖果云全新升级2027」），照官方复制 |
+| `code` | ✅ | 优惠码原文，允许中文（如「示例全场通用码」），照官方复制 |
 | `name` | — | 卡片标签优先用它（如「全场 8.8 折」）；不写则详情页只显示 `code`，卡片兜底「优惠码」 |
 | `note` | — | 使用条件，如「全场通用 · 每账号限 3 次」 |
 | `start` | — | 生效时间，`2026-12-01` 或 `2026-12-01 08:00`；不写 = 立即生效 |
-| `end` | — | 失效时间，`2026-12-31` 或 `2026-12-31 23:59`；只写日期按当天 23:59:59 失效。**写 `9999-12-31` = 无限期**，页面显示「无限期」且永不过期 |
-| `until` | — | 旧字段，等同 `end`，新数据别再用 |
+| `end` | — | 失效时间，`2026-12-31` 或 `2026-12-31 23:59`；只写日期按当天 23:59:59 失效。**写 `'forever'` = 无限期**，页面显示「无限期」且永不过期；旧数据里的 `'9999-12-31'` 仍兼容 |
+| `until` | — | 旧字段，效果与 `end` 完全相同（`end` 优先）。例如 `until: '2026-12-31'` 等同于 `end: '2026-12-31'`；新数据请统一写 `end`，不要两个都写 |
 
-- **没有官方码就不要写这个字段**，不要为了「看起来有活动」编一个。
+- **没有官方码就不要写这个字段**，不要为了「看起来有活动」编一个；上面的码、日期、名称都只是格式示例。
+- 三种「不过期」的区别：什么都不写 = 不过期但不显示字样；`end: 'forever'` = 不过期且明确显示「无限期」；`until` = 旧写法，效果同 `end`，不建议再用。
 - 卡片上的紫色标签：单条显示 `name`，多条显示「优惠码 N」，没 `name` 显示「优惠码」。
 - 时间判定见[第 5 节](#5-优惠码的时间机制)。
 
@@ -318,7 +320,7 @@ planShots: [
 planShotsOpen: true,      // 默认展开；不写默认收起
 
 reports: [
-  { src: '/images/airports-imgs/naixi-report.png', alt: '晚高峰测速' },
+  { src: '/images/airports-imgs/example-report.png', alt: '晚高峰测速' },
 ],
 reportsOpen: false,       // 默认收起（可省略）
 
@@ -356,7 +358,7 @@ updated: '2026-12-01',   // 最近校对日期；不写就用 src/data/site.ts �
 | 两个都写 | `start` ~ `end` 之间有效 |
 | 日期不带时间 | `start` 按当天 00:00，`end` 按当天 23:59:59 |
 | 什么都不写 | 永久有效（不推荐，除非官方确实长期有效） |
-| `end: '9999-12-31'` | 无限期：同样永不过期，但页面会明确显示「无限期」 |
+| `end: 'forever'` | 无限期：同样永不过期，但页面会明确显示「无限期」（旧写法 `9999-12-31` 仍兼容） |
 | 日期写错（如 `2026-11-31`） | 自动夹到当月最后一天，避免解析失败后永远不失效 |
 
 两处表现：
@@ -597,7 +599,7 @@ const demo: Airport = {
     '第二段：适合谁、有什么限制、和同类相比的区别。',
   ],
 
-  logo: '/images/airports/naixi.png',             // 可选：官方图标
+  logo: '/images/airports/example-cloud.png',             // 可选：官方图标
   mark: { text: '示', from: '#4b6cb7', to: '#182848' }, // 条件必填：没 logo 时用
 
   category: 'paid',                               // 可选：paid / free
@@ -647,12 +649,12 @@ const demo: Airport = {
   ],
 
   planShots: [                                    // 可选：价目表长截图（依赖 plans 存在）
-    { src: '/images/airports-imgs/naixi-plans.webp', alt: '套餐价目表（示例图）' },
+    { src: '/images/airports-imgs/example-plans.webp', alt: '套餐价目表（示例图）' },
   ],
   planShotsOpen: true,                            // 可选：默认展开
 
   reports: [                                      // 可选：测速 / 测试报告
-    { src: '/images/airports-imgs/naixi-report.png', alt: '晚高峰测速（示例图）' },
+    { src: '/images/airports-imgs/example-report.png', alt: '晚高峰测速（示例图）' },
   ],
   reportsOpen: true,                              // 可选：默认展开
 
@@ -680,8 +682,8 @@ export default demo;
 | 类型 | 目录 | 格式 | 尺寸 | 说明 |
 | --- | --- | --- | --- | --- |
 | 机场图标 | `public/images/airports/` | PNG（透明底优先） | 512×512 | 正方形、主体居中、去掉文字只留图形 |
-| 价目表 | `public/images/airports-imgs/` | PNG / WEBP | 宽约 1000px | 文件名带 slug，如 `naixi-plans.webp` |
-| 测速报告 | `public/images/airports-imgs/` | PNG | 宽约 1000px | 如 `naixi-report.png` |
+| 价目表 | `public/images/airports-imgs/` | PNG / WEBP | 宽约 1000px | 文件名带 slug，如 `example-plans.webp` |
+| 测速报告 | `public/images/airports-imgs/` | PNG | 宽约 1000px | 如 `example-report.png` |
 | 官网 / 后台截图 | `public/images/airports-imgs/` | PNG | 宽约 1000px | 视频用 mp4 + 封面图 |
 
 路径统一写站点相对路径 `/images/...`，构建时 `withBase()` 会自动加部署前缀，不要手写 `https://` 或子目录。
@@ -749,3 +751,4 @@ await sharp({ create: { width: 512, height: 512, channels: 4, background } })
 ---
 
 相关文档：[gallery.README.md](./gallery.README.md)（页面截图区块）、[flags.README.md](./flags.README.md)（国旗代码全表）、[tools.README.md](./tools.README.md)（软件工具数据）、[nav.README.md](./nav.README.md)（网址导航）、[changelog.README.md](./changelog.README.md)（更新日志）。
+
