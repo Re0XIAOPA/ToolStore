@@ -2,6 +2,16 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-05',
+    title: '新增神龙与 Sailing·风帆',
+    tags: ['内容'],
+    items: [
+      '神龙机场：全线 IEPL 三网独立入口，小杯 / 中杯 / 大杯按月 100G / 180G / 400G，月付 ¥10 / ¥15 / ¥30，支持季付到三年付；另有 256G ¥45、1024G ¥149 两档永久流量包，不限设备、用完为止。',
+      'Sailing·风帆：IEPL 专线、2000 Mbps Best-effort、不限设备，Tiny / Air / Basic 三档 25G / 100G / 200G 月付 ¥7.90 / ¥18.90 / ¥37.90（季付 ¥22.90 / ¥54.90 / ¥109.90），300G 档价格以官网结算页为准；另有 Light Pack 100G 一次性 ¥69.90。',
+      '两家官网图标暂时都放不进来（神龙域名全程超时打不开，风帆只放出 32px favicon），先用「龙」「帆」字色块占位，等拿到官网大图再换。',
+    ],
+  },
+  {
     date: '2026-12-04',
     title: '新增花海云与筛选状态记忆',
     tags: ['内容', '站点'],
