@@ -632,13 +632,15 @@ const demo: Airport = {
   rank: 1,                                        // 可选：常用权重，越小越靠前
   deal: true,                                     // 可选：进「特惠年付」
   dealNote: '年付 ¥15.6/月 · 200 GB',              // 可选：特惠依据
+  // status: 'gone',                              // 可选：机场跑路才写，不写 = 正常营业
+  // goneNote: '2026-11 官网与订阅失联，站长跑路。',  // status 为 gone 时必填
   tags: ['IEPL', '流媒体', 'ChatGPT'],             // 可选：chip，别和 lines 重复
 
   site: 'https://example.com/register?code=DEMO', // 建议：官网 / 邀请链接
   promo: { code: 'DEMO20', note: '首单 8 折', until: '2026-12-31' }, // 可选：单个优惠码（until = end）
   promos: [                                       // 可选：多个优惠码
-    { name: '8 折优惠码', code: 'WUHADSK', note: '全场通用', end: '2026-12-15' },
-    { name: '9 折优惠码', code: 'WUaDSK', note: '续费可用', start: '2026-12-20', end: '2027-01-31' },
+    { name: '8 折优惠码', code: 'EXAMPLE88', note: '全场通用', end: '2026-12-15' },
+    { name: '9 折优惠码', code: 'EXAMPLE9', note: '续费可用', start: '2026-12-20', end: '2027-01-31' },
   ],
   channel: 'https://t.me/example_channel',        // 可选：官方频道
   group: 'https://t.me/example_group',            // 可选：官方群组
