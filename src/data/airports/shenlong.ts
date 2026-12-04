@@ -8,6 +8,7 @@ const shenlong: Airport = {
     '神龙机场全线 IEPL 入口，三网独立入口，标称高 SLA 保证；无高倍率，隧道端对端加密，宣称支持流媒体解锁与原生家宽 IP。周期套餐 5 台在线设备，技术支持 12:00–21:00。',
     '小杯 / 中杯 / 大杯三档按月重置流量（100G / 180G / 400G），另有 256G 与 1024G 两档永久流量包：不限时长、用完为止、不限设备。长期优惠码 ShenLong。',
   ],
+  logo: '/images/airports/shenlong.png',
   mark: { text: '龙', from: '#c2410c', to: '#7c2d12' },
   category: 'paid',
   lines: ['dedicated'],
