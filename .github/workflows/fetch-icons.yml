@@ -1,12 +1,13 @@
 name: Fetch airport icons
 
 # 一次性工具：把用户给的品牌图裁成 512px PNG 提交进仓库。
-# 只在改动本文件时触发，跑完即可删除。
+# 只在改动本文件或抓取脚本时触发，跑完即可删除。
 on:
   push:
     branches: [master]
     paths:
       - '.github/workflows/fetch-icons.yml'
+      - 'scripts/fetch-icons.py'
   workflow_dispatch:
 
 permissions:
@@ -27,22 +28,34 @@ jobs:
         run: |
           exec > >(tee /tmp/all.log) 2>&1
           python3 -m pip install --quiet --break-system-packages pillow
-          python3 -c "import PIL; print('pillow', PIL.__version__)"
           python3 scripts/fetch-icons.py
-          echo PROBE_START
-          curl -sSI -L --max-time 20 https://aka.doubaocdn.com/s/kiAYpzGX3T | head -20
-          echo PROBE_END
 
-      - name: 提交图标或调试日志
+      - name: 提交图标
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp /tmp/all.log icons-debug.log 2>/dev/null || echo "no log" > icons-debug.log
-          git add -f icons-debug.log
-          if ls public/images/airports/falco.png public/images/airports/shenlong.png public/images/airports/yiyuan.png >/dev/null 2>&1; then
-            git add -f public/images/airports/falco.png public/images/airports/shenlong.png public/images/airports/yiyuan.png
+          for n in falco shenlong yiyuan; do
+            if [ -f "public/images/airports/$n.png" ]; then
+              git add -f "public/images/airports/$n.png"
+              echo "add $n.png"
+            else
+              echo "missing $n.png"
+            fi
+          done
+          git checkout -- icons-debug.log 2>/dev/null || true
+          git rm -q --cached icons-debug.log 2>/dev/null || true
+          rm -f icons-debug.log
+          if git diff --cached --quiet; then
+            echo "无新增图标"
+            if [ -f /tmp/all.log ]; then
+              cp /tmp/all.log icons-debug.log
+              git add -f icons-debug.log
+              git commit -m "chore(icons): 抓取失败日志" || exit 0
+              git push origin "${GITHUB_REF_NAME}" || true
+            fi
+            exit 0
           fi
-          git commit -m "chore(icons): 抓取结果与调试日志" || true
+          git commit -m "chore(icons): 补全游隼云 / 神龙 / 一元机场图标"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
-          git push || true
+          git push origin "${GITHUB_REF_NAME}"
