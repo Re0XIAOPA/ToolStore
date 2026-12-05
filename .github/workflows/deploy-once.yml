@@ -1,0 +1,37 @@
+name: deploy-bbxy-yifen-once
+on:
+  push:
+    paths:
+      - 'deploy_once.py'
+      - '.github/workflows/deploy-once.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: fetch assets
+        run: |
+          mkdir -p public/images/airports src/data/airports
+          curl -fsSL "https://aka.doubaocdn.com/s/G6ouULs0wK" -o public/images/airports/bbxy.webp
+          curl -fsSL "https://aka.doubaocdn.com/s/BHnC8M4kx1" -o public/images/airports/bbxy-sm.webp
+          curl -fsSL "https://aka.doubaocdn.com/s/hpf1olBo3A" -o public/images/airports/yifen.webp
+          curl -fsSL "https://aka.doubaocdn.com/s/0YMPpnU1ya" -o public/images/airports/yifen-sm.webp
+          curl -fsSL "https://aka.doubaocdn.com/s/UhUH2q4qZZ" -o src/data/airports/bbxy.ts
+          curl -fsSL "https://aka.doubaocdn.com/s/UsekSAwmYJ" -o src/data/airports/yifen.ts
+          file public/images/airports/bbxy.webp
+          ls -l public/images/airports/*.webp src/data/airports/bbxy.ts src/data/airports/yifen.ts
+      - run: npm ci --no-audit --no-fund
+      - run: python3 deploy_once.py
+      - run: npm run build
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@toolstore.local"
+          git add -A
+          git commit -m "feat: 新增百变小樱、一分机场；代理工具补内核字段" || exit 0
+          git push
