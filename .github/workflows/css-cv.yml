@@ -1,0 +1,26 @@
+name: css-cv-once
+on:
+  push:
+    paths:
+      - 'css_patch_once.mjs'
+      - '.github/workflows/css-cv.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --no-audit --no-fund
+      - run: node css_patch_once.mjs
+      - run: npm run build
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@toolstore.local"
+          git add -A
+          git commit -m "perf(css): 长列表卡片 content-visibility: auto" || exit 0
+          git push
