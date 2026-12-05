@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-05',
+    title: '新增 Apex Network（五毛节点 · 特惠年付）',
+    tags: ['机场'],
+    items: [
+      '新增 Apex Network：美日韩港新马六国直连，纯年付制 —— Nano ¥6/年 50G、Pro ¥19.99/年 1000G、Max ¥36/年 不限量，另有 Flex 永久流量包 1TB ¥12 起、最高 5TB。',
+      '已开「站长推荐」与「特惠年付」，依据是 Nano 年付 ¥6（折合 ¥0.50/月），排序权重给到第 1。',
+      '补上六国节点表（含各地区推荐线路与协议）、官方杏紫吉祥物图标，以及官网首页与两张 Impart 单线程测速报告。',
+    ],
+  },
+  {
+    date: '2026-12-05',
     title: '新增代理工具 Bettbox，页脚加友链挂梯子',
     tags: ['工具', '站点'],
     items: [
