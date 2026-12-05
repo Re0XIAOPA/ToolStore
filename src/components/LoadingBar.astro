@@ -1,10 +1,66 @@
 ---
-// 顶部加载条：首次进站/整页刷新、ClientRouter 换页时都显示，色带像液体一样流动
+// 顶部加载条：首次进站 / 整页刷新、ClientRouter 换页时都显示，色带像液体一样流动
 ---
 
 <div class="loading-bar" id="loading-bar" aria-hidden="true" transition:persist="loading-bar">
   <div class="loading-bar__fill"></div>
 </div>
+
+<script is:inline>
+  // 首次进站 / 整页刷新也走这条进度条。
+  // 必须 is:inline（同步执行）：普通 <script> 是 module/defer，等文档解析完才跑，赶不上首屏。
+  // 说明：浏览器在 CSS 到位前画不出任何东西，所以这条只负责「刷新的那一下」的观感，
+  // 最少完整显示 450ms，太快的刷新不会一闪而过。
+  (function () {
+    var bar = document.getElementById('loading-bar');
+    var fill = bar && bar.querySelector('.loading-bar__fill');
+    if (!bar || !fill) return;
+
+    var shownAt = Date.now();
+    var progress = 0.15;
+
+    fill.style.transition = 'transform .2s ease-out';
+    fill.style.transform = 'scaleX(' + progress + ')';
+    bar.classList.add('is-visible');
+
+    var grow = window.setInterval(function () {
+      progress += (0.88 - progress) * 0.08;
+      fill.style.transform = 'scaleX(' + Math.min(progress, 0.9) + ')';
+    }, 120);
+
+    var finish = function () {
+      window.clearInterval(grow);
+      var wait = Math.max(0, 450 - (Date.now() - shownAt));
+      window.setTimeout(function () {
+        fill.style.transition = 'transform .2s ease-out';
+        fill.style.transform = 'scaleX(1)';
+        bar.classList.add('is-done');
+        window.setTimeout(function () {
+          bar.classList.remove('is-visible', 'is-done');
+          window.setTimeout(function () {
+            fill.style.transition = 'none';
+            fill.style.transform = 'scaleX(0)';
+          }, 240);
+        }, 180);
+      }, wait);
+    };
+
+    if (document.readyState === 'complete') {
+      finish();
+    } else {
+      window.addEventListener('load', finish, { once: true });
+    }
+
+    // 手机回退命中往返缓存时，条子可能停在半路，收干净
+    window.addEventListener('pageshow', function (event) {
+      if (!event.persisted) return;
+      window.clearInterval(grow);
+      bar.classList.remove('is-visible', 'is-done');
+      fill.style.transition = 'none';
+      fill.style.transform = 'scaleX(0)';
+    });
+  })();
+</script>
 
 <script>
   type LoadingWindow = Window & { __toolstoreLoadingBarBound?: boolean };
@@ -81,55 +137,8 @@
       }, wait);
     };
 
-    // 整页刷新 / 首次进站：HTML 还在下载、CSS 刚应用、图片还没拉，这段也该有条进度
-    let initialPhase = document.readyState !== 'complete';
-
     document.addEventListener('astro:before-preparation', begin);
     document.addEventListener('astro:after-preparation', finish);
-    document.addEventListener('astro:page-load', () => {
-      // 首次加载期间交给 load 事件收尾，否则页面一解析完就收条，图还在加载
-      if (initialPhase) return;
-      finish();
-    });
-
-    if (bar && fill && initialPhase) {
-      // 和站内跳转同一套节奏：慢于 110ms 才露出来
-      window.setTimeout(() => {
-        if (document.readyState === 'complete' || bar.classList.contains('is-visible')) return;
-        startedAt = Date.now();
-        bar.classList.remove('is-done');
-        fill.style.transition = 'transform .3s ease-out';
-        setScale(0.12);
-        bar.classList.add('is-visible');
-
-        let progress = 0.12;
-        progressTimer = window.setInterval(() => {
-          progress += (0.86 - progress) * 0.1;
-          setScale(Math.min(progress, 0.9));
-        }, 120);
-      }, 110);
-
-      window.addEventListener(
-        'load',
-        () => {
-          initialPhase = false;
-          finish();
-        },
-        { once: true }
-      );
-    }
-
-    // 手机回退命中往返缓存时，条子可能停在半路，收干净
-    window.addEventListener('pageshow', (event) => {
-      if (!event.persisted) return;
-      initialPhase = false;
-      window.clearInterval(progressTimer);
-      bar?.classList.remove('is-visible');
-      if (fill) {
-        fill.style.transition = 'none';
-        setScale(0);
-      }
-      startedAt = 0;
-    });
+    document.addEventListener('astro:page-load', finish);
   }
 </script>
