@@ -1,0 +1,33 @@
+name: diag-once
+on:
+  push:
+    paths:
+      - '.github/workflows/diag-once.yml'
+permissions:
+  contents: write
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: probe
+        run: |
+          set +e
+          {
+            echo "date: $(date -u)"
+            for u in https://aka.doubaocdn.com/s/G6ouULs0wK https://aka.doubaocdn.com/s/BHnC8M4kx1; do
+              code=$(curl -sS -m 45 -o /tmp/out -w '%{http_code} %{size_download} %{time_total}' "$u" 2>&1)
+              echo "$u -> $code"
+              file /tmp/out
+            done
+            echo "node: $(node -v)"
+          } > diag.txt 2>&1
+          cat diag.txt
+      - name: commit diag
+        if: always()
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@toolstore.local"
+          git add diag.txt || true
+          git commit -m "chore: ci diag (temp)" || true
+          git push || true
