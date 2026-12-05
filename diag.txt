@@ -1,0 +1,7 @@
+== diag ==
+1
+[2m16:51:37[22m   [34m└─[39m [2m/tools/index.html[22m [2m(+6ms)[22m 
+[2m16:51:37[22m [32m✓ Completed in 373ms.
+[39m
+[2m16:51:37[22m [34m[build][39m 82 page(s) built in [1m2.12s[22m
+[2m16:51:37[22m [34m[build][39m [1mComplete![22m
