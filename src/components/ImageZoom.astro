@@ -71,6 +71,14 @@
     const pointers = new Map<number, { x: number; y: number }>();
     let pinch: { dist: number; scale: number; midX: number; midY: number } | null = null;
 
+    /** 预览层实际可用的视口尺寸：优先 visualViewport，回退到层自身 / window */
+    const viewSize = () => {
+      const vv = window.visualViewport;
+      const w = Math.round((vv && vv.width) || layer!.clientWidth || window.innerWidth || 1);
+      const h = Math.round((vv && vv.height) || layer!.clientHeight || window.innerHeight || 1);
+      return { w: w || 1, h: h || 1 };
+    };
+
     const apply = () => {
       zoomImg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
       if (badge) badge.textContent = `${Math.round(scale * 100)}%`;
@@ -79,8 +87,7 @@
 
     /** 按 contain 计算图片在视口中的实际尺寸，并把元素设成该尺寸 */
     const fit = () => {
-      const vw = layer.clientWidth;
-      const vh = layer.clientHeight;
+      const { w: vw, h: vh } = viewSize();
       const nw = zoomImg.naturalWidth || 1;
       const nh = zoomImg.naturalHeight || 1;
       const ratio = Math.min(vw / nw, vh / nh);
@@ -92,8 +99,7 @@
 
     /** 图片比视口大时不允许拖出空白；比视口小时允许在本屏内移动 */
     const clamp = () => {
-      const vw = layer.clientWidth;
-      const vh = layer.clientHeight;
+      const { w: vw, h: vh } = viewSize();
       const maxX = Math.max(0, Math.abs(fitW * scale - vw) / 2);
       const maxY = Math.max(0, Math.abs(fitH * scale - vh) / 2);
       tx = Math.min(maxX, Math.max(-maxX, tx));
@@ -104,8 +110,7 @@
     const zoomTo = (next: number, px: number, py: number) => {
       const target = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next));
       if (Math.abs(target - scale) < 0.0005) return;
-      const vw = layer.clientWidth;
-      const vh = layer.clientHeight;
+      const { w: vw, h: vh } = viewSize();
       const cx = px - vw / 2;
       const cy = py - vh / 2;
       const ratio = target / scale;
@@ -123,8 +128,7 @@
 
     const reveal = () => {
       const rect = opener ? opener.getBoundingClientRect() : null;
-      const vw = layer.clientWidth;
-      const vh = layer.clientHeight;
+      const { w: vw, h: vh } = viewSize();
       // 缩略图还没加载完 / 不在布局里时，直接从中心淡入
       const fromThumb = !!rect && rect.width > 8 && rect.height > 8;
       const startScale = fromThumb ? Math.max(0.02, rect!.width / fitW) : 0.92;
@@ -231,8 +235,7 @@
       if (hud) hud.classList.remove('is-quiet');
       layer.classList.remove('is-space', 'is-panning', 'is-zoomed');
 
-      const vw = layer.clientWidth;
-      const vh = layer.clientHeight;
+      const { w: vw, h: vh } = viewSize();
       const cur = zoomImg.getBoundingClientRect();
       const s0 = cur.width / fitW || 1;
       const x0 = cur.left + cur.width / 2 - vw / 2;
@@ -275,6 +278,18 @@
           opener = null;
         });
     };
+
+    /** 视口尺寸变化（移动端地址栏、旋转屏、内置浏览器工具栏）时重新贴合 */
+    const refit = () => {
+      if (!open || videoMode) return;
+      // 用户已经缩放/拖动时不打断当前手势
+      if (Math.abs(scale - 1) > 0.001 || Math.abs(tx) > 0.5 || Math.abs(ty) > 0.5) return;
+      fit();
+      apply();
+    };
+    window.addEventListener('resize', refit);
+    window.addEventListener('orientationchange', () => window.setTimeout(refit, 220));
+    window.visualViewport?.addEventListener('resize', refit);
 
     document.addEventListener('astro:before-swap', () => close());
 
@@ -447,10 +462,10 @@
 
       if (event.key === '+' || event.key === '=') {
         event.preventDefault();
-        zoomTo(scale * 1.25, layer.clientWidth / 2, layer.clientHeight / 2);
+        zoomTo(scale * 1.25, viewSize().w / 2, viewSize().h / 2);
       } else if (event.key === '-' || event.key === '_') {
         event.preventDefault();
-        zoomTo(scale / 1.25, layer.clientWidth / 2, layer.clientHeight / 2);
+        zoomTo(scale / 1.25, viewSize().w / 2, viewSize().h / 2);
       } else if (event.key === '0') {
         event.preventDefault();
         scale = 1;

@@ -3078,6 +3078,11 @@ button {
 .zoom-layer {
   position: fixed;
   inset: 0;
+  /* 移动端/内置浏览器里 fixed 元素偶尔只按初次布局取高，显式给宽高兜底 */
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 100vw;
   z-index: 300;
   display: grid;
   place-items: center;
@@ -3090,6 +3095,13 @@ button {
   cursor: zoom-out;
   overscroll-behavior: contain;
   touch-action: none;
+}
+
+/* 手机上背景再压暗一点，避免背后页面透出来显得像没盖住 */
+@media (max-width: 640px) {
+  .zoom-layer {
+    background: rgba(8, 10, 14, 0.97);
+  }
 }
 
 .zoom-layer.is-open {
