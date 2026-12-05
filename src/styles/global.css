@@ -1003,11 +1003,10 @@ button {
 /* ---------- 卡片 ---------- */
 
 .card {
+  contain: layout style;
   display: flex;
   flex-direction: column;
   /* 长列表里屏幕外的卡片跳过布局/绘制，移动端滚动更稳，也少占合成内存 */
-  content-visibility: auto;
-  contain-intrinsic-size: auto 240px;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background: var(--panel);
