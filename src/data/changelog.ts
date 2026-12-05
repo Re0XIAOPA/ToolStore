@@ -3,6 +3,15 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-05',
+    title: '顶部加载进度条，修复 iOS 卡片滚动闪白',
+    tags: ['站点'],
+    items: [
+      '新增顶部流动加载条：切页时屏幕最顶出现一条 3px 的彩色进度条，色带 1.5s 循环平移；110ms 内跳完的不显示，出现后至少停留 360ms；系统开启「减弱动态效果」时自动关闭动画。',
+      '修复 iOS Safari 上机场 / 工具卡片滚进视口时闪白、出现整块空白卡片的问题。原因是上一轮加的 content-visibility: auto 会让屏幕外卡片跳过绘制，已改为 contain: layout style。',
+    ],
+  },
+  {
+    date: '2026-12-05',
     title: '新增百变小樱、一分机场；代理工具补内核标注',
     tags: ['机场', '工具'],
     items: [
