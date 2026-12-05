@@ -2,6 +2,15 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-06',
+    title: '详情页图标瘦身，触屏不再留悬停态',
+    tags: ['站点'],
+    items: [
+      '详情页大图标改走 320px 的 -lg.webp：原来直接把 512px 的 PNG 原图丢给 96~112px 的位置，最重的 apex 单个 351KB，现在 38KB；26 个偏大的图标共从 3.4MB 降到 325KB，没有 -lg.webp 的图标仍用原图。',
+      '卡片悬停抬起只在有鼠标的设备生效。iOS 上 :hover 会粘住，点进详情再返回时卡片一直保持抬起和阴影，现在触屏不会再残留。',
+    ],
+  },
+  {
     date: '2026-12-05',
     title: '顶部加载进度条，修复 iOS 卡片滚动闪白',
     tags: ['站点'],

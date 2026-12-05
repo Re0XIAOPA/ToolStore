@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -16,9 +18,14 @@ const sizeClass = size === 'sm' ? 'app-icon--sm' : size === 'lg' ? 'app-icon--lg
 const markStyle = `--from: ${mark?.from ?? '#94a3b8'}; --to: ${mark?.to ?? '#475569'};`;
 const fallback = mark?.text ?? name.slice(0, 1);
 const isBare = bare && Boolean(logo);
-// 卡片/列表里的小图标走 192px 的 WebP 小图，详情页大图仍用原图，减少首屏字节与解码开销
-const smallLogo = logo && /\.(png|jpe?g|webp)$/i.test(logo) ? logo.replace(/\.(png|jpe?g|webp)$/i, '-sm.webp') : logo;
-const iconSrc = size === 'lg' ? logo : (smallLogo ?? logo);
+// 卡片/列表里的小图标走 192px 的 WebP 小图；详情页大图优先 320px 的 -lg.webp
+// （图标最大显示 112px，320px 够 3x 屏），没有 -lg.webp 的仍回落到原图
+const swapExt = (src: string, suffix: string) =>
+  /\.(png|jpe?g|webp)$/i.test(src) ? src.replace(/\.(png|jpe?g|webp)$/i, `${suffix}.webp`) : src;
+const smallLogo = logo ? swapExt(logo, '-sm') : logo;
+const lgLogo = logo ? swapExt(logo, '-lg') : logo;
+const hasLgLogo = Boolean(lgLogo && fs.existsSync(path.join(process.cwd(), 'public', lgLogo)));
+const iconSrc = size === 'lg' ? (hasLgLogo ? lgLogo : logo) : (smallLogo ?? logo);
 ---
 
 <div

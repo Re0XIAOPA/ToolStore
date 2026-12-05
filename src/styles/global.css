@@ -1015,10 +1015,13 @@ button {
     border-color 0.35s var(--ease);
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: transparent;
-  box-shadow: var(--shadow-md);
+/* 触屏上 :hover 会「粘住」，卡片点开后一直保持抬起和阴影，所以只在有鼠标的设备启用 */
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .grid {
