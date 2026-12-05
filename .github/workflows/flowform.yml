@@ -15,17 +15,19 @@ jobs:
           node-version: 20
       - name: patch
         run: |
-          curl -fsSL "https://aka.doubaocdn.com/s/u0dus8RXbR" -o flowform.py
-          python3 flowform.py
+          python3 flowform.py 2>&1 | tee diag.txt
+          echo "== grep ==" >> diag.txt
+          grep -c ENTRY_CHANNEL src/lib/feedback.ts >> diag.txt 2>&1 || true
+          grep -n "background-position: 220" src/styles/global.css >> diag.txt 2>&1 || true
       - name: install
         run: npm ci --no-audit --no-fund
       - name: build
-        run: npm run build
+        run: npm run build 2>&1 | tail -30 >> diag.txt
       - name: commit
         run: |
           git config user.name "toolstore-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A src
-          git status --short
+          rm -f flowform.py
+          git add -A src diag.txt flowform.py
           git commit -m "feat: 加载条改为从右往左流；反馈表单补频道与群组预填" || echo nothing
           git push
