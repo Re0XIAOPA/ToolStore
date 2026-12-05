@@ -1,0 +1,32 @@
+name: patchcl
+on:
+  push:
+    paths:
+      - ".github/workflows/patchcl.yml"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: patch
+        run: |
+          python3 patchcl.py
+          echo "== diag ==" > diag.txt
+          grep -c "整页刷新也有进度条" src/data/changelog.ts >> diag.txt 2>&1 || true
+      - name: install
+        run: npm ci --no-audit --no-fund
+      - name: build
+        run: npm run build 2>&1 | tail -5 >> diag.txt
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@users.noreply.github.com"
+          rm -f patchcl.py
+          git add -A src diag.txt
+          git commit -m "docs: 补整页刷新进度条的更新日志" || echo nothing
+          git push
