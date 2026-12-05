@@ -79,6 +79,32 @@
       return { w: w || 1, h: h || 1 };
     };
 
+    /**
+     * 预览期间锁住背后页面：
+     * 部分移动端/内置浏览器的 WebView 会把 position: fixed 的层当作文档流里的绝对定位，
+     * 滚轮一滚预览就跟着页面跑。锁住 body 滚动后，无论 fixed 是否生效，预览都停在原地。
+     * 只关滚动、不动布局，关掉时按原滚动位置还原。
+     */
+    let lockedY = 0;
+    let locked = false;
+    const lockScroll = () => {
+      if (locked) return;
+      locked = true;
+      lockedY = window.scrollY || window.pageYOffset || 0;
+      // 只关滚动，不动布局：不用 position: fixed，关闭后滚动位置天然不跳
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      document.body.style.touchAction = 'none';
+    };
+    const unlockScroll = () => {
+      if (!locked) return;
+      locked = false;
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      document.body.style.touchAction = '';
+      if (Math.abs((window.scrollY || 0) - lockedY) > 1) window.scrollTo(0, lockedY);
+    };
+
     const apply = () => {
       zoomImg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
       if (badge) badge.textContent = `${Math.round(scale * 100)}%`;
@@ -128,6 +154,8 @@
 
     const reveal = () => {
       const rect = opener ? opener.getBoundingClientRect() : null;
+      // 先量缩略图位置，再锁滚动，动画起点才不会偏
+      lockScroll();
       const { w: vw, h: vh } = viewSize();
       // 缩略图还没加载完 / 不在布局里时，直接从中心淡入
       const fromThumb = !!rect && rect.width > 8 && rect.height > 8;
@@ -222,6 +250,7 @@
         videoMode = false;
         layer.classList.remove(OPEN);
         layer.setAttribute('aria-hidden', 'true');
+        unlockScroll();
         return;
       }
 
@@ -276,6 +305,7 @@
           tx = 0;
           ty = 0;
           opener = null;
+          unlockScroll();
         });
     };
 
@@ -291,7 +321,10 @@
     window.addEventListener('orientationchange', () => window.setTimeout(refit, 220));
     window.visualViewport?.addEventListener('resize', refit);
 
-    document.addEventListener('astro:before-swap', () => close());
+    document.addEventListener('astro:before-swap', () => {
+      close();
+      unlockScroll();
+    });
 
     /**
      * 视频预览：只在本层内联播放，禁用画中画，不弹小窗、不做缩放拖动，
@@ -304,6 +337,7 @@
 
       const poster = trigger.dataset.poster || '';
       videoMode = true;
+      lockScroll();
       zoomImg.style.display = 'none';
       zoomVideo.style.display = 'block';
       if (poster) zoomVideo.poster = poster;

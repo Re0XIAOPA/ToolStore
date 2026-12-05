@@ -181,7 +181,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                 href={feedbackHref(airport.name, airport.site!)}
                 target="_blank"
                 rel="noopener noreferrer"
-                title="信息有误或已失效？点这里提交反馈。表单托管在 Google，海外网络更稳定。"
+                title="信息有误或已失效？点这里提交 Google 表单反馈。"
               >
                 反馈
                 <Icon name="external" class="icon-arrow" />
@@ -192,7 +192,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         {
           !isGone && hasSite && (
             <p class="detail-feedback-note">
-              发现信息有误？点「反馈」提交，表单托管在 Google，国内网络可能打不开。
+              发现信息有误？点击「反馈」提交 Google 表单，来帮助我们完善信息。
             </p>
           )
         }
