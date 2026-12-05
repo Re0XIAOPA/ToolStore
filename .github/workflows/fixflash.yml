@@ -1,0 +1,29 @@
+name: fixflash
+on:
+  push:
+    paths:
+      - ".github/workflows/fixflash.yml"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: patch
+        run: python3 fixflash.py
+      - name: install
+        run: npm ci --no-audit --no-fund
+      - name: build
+        run: npm run build
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@users.noreply.github.com"
+          grep -n "contain: layout style" src/styles/global.css || true
+          git add src/styles/global.css
+          git commit -m "fix(css): 移除 .card 的 content-visibility，修复 iOS 滚动卡片闪白" || echo nothing
+          git push
