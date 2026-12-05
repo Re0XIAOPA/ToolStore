@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-05',
+    title: '新增杏花云（特惠年付）',
+    tags: ['机场'],
+    items: [
+      '新增杏花云：年付 ¥12 起、50G/月的低价机场，另有 100G、200G、500G、1000G 各档与 365 天 1000G 一次性包（¥20）。',
+      '已开「特惠年付」标签，依据是 50G 年付 ¥12（折合 ¥1/月）；线路类型官网未标注，暂归入「全部」，不挂专线/中转/直连筛选。',
+      '补上官方杏花图标（512px PNG），mark 色块保留作兜底。',
+    ],
+  },
+  {
+    date: '2026-12-05',
     title: '机场详情页新增反馈入口',
     tags: ['站点'],
     items: [
