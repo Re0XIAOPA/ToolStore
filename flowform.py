@@ -8,7 +8,7 @@ def write(p, s):
 
 ok = True
 
-# ---------- 1. 加载条流向：改成从右往左 ----------
+# ---------- 1. loading bar direction ----------
 p = 'src/styles/global.css'
 s = read(p)
 old = """@keyframes loading-flow {
@@ -20,7 +20,7 @@ old = """@keyframes loading-flow {
   }
 }"""
 new = """@keyframes loading-flow {
-  /* 让色带从右往左流，和进度条向右推进的方向相反，看起来像液体被往里推 */
+  /* 色带从右往左流，和进度条向右推进的方向相反，像液体被往里推 */
   from {
     background-position: 220% 50%;
   }
@@ -38,9 +38,8 @@ else:
     print('FLOW_FAIL')
     ok = False
 
-# ---------- 2. Google 表单新增 频道 / 群组 ----------
+# ---------- 2. feedback form ----------
 p = 'src/lib/feedback.ts'
-fb = """""""""" """
 fbfile = '''/**
  * 资源反馈：跳转 Google 表单并预填「内容标题 / 链接地址 / 频道链接 / 群组链接」。
  * 表单题目顺序固定，entry 编号与题目一一对应，改表单要同步改这里。
@@ -82,7 +81,7 @@ if 'ENTRY_CHANNEL' not in cur:
 else:
     print('FORM_SKIP')
 
-# ---------- 3. 详情页调用处传入频道 / 群组 ----------
+# ---------- 3. call site ----------
 p = 'src/pages/airports/[slug].astro'
 s = read(p)
 old_call = 'href={feedbackHref(airport.name, airport.site!)}'
@@ -123,4 +122,3 @@ else:
     print('CL_SKIP')
 
 print('ALL_DONE' if ok else 'ALL_FAIL')
-sys.exit(0 if ok else 1)
