@@ -1,0 +1,88 @@
+---
+// 顶部加载条：ClientRouter 换页时显示，色带像液体一样流动
+---
+
+<div class="loading-bar" id="loading-bar" aria-hidden="true" transition:persist="loading-bar">
+  <div class="loading-bar__fill"></div>
+</div>
+
+<script>
+  type LoadingWindow = Window & { __toolstoreLoadingBarBound?: boolean };
+  const loadingWindow = window as LoadingWindow;
+
+  if (!loadingWindow.__toolstoreLoadingBarBound) {
+    loadingWindow.__toolstoreLoadingBarBound = true;
+
+    const bar = document.getElementById('loading-bar');
+    const fill = bar?.querySelector<HTMLElement>('.loading-bar__fill');
+
+    let startedAt = 0;
+    let revealTimer = 0;
+    let progressTimer = 0;
+    let hideTimer = 0;
+
+    const setScale = (value: number) => {
+      if (fill) fill.style.transform = `scaleX(${value})`;
+    };
+
+    const begin = () => {
+      if (!bar || !fill) return;
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(hideTimer);
+      window.clearInterval(progressTimer);
+
+      startedAt = Date.now();
+      bar.classList.remove('is-done');
+      fill.style.transition = 'transform .2s ease-out';
+      setScale(0.08);
+
+      // 站内跳转多数走 prefetch，几百毫秒内就完事，太快露出来反而闪眼
+      revealTimer = window.setTimeout(() => bar.classList.add('is-visible'), 110);
+
+      let progress = 0.08;
+      progressTimer = window.setInterval(() => {
+        progress += (0.86 - progress) * 0.14;
+        setScale(Math.min(progress, 0.9));
+      }, 120);
+    };
+
+    const finish = () => {
+      if (!bar || !fill || !startedAt) return;
+      window.clearInterval(progressTimer);
+
+      const elapsed = Date.now() - startedAt;
+
+      // 100ms 内就跳完的（命中 prefetch）干脆不露出来，免得闪一下
+      if (elapsed < 110 && !bar.classList.contains('is-visible')) {
+        window.clearTimeout(revealTimer);
+        bar.classList.remove('is-visible');
+        fill.style.transition = 'none';
+        setScale(0);
+        startedAt = 0;
+        return;
+      }
+
+      const wait = Math.max(0, 360 - elapsed); // 最短展示时长，避免一闪而过
+
+      window.setTimeout(() => {
+        fill.style.transition = 'transform .22s ease-out';
+        setScale(1);
+        bar.classList.add('is-done');
+
+        hideTimer = window.setTimeout(() => {
+          bar.classList.remove('is-visible');
+          window.setTimeout(() => {
+            if (!fill) return;
+            fill.style.transition = 'none';
+            setScale(0);
+            startedAt = 0;
+          }, 260);
+        }, 220);
+      }, wait);
+    };
+
+    document.addEventListener('astro:before-preparation', begin);
+    document.addEventListener('astro:after-preparation', finish);
+    document.addEventListener('astro:page-load', finish);
+  }
+</script>

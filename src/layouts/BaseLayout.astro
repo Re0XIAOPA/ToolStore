@@ -4,6 +4,7 @@ import { ClientRouter } from 'astro:transitions';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ImageZoom from '../components/ImageZoom.astro';
+import LoadingBar from '../components/LoadingBar.astro';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -46,6 +47,7 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
   </head>
   <body>
     {aurora && <div class="page-aurora" aria-hidden="true"></div>}
+    <LoadingBar />
     <SiteHeader />
     <main>
       <slot />
