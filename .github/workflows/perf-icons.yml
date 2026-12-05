@@ -1,0 +1,34 @@
+name: perf-icons-once
+on:
+  push:
+    paths:
+      - 'perf_patch_once.mjs'
+      - 'make_sm_once.py'
+      - '.github/workflows/perf-icons.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: deps
+        run: |
+          pip install --break-system-packages --quiet pillow
+          npm ci --no-audit --no-fund
+      - name: patch + generate small icons
+        run: |
+          node perf_patch_once.mjs
+          python3 make_sm_once.py
+      - name: build
+        run: npm run build
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@toolstore.local"
+          git add -A
+          git commit -m "perf(icons): 卡片图标改用 WebP 小图；去掉 60s 轮询改为回到前台时判定" || exit 0
+          git push
