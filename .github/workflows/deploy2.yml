@@ -1,0 +1,47 @@
+name: deploy2-once
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy2.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch assets
+        run: |
+          set +e
+          : > diag2.txt
+          fetch() {
+            code=$(curl -sSL -m 60 -o "$2" -w '%{http_code} %{size_download} %{time_total}' "$1")
+            echo "$1 -> $code -> $2" >> diag2.txt
+            head -c 20 "$2" | tr -d '\n' >> diag2.txt; echo >> diag2.txt
+          }
+          mkdir -p public/images/airports
+          fetch https://aka.doubaocdn.com/s/G6ouULs0wK public/images/airports/bbxy.webp
+          fetch https://aka.doubaocdn.com/s/BHnC8M4kx1 public/images/airports/bbxy-sm.webp
+          fetch https://aka.doubaocdn.com/s/hpf1olBo3A public/images/airports/yifen.webp
+          fetch https://aka.doubaocdn.com/s/0YMPpnU1ya public/images/airports/yifen-sm.webp
+          fetch https://aka.doubaocdn.com/s/UhUH2q4qZZ src/data/airports/bbxy.ts
+          fetch https://aka.doubaocdn.com/s/UsekSAwmYJ src/data/airports/yifen.ts
+          cat diag2.txt
+          git config user.name "toolstore-bot"
+          git config user.email "bot@toolstore.local"
+          git add diag2.txt
+          git commit -m "chore: fetch diag (temp)" || true
+          git push || true
+      - name: deps
+        run: npm ci --no-audit --no-fund
+      - name: patch
+        run: python3 deploy_once.py
+      - name: build
+        run: npm run build
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@toolstore.local"
+          git add -A
+          git commit -m "feat: 新增百变小樱、一分机场；代理工具补内核字段" || exit 0
+          git push
