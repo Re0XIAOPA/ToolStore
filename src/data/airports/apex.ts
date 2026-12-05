@@ -6,7 +6,7 @@ const apex: Airport = {
   tagline: '五毛节点：六国直连，年付 ¥6 起',
   description: [
     'Apex Network（五毛节点）走美、日、韩、港、新、马六国直连，支持 VLESS Reality 与 Hysteria2，韩国另有 Trojan 节点，官方标称千兆带宽、原生解锁 ChatGPT / YouTube / TikTok / Prime 等流媒体与 AI 服务。',
-    '套餐是纯年付制：Nano ¥6/年给 50G/月、2 台设备；Pro ¥19.99/年给 1000G/月、4 台设备、全区六国；Max ¥36/年不限流量、5 台设备。另有 Flex 永久流量包，1 TB 起 ¥12、每加 1 TB 再 ¥12，最高 5 TB，买断不限期、用完为止。',
+    '套餐是纯年付制：Nano ¥6/年给 50G/月、2 台设备；Pro ¥19.99/年给 1000G/月、4 台设备、全区六国；Max ¥36/年不限流量、5 台设备。另有 Flex 永久流量包，1 TB 起 ¥12，之后每加 0.5 TB 再 ¥6（折合 ¥12/TB），最高 5 TB，买断不限期、用完为止。',
     '第三方 Impart 单线程测速（2026-12-05，北京联通 2Gbps 后端）：香港 Reality 平均 853 Mbps / 延迟 83ms，新加坡 921 Mbps / 113ms，日本 746 Mbps / 152ms，韩国 Trojan 623 Mbps，美国 Reality 379 Mbps / 235ms，马来 249 Mbps。仅供参考，以你当地实际线路为准。',
   ],
   logo: '/images/airports/apex.png',
@@ -57,8 +57,8 @@ const apex: Airport = {
     },
     {
       name: 'Flex 永久包',
-      traffic: '1–5 TB（永久，用完为止）',
-      price: '1 TB ¥12 · 每加 1 TB +¥12 · 5 TB ¥60',
+      traffic: '1–5 TB（0.5 TB 一档，永久）',
+      price: '1 TB ¥12 · 每加 0.5 TB +¥6 · 5 TB ¥60',
       billing: ['一次性'],
       speed: '千兆',
       devices: '5 台',
