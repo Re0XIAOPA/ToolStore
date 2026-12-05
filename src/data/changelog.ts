@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-05',
+    title: '新增代理工具 Bettbox，页脚加友链挂梯子',
+    tags: ['工具', '站点'],
+    items: [
+      '代理工具新增 Bettbox（Mihomo 内核，Better Network Toolbox），覆盖 Windows、macOS、Linux、Android 四个平台，版本与安装包由 Releases 自动同步。',
+      '页脚「资源」新增友链：挂梯子（guatizi.com）。',
+      '补上 Bettbox 官方图标（512px PNG），mark 色块保留作兜底。',
+    ],
+  },
+  {
+    date: '2026-12-05',
     title: '新增杏花云（特惠年付）',
     tags: ['机场'],
     items: [

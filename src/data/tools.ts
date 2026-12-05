@@ -743,6 +743,46 @@ export const tools: Tool[] = sortByRankThenName(
       },
     ],
   },
+  {
+    slug: 'bettbox',
+    name: 'Bettbox',
+    tagline: 'Mihomo 内核的多平台网络工具箱',
+    description:
+      '基于 Mihomo 内核的多平台客户端，名字取自 Better Network Toolbox。权限引导、TUN 与托管分流都做成了开箱即用，桌面端原生支持 ARM64，移动端做了低功耗适配；内置网络与 DNS 分流调试工具、首页小组件和可视化参数调节。代码开源、无广告、不收集数据，Windows 版带 OV 代码签名。',
+    logo: '/images/tools/Bettbox.png',
+    mark: { text: 'BB', from: '#2b3a55', to: '#6c8ebf' },
+    repo: 'https://github.com/appshubcc/Bettbox',
+    license: 'open',
+    status: 'active',
+    version: '{version}',
+    highlights: ['Mihomo 内核，开箱即用', 'Windows / macOS / Linux / Android 全平台', '内置 DNS 调试与分流工具', '开源无广告，不收集数据'],
+    downloads: [
+      {
+        platform: 'Windows',
+        format: 'EXE',
+        file: '{file}',
+        url: '{url}',
+      },
+      {
+        platform: 'macOS',
+        format: 'DMG',
+        file: '{file}',
+        url: '{url}',
+      },
+      {
+        platform: 'Linux',
+        format: 'DEB',
+        file: '{file}',
+        url: '{url}',
+      },
+      {
+        platform: 'Android',
+        format: 'APK',
+        file: '{file}',
+        url: '{url}',
+      },
+    ],
+  },
   ])
 );
 
