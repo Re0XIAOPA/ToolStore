@@ -145,7 +145,11 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
       if (!promoChipWindow.__toolstorePromoChipBound) {
         promoChipWindow.__toolstorePromoChipBound = true;
         document.addEventListener('astro:page-load', syncPromoChips);
-        window.setInterval(syncPromoChips, 60000);
+        // 不再 60s 轮询：页面长期开着时不该一直占主线程，回到前台再判定一次就够
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) syncPromoChips();
+        });
+        window.addEventListener('focus', syncPromoChips);
       }
       syncPromoChips();
     </script>

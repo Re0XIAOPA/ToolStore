@@ -16,6 +16,9 @@ const sizeClass = size === 'sm' ? 'app-icon--sm' : size === 'lg' ? 'app-icon--lg
 const markStyle = `--from: ${mark?.from ?? '#94a3b8'}; --to: ${mark?.to ?? '#475569'};`;
 const fallback = mark?.text ?? name.slice(0, 1);
 const isBare = bare && Boolean(logo);
+// 卡片/列表里的小图标走 192px 的 WebP 小图，详情页大图仍用原图，减少首屏字节与解码开销
+const smallLogo = logo && /\.(png|jpe?g)$/i.test(logo) ? logo.replace(/\.(png|jpe?g)$/i, '-sm.webp') : logo;
+const iconSrc = size === 'lg' ? logo : (smallLogo ?? logo);
 ---
 
 <div
@@ -23,7 +26,13 @@ const isBare = bare && Boolean(logo);
   style={markStyle}
 >
   {logo ? (
-    <img src={withBase(logo)} alt="" loading="lazy" decoding="async" />
+    <img
+      src={withBase(iconSrc!)}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onerror={`this.onerror=null;this.src='${withBase(logo!)}'`}
+    />
   ) : (
     <span aria-hidden="true">{fallback}</span>
   )}

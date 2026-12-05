@@ -685,7 +685,11 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
   if (!promoWindow.__toolstorePromoBound) {
     promoWindow.__toolstorePromoBound = true;
     document.addEventListener('astro:page-load', syncPromoState);
-    window.setInterval(syncPromoState, 60000);
+    // 不再 60s 轮询，改为回到前台时判定
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) syncPromoState();
+    });
+    window.addEventListener('focus', syncPromoState);
   }
 </script>
 
