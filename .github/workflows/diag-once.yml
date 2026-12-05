@@ -15,12 +15,11 @@ jobs:
           set +e
           {
             echo "date: $(date -u)"
-            for u in https://aka.doubaocdn.com/s/G6ouULs0wK https://aka.doubaocdn.com/s/BHnC8M4kx1; do
-              code=$(curl -sS -m 45 -o /tmp/out -w '%{http_code} %{size_download} %{time_total}' "$u" 2>&1)
-              echo "$u -> $code"
-              file /tmp/out
+            for id in G6ouULs0wK BHnC8M4kx1 hpf1olBo3A UhUH2q4qZZ; do
+              code=$(curl -sSL -m 45 -o /tmp/out -w '%{http_code} %{size_download} %{url_effective}' "https://aka.doubaocdn.com/s/$id" 2>&1 | cut -c1-140)
+              echo "$id -> $code"
+              head -c 50 /tmp/out | tr -d '\n'; echo
             done
-            echo "node: $(node -v)"
           } > diag.txt 2>&1
           cat diag.txt
       - name: commit diag
@@ -29,5 +28,5 @@ jobs:
           git config user.name "toolstore-bot"
           git config user.email "bot@toolstore.local"
           git add diag.txt || true
-          git commit -m "chore: ci diag (temp)" || true
+          git commit -m "chore: ci diag v2 (temp)" || true
           git push || true
