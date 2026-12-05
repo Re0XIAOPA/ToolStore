@@ -67,6 +67,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
           <span class:list={['chip', tool.status === 'stopped' ? 'chip--muted' : 'chip--ok']}>
             {toolStatusLabels[tool.status ?? 'active']}
           </span>
+          {tool.core && <span class="chip">内核 · {tool.core}</span>}
           <span class="chip">{licenseText}</span>
           {store?.paid && <span class="chip chip--outline">{store.price}</span>}
         </div>
@@ -268,6 +269,12 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
               <dt>最近更新</dt>
               <dd>{tool.updated}</dd>
             </div>
+            {tool.core && (
+              <div class="row">
+                <dt>内核</dt>
+                <dd>{tool.core}</dd>
+              </div>
+            )}
             <div class="row">
               <dt>授权</dt>
               <dd>{tool.license === 'open' ? '开源' : '闭源'}{tool.licenseSpdx ? ` · ${tool.licenseSpdx}` : ''}</dd>

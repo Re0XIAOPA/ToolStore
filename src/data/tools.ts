@@ -16,6 +16,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'clash-verge',
     name: 'Clash Verge Rev',
     tagline: '跨平台 Mihomo 图形客户端',
+    core: 'Mihomo',
     description:
       '基于 Tauri 构建的跨平台 Clash / Mihomo 客户端，界面现代、资源占用低。支持订阅管理、规则编辑、节点测速与系统代理，是桌面端最常用的图形客户端之一。',
     logo: '/images/tools/ClashVerge.png',
@@ -52,6 +53,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'clash-nyanpasu',
     name: 'Clash Nyanpasu',
     tagline: '带二次元基因的 Clash 客户端',
+    core: 'Mihomo',
     description:
       '基于 Clash Verge 二次开发的桌面客户端，保留完整 Clash 功能的同时提供更丰富的主题与界面细节。适合喜欢折腾界面与自定义配置的用户。',
     logo: '/images/tools/ClashNyanpasu.png',
@@ -86,6 +88,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'mihomo-party',
     name: 'Mihomo Party',
     tagline: '开箱即用的 Mihomo 桌面客户端',
+    core: 'Mihomo',
     description:
       '面向普通用户的 Mihomo 图形客户端，安装后即可导入订阅使用。内置内核管理与规则覆写，界面直观，适合不想手写配置的用户。',
     logo: '/images/tools/mihomoparty.png',
@@ -122,6 +125,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'clash-meta',
     name: 'Clash Meta for Android',
     tagline: 'Android 上的 Clash 规则分流',
+    core: 'Mihomo',
     description:
       'Android 平台的 Clash Meta 客户端，支持订阅导入、规则分流与 per-app 代理。界面简洁，长期维护，是安卓端常用的代理工具。',
     logo: '/images/tools/ClashMeta.png',
@@ -145,6 +149,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'flclash',
     name: 'FlClash',
     tagline: 'Flutter 打造的全平台客户端',
+    core: 'Mihomo',
     description:
       '使用 Flutter 开发的多平台 Clash 客户端，一套界面覆盖 Windows、macOS、Linux 与 Android。支持订阅、规则与代理组管理，风格统一。',
     logo: '/images/tools/FlClash.png',
@@ -185,6 +190,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'hiddify',
     name: 'Hiddify',
     tagline: '多协议一键连接',
+    core: 'sing-box',
     description:
       '支持多种代理协议的全平台客户端，界面极简，导入订阅后即可连接。适合不想研究规则、只需要稳定上网的用户。',
     logo: '/images/tools/Hiddify.png',
@@ -234,6 +240,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'karing',
     name: 'Karing',
     tagline: '轻量多协议客户端',
+    core: 'sing-box',
     description:
       '基于 Flutter 的跨平台客户端，支持多种协议与订阅格式。界面清爽，安装包体积小，覆盖桌面、Android 与 iOS。',
     logo: '/images/tools/Karing.png',
@@ -282,6 +289,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'clashmi',
     name: 'ClashMi',
     tagline: 'Karing 团队出品的 Clash 客户端',
+    core: 'Mihomo',
     description:
       '由 Karing 团队开发的 Clash 系列客户端，复用相同的跨平台底座，强调订阅兼容与轻量体验。',
     logo: '/images/tools/ClashMi.png',
@@ -329,6 +337,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'v2rayn',
     name: 'v2rayN',
     tagline: 'Windows 上的经典 V2Ray 客户端',
+    core: 'Xray',
     description:
       '老牌 Windows 客户端，支持 VMess、VLESS、Trojan、Shadowsocks 等多种协议。功能全面，适合愿意自行配置的高级用户。',
     logo: '/images/tools/v2rayN.png',
@@ -363,6 +372,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'v2rayng',
     name: 'v2rayNG',
     tagline: 'Android 端 V2Ray 客户端',
+    core: 'Xray',
     description:
       'v2rayN 的 Android 版本，支持主流代理协议与订阅导入。界面简洁，是安卓端经典的 V2Ray 客户端。',
     logo: '/images/tools/v2rayN.png',
@@ -385,6 +395,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'sing-box',
     name: 'sing-box',
     tagline: '通用代理平台与官方客户端',
+    core: 'sing-box',
     description:
       '通用代理核心 sing-box 的官方客户端家族，覆盖桌面、Android 与 iOS。配置以 JSON 为核心，协议支持最全。',
     logo: '/images/tools/SingBox.png',
@@ -433,6 +444,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'gui-for-singbox',
     name: 'GUI.for.SingBox',
     tagline: 'sing-box 的桌面图形壳',
+    core: 'sing-box',
     description:
       '为 sing-box 核心提供图形界面的桌面客户端，支持订阅、配置生成与内核管理。适合想用 sing-box 但不想手写 JSON 的用户。',
     logo: '/images/tools/SingBox.png',
@@ -461,6 +473,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'gui-for-clash',
     name: 'GUI.for.Clash',
     tagline: 'Clash 核心的桌面图形壳',
+    core: 'Mihomo',
     description:
       '同一团队为 Clash 核心提供的图形客户端，界面与 GUI.for.SingBox 保持一致，支持订阅与配置管理。',
     logo: '/images/tools/SingBox.png',
@@ -489,6 +502,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'nekobox',
     name: 'NekoBox',
     tagline: 'Android 多协议代理工具',
+    core: 'sing-box',
     description:
       'Android 平台的多协议客户端，支持 sing-box 配置与订阅。功能齐全，适合需要灵活切换协议的用户。',
     logo: '/images/tools/NekoBox.png',
@@ -512,6 +526,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'surfboard',
     name: 'Surfboard',
     tagline: 'Android 上的规则分流客户端',
+    core: '自有内核',
     description:
       'Android 平台的闭源代理客户端，支持 Clash 配置格式与规则分流。界面简洁，长期维护。',
     logo: '/images/tools/Surfboard.png',
@@ -534,6 +549,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'v2rayu',
     name: 'V2rayU',
     tagline: 'macOS 菜单栏 V2Ray 客户端',
+    core: 'Xray',
     description:
       'macOS 平台的 V2Ray 客户端，常驻菜单栏，支持订阅与多种协议。适合偏好轻量菜单栏工具的用户。',
     logo: '/images/tools/V2rayU.png',
@@ -556,6 +572,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'shadowrocket',
     name: 'Shadowrocket',
     tagline: 'iOS 上最常用的规则代理',
+    core: '自有内核',
     description:
       'iOS / iPadOS 平台的规则代理客户端，支持多种协议与订阅导入，可按规则自动分流。App Store 美区 US$2.99 买断。',
     logo: '/images/tools/Shadowrocket.png',
@@ -581,6 +598,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'quantumult-x',
     name: 'Quantumult X',
     tagline: 'iOS 规则代理与重写工具',
+    core: '自有内核',
     description:
       'iOS 平台功能强大的代理客户端，除代理外还提供 URL 重写、脚本与 MitM 能力。适合进阶用户。App Store 美区 US$9.99 买断。',
     logo: '/images/tools/QuantumultX.png',
@@ -604,6 +622,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'surge',
     name: 'Surge 5',
     tagline: 'iOS / macOS 网络调试与代理',
+    core: '自有内核',
     description:
       '老牌网络调试工具，支持规则代理、抓包与模块化配置。iOS 免费下载，高级功能通过内购解锁。',
     logo: '/images/tools/Surge5.png',
@@ -627,6 +646,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'stash',
     name: 'Stash',
     tagline: 'iOS 规则代理客户端',
+    core: '自有内核',
     description:
       'iOS 平台的规则代理工具，兼容 Clash 配置，界面现代。App Store 美区 US$5.99 买断。',
     logo: '/images/tools/Stash.png',
@@ -650,6 +670,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'streisand',
     name: 'Streisand',
     tagline: 'iOS 多协议客户端',
+    core: '多内核',
     description:
       'iOS 平台的多协议代理客户端，支持订阅导入与规则分流，免费下载使用。',
     logo: '/images/tools/Streisand.png',
@@ -673,6 +694,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'v2box',
     name: 'V2Box',
     tagline: '移动端 V2Ray 客户端',
+    core: 'Xray',
     description:
       'V2Ray 协议的移动端客户端，同时上架 Google Play 与 App Store。界面简单，导入订阅即可使用。',
     logo: '/images/tools/V2Box.png',
@@ -701,6 +723,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'oneclick',
     name: 'OneClick',
     tagline: 'iOS 一键连接工具',
+    core: '自有内核',
     description:
       '面向新手的 iOS 代理客户端，主打一键连接与订阅导入，免费下载。',
     logo: '/images/tools/OneClick.png',
@@ -724,6 +747,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'npv-tunnel',
     name: 'NPV Tunnel',
     tagline: 'iOS 轻量隧道客户端',
+    core: '自有内核',
     description:
       'iOS 平台的轻量代理客户端，支持订阅导入，适合只需要基础连接能力的用户。',
     logo: '/images/tools/NpvTunnel.png',
@@ -747,6 +771,7 @@ export const tools: Tool[] = sortByRankThenName(
     slug: 'bettbox',
     name: 'Bettbox',
     tagline: 'Mihomo 内核的多平台网络工具箱',
+    core: 'Mihomo',
     description:
       '基于 Mihomo 内核的多平台客户端，名字取自 Better Network Toolbox。权限引导、TUN 与托管分流都做成了开箱即用，桌面端原生支持 ARM64，移动端做了低功耗适配；内置网络与 DNS 分流调试工具、首页小组件和可视化参数调节。代码开源、无广告、不收集数据，Windows 版带 OV 代码签名。',
     logo: '/images/tools/Bettbox.png',

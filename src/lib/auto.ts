@@ -109,6 +109,7 @@ export function defineTool(spec: ToolSpec): Tool {
     slug: spec.slug,
     name: spec.name,
     tagline: spec.tagline,
+    core: spec.core,
     description: spec.description,
     logo: spec.logo,
     mark: spec.mark,

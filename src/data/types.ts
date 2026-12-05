@@ -218,6 +218,8 @@ export interface Tool {
   slug: string;
   name: string;
   tagline?: string;
+  /** 代理内核，如 Mihomo / sing-box / Xray；闭源自研的写「自有内核」；不写则不显示 */
+  core?: string;
   description?: string;
   logo?: string;
   mark?: Mark;

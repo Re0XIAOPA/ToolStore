@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-05',
+    title: '新增百变小樱、一分机场；代理工具补内核标注',
+    tags: ['机场', '工具'],
+    items: [
+      '新增百变小樱：AnyTLS 协议、华为云 / 腾讯云 BGP 专线，初级 200G/月 ¥25 起，另有初级/中级/高级三档特惠年付（¥188 / ¥388 / ¥588）与银河版 2000G/月。',
+      '新增一分机场：100G 月付 ¥2 起、最高 20000 Mbps，另有 1000G / 5000G / 10000G 与 100G / 1000G / 5000G 不限时一次性包；已开「特惠年付」，依据是年付 ¥23.88（折合 ¥2/月）。',
+      '代理工具条目新增「内核」字段（Mihomo / sing-box / Xray / 自有内核），卡片与详情页项目信息都会显示。',
+    ],
+  },
+  {
+    date: '2026-12-05',
     title: '新增 Apex Network（五毛节点 · 特惠年付）',
     tags: ['机场'],
     items: [

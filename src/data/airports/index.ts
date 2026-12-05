@@ -44,6 +44,8 @@ import shenlong from './shenlong';
 import sailing from './sailing';
 import xinghuayun from './xinghuayun';
 import apex from './apex';
+import bbxy from './bbxy';
+import yifen from './yifen';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
@@ -198,6 +200,8 @@ const airportList: Airport[] = [
   sailing,
   xinghuayun,
   apex,
+  bbxy,
+  yifen,
 ];
 
 /**

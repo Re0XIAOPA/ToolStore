@@ -1,0 +1,81 @@
+import type { Airport } from '../types';
+
+const bbxy: Airport = {
+  slug: 'bbxy',
+  name: '百变小樱',
+  tagline: 'AnyTLS 协议 · 华为云 / 腾讯云 BGP 专线',
+  description: [
+    '百变小樱走 AnyTLS 协议，官方称国内到国外全程走华为云、腾讯云 BGP 专线，主打低延迟与稳定性，可解锁 Netflix、Disney+ 等流媒体，用户中心每日签到还能领流量。',
+    '套餐分初级、中级、高级、银河四档：初级 200G/月、3 台设备、300 Mbps；中级 400G/月、5 台、700 Mbps；高级 1000G/月、8 台、1000 Mbps；银河 2000G/月、15 台、2000 Mbps。每档都有月付、季付、半年付、年付、三年付可选。',
+    '另有「特惠年付」包：初级 ¥188/年给 100G/月、5 台、500 Mbps；中级 ¥388/年给 300G/月、10 台、700 Mbps；高级 ¥588/年给 500G/月、15 台、1000 Mbps。注意特惠包与常规套餐的流量口径不同，购买后会覆盖原套餐。',
+  ],
+  logo: '/images/airports/bbxy.webp',
+  mark: { text: 'BB', from: '#f9a8d4', to: '#db2777' },
+  category: 'paid',
+  lines: ['dedicated'],
+  tags: ['AnyTLS', 'BGP 专线', '流媒体解锁', '签到送流量'],
+  site: 'https://www.bbxy01.net/v2/register?code=1GQHIeod',
+  protocols: ['AnyTLS'],
+  plans: [
+    {
+      name: 'Basic-初级套餐（特惠年付）',
+      traffic: '100 GB / 月',
+      price: '年付 ¥188（折合 ¥15/月）',
+      billing: ['年付'],
+      speed: '500 Mbps',
+      devices: '5 台',
+    },
+    {
+      name: 'Pro-初级版',
+      traffic: '200 GB / 月',
+      price: '月付 ¥25 · 季付 ¥75 · 半年付 ¥150 · 年付 ¥300 · 三年付 ¥900',
+      billing: ['月付', '季付', '半年付', '年付', '三年付'],
+      speed: '300 Mbps',
+      devices: '3 台',
+    },
+    {
+      name: 'Basic-中级套餐（特惠年付）',
+      traffic: '300 GB / 月',
+      price: '年付 ¥388（折合 ¥32/月）',
+      billing: ['年付'],
+      speed: '700 Mbps',
+      devices: '10 台',
+    },
+    {
+      name: 'Pro-中级版',
+      traffic: '400 GB / 月',
+      price: '月付 ¥48 · 季付 ¥144 · 半年付 ¥288 · 年付 ¥576 · 三年付 ¥1728',
+      billing: ['月付', '季付', '半年付', '年付', '三年付'],
+      speed: '700 Mbps',
+      devices: '5 台',
+      recommended: true,
+    },
+    {
+      name: 'Basic-高级套餐（特惠年付）',
+      traffic: '500 GB / 月',
+      price: '年付 ¥588（折合 ¥49/月）',
+      billing: ['年付'],
+      speed: '1000 Mbps',
+      devices: '15 台',
+    },
+    {
+      name: 'Pro-高级版',
+      traffic: '1000 GB / 月',
+      price: '月付 ¥88 · 季付 ¥264 · 半年付 ¥528 · 年付 ¥998 · 三年付 ¥2994',
+      billing: ['月付', '季付', '半年付', '年付', '三年付'],
+      speed: '1000 Mbps',
+      devices: '8 台',
+    },
+    {
+      name: 'Pro-银河版',
+      traffic: '2000 GB / 月',
+      price: '月付 ¥168 · 季付 ¥498 · 半年付 ¥996 · 年付 ¥1888 · 三年付 ¥5588',
+      billing: ['月付', '季付', '半年付', '年付', '三年付'],
+      speed: '2000 Mbps',
+      devices: '15 台',
+    },
+  ],
+  updated: '2026-12-05',
+};
+
+export default bbxy;

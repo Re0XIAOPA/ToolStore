@@ -1,0 +1,81 @@
+import type { Airport } from '../types';
+
+const yifen: Airport = {
+  slug: 'yifen',
+  name: '一分机场',
+  tagline: '¥2 起 / 月 · 三网线路，最高 20000 Mbps',
+  description: [
+    '一分机场主打低价大带宽：官方称三网高质量线路、端口带宽最高 20000 Mbps，全线路加密，可解锁 Netflix、OpenAI、bilibili，流量每 30 天自动重置。',
+    '包月套餐四档：100G（10 台设备）月付 ¥2 / 半年付 ¥11.99 / 年付 ¥23.88；1000G（15 台）月付 ¥6 / 半年 ¥35.99 / 年 ¥71.88；5000G（20 台）月付 ¥18 / 半年 ¥107.99 / 年 ¥215.88；10000G（30 台）月付 ¥35 / 半年 ¥209.99 / 年 ¥419.88。',
+    '另有「不限时」一次性流量包：100G ¥11.88、1000G ¥19.88、5000G ¥59.88，用完为止不过期。限制是每日用量不能超过套餐的 20%，超了要等次日 0 点恢复；设备数超限需重新导入订阅。',
+  ],
+  logo: '/images/airports/yifen.webp',
+  mark: { text: 'YF', from: '#ef4444', to: '#7f1d1d' },
+  category: 'paid',
+  deal: true,
+  dealNote: '年付 ¥23.88 · 100G/月（折合 ¥2/月）',
+  tags: ['低价', '大带宽', '流媒体解锁', '不限时流量包'],
+  site: 'https://xn--4gqx1hgtfdmt.com/#/register?code=R8MXfgVi',
+  plans: [
+    {
+      name: '100G 套餐',
+      traffic: '100 GB / 月',
+      price: '月付 ¥2 · 半年付 ¥11.99 · 年付 ¥23.88',
+      billing: ['月付', '半年付', '年付'],
+      speed: '最高 20000 Mbps',
+      devices: '10 台',
+    },
+    {
+      name: '1000G 套餐',
+      traffic: '1000 GB / 月',
+      price: '月付 ¥6 · 半年付 ¥35.99 · 年付 ¥71.88',
+      billing: ['月付', '半年付', '年付'],
+      speed: '最高 20000 Mbps',
+      devices: '15 台',
+      recommended: true,
+    },
+    {
+      name: '5000G 套餐',
+      traffic: '5000 GB / 月',
+      price: '月付 ¥18 · 半年付 ¥107.99 · 年付 ¥215.88',
+      billing: ['月付', '半年付', '年付'],
+      speed: '最高 20000 Mbps',
+      devices: '20 台',
+    },
+    {
+      name: '10000G 套餐',
+      traffic: '10000 GB / 月',
+      price: '月付 ¥35 · 半年付 ¥209.99 · 年付 ¥419.88',
+      billing: ['月付', '半年付', '年付'],
+      speed: '最高 20000 Mbps',
+      devices: '30 台',
+    },
+    {
+      name: '100G 不限时',
+      traffic: '100 GB（不限时）',
+      price: '一次性 ¥11.88',
+      billing: ['一次性'],
+      speed: '最高 20000 Mbps',
+      devices: '10 台',
+    },
+    {
+      name: '1000G 不限时',
+      traffic: '1000 GB（不限时）',
+      price: '一次性 ¥19.88',
+      billing: ['一次性'],
+      speed: '最高 20000 Mbps',
+      devices: '15 台',
+    },
+    {
+      name: '5000G 不限时',
+      traffic: '5000 GB（不限时）',
+      price: '一次性 ¥59.88',
+      billing: ['一次性'],
+      speed: '最高 20000 Mbps',
+      devices: '20 台',
+    },
+  ],
+  updated: '2026-12-05',
+};
+
+export default yifen;

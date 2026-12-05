@@ -1411,6 +1411,17 @@ button {
   font-size: 12px;
 }
 
+/* 卡片上标内核（Mihomo / sing-box / Xray …），和版本号同排 */
+.tool-card__core {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(59, 130, 246, 0.08);
+  color: #2563eb;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
 /* 只有停更的客户端才在卡片上打标，维护中的默认不占位置 */
 .tool-card__status {
   flex: none;
