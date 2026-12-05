@@ -1,0 +1,38 @@
+FLOW_OK
+FORM_OK
+CALL_OK
+CL_OK
+ALL_DONE
+== grep ==
+2
+119:    background-position: 220% 50%;
+[2m16:42:07[22m   [34m├─[39m [2m/tools/mihomo-party/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/clash-meta/index.html[22m [2m(+2ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/shadowrocket/index.html[22m [2m(+2ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/bettbox/index.html[22m [2m(+2ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/clash-nyanpasu/index.html[22m [2m(+2ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/clashmi/index.html[22m [2m(+2ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/flclash/index.html[22m [2m(+2ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/gui-for-clash/index.html[22m [2m(+2ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/gui-for-singbox/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/hiddify/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/karing/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/nekobox/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/npv-tunnel/index.html[22m [2m(+3ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/oneclick/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/quantumult-x/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/sing-box/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/stash/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/streisand/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/surfboard/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/surge/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/v2box/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/v2rayn/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m├─[39m [2m/tools/v2rayng/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m   [34m└─[39m [2m/tools/v2rayu/index.html[22m [2m(+1ms)[22m 
+[2m16:42:07[22m [32m▶[39m src/pages/tools/index.astro
+[2m16:42:07[22m   [34m└─[39m [2m/tools/index.html[22m [2m(+3ms)[22m 
+[2m16:42:07[22m [32m✓ Completed in 242ms.
+[39m
+[2m16:42:07[22m [34m[build][39m 82 page(s) built in [1m1.44s[22m
+[2m16:42:07[22m [34m[build][39m [1mComplete![22m

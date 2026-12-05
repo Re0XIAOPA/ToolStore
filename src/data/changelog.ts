@@ -3,6 +3,15 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-06',
+    title: '加载条改为从右往左流，反馈表单补频道与群组',
+    tags: ['站点'],
+    items: [
+      '顶部加载条的色带流向反过来，改成从右往左流动，和进度条向右推进的方向相反，更像液体被推着走。',
+      '反馈用的 Google 表单新增「频道链接」「群组链接」两题，点「反馈」时自动带上当前机场的官方频道与群组；这两项非必填，没有的机场填「无」。',
+    ],
+  },
+  {
+    date: '2026-12-06',
     title: '详情页图标瘦身，触屏不再留悬停态',
     tags: ['站点'],
     items: [

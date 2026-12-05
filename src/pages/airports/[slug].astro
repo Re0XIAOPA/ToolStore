@@ -178,7 +178,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
             !isGone && hasSite && (
               <a
                 class="btn btn--feedback"
-                href={feedbackHref(airport.name, airport.site!)}
+                href={feedbackHref(airport.name, airport.site!, airport.channel, airport.group)}
                 target="_blank"
                 rel="noopener noreferrer"
                 title="信息有误或已失效？点这里提交 Google 表单反馈。"
