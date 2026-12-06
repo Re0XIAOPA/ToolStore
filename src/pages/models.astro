@@ -64,10 +64,10 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       <span class="eyebrow">Models</span>
       <h1 class="page-title">模型榜</h1>
       <p class="page-sub">
-        收录 {meta.count} 个模型、{meta.vendors} 家厂商。两列分数都是“搬”来的，不是我们加权算的：<strong>评分</strong>是 LMArena 的人类偏好分（{meta.scored} 个模型对上），<strong>能力</strong>是 Epoch AI 的 ECI 指数（{meta.epoch?.matched ?? 0} 个模型对上）。对不上的显示 <code>—</code> 并排在最后，不做插值、不补分。「偏好榜」可以在总榜、前端、看图之间切，评分列跟着换，排序也跟着换。每一列都能单独排序：想看谁最强、谁最长、谁最便宜、谁刚上新，切一下就行。
+        收录 {meta.count} 个模型、{meta.vendors} 家厂商。<strong>评分</strong>是 LMArena 的人类偏好分（{meta.scored} 个有分），<strong>能力</strong>是 Epoch AI 的 ECI 指数（{meta.epoch?.matched ?? 0} 个有分），都是搬来的，不是我们加权算的；对不上的显示 <code>—</code> 并沉底，不插值、不补分。「偏好榜」可切总榜 / 前端 / 看图，评分列和排序一起换。
       </p>
       <p class="small muted" style="margin-top: 12px;">
-        模型与价格来自 OpenRouter 公开目录，评分来自 LMArena 的 text 总榜 / webdev 前端榜 / vision 看图榜（同系列多档位取最高分，切换「偏好榜」看不同维度），能力来自 Epoch AI Capabilities Index（CC BY 4.0，数据源 Epoch AI，epoch.ai/benchmarks），发布日与部分厂商名来自 models.dev（MIT）；{updatedAt} {generatedTime} UTC 生成，随站点同步（每天 3 轮）自动更新。价格为美元 / 百万 token，仅作参考。
+        模型与价格来自 OpenRouter，评分来自 LMArena 三榜（同系列取最高分），能力来自 Epoch AI（CC BY 4.0），发布日与厂商名来自 models.dev（MIT）；{updatedAt} {generatedTime} UTC 生成，每天 3 轮自动更新。价格为美元 / 百万 token。
       </p>
     </header>
 
@@ -208,7 +208,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
     </div>
 
     <p class="small muted" style="margin-top: 18px;">
-      排序说明：能力列是 Epoch AI 用多个硬基准拟合的单一刻度（数值越高越强，跨代可比），不是各基准分的平均；上下文按 token 数排；价格低的排前面，价格 0 就是免费额度，也在最前；「最近上新」用 models.dev 的发布日（浅色的是 OpenRouter 收录时间，仅在没有发布日时兜底）。数值缺失的排在最后，不做插值。
+      排序说明：能力列是 Epoch AI 用多个硬基准拟合的单一刻度，越高越强，不是各基准分的平均；价格低的在前，0 即免费额度；「最近上新」按发布日，没有发布日的退回收录时间。缺值的排在最后。
     </p>
   </div>
 </BaseLayout>

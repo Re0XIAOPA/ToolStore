@@ -4284,10 +4284,6 @@ button {
   color: var(--muted);
 }
 
-.model-cell--date.is-approx {
-  color: #a8a8ad;
-}
-
 .model-cell--rank {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -4414,10 +4410,6 @@ button {
   .model-cell--date {
   font-variant-numeric: tabular-nums;
   color: var(--muted);
-}
-
-.model-cell--date.is-approx {
-  color: #a8a8ad;
 }
 
 .model-cell--rank {

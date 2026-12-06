@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: 'Gemini 图标按官方四色重画，上新时间统一配色，文案精简',
+    tags: ['模型'],
+    items: [
+      'Gemini 图标改成和 App 图标一致的四角星：上红、左黄、右蓝、下绿，用高斯模糊混色，不再是一根渐变条。',
+      '「上新」列统一成一个灰色，去掉深浅两档（缺发布日的仍可在悬浮提示里看到是收录时间）。',
+      '页头说明和脚注各砍掉约三分之一字数，只留必要的口径。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '模型榜：前端 / 看图榜、四色 Gemini、图标 40px',
     tags: ['模型'],
     items: [
