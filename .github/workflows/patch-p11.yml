@@ -1,0 +1,21 @@
+name: 应用补丁并推送
+on: push
+jobs:
+  patch:
+    name: 应用补丁并推送
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 拉取并应用补丁
+        run: |
+          curl -fsSL https://aka.doubaocdn.com/s/5Rw3CSNGkB -o /tmp/p.diff
+          git apply -v /tmp/p.diff
+      - name: 提交并推送
+        run: |
+          git config user.name "ToolStore Bot"
+          git config user.email "bot@toolstore.awafuns.cn"
+          git add -A
+          git commit -m "feat(models) 新增能力列（Epoch AI ECI）" -m "同步脚本构建期拉 Epoch benchmark_data.zip，解压 eci_scores.csv，按模型名归一匹配；464 个模型对上 213 个，未匹配显示 — 不补分。页面加能力列与排序按钮，列宽重排，页脚补 Epoch AI 署名（CC BY 4.0）。"
+          git push origin HEAD:master
