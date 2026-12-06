@@ -69,6 +69,13 @@ const promoWindowJson = JSON.stringify(
         {airport.name}
         {isGone && <span class="chip chip--gone">已跑路</span>}
         {
+          !isGone && airport.regular && (
+            <span class="regular-mark" title="常驻机场 · 持续核对" aria-label="常规">
+              <Icon name="check-circle" />
+            </span>
+          )
+        }
+        {
           !isGone && !airport.regular && airport.featured && (
             <span class="hot-mark" title="站长推荐 · 热门" aria-label="热门">
               <Icon name="trend" eager />

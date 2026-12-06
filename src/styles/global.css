@@ -3898,6 +3898,25 @@ button {
   height: 17px;
 }
 
+/* 常规角标：和热门同尺寸同位置，只是换成青绿的勾选圈，表示「常驻、一直核对」 */
+.regular-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  margin-left: 4px;
+  color: #12a594;
+  vertical-align: -1px;
+  flex: none;
+  filter: drop-shadow(0 1px 3px rgba(18, 165, 148, 0.35));
+}
+
+.regular-mark .anim-icon {
+  width: 17px;
+  height: 17px;
+}
+
 /* 卡片边框：常规青绿、热门亮橙，默认很淡，悬停才明显 */
 .card--regular {
   border-color: rgba(18, 165, 148, 0.22);

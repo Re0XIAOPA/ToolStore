@@ -99,7 +99,9 @@ const ANIM: Record<string, { id: string; svg: string; mode: 'hover' | 'loop' }> 
   star: { id: 'star', svg: starIcon, mode: 'loop' },
   // 热门角标：热度上升，持续循环（比星星更像「热门」）
   trend: { id: 'trending-up', svg: trendingUp, mode: 'loop' },
-  'check-circle': { id: 'check-circle', svg: checkCircle, mode: 'loop' },
+  // 常规角标：循环播放时中间有「画到一半」的空帧，当常驻标记会一闪一闪，
+  // 所以改成悬停才播，静态帧永远是完整的圈加勾。
+  'check-circle': { id: 'check-circle', svg: checkCircle, mode: 'hover' },
   // 导航与榜单用：书本（收起）/ 打开的书（展开）是一对状态图标
   book: { id: 'book', svg: bookIcon, mode: 'hover' },
   'book-open': { id: 'book-open', svg: bookOpenIcon, mode: 'hover' },
