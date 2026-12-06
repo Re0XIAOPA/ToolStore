@@ -1,0 +1,122 @@
+/**
+ * 动态图标播放器（useAnimations / Lottie，MIT）。
+ *
+ * 设计取舍：
+ * - 页面默认只渲染库里的静态 SVG（同款同风格，不闪、不占 JS）；
+ * - 有鼠标的设备第一次悬停/聚焦图标时才下载 lottie_light 播放器，之后复用；
+ * - 标了 data-anim-eager 的图标（热门角标）进入视口就自播，用来提示「热门」；
+ * - 系统开了「减少动态效果」就完全不动，静态帧常驻。
+ */
+type AnimMap = Map<HTMLElement, any>;
+type IconWindow = Window & {
+  __toolstoreAnimIconsBound?: boolean;
+  __toolstoreLottie?: Promise<any>;
+};
+
+const win = window as IconWindow;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+let player: Promise<any> | null = null;
+const anims: AnimMap = new Map();
+
+function loadPlayer() {
+  if (!player) {
+    player = import('lottie-web/build/player/lottie_light').then((mod: any) => mod.default ?? mod);
+  }
+  return player;
+}
+
+/** 把静态 SVG 换成同款 Lottie 动画，同一个元素只换一次 */
+async function mount(el: HTMLElement): Promise<any> {
+  if (anims.has(el)) return anims.get(el);
+  const src = el.dataset.anim;
+  if (!src) return null;
+
+  const [lottie, data] = await Promise.all([
+    loadPlayer(),
+    fetch(src).then((res) => (res.ok ? res.json() : null)),
+  ]);
+  if (!data) return null;
+
+  const stage = document.createElement('span');
+  stage.className = 'anim-icon__stage';
+  el.replaceChildren(stage);
+  el.classList.add('is-anim');
+
+  const anim = lottie.loadAnimation({
+    container: stage,
+    renderer: 'svg',
+    loop: el.dataset.animMode === 'loop',
+    autoplay: false,
+    animationData: data,
+  });
+  anims.set(el, anim);
+  return anim;
+}
+
+async function play(el: HTMLElement) {
+  try {
+    const anim = await mount(el);
+    if (!anim) return;
+    anim.setDirection(1);
+    anim.goToAndPlay(0, true);
+  } catch {
+    /* 播放失败就保持静态帧，不打断页面 */
+  }
+}
+
+function bind() {
+  if (win.__toolstoreAnimIconsBound) return;
+  win.__toolstoreAnimIconsBound = true;
+
+  // 悬停 / 键盘聚焦：桌面端即时播放
+  document.addEventListener(
+    'mouseover',
+    (event) => {
+      if (!canHover) return;
+      const target = event.target as HTMLElement | null;
+      const el = target?.closest?.<HTMLElement>('[data-anim]:not([data-anim-eager])');
+      if (el) play(el);
+    },
+    { passive: true }
+  );
+  document.addEventListener(
+    'focusin',
+    (event) => {
+      const target = event.target as HTMLElement | null;
+      const el = target?.closest?.<HTMLElement>('[data-anim]:not([data-anim-eager])');
+      if (el) play(el);
+    },
+    { passive: true }
+  );
+
+  // 热门角标这类「自播」图标：进视口才播，避免首屏一次性把播放器和 JSON 全拉下来
+  const eager = document.querySelectorAll<HTMLElement>('[data-anim][data-anim-eager]');
+  if (!eager.length) return;
+  if (!('IntersectionObserver' in window)) {
+    eager.forEach((el) => play(el));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target as HTMLElement);
+        play(entry.target as HTMLElement);
+      });
+    },
+    { rootMargin: '120px' }
+  );
+  eager.forEach((el) => io.observe(el));
+}
+
+if (!reduceMotion) {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind, { once: true });
+  } else {
+    bind();
+  }
+  // 站内跳转换页后重新挂一遍（事件在 document 上，重复绑定由标记挡住）
+  document.addEventListener('astro:page-load', bind);
+}
