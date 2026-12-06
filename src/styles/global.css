@@ -4236,7 +4236,7 @@ button {
 
 .model-row {
   display: grid;
-  grid-template-columns: 44px minmax(180px, 1.7fr) 62px 60px 80px 92px 92px 150px;
+  grid-template-columns: 44px minmax(180px, 1.7fr) 62px 58px 78px 88px 88px 62px 136px;
   gap: 14px;
   align-items: center;
   padding: 12px 18px;
@@ -4255,6 +4255,15 @@ button {
   backdrop-filter: saturate(160%) blur(10px);
   color: var(--muted);
   font-size: 12px;
+}
+
+.model-cell--date {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.model-cell--date.is-approx {
+  color: #a8a8ad;
 }
 
 .model-cell--rank {
@@ -4380,7 +4389,16 @@ button {
     display: none;
   }
 
-  .model-cell--rank {
+  .model-cell--date {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.model-cell--date.is-approx {
+  color: #a8a8ad;
+}
+
+.model-cell--rank {
     grid-row: span 4;
     align-self: start;
     padding-top: 2px;

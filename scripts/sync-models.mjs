@@ -26,6 +26,7 @@ const ARENA_API =
   'https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&where=%22category%22%3D%27overall%27';
 const ARENA_PAGE = 100;
 const EPOCH_ZIP = process.env.EPOCH_ZIP || 'https://epoch.ai/data/benchmark_data.zip';
+const MODELS_DEV = process.env.MODELS_DEV_API || 'https://models.dev/api.json';
 const dry = process.argv.includes('--dry');
 
 const log = (...args) => console.log('[models]', ...args);
@@ -86,10 +87,15 @@ const VENDOR_LABELS = {
   thudm: 'THUDM',
 };
 
+/** models.dev 的 provider 名，用来补 VENDOR_LABELS 没收录的厂商（官方写法，比自己拼更好） */
+let mdVendorNames = new Map();
+
 const prettyVendor = (slug) => {
   // OpenRouter 用「~openai」这类前缀表示「该厂商的最新别名」，去掉波浪号再查表
   const key = String(slug || '').replace(/^~+/, '').toLowerCase();
   if (VENDOR_LABELS[key]) return VENDOR_LABELS[key];
+  const alias = mdVendorNames.get(key.replace(/[^a-z0-9]+/g, ''));
+  if (alias) return alias;
   return key
     .split(/[-_]/)
     .filter(Boolean)
@@ -167,6 +173,37 @@ const normId = (id) =>
       .replace(/:[a-z0-9-]+$/i, '')
       .replace(/-(thinking|instruct|chat|preview|latest|beta|exp)$/i, ''),
   );
+
+/**
+ * models.dev（MIT）：327 个 provider、近万个模型条目，带 canonical_model_id、release_date、
+ * last_updated。这里当成「元数据底座」用：给 OpenRouter 的模型挂真实发布日，
+ * 顺带补一些 OpenRouter 没写全的厂商官方名。拿不到就整体跳过，只用 OpenRouter 的时间。
+ */
+async function fetchModelsDev() {
+  const byId = new Map();
+  try {
+    const res = await fetch(MODELS_DEV, {
+      headers: { accept: 'application/json', 'user-agent': 'toolstore-models-sync' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    let entries = 0;
+    for (const [providerId, provider] of Object.entries(payload ?? {})) {
+      if (provider?.name) mdVendorNames.set(providerId.replace(/[^a-z0-9]+/g, ''), provider.name);
+      for (const [modelId, model] of Object.entries(provider?.models ?? {})) {
+        const key = String(model?.canonical_model_id || modelId).toLowerCase();
+        if (byId.has(key)) continue;
+        byId.set(key, model);
+        entries += 1;
+      }
+    }
+    log(`models.dev ${Object.keys(payload ?? {}).length} 个 provider，${entries} 个条目`);
+  } catch (error) {
+    log(`models.dev 抓取失败，跳过发布日：${error.message}`);
+    return new Map();
+  }
+  return byId;
+}
 
 /** 极简 CSV 解析：处理双引号包裹与转义引号，够读 Epoch 的表头 */
 function parseCsv(text) {
@@ -269,6 +306,7 @@ async function main() {
 
   const arena = await fetchArena();
   const epoch = await fetchEpoch();
+  const md = await fetchModelsDev();
 
   const models = raw
     .filter((item) => item?.id && item?.name)
@@ -288,6 +326,7 @@ async function main() {
         created: item.created ?? 0,
         arena: arena.get(normName(name)) ?? null,
         eci: epoch.get(normName(name)) ?? epoch.get(normId(item.id)) ?? null,
+        released: md.get(item.id.toLowerCase())?.release_date ?? md.get(item.id.split(':')[0].toLowerCase())?.release_date ?? null,
       };
     })
     .filter((item) => item.context > 0)
@@ -310,6 +349,12 @@ async function main() {
         source: 'LMArena text (overall)',
         sourceUrl: 'https://lmarena.ai/leaderboard',
         matched: models.filter((m) => m.arena).length,
+      },
+      modelsdev: {
+        source: 'models.dev',
+        sourceUrl: 'https://models.dev',
+        license: 'MIT',
+        matched: models.filter((m) => m.released).length,
       },
       epoch: {
         source: 'Epoch AI Capabilities Index',

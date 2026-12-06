@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '接入 models.dev，上新时间换成真实发布日',
+    tags: ['模型'],
+    items: [
+      '同步脚本新增 models.dev（MIT）作为元数据底座：按 canonical_model_id 对齐，拿到真实发布日期；464 个模型里对上 311 个。',
+      '「最近上新」不再用 OpenRouter 的收录顺序，改用发布日排序，新增「上新」列显示月-日；没有发布日的退回收录时间，用浅灰区分。',
+      '厂商名缺失时用 models.dev 的官方写法兜底，不再靠首字母大写硬拼。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '模型榜加「能力」列（Epoch AI ECI）',
     tags: ['模型'],
     items: [
