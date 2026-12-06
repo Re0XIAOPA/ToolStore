@@ -51,16 +51,17 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       <span class="eyebrow">Models</span>
       <h1 class="page-title">模型榜</h1>
       <p class="page-sub">
-        收录 {meta.count} 个模型、{meta.vendors} 家厂商。评分是 <strong>LMArena 的人类偏好分</strong>，不是我们加权算出来的；{meta.scored} 个模型对上了榜，其余的只列上下文和价格，不补分。每一列都能单独排序：想看谁最强、谁最长、谁最便宜、谁刚上新，切一下就行。
+        收录 {meta.count} 个模型、{meta.vendors} 家厂商。两列分数都是“搬”来的，不是我们加权算的：<strong>评分</strong>是 LMArena 的人类偏好分（{meta.scored} 个模型对上），<strong>能力</strong>是 Epoch AI 的 ECI 指数（{meta.epoch?.matched ?? 0} 个模型对上）。对不上的显示 <code>—</code> 并排在最后，不做插值、不补分。每一列都能单独排序：想看谁最强、谁最长、谁最便宜、谁刚上新，切一下就行。
       </p>
       <p class="small muted" style="margin-top: 12px;">
-        模型与价格来自 OpenRouter 公开目录，评分来自 LMArena text 总榜（同系列多档位取最高分）；{updatedAt} {generatedTime} UTC 生成，随站点同步（每天 3 轮）自动更新。价格为美元 / 百万 token，仅作参考。
+        模型与价格来自 OpenRouter 公开目录，评分来自 LMArena text 总榜（同系列多档位取最高分），能力来自 Epoch AI Capabilities Index（CC BY 4.0，数据源 Epoch AI，epoch.ai/benchmarks）；{updatedAt} {generatedTime} UTC 生成，随站点同步（每天 3 轮）自动更新。价格为美元 / 百万 token，仅作参考。
       </p>
     </header>
 
     <div class="toolbar">
       <div class="segmented segmented--fit" role="group" aria-label="排序维度">
         <button type="button" class="is-active" data-sort="arena">评分</button>
+        <button type="button" data-sort="eci">能力</button>
         <button type="button" data-sort="context">上下文</button>
         <button type="button" data-sort="priceIn">输入价</button>
         <button type="button" data-sort="priceOut">输出价</button>
@@ -95,6 +96,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
         <span class="model-cell model-cell--rank" role="columnheader">#</span>
         <span class="model-cell model-cell--name" role="columnheader">模型</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="arena">评分</span>
+        <span class="model-cell model-cell--num" role="columnheader" data-col="eci">能力</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="context">上下文</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="priceIn">输入 / 百万</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="priceOut">输出 / 百万</span>
@@ -108,6 +110,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             role="row"
             data-name={`${model.name} ${model.vendor}`.toLowerCase()}
             data-arena={model.arena?.rating ?? 0}
+            data-eci={model.eci?.value ?? 0}
             data-context={model.context}
             data-price-in={model.priceIn}
             data-price-out={model.priceOut}
@@ -148,6 +151,10 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
               <span class="model-cell__k">评分</span>
               {model.arena ? model.arena.rating.toFixed(1) : '—'}
             </span>
+            <span class:list={['model-cell', 'model-cell--num', 'model-cell--score', model.eci && 'is-scored']} role="cell">
+              <span class="model-cell__k">能力</span>
+              {model.eci ? model.eci.value.toFixed(1) : '—'}
+            </span>
             <span class="model-cell model-cell--num" role="cell">
               <span class="model-cell__k">上下文</span>{fmtContext(model.context)}
             </span>
@@ -169,13 +176,13 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
     </div>
 
     <p class="small muted" style="margin-top: 18px;">
-      排序说明：上下文按 token 数排；价格低的排前面，价格 0 就是免费额度，也在最前；「最近上新」按上游发布顺序。数值缺失的排在最后，不做插值。
+      排序说明：能力列是 Epoch AI 用多个硬基准拟合的单一刻度（数值越高越强，跨代可比），不是各基准分的平均；上下文按 token 数排；价格低的排前面，价格 0 就是免费额度，也在最前；「最近上新」按上游发布顺序。数值缺失的排在最后，不做插值。
     </p>
   </div>
 </BaseLayout>
 
 <script>
-  type SortKey = 'arena' | 'context' | 'priceIn' | 'priceOut' | 'created';
+  type SortKey = 'arena' | 'eci' | 'context' | 'priceIn' | 'priceOut' | 'created';
 
   const table = document.getElementById('model-table');
   const search = document.getElementById('model-search') as HTMLInputElement | null;
@@ -206,8 +213,8 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       visible.sort((a, b) => {
         const av = readNum(a, sortKey);
         const bv = readNum(b, sortKey);
-        // 评分：没对上的（0）永远沉底，不参与比较
-        if (sortKey === 'arena') {
+        // 评分 / 能力：没对上的（0）永远沉底，不参与比较
+        if (sortKey === 'arena' || sortKey === 'eci') {
           if (av === 0 && bv !== 0) return 1;
           if (bv === 0 && av !== 0) return -1;
           if (av !== bv) return bv - av;

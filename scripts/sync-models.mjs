@@ -12,7 +12,9 @@
  * 输出：src/data/models.json
  * 用法：node scripts/sync-models.mjs [--dry]
  */
-import { writeFile } from 'node:fs/promises';
+import { writeFile, mkdtemp, rm } from 'node:fs/promises';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -23,6 +25,7 @@ const MIN_MODELS = 50;
 const ARENA_API =
   'https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&where=%22category%22%3D%27overall%27';
 const ARENA_PAGE = 100;
+const EPOCH_ZIP = process.env.EPOCH_ZIP || 'https://epoch.ai/data/benchmark_data.zip';
 const dry = process.argv.includes('--dry');
 
 const log = (...args) => console.log('[models]', ...args);
@@ -155,6 +158,106 @@ async function fetchArena() {
   return map;
 }
 
+/** id 归一：取最后一段，去掉 :batch / :free 这类后缀，再走同一套归一 */
+const normId = (id) =>
+  normName(
+    String(id ?? '')
+      .split('/')
+      .pop()
+      .replace(/:[a-z0-9-]+$/i, '')
+      .replace(/-(thinking|instruct|chat|preview|latest|beta|exp)$/i, ''),
+  );
+
+/** 极简 CSV 解析：处理双引号包裹与转义引号，够读 Epoch 的表头 */
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') {
+        field += '"';
+        i += 1;
+      } else if (ch === '"') {
+        quoted = false;
+      } else {
+        field += ch;
+      }
+      continue;
+    }
+    if (ch === '"') quoted = true;
+    else if (ch === ',') {
+      row.push(field);
+      field = '';
+    } else if (ch === '\n') {
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = '';
+    } else if (ch !== '\r') field += ch;
+  }
+  if (field || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+}
+
+/**
+ * Epoch AI 的 Epoch Capabilities Index（ECI）：他们按多个硬基准拟合出的单一能力刻度，
+ * CC BY 4.0，允许再分发，只需署名。这里只做「名字对齐」，不自己加权、不插值。
+ * 用 zip 里的 epoch_capabilities_index/eci_scores.csv，解压交给系统 unzip（Actions 的 ubuntu 自带）。
+ */
+async function fetchEpoch() {
+  const map = new Map();
+  let dir = '';
+  try {
+    const res = await fetch(EPOCH_ZIP, {
+      headers: { accept: 'application/zip', 'user-agent': 'toolstore-models-sync' },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const buffer = Buffer.from(await res.arrayBuffer());
+    dir = await mkdtemp(path.join(os.tmpdir(), 'epoch-'));
+    const zipPath = path.join(dir, 'benchmark_data.zip');
+    await writeFile(zipPath, buffer);
+    const csv = execFileSync('unzip', ['-p', zipPath, 'epoch_capabilities_index/eci_scores.csv'], {
+      maxBuffer: 32 * 1024 * 1024,
+      encoding: 'utf8',
+    });
+    const [head, ...body] = parseCsv(csv);
+    const col = (name) => head.indexOf(name);
+    const iModel = col('Model');
+    const iDisplay = col('Display name');
+    const iEci = col('eci');
+    const iDate = col('date');
+    const iOrg = col('Organization');
+    if (iModel < 0 || iEci < 0) throw new Error('表头不认识');
+
+    for (const cells of body) {
+      const value = Number(cells[iEci]);
+      if (!Number.isFinite(value)) continue;
+      const entry = {
+        value: Math.round(value * 10) / 10,
+        org: cells[iOrg] || null,
+        date: cells[iDate] || null,
+      };
+      for (const key of [normName(cells[iModel]), normName(cells[iDisplay])]) {
+        if (key && !map.has(key)) map.set(key, entry);
+      }
+    }
+    log(`Epoch ECI ${body.length} 行，去重后 ${map.size} 个名字`);
+  } catch (error) {
+    // 外部源挂了不影响整站：这一列留空即可
+    log(`Epoch 抓取失败，跳过能力分：${error.message}`);
+    return new Map();
+  } finally {
+    if (dir) await rm(dir, { recursive: true, force: true });
+  }
+  return map;
+}
+
 async function main() {
   const res = await fetch(API, {
     headers: { accept: 'application/json', 'user-agent': 'toolstore-models-sync' },
@@ -165,6 +268,7 @@ async function main() {
   log(`上游返回 ${raw.length} 个模型`);
 
   const arena = await fetchArena();
+  const epoch = await fetchEpoch();
 
   const models = raw
     .filter((item) => item?.id && item?.name)
@@ -183,6 +287,7 @@ async function main() {
         modalities: inputs.filter((m) => m !== 'text'),
         created: item.created ?? 0,
         arena: arena.get(normName(name)) ?? null,
+        eci: epoch.get(normName(name)) ?? epoch.get(normId(item.id)) ?? null,
       };
     })
     .filter((item) => item.context > 0)
@@ -205,6 +310,12 @@ async function main() {
         source: 'LMArena text (overall)',
         sourceUrl: 'https://lmarena.ai/leaderboard',
         matched: models.filter((m) => m.arena).length,
+      },
+      epoch: {
+        source: 'Epoch AI Capabilities Index',
+        sourceUrl: 'https://epoch.ai/benchmarks',
+        license: 'CC BY 4.0',
+        matched: models.filter((m) => m.eci).length,
       },
       note: '价格单位为美元 / 百万 token，数据来自 OpenRouter 公开目录；评分来自 LMArena 人类偏好对战，同系列多档位取最高分，仅作参考。',
     },

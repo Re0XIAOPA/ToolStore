@@ -3,6 +3,17 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '模型榜加「能力」列（Epoch AI ECI）',
+    tags: ['模型'],
+    items: [
+      '新增能力列：Epoch AI 的 Epoch Capabilities Index，用 SWE-bench、GPQA 等硬基准拟合出的单一刻度，CC BY 4.0 可直接再分发，署名已写在页脚。',
+      '464 个模型里对上 213 个；对不上的显示「—」并沉底，不插值、不补分。',
+      '排序加「能力」一档；评分（人类偏好）和能力（硬基准）是两条线，默认仍按评分排。',
+      '同步脚本改为在构建期拉 Epoch 的 benchmark_data.zip 解压取表，源挂了只留空这一列，不影响整站。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '模型榜图标再放大，加国旗，表头对齐',
     tags: ['模型'],
     items: [
