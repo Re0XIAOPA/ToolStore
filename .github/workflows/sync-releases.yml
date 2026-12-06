@@ -1,15 +1,15 @@
-name: Sync GitHub Releases
+name: 数据同步（Releases / App Store）
+# 每天固定 6 个时间点直接同步，不再「每小时叫醒一次 + 距上次不足 3 小时就跳过」。
+# 为什么这么改：GitHub 的 cron 只是调度触发，迟到、整轮丢掉都很常见；
+# 原来那套闸门一旦被迟到打乱，就会出现「一天只同步一两次」的实际表现。
+# 现在每个时间点触发就直接抓一轮，抓完没变化不提交，成本可控（默认 50 个仓库/轮）。
+#
+# cron 用 UTC：00 / 04 / 08 / 12 / 16 / 20 UTC = 北京 08 / 12 / 16 / 20 / 00 / 04 点，一天 6 轮。
 
-# 默认每 3 小时一轮：串行 + ETag + 限流保护，一次性遍历全部仓库（默认上限 50，可改）
 on:
   schedule:
-    # 每小时叫醒一次，由「距上次同步不足 3 小时就跳过」的闸门保证真正 3 小时一轮。
-    # 叫醒间隔必须 ≤ 闸门阈值：如果叫醒是每 2 小时、闸门是 3 小时，实际会变成 4 小时一轮。
-    # 注意：GitHub 的 cron 是尽力而为，这个仓库实测经常一天才被叫醒一两次，所以下面再加一条 push 兜底。
-    - cron: '0 * * * *'
-  # 兜底：只在这种真正影响数据的提交上顺带同步，其它提交不跑，免得每次 push 都留一条空运行。
-  #   - tools.ts 改了就说明工具清单变了，必须立刻重抓；
-  #   - 同步脚本 / 本工作流改了也一样，顺手验证一轮。
+    - cron: '0 0,4,8,12,16,20 * * *'
+  # 兜底：工具清单或同步脚本变了立即跑一轮，其它提交不跑，免得每次 push 都留一条空运行。
   # 机器人只改 releases.json / stores.json，不在白名单里，不会自己触发自己。
   push:
     branches: [master]
@@ -26,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  # 下面要用 gh workflow run 叫醒部署，需要 actions: write
   actions: write
 
 concurrency:
@@ -34,73 +35,44 @@ concurrency:
 
 jobs:
   sync:
+    name: 同步数据
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: 检出仓库
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: 准备 Node 环境
+        uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      # GitHub 的 schedule 会迟到、也会整轮丢掉，所以用「上次同步时间」自己算间隔：
-      # 定时触发时只要距今不到 3 小时就直接跳过，到点后的第一次叫醒就会真正同步。
-      # push 兜底同理，但改了工具清单 / 同步脚本 / 本工作流的那次提交不拦，立即同步。
-      # 想换节奏就只改「< 3」里的数字，同时把上面的 cron 保持成不慢于它（3 小时用 0 * * * *）。
-      - name: 距上次同步不足 3 小时则跳过
-        id: gate
-        if: github.event_name == 'schedule' || github.event_name == 'push'
-        run: |
-          node -e '
-            const fs = require("fs");
-            const ev = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
-            const forceFiles = /^(src\/data\/tools\.ts|scripts\/sync-releases\.mjs|\.github\/workflows\/sync-releases\.yml)$/;
-            const force = (ev.commits || []).some((c) =>
-              [...(c.added || []), ...(c.modified || []), ...(c.removed || [])].some((f) => forceFiles.test(f)),
-            );
-            let last = 0;
-            try {
-              last = new Date(JSON.parse(fs.readFileSync("src/data/releases.json", "utf8")).generatedAt || 0).getTime();
-            } catch (e) {}
-            const gapH = (Date.now() - last) / 3600000;
-            const skip = !force && last > 0 && gapH < 3;
-            const msg = `上次同步距今 ${gapH.toFixed(2)} 小时${skip ? "，本轮跳过" : "，开始同步"}${force ? "（工具清单有改动，强制同步）" : ""}`;
-            console.log(msg);
-            // 写进运行摘要：手动跑和 Actions 列表里都能直接看到「为什么没同步」，不用点进日志
-            const fs2 = require("fs");
-            fs2.appendFileSync(
-              process.env.GITHUB_STEP_SUMMARY,
-              `### ${skip ? "跳过" : "同步"}\n\n${msg}\n\n上次同步时间：${last ? new Date(last).toISOString() : "无记录"}\n`,
-            );
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, `skip=${skip}\n`);
-          '
-
-      - name: 轮询 GitHub Releases
-        if: steps.gate.outputs.skip != 'true'
+      - name: 抓取 Releases 与 App Store 版本
         run: node scripts/sync-releases.mjs
         env:
           # 默认用内置 GITHUB_TOKEN（5000 次/小时）；配了 SYNC_TOKEN 则优先用 PAT
           GITHUB_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}
           REPO_LIMIT: ${{ inputs.repo_limit || vars.REPO_LIMIT || '50' }}
 
-      - name: 提交快照
+      - name: 有变化就提交快照
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --quiet -- src/data/releases.json src/data/stores.json; then
-            echo "快照无变化，跳过提交"
+            echo "本轮无变化，跳过提交"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git add src/data/releases.json src/data/stores.json
-          git commit -m "chore(data): 同步 Releases / App Store $(date -u +%Y-%m-%dT%H:%MZ)"
-          # 期间如果有人手推了 master，这里先变基再推，避免 non-fast-forward 直接失败
+          # 提交信息统一用「类型(范围): 中文描述」，和 CONTRIBUTING.md 的规范一致
+          git commit -m "chore(data): 同步 Releases / App Store（$(date -u +%Y-%m-%d\ %H:%M) UTC）"
+          # 期间如果有人手推了 master，先变基再推，避免 non-fast-forward 直接失败
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       # GITHUB_TOKEN 推送不会触发其它 workflow，这里显式叫醒部署
-      - name: 触发 Pages 部署
+      - name: 触发部署
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.SYNC_TOKEN || secrets.GITHUB_TOKEN }}

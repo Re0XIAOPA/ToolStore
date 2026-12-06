@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: 部署发布（Cloudflare Pages / GitHub Pages）
 
 on:
   push:
@@ -13,29 +13,33 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
+    name: 构建并发布
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: 检出仓库
+        uses: actions/checkout@v4
+      - name: 准备 Node 环境
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - name: 安装依赖
+        run: npm ci
 
       # 1) 根路径构建 -> gh-pages 分支，供 Cloudflare Pages（toolstore.awafuns.cn）在根域名发布
       #    FLAT_URLS=1：输出 xxx.html，URL 不带尾斜杠（/airports 而非 /airports/）
-      - name: Build (root base)
+      - name: 构建（根路径 / Cloudflare Pages）
         run: npm run build
         env:
           BASE_PATH: /
           FLAT_URLS: 1
       # 旧目录式地址 /xxx/ -> /xxx 301，保住已收录链接
-      - name: Generate _redirects
+      - name: 生成旧地址 301 规则
         run: node scripts/gen-redirects.mjs
         env:
           BASE_PATH: /
-      - name: Publish to gh-pages (Cloudflare Pages 源)
+      - name: 发布到 gh-pages 分支（Cloudflare Pages 源）
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -45,15 +49,15 @@ jobs:
           enable_jekyll: false
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
-          commit_message: "deploy: ${{ github.sha }}"
+          commit_message: "chore(deploy): 发布 ${{ github.sha }}"
 
       # 2) 子路径构建 -> gh-pages-project 分支，供 GitHub Pages 项目页 /ToolStore/ 发布
       #    这里保持 directory 格式（GitHub Pages 不支持无扩展名的目录外访问）
-      - name: Build (project base)
+      - name: 构建（子路径 / GitHub Pages 项目页）
         run: npm run build
         env:
           BASE_PATH: /ToolStore
-      - name: Publish to gh-pages-project (GitHub Pages 源)
+      - name: 发布到 gh-pages-project 分支（GitHub Pages 源）
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -63,4 +67,4 @@ jobs:
           enable_jekyll: false
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
-          commit_message: "deploy: ${{ github.sha }}"
+          commit_message: "chore(deploy): 发布 ${{ github.sha }}"
