@@ -21,6 +21,24 @@ export const vendorBrands: Record<string, string> = {
   Xiaomi: 'xiaomi',
   OpenRouter: 'openrouter',
   'Hugging Face': 'huggingface',
+  // 以下是各官网的 256px 描标（非 Simple Icons 矢量，体积小、在 29px 下够清晰）
+  'Z.ai': 'z-ai',
+  xAI: 'xai',
+  Tencent: 'tencent',
+  Amazon: 'amazon',
+  Cohere: 'cohere',
+  Microsoft: 'microsoft',
+  IBM: 'ibm',
+  InclusionAI: 'inclusionai',
+  'Liquid AI': 'liquid',
+  Morph: 'morph',
+  Reka: 'reka',
+  'Sakana AI': 'sakana',
+  StepFun: 'stepfun',
+  Upstage: 'upstage',
+  Writer: 'writer',
+  TNG: 'tng',
+  Reflection: 'reflection',
 };
 
 /**
@@ -30,6 +48,8 @@ export const vendorBrands: Record<string, string> = {
 const familyRules: Array<[RegExp, string]> = [
   [/gemini/i, 'googlegemini'],
   [/claude/i, 'claude'],
+  // 腾讯的混元系列有自己的标，API 里模型名叫 Hy3 / Hy4 / Hy-MT2，不叫 Hunyuan
+  [/^hy[-\s]?\d|hunyuan/i, 'hunyuan'],
 ];
 
 /** 先按模型系列找标，再退到厂商标；都没有就返回 null，由页面上首字母标 */

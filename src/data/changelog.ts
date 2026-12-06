@@ -3,6 +3,18 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '补齐 18 家厂商标，分类按钮统一宽度',
+    tags: ['模型', '全站'],
+    items: [
+      '新补厂商标：Z.ai（GLM）、xAI、Tencent、Amazon、Cohere、Microsoft、IBM、InclusionAI、Liquid AI、Morph、Reka、Sakana AI、StepFun、Upstage、Writer、TNG、Reflection，各取官网 256px 描标。',
+      '腾讯混元单独用混元标：Hy3 / Hy4 / Hy-MT2 按模型名命中，不再吃厂商通用标。',
+      '模态标签「文件」改成「文档」——它指的是能收 PDF/文档附件，不是错写；文本所有模型都支持，所以不单列。',
+      '分类胶囊统一最小宽度（桌面 72px、手机 64px）并居中，两个字的分类不会被压成圆点；机场、模型等有筛选条的页面一起生效。',
+      '清掉上一批遗留的 .model-board / .segmented--sub 死样式。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '模型榜合并偏好榜与排序，机场页文案精简',
     tags: ['模型', '机场'],
     items: [

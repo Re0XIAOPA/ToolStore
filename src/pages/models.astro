@@ -19,8 +19,12 @@ const flagOf = (vendor: string) => {
 const brandOf = (name: string, vendor: string) => {
   const slug = modelBrand(name, vendor);
   if (!slug) return null;
-  const rel = `/images/models/brands/${slug}.svg`;
-  return fs.existsSync(path.join(process.cwd(), 'public', rel)) ? rel : null;
+  // 优先矢量标；没有就退到 256px 的 png 描标
+  for (const ext of ['svg', 'png']) {
+    const rel = `/images/models/brands/${slug}.${ext}`;
+    if (fs.existsSync(path.join(process.cwd(), 'public', rel))) return rel;
+  }
+  return null;
 };
 
 const { meta, models } = board;
@@ -189,7 +193,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             <span class="model-cell model-cell--tags" role="cell">
               {model.openWeight && <span class="model-tag model-tag--open">开源</span>}
               {model.modalities.slice(0, 2).map((item) => (
-                <span class="model-tag">{item === 'image' ? '图像' : item === 'audio' ? '音频' : item === 'video' ? '视频' : '文件'}</span>
+                <span class="model-tag">{item === 'image' ? '图像' : item === 'audio' ? '音频' : item === 'video' ? '视频' : '文档'}</span>
               ))}
             </span>
           </div>
