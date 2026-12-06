@@ -1,0 +1,31 @@
+name: 一次性补丁 p7
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    name: 应用常规角标补丁
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 下载并应用补丁
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/Jschjx86OB" -o /tmp/p.diff
+          ls -l /tmp/p.diff
+          git apply -v /tmp/p.diff
+
+      - name: 提交并推送
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@toolstore.local"
+          git add -A
+          git commit -m "feat(airports): 常规机场也加角标，青绿勾选圈与热门成对" -m "- 机场名后新增 regular-mark，用 check-circle 静态帧（悬停才播，避免循环空帧一闪一闪）" -m "- 字号与热门同尺寸，颜色取青绿，和卡片边框同色系" -m "- changelog 补一条"
+          git push origin HEAD:master
