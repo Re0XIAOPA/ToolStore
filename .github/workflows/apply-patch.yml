@@ -1,7 +1,8 @@
 name: 一次性应用补丁
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [master]
 
 jobs:
   apply:
