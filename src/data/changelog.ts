@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-06',
+    title: '本期值得看换成 kitty、TAG、Apex',
+    tags: ['机场'],
+    items: [
+      'Apex Network 去掉「站长推荐」角标，本期值得看也不再排第一。',
+      '本期值得看新增排序字段 showcase：kitty 第 1、TAG 第 2、Apex Network 第 3，后面仍是原来的推荐机场。',
+      '排序字段与列表的 rank 分开，不动机场列表和筛选结果里的顺序。',
+    ],
+  },
+  {
+    date: '2026-12-06',
     title: '整页刷新也有进度条',
     tags: ['站点'],
     items: [

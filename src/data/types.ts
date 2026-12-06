@@ -135,6 +135,8 @@ export interface Airport {
   lines?: LineType[];
   /** 站长推荐 */
   featured?: boolean;
+  /** 首页「本期值得看」顺序：数字越小越靠前；有 featured 的也会进这块，不写 showcase 的排在后面 */
+  showcase?: number;
   /**
    * 常用权重：数字越小越靠前；不写则交给 A-Z 自动排序。
    * 排序模型是「常用(rank) > 自动(英文优先，再按拼音)」，见 src/lib/sort.ts。

@@ -12,6 +12,7 @@ const tag: Airport = {
   mark: { text: 'TAG', from: '#ff5a5f', to: '#c9184a' },
   category: 'paid',
   rank: 2,
+  showcase: 2,
   lines: ['dedicated'],
   tags: ['流媒体解锁', 'AI 解锁', '10 台设备'],
   site: 'https://user.tagss14.pro/#/auth/WLuA9Rbq',
