@@ -1,0 +1,33 @@
+name: patchshow
+on:
+  push:
+    paths:
+      - ".github/workflows/patchshow.yml"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: patch
+        run: |
+          python3 patchshow.py 2>&1 | tee diag.txt
+          echo "== files ==" >> diag.txt
+          grep -n "showcase" src/data/airports/kitty.ts src/data/airports/tag.ts src/data/airports/apex.ts >> diag.txt 2>&1 || true
+          grep -c "featured: true" src/data/airports/apex.ts >> diag.txt 2>&1 || true
+      - name: install
+        run: npm ci --no-audit --no-fund
+      - name: build
+        run: npm run build 2>&1 | tail -4 >> diag.txt
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@users.noreply.github.com"
+          rm -f patchshow.py
+          git add -A src diag.txt
+          git commit -m "feat: 本期值得看改为 kitty / TAG / Apex，Apex 去掉站长推荐" || echo nothing
+          git push
