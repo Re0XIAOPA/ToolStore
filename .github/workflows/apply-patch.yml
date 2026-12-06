@@ -1,0 +1,31 @@
+name: 一次性应用补丁
+
+on:
+  push:
+    branches: [master]
+
+jobs:
+  apply:
+    name: 应用并提交
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 下载补丁
+        env:
+          PATCH_URL: https://aka.doubaocdn.com/s/bHS9DSLdVm
+        run: curl -fsSL "$PATCH_URL" -o /tmp/p.diff
+
+      - name: 应用补丁
+        run: |
+          git apply -v /tmp/p.diff
+
+      - name: 提交并推送
+        run: |
+          git config user.name "ToolStore Bot"
+          git config user.email "bot@awafuns.cn"
+          git add -A
+          printf '%s\n' "fix(sync): 模型榜改为北京 08/12/20 点刷新" "" "- 每天 6 轮同步里取早中晚三轮（北京时间），其余轮次跳过" "- 修正日志与更新日志里的时段说明" > /tmp/msg.txt
+          git commit -F /tmp/msg.txt
+          git push origin HEAD:master
