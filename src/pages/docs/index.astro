@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { formatCnDate } from '../../lib/date';
+import { withBase } from '../../lib/url';
+
+const docs = (await getCollection('docs')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+
+/** 按 group 分组，保持组内 order */
+const groups = docs.reduce<Record<string, typeof docs>>((acc, doc) => {
+  const key = doc.data.group ?? '入门';
+  (acc[key] ??= []).push(doc);
+  return acc;
+}, {});
+---
+
+<BaseLayout title="文档与教程" description="机场挑选、测速判断、订阅导入与协议速查，写给第一次配代理的人的实操文档。">
+  <div class="legal-index docs-index">
+    <header class="legal-head">
+      <span class="eyebrow">Docs</span>
+      <h1>文档与教程</h1>
+      <p class="legal-desc">
+        把踩过的坑写成能照着做的步骤：怎么挑机场、测速该看哪几个数、订阅怎么导入、协议之间差在哪。不吹参数，只讲判断方法。
+      </p>
+    </header>
+
+    {
+      Object.entries(groups).map(([group, items]) => (
+        <section class="docs-group">
+          <h2 class="docs-group__title">{group}</h2>
+          <ul class="legal-list">
+            {items.map((doc) => (
+              <li>
+                <a href={withBase(`/docs/${doc.id}`)}>
+                  <span class="legal-list__title">{doc.data.title}</span>
+                  <span class="legal-list__desc">{doc.data.description}</span>
+                  <span class="legal-list__date">
+                    {doc.data.minutes} 分钟阅读 · 更新于 {formatCnDate(doc.data.updated)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

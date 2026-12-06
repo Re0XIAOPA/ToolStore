@@ -23,6 +23,13 @@ import alertCircle from './anim/alert-circle.svg?raw';
 import starIcon from './anim/star.svg?raw';
 import trendingUp from './anim/trending-up.svg?raw';
 import checkCircle from './anim/check-circle.svg?raw';
+import bookIcon from './anim/book.svg?raw';
+import bookOpenIcon from './anim/book-open.svg?raw';
+import chartIcon from './anim/bar-chart.svg?raw';
+import exploreIcon from './anim/explore.svg?raw';
+import fileTextIcon from './anim/file-text.svg?raw';
+import chevronUp from './anim/chevron-up.svg?raw';
+import menuMorph from './anim/menu-v2.svg?raw';
 
 interface Props {
   name:
@@ -48,6 +55,13 @@ interface Props {
     | 'alert'
     | 'star'
     | 'trend'
+    | 'book'
+    | 'book-open'
+    | 'chart'
+    | 'explore'
+    | 'doc'
+    | 'chevron-up'
+    | 'menu-morph'
     | 'check-circle';
   class?: string;
   /** 进入视口就自己播（热门角标这类提示性图标用） */
@@ -78,6 +92,15 @@ const ANIM: Record<string, { id: string; svg: string; mode: 'hover' | 'loop' }> 
   // 热门角标：热度上升，持续循环（比星星更像「热门」）
   trend: { id: 'trending-up', svg: trendingUp, mode: 'loop' },
   'check-circle': { id: 'check-circle', svg: checkCircle, mode: 'loop' },
+  // 导航与榜单用：书本（收起）/ 打开的书（展开）是一对状态图标
+  book: { id: 'book', svg: bookIcon, mode: 'hover' },
+  'book-open': { id: 'book-open', svg: bookOpenIcon, mode: 'hover' },
+  chart: { id: 'bar-chart', svg: chartIcon, mode: 'hover' },
+  explore: { id: 'explore', svg: exploreIcon, mode: 'hover' },
+  doc: { id: 'file-text', svg: fileTextIcon, mode: 'hover' },
+  'chevron-up': { id: 'chevron-up', svg: chevronUp, mode: 'hover' },
+  // 汉堡 ↔ 关闭：点一下正放，再点倒放
+  'menu-morph': { id: 'menu-v2', svg: menuMorph, mode: 'hover' },
 };
 
 const anim = ANIM[name];

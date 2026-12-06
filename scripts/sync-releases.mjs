@@ -402,6 +402,19 @@ async function main() {
     log(`已写入 ${path.relative(ROOT, STORES_FILE)}`);
   }
 
+  // ---- 模型榜：只在「早 / 中 / 晚」三个时间点更新，其余轮次跳过 ----
+  // cron 是 UTC 00/04/08/12/16/20（北京 08/12/16/20/00/04），这里取 UTC 0/8/16 三轮。
+  const hour = new Date().getUTCHours();
+  const modelRounds = [0, 8, 16];
+  if (process.env.SKIP_MODELS === '1') {
+    log('SKIP_MODELS=1，跳过模型榜');
+  } else if (!modelRounds.includes(hour) && !process.env.FORCE_MODELS) {
+    log(`当前 UTC ${hour} 点不在模型榜刷新时段（0/8/16），本轮跳过`);
+  } else {
+    log('开始同步模型榜');
+    await import('./sync-models.mjs');
+  }
+
   if (ok === 0 && failed === targets.length && targets.length > 0) {
     process.exit(1);
   }

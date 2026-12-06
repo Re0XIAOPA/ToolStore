@@ -1,0 +1,68 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatCnDate } from '../../lib/date';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { title, description, updated, minutes, group } = doc.data;
+const { Content } = await render(doc);
+
+const all = (await getCollection('docs')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
+);
+const index = all.findIndex((item) => item.id === doc.id);
+const prev = index > 0 ? all[index - 1] : null;
+const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
+---
+
+<BaseLayout title={`${title} — 文档`} description={description}>
+  <article class="legal-page doc-page">
+    <nav class="legal-breadcrumb" aria-label="位置">
+      <a href={withBase('/')}>首页</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase('/docs')}>文档</a>
+      <span aria-hidden="true">/</span>
+      <span>{title}</span>
+    </nav>
+
+    <header class="legal-head">
+      <p class="doc-meta">{group} · {minutes} 分钟阅读</p>
+      <h1>{title}</h1>
+      <p class="legal-desc">{description}</p>
+      <p class="legal-updated">最后更新：{formatCnDate(updated)}</p>
+    </header>
+
+    <div class="legal-body doc-body">
+      <Content />
+    </div>
+
+    <nav class="doc-nav" aria-label="上一篇 / 下一篇">
+      {
+        prev ? (
+          <a href={withBase(`/docs/${prev.id}`)} class="doc-nav__item">
+            <span class="doc-nav__hint">上一篇</span>
+            <span class="doc-nav__title">{prev.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={withBase(`/docs/${next.id}`)} class="doc-nav__item doc-nav__item--next">
+            <span class="doc-nav__hint">下一篇</span>
+            <span class="doc-nav__title">{next.data.title}</span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+  </article>
+</BaseLayout>

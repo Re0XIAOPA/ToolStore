@@ -19,4 +19,25 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { legal };
+/**
+ * 文档 / 教程：一个主题一个 Markdown 文件，路由在 /docs/<文件名>。
+ * 新增文章只要往 src/content/docs 丢一个 .md，列表页和详情页自动出现。
+ */
+const docs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/docs' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** 最后修订日期，页面上会显示 */
+    updated: z
+      .union([z.string(), z.date()])
+      .transform((value) => (typeof value === 'string' ? value.slice(0, 10) : value.toISOString().slice(0, 10))),
+    /** 分组：入门 / 进阶 / 工具 */
+    group: z.string().default('入门'),
+    order: z.number().default(99),
+    /** 阅读时长（分钟），手写比算字数更诚实 */
+    minutes: z.number().default(5),
+  }),
+});
+
+export const collections = { legal, docs };

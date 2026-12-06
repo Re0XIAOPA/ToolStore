@@ -3,14 +3,19 @@ import Icon from './Icon.astro';
 import BrandMark from './BrandMark.astro';
 import { isActivePath, withBase } from '../lib/url';
 
+type IconName = 'explore' | 'chart' | 'book' | 'doc' | 'grid' | 'trend' | 'globe';
+
 interface NavChild {
   href: string;
   label: string;
+  desc?: string;
 }
 
 interface NavLink {
   href: string;
   label: string;
+  /** 移动端全屏菜单里的图标；桌面端不显示，保持文字导航的克制感 */
+  icon?: IconName;
   /** 有子项时渲染成下拉菜单，父项本身仍可点击进入总览页 */
   children?: NavChild[];
   /** 站外地址：新窗口打开，标题右侧挂一个描线外链图标 */
@@ -21,26 +26,31 @@ const links: NavLink[] = [
   {
     href: '/airports',
     label: '机场推荐',
+    icon: 'globe',
     children: [
-      { href: '/airports', label: '付费机场' },
-      { href: '/airports/free', label: '免费机场' },
+      { href: '/airports', label: '付费机场', desc: '专线 / 中转 / 直连' },
+      { href: '/airports/free', label: '免费机场', desc: '临时备用与试用' },
     ],
   },
   {
     href: '/tools',
     label: '软件工具',
+    icon: 'grid',
     children: [
-      { href: '/tools', label: '代理工具' },
-      { href: '/speedtest', label: '测速工具' },
+      { href: '/tools', label: '代理工具', desc: '客户端与订阅' },
+      { href: '/speedtest', label: '测速工具', desc: '节点质量自测' },
     ],
   },
-  { href: '/nav', label: '网址导航' },
+  { href: '/docs', label: '文档', icon: 'book' },
+  { href: '/models', label: '模型', icon: 'chart' },
+  { href: '/nav', label: '网址导航', icon: 'explore' },
   {
     href: 'https://toolstore.flarum.cloud/',
     label: '社区',
+    icon: 'trend',
     external: true,
   },
-  { href: '/changelog', label: '更新日志' },
+  { href: '/changelog', label: '更新日志', icon: 'doc' },
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -84,7 +94,19 @@ const isExact = (href: string) => {
                 aria-haspopup="true"
                 aria-expanded="false"
               >
-                {link.label}
+                {link.icon && (
+                  <span class="nav-ic" aria-hidden="true">
+                    <span class="nav-ic__off">
+                      <Icon name={link.icon} />
+                    </span>
+                    {link.icon === 'book' && (
+                      <span class="nav-ic__on">
+                        <Icon name="book-open" />
+                      </span>
+                    )}
+                  </span>
+                )}
+                <span class="nav-label">{link.label}</span>
                 <Icon name="chevron-down" class="nav-caret" />
               </button>
               <div class="nav-menu">
@@ -93,7 +115,8 @@ const isExact = (href: string) => {
                     class:list={['nav-menu__item', isExact(child.href) && 'is-active']}
                     href={withBase(child.href)}
                   >
-                    {child.label}
+                    <span class="nav-menu__label">{child.label}</span>
+                    {child.desc && <span class="nav-menu__desc">{child.desc}</span>}
                   </a>
                 ))}
               </div>
@@ -105,7 +128,12 @@ const isExact = (href: string) => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {link.label}
+              {link.icon && (
+                <span class="nav-ic" aria-hidden="true">
+                  <Icon name={link.icon} />
+                </span>
+              )}
+              <span class="nav-label">{link.label}</span>
               <Icon name="external" class="nav-external" />
             </a>
           ) : (
@@ -113,7 +141,12 @@ const isExact = (href: string) => {
               class:list={['nav-link', isActivePath(path, link.href) && 'is-active']}
               href={withBase(link.href)}
             >
-              {link.label}
+              {link.icon && (
+                <span class="nav-ic" aria-hidden="true">
+                  <Icon name={link.icon} />
+                </span>
+              )}
+              <span class="nav-label">{link.label}</span>
             </a>
           ),
         )
@@ -127,55 +160,111 @@ const isExact = (href: string) => {
       aria-expanded="false"
       aria-controls="nav-links"
     >
-      <Icon name="menu" />
+      <Icon name="menu-morph" />
+      <span class="nav-toggle__fallback" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
     </button>
   </nav>
 </header>
 
 <script>
   /**
-   * 一级项只负责展开/收起下拉，不跳转；具体页面走二级「付费机场 / 代理工具」。
-   * 桌面端悬停也会展开，点击额外给触屏和键盘一个明确的开关。
+   * 导航行为：
+   * - 桌面端：一级项点击展开下拉，悬停也会展开；
+   * - 移动端：点汉堡打开全屏菜单（body 锁滚动），组内二级项可折叠，图标在展开/收起时换状态；
+   * - 换页、Esc、点空白都会收起，避免 ClientRouter 换页后菜单卡在打开态。
    */
-  const bindNavGroups = () => {
-    const win = window as unknown as { __toolstoreNavGroups?: boolean };
-    if (win.__toolstoreNavGroups) return;
-    win.__toolstoreNavGroups = true;
+  type NavWin = Window & {
+    __toolstoreNavBound?: boolean;
+    __toolstoreAnim?: {
+      play: (el: HTMLElement) => void;
+      setState: (el: HTMLElement, on: boolean) => void;
+    };
+  };
+
+  const bindNav = () => {
+    const win = window as NavWin;
+    if (win.__toolstoreNavBound) return;
+    win.__toolstoreNavBound = true;
+
+    const isMobile = () => window.matchMedia('(max-width: 900px)').matches;
+    const menu = () => document.getElementById('nav-links');
+    const toggle = () => document.querySelector<HTMLButtonElement>('.nav-toggle');
+
+    const setOpen = (open: boolean) => {
+      const el = menu();
+      const btn = toggle();
+      if (!el || !btn) return;
+      el.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+      document.body.classList.toggle('nav-open', open && isMobile());
+
+      const morph = btn.querySelector<HTMLElement>('.anim-icon');
+      if (morph) win.__toolstoreAnim?.setState(morph, open);
+
+      // 菜单条目的图标保持静态帧（它来自同一套动画，悬停/聚焦才播），
+      // 只有开关本身做状态切换：三横 <-> 叉。
+    };
+
+    const closeAllGroups = () => {
+      document.querySelectorAll('.nav-group.is-open').forEach((item) => {
+        item.classList.remove('is-open');
+        item.querySelector('.nav-link--parent')?.setAttribute('aria-expanded', 'false');
+      });
+    };
 
     document.addEventListener('click', (event) => {
       const target = event.target as Element | null;
-      const trigger = target?.closest<HTMLButtonElement>('.nav-link--parent') ?? null;
-      const group = trigger?.closest<HTMLElement>('.nav-group') ?? null;
+      if (!target) return;
 
-      // 点击别处：收起所有已展开的下拉
-      if (!trigger || !group) {
-        document.querySelectorAll('.nav-group.is-open').forEach((item) => item.classList.remove('is-open'));
+      if (target.closest('.nav-toggle')) {
+        const open = !menu()?.classList.contains('is-open');
+        setOpen(open);
         return;
       }
 
-      // 移动端是静态两级列表，菜单一直可见，不需要开关
-      if (window.matchMedia('(max-width: 900px)').matches) return;
-
-      const wasOpen = group.classList.contains('is-open');
-      const open = !wasOpen;
-      if (open) {
-        document.querySelectorAll('.nav-group.is-open').forEach((item) => {
-          if (item === group) return;
-          item.classList.remove('is-open');
-          item.querySelector('.nav-link--parent')?.setAttribute('aria-expanded', 'false');
-        });
-        group.classList.add('is-open');
-      } else {
-        group.classList.remove('is-open');
-        trigger.blur();
+      if (isMobile()) {
+        if (target.closest('#nav-links a')) {
+          setOpen(false);
+          return;
+        }
+        const trigger = target.closest<HTMLButtonElement>('.nav-link--parent');
+        if (trigger) {
+          const group = trigger.closest<HTMLElement>('.nav-group');
+          if (!group) return;
+          const open = !group.classList.contains('is-open');
+          closeAllGroups();
+          if (open) {
+            group.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            const icon = group.querySelector<HTMLElement>('.nav-ic__on .anim-icon');
+            if (icon) win.__toolstoreAnim?.play(icon);
+          }
+          return;
+        }
+        return;
       }
+
+      // ---------- 桌面端 ----------
+      const trigger = target.closest<HTMLButtonElement>('.nav-link--parent');
+      const group = trigger?.closest<HTMLElement>('.nav-group') ?? null;
+      if (!trigger || !group) {
+        closeAllGroups();
+        return;
+      }
+      const open = !group.classList.contains('is-open');
+      closeAllGroups();
+      if (open) group.classList.add('is-open');
       trigger.setAttribute('aria-expanded', String(open));
+      if (!open) trigger.blur();
     });
 
-    // 鼠标移出整组（含菜单）就复位，避免点击展开后一直挂着
+    // 桌面端：鼠标移出整组就复位
     document.querySelectorAll<HTMLElement>('.nav-group').forEach((group) => {
       group.addEventListener('pointerleave', () => {
-        if (window.matchMedia('(max-width: 900px)').matches) return;
+        if (isMobile()) return;
         group.classList.remove('is-open');
         const trigger = group.querySelector<HTMLElement>('.nav-link--parent');
         trigger?.setAttribute('aria-expanded', 'false');
@@ -185,15 +274,24 @@ const isExact = (href: string) => {
 
     document.addEventListener('keydown', (event) => {
       if (event.key !== 'Escape') return;
-      document.querySelectorAll('.nav-group.is-open').forEach((item) => {
-        item.classList.remove('is-open');
-        item.querySelector('.nav-link--parent')?.setAttribute('aria-expanded', 'false');
-      });
+      closeAllGroups();
+      setOpen(false);
     });
+
+    // 换页 / 视口变宽：菜单收起来，滚动锁解开
+    document.addEventListener('astro:page-load', () => {
+      setOpen(false);
+      closeAllGroups();
+    });
+    window.addEventListener('resize', () => {
+      if (!isMobile()) setOpen(false);
+    });
+
+    setOpen(false);
   };
 
-  bindNavGroups();
-  document.addEventListener('astro:page-load', bindNavGroups);
+  bindNav();
+  document.addEventListener('astro:page-load', bindNav);
 </script>
 
 <style is:global>
@@ -214,5 +312,47 @@ const isExact = (href: string) => {
   .nav-link--external:hover .nav-external,
   .nav-link--external:focus-visible .nav-external {
     color: var(--blue);
+  }
+
+  /* 桌面端不显示导航图标，只有移动端全屏菜单里才出现 */
+  .nav-ic,
+  .nav-ic__on {
+    display: none;
+  }
+
+  .nav-toggle__fallback {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .nav-ic {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      color: var(--ink);
+      flex: none;
+    }
+
+    .nav-ic__off {
+      display: inline-flex;
+    }
+
+    .nav-ic .anim-icon,
+    .nav-ic svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* 展开态：只有准备了「展开」图标的组才切换（书本 → 打开的书），
+       没有第二态的组（地球、宫格）继续用原图标，不能整个消失 */
+    .nav-group.is-open .nav-ic:has(.nav-ic__on) .nav-ic__off {
+      display: none;
+    }
+
+    .nav-group.is-open .nav-ic__on {
+      display: inline-flex;
+    }
   }
 </style>

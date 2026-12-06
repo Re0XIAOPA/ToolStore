@@ -128,6 +128,35 @@ function scanEager() {
   eager.forEach((el) => io.observe(el));
 }
 
+/** 供其它脚本驱动：菜单开合、状态切换这类不是 hover 的动画 */
+async function setState(el: HTMLElement, on: boolean) {
+  try {
+    const mounted = anims.has(el);
+    const anim = await mount(el);
+    if (!anim) return;
+    // 第一次挂载且当前是「关」态：只停在首帧，不要当着用户的面反向播一遍
+    if (!mounted && !on) {
+      anim.goToAndStop(0, true);
+      return;
+    }
+    if (reduceMotion) {
+      anim.goToAndStop(on ? anim.totalFrames - 1 : 0, true);
+      return;
+    }
+    if (on) {
+      anim.setDirection(1);
+      anim.goToAndPlay(0, true);
+    } else {
+      anim.setDirection(-1);
+      anim.play();
+    }
+  } catch {
+    /* 忽略 */
+  }
+}
+
+(win as any).__toolstoreAnim = { play, setState };
+
 if (!reduceMotion) {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bind, { once: true });

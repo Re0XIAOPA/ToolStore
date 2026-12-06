@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import board from '../data/models.json';
+import { formatCnDate } from '../lib/date';
+
+const { meta, models } = board;
+
+/** 默认按上下文从大到小，其它维度在浏览器里重排，不重复渲染整张表 */
+const rows = [...models].sort((a, b) => b.context - a.context);
+
+const fmtContext = (value: number) => {
+  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(value % 1_000_000 === 0 ? 0 : 1)}M`;
+  if (value >= 1000) return `${Math.round(value / 1000)}K`;
+  return String(value);
+};
+
+const fmtPrice = (value: number) => (value === 0 ? '免费' : `$${value}`);
+const updatedAt = formatCnDate(meta.generatedAt.slice(0, 10));
+const generated = new Date(meta.generatedAt);
+const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${String(generated.getUTCMinutes()).padStart(2, '0')}`;
+---
+
+<BaseLayout
+  title="模型榜 — 上下文、价格与开源权重"
+  description="按上下文长度、输入价格、输出价格单独排序的大模型目录，数据来自 OpenRouter 公开目录，每天多次更新。"
+>
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Models</span>
+      <h1 class="page-title">模型榜</h1>
+      <p class="page-sub">
+        收录 {meta.count} 个模型、{meta.vendors} 家厂商。这里不做「综合分」——不同维度的量纲根本没法加权，所以每一列都能单独排序：想看谁上下文最长、谁最便宜、谁刚更新，切一下就行。
+      </p>
+      <p class="small muted" style="margin-top: 12px;">
+        数据来自 OpenRouter 公开目录，{updatedAt} {generatedTime} UTC 生成，随站点同步（每天 3 轮）自动更新。价格为美元 / 百万 token，仅作参考。
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <div class="segmented" role="group" aria-label="排序维度">
+        <button type="button" class="is-active" data-sort="context">上下文</button>
+        <button type="button" data-sort="priceIn">输入价</button>
+        <button type="button" data-sort="priceOut">输出价</button>
+        <button type="button" data-sort="created">最近上新</button>
+      </div>
+
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="5.8" />
+          <path d="m15.2 15.2 4.3 4.3" />
+        </svg>
+        <input id="model-search" type="search" placeholder="搜索模型或厂商" autocomplete="off" />
+      </label>
+    </div>
+
+    <div class="model-filters">
+      <label class="model-check">
+        <input type="checkbox" id="only-open" />
+        <span>只看开源权重</span>
+      </label>
+      <label class="model-check">
+        <input type="checkbox" id="only-free" />
+        <span>只看免费额度</span>
+      </label>
+      <p class="small muted" style="margin: 0 0 0 auto;">
+        当前显示 <strong id="model-count" style="color: var(--ink);">{rows.length}</strong> 个
+      </p>
+    </div>
+
+    <div class="model-table" id="model-table" role="table" aria-label="模型榜">
+      <div class="model-row model-row--head" role="row">
+        <span class="model-cell model-cell--rank" role="columnheader">#</span>
+        <span class="model-cell model-cell--name" role="columnheader">模型</span>
+        <span class="model-cell model-cell--num" role="columnheader" data-col="context">上下文</span>
+        <span class="model-cell model-cell--num" role="columnheader" data-col="priceIn">输入 / 百万</span>
+        <span class="model-cell model-cell--num" role="columnheader" data-col="priceOut">输出 / 百万</span>
+        <span class="model-cell model-cell--tags" role="columnheader">标签</span>
+      </div>
+
+      {
+        rows.map((model) => (
+          <div
+            class="model-row"
+            role="row"
+            data-name={`${model.name} ${model.vendor}`.toLowerCase()}
+            data-context={model.context}
+            data-price-in={model.priceIn}
+            data-price-out={model.priceOut}
+            data-created={model.created}
+            data-open={model.openWeight ? '1' : '0'}
+            data-free={model.priceIn === 0 && model.priceOut === 0 ? '1' : '0'}
+          >
+            <span class="model-cell model-cell--rank" role="cell"></span>
+            <span class="model-cell model-cell--name" role="cell">
+              <span class="model-name">{model.name}</span>
+              <span class="model-vendor">{model.vendor}</span>
+            </span>
+            <span class="model-cell model-cell--num" role="cell">
+              <span class="model-cell__k">上下文</span>{fmtContext(model.context)}
+            </span>
+            <span class="model-cell model-cell--num" role="cell">
+              <span class="model-cell__k">输入</span>{fmtPrice(model.priceIn)}
+            </span>
+            <span class="model-cell model-cell--num" role="cell">
+              <span class="model-cell__k">输出</span>{fmtPrice(model.priceOut)}
+            </span>
+            <span class="model-cell model-cell--tags" role="cell">
+              {model.openWeight && <span class="model-tag model-tag--open">开源</span>}
+              {model.modalities.slice(0, 2).map((item) => (
+                <span class="model-tag">{item === 'image' ? '图像' : item === 'audio' ? '音频' : item === 'video' ? '视频' : '文件'}</span>
+              ))}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="small muted" style="margin-top: 18px;">
+      排序说明：上下文按 token 数排；价格低的排前面（免费的置顶）；「最近上新」按上游发布顺序。数值缺失的排在最后，不做插值。
+    </p>
+  </div>
+</BaseLayout>
+
+<script>
+  type SortKey = 'context' | 'priceIn' | 'priceOut' | 'created';
+
+  const table = document.getElementById('model-table');
+  const search = document.getElementById('model-search') as HTMLInputElement | null;
+  const onlyOpen = document.getElementById('only-open') as HTMLInputElement | null;
+  const onlyFree = document.getElementById('only-free') as HTMLInputElement | null;
+  const countEl = document.getElementById('model-count');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented [data-sort]'));
+
+  if (table) {
+    const rows = Array.from(table.querySelectorAll<HTMLElement>('.model-row:not(.model-row--head)'));
+
+    const readNum = (row: HTMLElement, key: SortKey) =>
+      Number(row.dataset[key === 'priceIn' ? 'priceIn' : key === 'priceOut' ? 'priceOut' : key] ?? 0);
+
+    let sortKey: SortKey = 'context';
+
+    const apply = () => {
+      const keyword = (search?.value ?? '').trim().toLowerCase();
+      const wantOpen = Boolean(onlyOpen?.checked);
+      const wantFree = Boolean(onlyFree?.checked);
+
+      const visible = rows.filter((row) => {
+        if (keyword && !row.dataset.name!.includes(keyword)) return false;
+        if (wantOpen && row.dataset.open !== '1') return false;
+        if (wantFree && row.dataset.free !== '1') return false;
+        return true;
+      });
+
+      visible.sort((a, b) => {
+        const av = readNum(a, sortKey);
+        const bv = readNum(b, sortKey);
+        // 价格维度：便宜的在前；缺失（0）的沉底
+        if (sortKey === 'priceIn' || sortKey === 'priceOut') {
+          if (av === 0 && bv !== 0) return 1;
+          if (bv === 0 && av !== 0) return -1;
+          if (av !== bv) return av - bv;
+          return Number(b.dataset.context) - Number(a.dataset.context);
+        }
+        if (av !== bv) return bv - av;
+        return Number(b.dataset.context) - Number(a.dataset.context);
+      });
+
+      const shown = new Set(visible);
+      rows.forEach((row) => {
+        const on = shown.has(row);
+        row.hidden = !on;
+        if (on) table.appendChild(row);
+      });
+
+      visible.forEach((row, index) => {
+        const rank = row.querySelector('.model-cell--rank');
+        if (rank) rank.textContent = String(index + 1);
+      });
+
+      buttons.forEach((button) => button.classList.toggle('is-active', button.dataset.sort === sortKey));
+      if (countEl) countEl.textContent = String(visible.length);
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        sortKey = (button.dataset.sort as SortKey) ?? 'context';
+        apply();
+      });
+    });
+
+    let timer = 0;
+    search?.addEventListener('input', () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(apply, 120);
+    });
+    onlyOpen?.addEventListener('change', apply);
+    onlyFree?.addEventListener('change', apply);
+
+    apply();
+  }
+</script>

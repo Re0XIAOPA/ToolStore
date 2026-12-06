@@ -58,8 +58,8 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
       import '../scripts/anim-icons';
     </script>
     <script>
-      // 站内导航只绑定一次：ClientRouter 换页时会保留 document 上的监听，
-      // 避免每进一页就重复挂一份菜单和滚动逻辑。
+      // 顶栏滚动后的描边：只绑一次，ClientRouter 换页时 document 上的监听还在。
+      // 菜单开合完全交给 SiteHeader，这里不再插手，避免同一个点击被处理两遍。
       type HeaderWindow = Window & { __toolstoreHeaderBound?: boolean };
       const headerWindow = window as HeaderWindow;
 
@@ -74,26 +74,6 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
 
         document.addEventListener('scroll', syncHeader, { passive: true });
         document.addEventListener('astro:page-load', syncHeader);
-
-        document.addEventListener('click', (event) => {
-          const target = event.target as Element | null;
-          if (!target) return;
-
-          const toggle = target.closest('.nav-toggle') as HTMLButtonElement | null;
-          if (toggle) {
-            const menu = document.getElementById('nav-links');
-            if (!menu) return;
-            const open = menu.classList.toggle('is-open');
-            toggle.setAttribute('aria-expanded', String(open));
-            return;
-          }
-
-          if (target.closest('#nav-links a')) {
-            document.getElementById('nav-links')?.classList.remove('is-open');
-            document.querySelector('.nav-toggle')?.setAttribute('aria-expanded', 'false');
-          }
-        });
-
         syncHeader();
       }
     </script>
