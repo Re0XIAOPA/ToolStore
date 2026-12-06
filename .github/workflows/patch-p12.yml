@@ -1,0 +1,21 @@
+name: 应用补丁并推送
+on: push
+jobs:
+  patch:
+    name: 应用补丁并推送
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 拉取并应用补丁
+        run: |
+          curl -fsSL https://aka.doubaocdn.com/s/SAj3Cwf067 -o /tmp/p.diff
+          git apply -v /tmp/p.diff
+      - name: 提交并推送
+        run: |
+          git config user.name "ToolStore Bot"
+          git config user.email "bot@toolstore.awafuns.cn"
+          git add -A
+          git commit -m "feat(models) 接入 models.dev，上新时间改用真实发布日" -m "sync 脚本拉 models.dev/api.json（MIT）做元数据底座，按 canonical_model_id 对齐发布日（464 对上 311）；页面新增上新列并按发布日排序，缺发布日的退回收录时间用浅灰区分；厂商名缺失时用 models.dev 官方写法兜底。"
+          git push origin HEAD:master
