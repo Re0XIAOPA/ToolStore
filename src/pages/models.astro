@@ -116,7 +116,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
     </div>
 
     <p class="small muted" style="margin-top: 18px;">
-      排序说明：上下文按 token 数排；价格低的排前面（免费的置顶）；「最近上新」按上游发布顺序。数值缺失的排在最后，不做插值。
+      排序说明：上下文按 token 数排；价格低的排前面，价格 0 就是免费额度，也在最前；「最近上新」按上游发布顺序。数值缺失的排在最后，不做插值。
     </p>
   </div>
 </BaseLayout>
@@ -154,10 +154,8 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       visible.sort((a, b) => {
         const av = readNum(a, sortKey);
         const bv = readNum(b, sortKey);
-        // 价格维度：便宜的在前；缺失（0）的沉底
+        // 价格维度：便宜的在前；0 就是免费额度，同样排最前
         if (sortKey === 'priceIn' || sortKey === 'priceOut') {
-          if (av === 0 && bv !== 0) return 1;
-          if (bv === 0 && av !== 0) return -1;
           if (av !== bv) return av - bv;
           return Number(b.dataset.context) - Number(a.dataset.context);
         }
@@ -167,12 +165,13 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
 
       const shown = new Set(visible);
       rows.forEach((row) => {
-        const on = shown.has(row);
-        row.hidden = !on;
-        if (on) table.appendChild(row);
+        row.hidden = !shown.has(row);
       });
 
+      // 先按新顺序重排到 DOM 末尾，再写序号：两件事必须用同一个数组，
+      // 否则序号是排好的、行还是旧顺序。
       visible.forEach((row, index) => {
+        table.appendChild(row);
         const rank = row.querySelector('.model-cell--rank');
         if (rank) rank.textContent = String(index + 1);
       });
