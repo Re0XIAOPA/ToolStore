@@ -1,0 +1,31 @@
+name: 一次性补丁 p8
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    name: 应用厂商标补丁
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 下载并应用补丁
+        run: |
+          curl -fsSL "https://aka.doubaocdn.com/s/Zfyc2SNr6c" -o /tmp/p.diff
+          ls -l /tmp/p.diff
+          git apply -v /tmp/p.diff
+
+      - name: 提交并推送
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@toolstore.local"
+          git add -A
+          git commit -m "feat(models): 模型榜加厂商标，厂商名统一以 id 前缀为准" -m "- 每行左侧加 22px 厂商标，能拿到官方矢量标的放真图标，其余用首字母标" -m "- 新增 src/data/vendor-brands.ts 与 public/images/models/brands/*.svg" -m "- splitVendor 改用 id 前缀，修 SpaceXSI / MoonshotAI / Ibm Granite 这类上游脏名字" -m "- ~openai 等最新别名归并到同一厂商" -m "- changelog 补一条"
+          git push origin HEAD:master
