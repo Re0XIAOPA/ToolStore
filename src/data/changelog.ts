@@ -3,6 +3,19 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-06',
+    title: '热门改成图标标记，条款页上线，同步改为每天 6 轮',
+    tags: ['机场', '站点'],
+    items: [
+      '「热门」不再显示文字标签：只在机场名后面放一个橙色上升图标（循环播放），卡片边框同色提示；「常规」只保留青绿边框，名字后面不再挂字样。',
+      '详情页去掉「常规 / 热门」标签，只保留特惠、分类等原有信息，减少头部噪音。',
+      '新增条款页：用户协议、隐私政策、内容规范、Cookie 说明、许可与致谢，正文用 Markdown 维护（src/content/legal），页脚统一入口。',
+      '页脚补上技术栈与图标鸣谢：Astro · TypeScript · Cloudflare Pages，图标 useAnimations（MIT）、动画 lottie-web（MIT）。',
+      '数据同步从「每小时叫醒 + 不足 3 小时跳过」改为每天 6 个时间点直接抓一轮（北京 08 / 12 / 16 / 20 / 00 / 04 点），没有变化就不提交。',
+      '修复 astro check 找不到 lottie 子路径类型导致的构建失败；修复换页后新页面里的动态图标不自动播放的问题。',
+    ],
+  },
+  {
+    date: '2026-12-06',
     title: '机场加了「常规 / 热门」徽章，图标全部换成动态图标',
     tags: ['机场', '站点'],
     items: [

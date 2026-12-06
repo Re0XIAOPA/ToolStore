@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatCnDate } from '../../lib/date';
+import { withBase } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('legal');
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props;
+const { title, description, updated } = doc.data;
+const { Content } = await render(doc);
+const others = (await getCollection('legal'))
+  .filter((item) => item.id !== doc.id)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="legal-page">
+    <nav class="legal-breadcrumb" aria-label="位置">
+      <a href={withBase('/')}>首页</a>
+      <span aria-hidden="true">/</span>
+      <a href={withBase('/legal')}>条款</a>
+      <span aria-hidden="true">/</span>
+      <span>{title}</span>
+    </nav>
+
+    <header class="legal-head">
+      <h1>{title}</h1>
+      <p class="legal-desc">{description}</p>
+      <p class="legal-updated">最后更新：{formatCnDate(updated)}</p>
+    </header>
+
+    <div class="legal-body">
+      <Content />
+    </div>
+
+    <footer class="legal-foot">
+      <h2>其他条款</h2>
+      <ul>
+        {
+          others.map((item) => (
+            <li>
+              <a href={withBase(`/legal/${item.id}`)}>{item.data.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </footer>
+  </article>
+</BaseLayout>

@@ -649,8 +649,8 @@ button {
 
 .footer-inner {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 36px;
   max-width: var(--maxw);
   margin: 0 auto;
   padding: 56px 24px 32px;
@@ -3623,36 +3623,33 @@ button {
   stroke: currentColor;
 }
 
-/* ---------- 机场徽章：常规 / 热门 ---------- */
-.chip--regular {
-  border: 1px solid rgba(18, 165, 148, 0.28);
-  background: rgba(18, 165, 148, 0.1);
-  color: #0d8a78;
-  font-weight: 500;
+/* ---------- 机场标记：热门口碑图标（常规只用边框） ---------- */
+/* 热门：名字后面一个小图标，循环播放，亮橙偏红，带一点光晕但不抢标题 */
+.hot-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  margin-left: 4px;
+  color: #ff6a00;
+  vertical-align: -1px;
+  flex: none;
+  filter: drop-shadow(0 1px 3px rgba(255, 106, 0, 0.45));
 }
 
-.chip--hot {
-  border: 1px solid transparent;
-  background: linear-gradient(135deg, #ff8a3d 0%, #ff3d2e 55%, #ff2d55 100%);
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(255, 71, 45, 0.28);
+.hot-mark .anim-icon {
+  width: 17px;
+  height: 17px;
 }
 
-.chip--hot .anim-icon,
-.chip--regular .anim-icon {
-  width: 13px;
-  height: 13px;
-  margin-right: 2px;
-}
-
-/* 卡片边框跟着徽章走：常规走青绿，热门走橙红 */
+/* 卡片边框：常规青绿、热门亮橙，默认很淡，悬停才明显 */
 .card--regular {
-  border-color: rgba(18, 165, 148, 0.24);
+  border-color: rgba(18, 165, 148, 0.22);
 }
 
 .card--hot {
-  border-color: rgba(255, 77, 45, 0.3);
+  border-color: rgba(255, 106, 0, 0.26);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -3662,7 +3659,271 @@ button {
   }
 
   .card--hot:hover {
-    border-color: rgba(255, 77, 45, 0.55);
-    box-shadow: 0 12px 30px rgba(255, 77, 45, 0.14);
+    border-color: rgba(255, 106, 0, 0.5);
+    box-shadow: 0 12px 30px rgba(255, 106, 0, 0.13);
+  }
+}
+
+/* ---------- 条款 / 政策页（Markdown 渲染） ---------- */
+.legal-page,
+.legal-index {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.legal-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+.legal-breadcrumb a {
+  color: var(--muted);
+}
+
+.legal-breadcrumb a:hover {
+  color: var(--blue);
+}
+
+.legal-head h1 {
+  margin: 0 0 10px;
+  font-size: 34px;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.legal-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.legal-updated {
+  margin: 12px 0 0;
+  color: var(--muted-2);
+  font-size: 12.5px;
+}
+
+.legal-body {
+  margin-top: 34px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.85;
+}
+
+.legal-body h2 {
+  margin: 40px 0 14px;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.legal-body h2:first-child {
+  margin-top: 0;
+}
+
+.legal-body h3 {
+  margin: 26px 0 10px;
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.legal-body p {
+  margin: 0 0 14px;
+}
+
+.legal-body ul,
+.legal-body ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.legal-body li + li {
+  margin-top: 7px;
+}
+
+.legal-body a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+
+.legal-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legal-body code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-soft);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.legal-body pre {
+  overflow-x: auto;
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.legal-body pre code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+}
+
+.legal-body table {
+  width: 100%;
+  margin: 0 0 20px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.legal-body th,
+.legal-body td {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-body th {
+  background: var(--bg-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.legal-body blockquote {
+  margin: 0 0 18px;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--line-strong);
+  color: var(--muted);
+}
+
+.legal-foot {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.legal-foot h2 {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.legal-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-foot a {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.legal-foot a:hover {
+  color: var(--blue);
+}
+
+.legal-list {
+  display: grid;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-list a {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.legal-list a:hover {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.legal-list__title {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.legal-list__desc {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.legal-list__date {
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+/* footer 技术栈一行：桌面靠右，移动端换行 */
+.footer-stack {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  text-align: right;
+}
+
+.footer-stack a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.footer-stack a:hover {
+  color: var(--blue);
+}
+
+.footer-stack__sep {
+  color: var(--line-strong);
+  margin: 0 2px;
+}
+
+@media (max-width: 640px) {
+  .legal-page,
+  .legal-index {
+    padding: 26px 20px 64px;
+  }
+
+  .legal-head h1 {
+    font-size: 27px;
+  }
+
+  .footer-stack {
+    text-align: left;
   }
 }

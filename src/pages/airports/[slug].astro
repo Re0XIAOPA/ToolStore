@@ -135,25 +135,9 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
         {airport.tagline && <p class="detail-tagline">{airport.tagline}</p>}
 
         {
-          (isGone ||
-            airport.regular ||
-            airport.featured ||
-            airport.deal ||
-            tags.length > 0) && (
+          (isGone || airport.deal || tags.length > 0) && (
             <div class="detail-extra">
               {isGone && <span class="chip chip--gone">已跑路</span>}
-              {airport.regular && (
-                <span class="chip chip--regular">
-                  <Icon name="check-circle" eager />
-                  常规
-                </span>
-              )}
-              {airport.featured && (
-                <span class="chip chip--hot">
-                  <Icon name="star" eager />
-                  热门
-                </span>
-              )}
               {airport.deal && <span class="chip chip--deal">特惠年付</span>}
               {tags.map((tag) => (
                 <span class="chip">{tag}</span>

@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { formatCnDate } from '../../lib/date';
+import { withBase } from '../../lib/url';
+
+const docs = (await getCollection('legal')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+---
+
+<BaseLayout title="条款与政策" description="ToolStore 的用户协议、隐私政策、内容规范、Cookie 说明与开源许可。">
+  <div class="legal-index">
+    <header class="legal-head">
+      <h1>条款与政策</h1>
+      <p class="legal-desc">
+        本站只做公开信息整理，不提供代理服务、不代收款。下面几份文档说明我们怎么收集内容、怎么处理数据，以及你使用时需要注意什么。
+      </p>
+    </header>
+
+    <ul class="legal-list">
+      {
+        docs.map((doc) => (
+          <li>
+            <a href={withBase(`/legal/${doc.id}`)}>
+              <span class="legal-list__title">{doc.data.title}</span>
+              <span class="legal-list__desc">{doc.data.description}</span>
+              <span class="legal-list__date">更新于 {formatCnDate(doc.data.updated)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

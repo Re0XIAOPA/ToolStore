@@ -19,6 +19,8 @@ const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
 let player: Promise<any> | null = null;
 const anims: AnimMap = new Map();
+/** 同一份动画数据只下载一次：列表里多个「热门」图标共用一个 JSON */
+const dataCache = new Map<string, Promise<any>>();
 
 function loadPlayer() {
   if (!player) {
@@ -35,7 +37,12 @@ async function mount(el: HTMLElement): Promise<any> {
 
   const [lottie, data] = await Promise.all([
     loadPlayer(),
-    fetch(src).then((res) => (res.ok ? res.json() : null)),
+    (dataCache.get(src) ??
+      (dataCache.set(
+        src,
+        fetch(src).then((res) => (res.ok ? res.json() : null))
+      ),
+      dataCache.get(src)!)),
   ]);
   if (!data) return null;
 
@@ -67,9 +74,16 @@ async function play(el: HTMLElement) {
 }
 
 function bind() {
-  if (win.__toolstoreAnimIconsBound) return;
-  win.__toolstoreAnimIconsBound = true;
+  if (!win.__toolstoreAnimIconsBound) {
+    win.__toolstoreAnimIconsBound = true;
+    bindGlobal();
+  }
+  // 每次换页都重新扫一遍：ClientRouter 换 DOM 后，新页面里的自播图标要重新观察
+  scanEager();
+}
 
+/** 事件监听只挂一次（document 上不随换页失效） */
+function bindGlobal() {
   // 悬停 / 键盘聚焦：桌面端即时播放
   document.addEventListener(
     'mouseover',
@@ -91,7 +105,10 @@ function bind() {
     { passive: true }
   );
 
-  // 热门角标这类「自播」图标：进视口才播，避免首屏一次性把播放器和 JSON 全拉下来
+}
+
+/** 热门角标这类「自播」图标：进视口才播，避免首屏一次性把播放器和 JSON 全拉下来 */
+function scanEager() {
   const eager = document.querySelectorAll<HTMLElement>('[data-anim][data-anim-eager]');
   if (!eager.length) return;
   if (!('IntersectionObserver' in window)) {

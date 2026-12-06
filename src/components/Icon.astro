@@ -21,6 +21,7 @@ import globeIcon from './anim/globe.svg?raw';
 import zapIcon from './anim/zap.svg?raw';
 import alertCircle from './anim/alert-circle.svg?raw';
 import starIcon from './anim/star.svg?raw';
+import trendingUp from './anim/trending-up.svg?raw';
 import checkCircle from './anim/check-circle.svg?raw';
 
 interface Props {
@@ -46,6 +47,7 @@ interface Props {
     | 'spark'
     | 'alert'
     | 'star'
+    | 'trend'
     | 'check-circle';
   class?: string;
   /** 进入视口就自己播（热门角标这类提示性图标用） */
@@ -73,6 +75,8 @@ const ANIM: Record<string, { id: string; svg: string; mode: 'hover' | 'loop' }> 
   spark: { id: 'zap', svg: zapIcon, mode: 'hover' },
   alert: { id: 'alert-circle', svg: alertCircle, mode: 'hover' },
   star: { id: 'star', svg: starIcon, mode: 'loop' },
+  // 热门角标：热度上升，持续循环（比星星更像「热门」）
+  trend: { id: 'trending-up', svg: trendingUp, mode: 'loop' },
   'check-circle': { id: 'check-circle', svg: checkCircle, mode: 'loop' },
 };
 

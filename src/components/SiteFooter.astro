@@ -55,12 +55,29 @@ const year = new Date().getFullYear();
         </li>
       </ul>
     </div>
+
+    <div class="footer-col">
+      <h4>条款</h4>
+      <ul>
+        <li><a href={withBase('/legal/terms')}>用户协议</a></li>
+        <li><a href={withBase('/legal/privacy')}>隐私政策</a></li>
+        <li><a href={withBase('/legal/content')}>内容规范</a></li>
+        <li><a href={withBase('/legal/cookie')}>Cookie 说明</a></li>
+        <li><a href={withBase('/legal/license')}>许可与致谢</a></li>
+      </ul>
+    </div>
   </div>
 
   <div class="footer-bottom">
     <div class="footer-bottom__inner">
       <span>Copyright © 2023–{year} ToolStore. All rights reserved.</span>
-      <span>Astro · TypeScript · Cloudflare</span>
+      <span class="footer-stack">
+        Astro · TypeScript · Cloudflare Pages
+        <span class="footer-stack__sep">/</span>
+        图标 <a href="https://useanimations.com/" target="_blank" rel="noopener noreferrer">useAnimations</a>（MIT） ·
+        动画 <a href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener noreferrer">lottie-web</a>（MIT） ·
+        <a href={withBase('/legal/license')}>许可与致谢</a>
+      </span>
     </div>
   </div>
 </footer>
