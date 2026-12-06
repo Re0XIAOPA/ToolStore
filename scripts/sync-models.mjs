@@ -323,6 +323,9 @@ async function main() {
       const { vendor, name } = splitVendor(item.name, item.id);
       const pricing = item.pricing ?? {};
       const inputs = item.architecture?.input_modalities ?? [];
+      // 文本是所有模型的底座，放第一位；其余按 图像 > 视频 > 音频 > 文件 排，前三个才有位置
+      const ORDER = ['image', 'file', 'video', 'audio'];
+      const ordered = ['text', ...inputs.filter((m) => m !== 'text').sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))];
       return {
         id: item.id,
         name,
@@ -331,7 +334,7 @@ async function main() {
         priceIn: perMillion(pricing.prompt),
         priceOut: perMillion(pricing.completion),
         openWeight: Boolean(item.is_open_weight),
-        modalities: inputs.filter((m) => m !== 'text'),
+        modalities: ordered,
         created: item.created ?? 0,
         arena: arena.get(normName(name)) ?? null,
         webdev: webdev.get(normName(name))?.rating ?? null,
@@ -342,6 +345,11 @@ async function main() {
     })
     .filter((item) => item.context > 0)
     .sort((a, b) => b.context - a.context || a.name.localeCompare(b.name));
+
+  // 外部榜挂了不要静默降级：抓空就直接失败，避免把整列评分洗成 null 再推上线
+  if (arena.size === 0) {
+    throw new Error('Arena 总榜为空，放弃写入（外部源可能挂了）');
+  }
 
   if (models.length < MIN_MODELS) {
     throw new Error(`模型数 ${models.length} 低于阈值 ${MIN_MODELS}，放弃写入，避免坏数据覆盖`);

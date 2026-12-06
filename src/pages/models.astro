@@ -192,8 +192,10 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             </span>
             <span class="model-cell model-cell--tags" role="cell">
               {model.openWeight && <span class="model-tag model-tag--open">开源</span>}
-              {model.modalities.slice(0, 2).map((item) => (
-                <span class="model-tag">{item === 'image' ? '图像' : item === 'audio' ? '音频' : item === 'video' ? '视频' : '文档'}</span>
+              {model.modalities.slice(0, 3).map((item) => (
+                <span class="model-tag">
+                  {item === 'text' ? '文本' : item === 'image' ? '图像' : item === 'audio' ? '音频' : item === 'video' ? '视频' : '文件'}
+                </span>
               ))}
             </span>
           </div>
