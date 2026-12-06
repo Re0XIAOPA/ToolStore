@@ -15,16 +15,23 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: 修改并提交
+      - name: 修改
         run: |
           set -euo pipefail
-          python3 -c "p='src/styles/global.css';s=open(p).read();i=s.index('@keyframes loading-flow');j=s.index('}',i);b=s[i:j];b=b.replace('220% 50%','__A__').replace('0% 50%','220% 50%').replace('__A__','0% 50%');open(p,'w').write(s[:i]+b+s[j:])"
-          python3 -c "p='src/data/changelog.ts';s=open(p).read();k=\"      '修复 astro check\";t=\"      '顶部加载条的色带改成从右往左流动，和进度条向右推进形成对流，不再跟进度条同向跑。',
-\";s=s.replace(k,t+k,1);open(p,'w').write(s)"
+          python3 -c 'p="src/styles/global.css";s=open(p).read();s=s.replace("background-position: 220% 50%","background-position: __X__");s=s.replace("background-position: 0% 50%","background-position: 220% 50%");s=s.replace("background-position: __X__","background-position: 0% 50%");open(p,"w").write(s)'
+          python3 -c 'p="src/data/changelog.ts";s=open(p).read();i=s.index("items: [")+8;t="\n      \"顶部加载条的色带改成从右往左流动，和进度条向右推进形成对流，不再跟进度条同向跑。\",";open(p,"w").write(s[:i]+t+s[i:])'
           grep -n -A8 'keyframes loading-flow' src/styles/global.css
-          git diff --stat
+          sed -n '1,10p' src/data/changelog.ts
+
+      - name: 构建校验
+        run: |
+          set -euo pipefail
           npm ci --no-audit --no-fund
           npm run build
+
+      - name: 提交并推送
+        run: |
+          set -euo pipefail
           git config user.name "toolstore-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
