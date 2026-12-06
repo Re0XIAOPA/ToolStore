@@ -1,5 +1,5 @@
 import type { Airport, LineType, Mark } from '../types';
-import { sortByRankThenName } from '../../lib/sort';
+import { sortByBadgeThenRank, sortByRankThenName } from '../../lib/sort';
 
 import goneList from './gone';
 import naixi from './naixi';
@@ -153,9 +153,9 @@ function withDefaults(list: Airport[], category: 'paid' | 'free'): Airport[] {
 }
 
 // 数据源：这个数组只决定「谁被收录、属于付费还是免费」，不再决定最终顺序。
-// 排序在导出时统一交给 sortByRankThenName：
-//   1) 写了 rank 的是「常用」，数字越小越靠前（如 naixi = 1）；
-//   2) 没写 rank 的走 A-Z 自动排序，英文/数字整体在中文前面，中文按拼音。
+// 排序在导出时统一交给 sortByBadgeThenRank：
+//   1) 标了 regular（常规/常驻）的排最前，其次是 featured（热门/站长推荐），最后是普通机场；
+//   2) 组内先看 showcase（本期精选序号），再看 rank（数字越小越靠前），最后 A-Z。
 // 新增机场：新建 ./slug.ts → 上面 import → 在这里插入即可，位置不再影响排序。
 const airportList: Airport[] = [
   naixi,
@@ -224,7 +224,7 @@ export const goneAirports: Airport[] = sortByRankThenName([
   ),
 ]);
 
-export const paidAirports: Airport[] = sortByRankThenName(
+export const paidAirports: Airport[] = sortByBadgeThenRank(
   withDefaults(
     airportList.filter((airport) => airport.category !== 'free' && airport.status !== 'gone'),
     'paid'

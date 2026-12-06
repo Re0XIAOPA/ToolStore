@@ -48,7 +48,13 @@ const promoWindowJson = JSON.stringify(
 ---
 
 <a
-  class:list={['card', 'airport-card', isGone && 'airport-card--gone']}
+  class:list={[
+    'card',
+    'airport-card',
+    isGone && 'airport-card--gone',
+    !isGone && airport.regular && 'card--regular',
+    !isGone && !airport.regular && airport.featured && 'card--hot',
+  ]}
   href={withBase(`/airports/${airport.slug}${from && from !== 'all' ? `?from=${from}` : ''}`)}
   data-lines={lines.join(' ')}
   data-deal={String(Boolean(airport.deal))}
@@ -62,6 +68,18 @@ const promoWindowJson = JSON.stringify(
       <h3 class="airport-card__name">
         {airport.name}
         {isGone && <span class="chip chip--gone">已跑路</span>}
+        {!isGone && airport.regular && (
+          <span class="chip chip--regular">
+            <Icon name="check-circle" eager />
+            常规
+          </span>
+        )}
+        {!isGone && airport.featured && (
+          <span class="chip chip--hot">
+            <Icon name="star" eager />
+            热门
+          </span>
+        )}
       </h3>
       {airport.tagline && <p class="airport-card__tagline">{airport.tagline}</p>}
     </div>

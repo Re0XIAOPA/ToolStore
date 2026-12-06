@@ -139,6 +139,11 @@ export interface Airport {
   lines?: LineType[];
   /** 站长推荐 */
   featured?: boolean;
+  /**
+   * 常规/常驻标记：机场名后面挂「常规」徽章，卡片边框走青绿。
+   * 只是标记，随时可以关掉；排序权重最高（常规 > 热门 > 普通）。
+   */
+  regular?: boolean;
   /** 首页「本期值得看」顺序：数字越小越靠前；有 featured 的也会进这块，不写 showcase 的排在后面 */
   showcase?: number;
   /**

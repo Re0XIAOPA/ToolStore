@@ -62,3 +62,26 @@ function rankOf(item: Ranked): number {
 export function sortByRankThenName<T extends Ranked>(list: readonly T[]): T[] {
   return [...list].sort((a, b) => rankOf(a) - rankOf(b) || compareName(a.name, b.name));
 }
+
+/** 徽章权重：常规（常驻）0 > 热门（站长推荐）1 > 普通 2 */
+export function badgeWeight(item: { regular?: boolean; featured?: boolean }): number {
+  if (item.regular) return 0;
+  if (item.featured) return 1;
+  return 2;
+}
+
+/**
+ * 列表排序：常规 > 热门 > 普通；组内先看 showcase（本期精选），再看 rank，最后按名字。
+ * 组内不写 rank/showcase 的照旧走 A-Z。
+ */
+export function sortByBadgeThenRank<
+  T extends Ranked & { regular?: boolean; featured?: boolean; showcase?: number },
+>(list: readonly T[]): T[] {
+  return [...list].sort(
+    (a, b) =>
+      badgeWeight(a) - badgeWeight(b) ||
+      (a.showcase ?? 99) - (b.showcase ?? 99) ||
+      rankOf(a) - rankOf(b) ||
+      compareName(a.name, b.name)
+  );
+}

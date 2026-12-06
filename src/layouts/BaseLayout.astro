@@ -55,6 +55,9 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     <SiteFooter />
     <ImageZoom />
     <script>
+      import '../scripts/anim-icons';
+    </script>
+    <script>
       // 站内导航只绑定一次：ClientRouter 换页时会保留 document 上的监听，
       // 避免每进一页就重复挂一份菜单和滚动逻辑。
       type HeaderWindow = Window & { __toolstoreHeaderBound?: boolean };

@@ -11,6 +11,7 @@ const kitty: Airport = {
   logo: '/images/airports/kitty.png',
   mark: { text: 'K', from: '#ec4899', to: '#8b5cf6' },
   category: 'paid',
+  featured: true,
   rank: 11,
   showcase: 5,
   lines: ['direct'],

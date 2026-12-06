@@ -11,6 +11,7 @@ const tag: Airport = {
   ],
   mark: { text: 'TAG', from: '#ff5a5f', to: '#c9184a' },
   category: 'paid',
+  featured: true,
   rank: 10,
   showcase: 4,
   lines: ['dedicated'],

@@ -10,11 +10,11 @@ const hongxing: Airport = {
   ],
   logo: '/images/airports/hongxing.png',
   mark: { text: '红', from: '#dc2626', to: '#f97316' },
+  regular: true,
   rank: 4,
   showcase: 3,
   category: 'paid',
   lines: ['dedicated'],
-  featured: true,
   tags: ['EMBY 影视库', '流媒体解锁', '不限时流量包', '企业套餐'],
   site: 'https://hongxingdl.one/web/#/login?code=tClqjqkX',
   plans: [

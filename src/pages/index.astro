@@ -8,18 +8,13 @@ import { tools } from '../data/tools';
 import { navCategories, navItemCount } from '../data/nav';
 import { changelog } from '../data/changelog';
 import { formatCnDateShort } from '../lib/date';
-import { sortByRankThenName } from '../lib/sort';
+import { sortByBadgeThenRank, sortByRankThenName } from '../lib/sort';
 import { withBase } from '../lib/url';
 
-// 「本期值得看」：featured（站长推荐）与 showcase（本期精选）合并，按 showcase 数字排，其次 rank、名称
-const featuredAirports = [...paidAirports.filter((airport) => airport.featured || airport.showcase)]
-  .sort(
-    (a, b) =>
-      (a.showcase ?? 99) - (b.showcase ?? 99) ||
-      (a.rank ?? 999) - (b.rank ?? 999) ||
-      a.name.localeCompare(b.name)
-  )
-  .slice(0, 6);
+// 「本期值得看」：常规 / 热门 / 本期精选（showcase）都算候选，组内按 showcase → rank → 名称
+const featuredAirports = sortByBadgeThenRank(
+  paidAirports.filter((airport) => airport.regular || airport.featured || airport.showcase)
+).slice(0, 6);
 
 const allNavSites = navCategories.flatMap((category) => category.items.map((item) => ({ ...item, category })));
 
