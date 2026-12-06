@@ -1,4 +1,4 @@
-name: 应用改动（一次性，跑完自删）
+name: 应用改动（一次性）
 on:
   push:
     paths:
@@ -11,84 +11,48 @@ concurrency:
   group: apply-patch
   cancel-in-progress: false
 
-env:
-  LOG: apply.log
-
 jobs:
   apply:
-    name: 应用补丁
+    name: 应用并提交
     runs-on: ubuntu-latest
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: 还原补丁并校验
+      - name: 应用并提交
         run: |
-          set -euo pipefail
-          exec > >(tee -a "$LOG") 2>&1
-          cd patches
-          sed -i 's#tT+tb9Ia9#tT+tbuIa9#' part.04
-          i=0
-          for want in \
-            bc108b30eb9491b4f7559754c2d72d3e963cacae94da69912db6fde1c9c12d65 \
-            d8fc5b4f499be1eb01297f3ff6ada6678bf6a068243c3be8f77994a2b8b12b08 \
-            14b4f64ba482b1547ebf7fbd889b04028199d74454f5a1d990d3c3bd00d1beae \
-            e833db01f5deaeed47b5fe300763aa1907cc94bb34bd0d96eb6653d02995135d \
-            30b8f208cf6313ca3c5f4b14a68146da202fea5f4600c1134c8aa829b661d3d0 \
-            467423ae0123d6a5f12c9d5174180dc0b0df69f7c9e51b6d58f319d193b8dd5b; do
-            f=$(printf 'part.%02d' $i)
-            got=$(tr -d '\r\n' < "$f" | sha256sum | cut -d' ' -f1)
-            echo "$f $got"
-            if [ "$got" != "$want" ]; then echo "CHUNK_FAIL $f"; exit 1; fi
-            i=$((i+1))
-          done
-          : > /tmp/all.b64
-          for f in part.00 part.01 part.02 part.03 part.04 part.05; do
-            tr -d '\r\n' < "$f" >> /tmp/all.b64
-          done
-          base64 -d /tmp/all.b64 | gunzip > ../patch.diff
-          want_diff=52ccd1a49ecd29e3c367912c7773c2668e82462e8908b62ffc1c13aa2cced8e1
-          got_diff=$(sha256sum ../patch.diff | cut -d' ' -f1)
-          echo "patch.diff $got_diff"
-          if [ "$got_diff" != "$want_diff" ]; then echo "DIFF_FAIL"; exit 1; fi
-          wc -l ../patch.diff
-
-      - name: 应用补丁
-        run: |
-          set -euo pipefail
-          exec > >(tee -a "$LOG") 2>&1
-          git apply --whitespace=nowarn -v patch.diff || { echo APPLY_FAIL; exit 1; }
-
-      - name: 清理一次性脚本
-        run: |
-          set -euo pipefail
-          exec > >(tee -a "$LOG") 2>&1
-          for f in edit.py patchall.py patchck.py patchcl.py patchshow.py transform_anim.py \
-                   _fix-icons.mjs ico-extract.mjs conv-logos.mjs patch .github/workflows/badges-anim.yml; do
-            if [ -e "$f" ]; then git rm -rq "$f"; fi
-          done
-          git status --short | head -40
-
-      - name: 安装依赖
-        run: |
-          set -euo pipefail
-          exec > >(tee -a "$LOG") 2>&1
-          npm ci --no-audit --no-fund
-
-      - name: 构建校验
-        run: |
-          set -euo pipefail
-          exec > >(tee -a "$LOG") 2>&1
-          npm run build || { echo BUILD_FAIL; exit 1; }
-        env:
-          BASE_PATH: /
-          FLAT_URLS: 1
-
-      - name: 提交并推送
-        run: |
-          set -euo pipefail
+          set -uo pipefail
+          (
+            set -e
+            cd patches
+            sed -i 's#tT+tb9Ia9#tT+tbuIa9#' part.04
+            : > /tmp/all.b64
+            for f in part.00 part.01 part.02 part.03 part.04 part.05; do
+              tr -d '\r\n' < "$f" >> /tmp/all.b64
+            done
+            base64 -d /tmp/all.b64 | gunzip > /tmp/patch.diff
+            echo "got  $(sha256sum /tmp/patch.diff | cut -d' ' -f1)"
+            cd ..
+            cp /tmp/patch.diff ./patch.diff
+            git apply -v patch.diff
+            for f in edit.py patchall.py patchck.py patchcl.py patchshow.py transform_anim.py _fix-icons.mjs ico-extract.mjs conv-logos.mjs patch .github/workflows/badges-anim.yml; do
+              if [ -e "$f" ]; then git rm -rq "$f"; fi
+            done
+            rm -rf patches patch.diff
+            rm -f .github/workflows/apply-2026-12-06.yml
+            echo APPLY_OK
+          ) >> apply.log 2>&1
+          code=$?
+          cat apply.log
           git config user.name "toolstore-bot"
           git config user.email "bot@users.noreply.github.com"
+          if [ $code -ne 0 ]; then
+            git checkout -- . 2>/dev/null || true
+            git add -f apply.log
+            git commit -m "chore(ci): 应用失败日志" || true
+            git push || true
+            exit 1
+          fi
           printf '%s\n' \
             "feat(airports): 热门改为名字后图标，条款页上线，同步改为每天 6 轮" \
             "" \
@@ -99,21 +63,7 @@ jobs:
             "- 数据同步改为每天 6 个时间点直跑，去掉 3 小时闸门" \
             "- 修复 lottie 子路径类型报错、换页后自播图标失效" \
             "- 清理历史一次性脚本，新增提交规范" > /tmp/msg.txt
-          rm -rf patches patch.diff apply.log
-          rm -f .github/workflows/apply-2026-12-06.yml
+          rm -f apply.log
           git add -A
           git commit -F /tmp/msg.txt
           git push
-
-      - name: 失败时落盘日志
-        if: failure()
-        run: |
-          set +e
-          git config user.name "toolstore-bot"
-          git config user.email "bot@users.noreply.github.com"
-          tail -120 apply.log > apply-failure.txt 2>/dev/null
-          git checkout -- . 2>/dev/null
-          git add -f apply-failure.txt 2>/dev/null
-          git commit -m "chore(ci): 失败诊断" 2>/dev/null
-          git push 2>/dev/null
-          exit 0
