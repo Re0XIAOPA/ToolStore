@@ -51,14 +51,41 @@ const VENDOR_LABELS = {
   amazon: 'Amazon',
   microsoft: 'Microsoft',
   moonshotai: 'Moonshot',
+  'moonshot-ai': 'Moonshot',
   'z-ai': 'Z.ai',
   bytedance: 'ByteDance',
+  'bytedance-seed': 'ByteDance Seed',
   baidu: 'Baidu',
-  'thudm': 'THUDM',
+  minimax: 'MiniMax',
+  tencent: 'Tencent',
+  xiaomi: 'Xiaomi',
+  'ibm-granite': 'IBM',
+  'aion-labs': 'Aion Labs',
+  thinkingmachines: 'Thinking Machines',
+  inclusionai: 'InclusionAI',
+  'particle-ai': 'Particle AI',
+  'prism-ml': 'PrismML',
+  ricursiveai: 'Ricursive',
+  radixark: 'RadixArk',
+  scaledown: 'ScaleDown',
+  'inference-net': 'Inference.net',
+  nousresearch: 'Nous Research',
+  liquid: 'Liquid AI',
+  rekaai: 'Reka',
+  sakana: 'Sakana AI',
+  stepfun: 'StepFun',
+  upstage: 'Upstage',
+  tngtech: 'TNG',
+  typesafe: 'TypeSafe',
+  sao10k: 'Sao10K',
+  thedrummer: 'TheDrummer',
+  cognitivecomputations: 'Cognitive Computations',
+  thudm: 'THUDM',
 };
 
 const prettyVendor = (slug) => {
-  const key = String(slug || '').toLowerCase();
+  // OpenRouter 用「~openai」这类前缀表示「该厂商的最新别名」，去掉波浪号再查表
+  const key = String(slug || '').replace(/^~+/, '').toLowerCase();
   if (VENDOR_LABELS[key]) return VENDOR_LABELS[key];
   return key
     .split(/[-_]/)
@@ -67,12 +94,16 @@ const prettyVendor = (slug) => {
     .join(' ');
 };
 
-/** 「OpenAI: GPT-5」→ 厂商 OpenAI、名称 GPT-5；没有前缀时退回 id 的第一段 */
+/**
+ * 「OpenAI: GPT-5」→ 厂商 OpenAI、名称 GPT-5。
+ * 厂商以 id 前缀为准：上游 name 里的前缀并不干净（x-ai 写成 SpaceXSI、
+ * moonshotai 写成 MoonshotAI），直接拿来当厂商名会和别处对不上。
+ */
 const splitVendor = (fullName, id) => {
-  const match = /^([^:]{1,40}):\s*(.+)$/.exec(fullName ?? '');
-  if (match) return { vendor: match[1].trim(), name: match[2].trim() };
   const prefix = String(id).split('/')[0];
-  return { vendor: prettyVendor(prefix || 'Other'), name: fullName || id };
+  const vendor = prettyVendor(prefix || 'Other');
+  const match = /^([^:]{1,40}):\s*(.+)$/.exec(fullName ?? '');
+  return { vendor, name: match ? match[2].trim() : (fullName || id) };
 };
 
 /** 名字归一：忽略大小写、括号里的档位、标点和空格 */

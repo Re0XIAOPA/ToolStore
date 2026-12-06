@@ -4263,6 +4263,44 @@ button {
 }
 
 .model-cell--name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* 厂商标：有官方矢量标的放图标，没有的用首字母块，尺寸与灰阶统一 */
+.model-brand {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.model-brand img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.model-brand__mono {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  background: #f2f2f4;
+  color: #6e6e73;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.model-text {
   min-width: 0;
 }
 

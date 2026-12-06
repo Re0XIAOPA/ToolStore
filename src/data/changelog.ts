@@ -2,6 +2,17 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-07',
+    title: '模型榜加上厂商标，厂商名统一口径',
+    tags: ['模型'],
+    items: [
+      '模型榜每行左侧加了厂商标：能拿到官方矢量标的（OpenAI、Google、Anthropic、DeepSeek、Mistral、Meta、NVIDIA、Qwen、MiniMax、Moonshot、ByteDance、Baidu、小米、Perplexity、OpenRouter、Hugging Face）直接放图标，其余厂商用同尺寸的首字母标，不会出现破图。',
+      '厂商标按厂商去重，不按模型走：新厂商接进来先自动落首字母标，拿到官方 SVG 丢进 public/images/models/brands 再登记一行就换成真图标。',
+      '厂商名改以模型 id 前缀为准：上游 name 里的前缀不干净，之前把 x-ai 显示成 SpaceXSI、moonshotai 显示成 MoonshotAI、ibm-granite 显示成 Ibm Granite，现在统一成 xAI / Moonshot / IBM。',
+      '顺带把 ~openai 这类「最新别名」前缀归到对应厂商，不再单列成一个厂商。',
+    ],
+  },
+  {
     date: '2026-12-06',
     title: '模型榜接入 Arena 评分，手机分类不再挤成一团',
     tags: ['模型', '站点'],
