@@ -4269,21 +4269,26 @@ button {
   min-width: 0;
 }
 
+/* 表头「模型」跟着内容缩进：和图标同宽 + 间距，让列标题压住模型名，而不是压住图标 */
+.model-row--head .model-cell--name {
+  padding-left: 45px;
+}
+
 /* 厂商标：有官方矢量标的放图标，没有的用首字母块，尺寸与灰阶统一 */
 .model-brand {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 34px;
+  height: 34px;
   flex: none;
-  border-radius: 7px;
+  border-radius: 8px;
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .model-brand img {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
 }
 
@@ -4314,10 +4319,21 @@ button {
 }
 
 .model-vendor {
-  display: block;
-  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 12.5px;
+}
+
+.model-vendor__flag {
+  width: 17px;
+  height: 12px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
 }
 
 .model-cell--num {

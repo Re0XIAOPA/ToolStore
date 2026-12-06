@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '模型榜图标再放大，加国旗，表头对齐',
+    tags: ['模型'],
+    items: [
+      '厂商标再放大：底块 34px、图形 24px，跟「模型名 + 厂商名」两行整体居中对齐。',
+      '表头「模型」向右缩进 45px（图标宽 + 间距），列标题压住模型名，不再压住图标。',
+      '厂商名前面加了小国旗（17×12，圆角、细描边），按厂商总部所在国显示；拿不准的厂商不显示，不硬猜。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '模型榜图标放大，Gemini / Claude 改用系列标',
     tags: ['模型'],
     items: [

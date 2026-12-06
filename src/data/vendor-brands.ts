@@ -39,3 +39,47 @@ export const modelBrand = (name: string, vendor: string) => {
   }
   return vendorBrands[vendor] ?? null;
 };
+
+/**
+ * 厂商所在国家（ISO 3166-1 alpha-2），用于名称旁的小国旗。
+ * 只登记能确认的；拿不准的留空，宁可不显示也不标错。
+ */
+export const vendorCountry: Record<string, string> = {
+  OpenAI: 'us',
+  Google: 'us',
+  Anthropic: 'us',
+  Meta: 'us',
+  xAI: 'us',
+  Microsoft: 'us',
+  Amazon: 'us',
+  NVIDIA: 'us',
+  IBM: 'us',
+  Cohere: 'ca',
+  Mistral: 'fr',
+  DeepSeek: 'cn',
+  Qwen: 'cn',
+  Moonshot: 'cn',
+  'Z.ai': 'cn',
+  MiniMax: 'cn',
+  ByteDance: 'cn',
+  'ByteDance Seed': 'cn',
+  Baidu: 'cn',
+  Tencent: 'cn',
+  Xiaomi: 'cn',
+  StepFun: 'cn',
+  InclusionAI: 'cn',
+  OpenRouter: 'us',
+  Perplexity: 'us',
+  'Thinking Machines': 'us',
+  'Aion Labs': 'us',
+  'Nous Research': 'us',
+  'Liquid AI': 'us',
+  Morph: 'us',
+  Writer: 'us',
+  Fireworks: 'us',
+  'Reflection': 'us',
+  'Sakana AI': 'jp',
+  Upstage: 'kr',
+  KT: 'kr',
+  Reka: 'us',
+};

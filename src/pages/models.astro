@@ -4,8 +4,16 @@ import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import board from '../data/models.json';
 import { formatCnDate } from '../lib/date';
-import { modelBrand } from '../data/vendor-brands';
+import { modelBrand, vendorCountry } from '../data/vendor-brands';
 import { withBase } from '../lib/url';
+
+/** 国旗：只给登记过国家、且确实有这张 svg 的厂商显示 */
+const flagOf = (vendor: string) => {
+  const iso = vendorCountry[vendor];
+  if (!iso) return null;
+  const rel = `/images/flags/${iso}.svg`;
+  return fs.existsSync(path.join(process.cwd(), 'public', rel)) ? rel : null;
+};
 
 /** 品牌标只在文件确实存在时才输出，缺图不会变成破图标 */
 const brandOf = (name: string, vendor: string) => {
@@ -120,7 +128,20 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
               </span>
               <span class="model-text">
                 <span class="model-name">{model.name}</span>
-                <span class="model-vendor">{model.vendor}</span>
+                <span class="model-vendor">
+                  {
+                    flagOf(model.vendor) && (
+                      <img
+                        class="model-vendor__flag"
+                        src={withBase(flagOf(model.vendor)!)}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )
+                  }
+                  {model.vendor}
+                </span>
               </span>
             </span>
             <span class:list={['model-cell', 'model-cell--num', 'model-cell--score', model.arena && 'is-scored']} role="cell">
