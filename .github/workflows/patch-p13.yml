@@ -1,0 +1,21 @@
+name: 应用补丁并推送
+on: push
+jobs:
+  patch:
+    name: 应用补丁并推送
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 拉取并应用补丁
+        run: |
+          curl -fsSL https://aka.doubaocdn.com/s/VNZkOcUKCU -o /tmp/p.diff
+          git apply -v /tmp/p.diff
+      - name: 提交并推送
+        run: |
+          git config user.name "ToolStore Bot"
+          git config user.email "bot@toolstore.awafuns.cn"
+          git add -A
+          git commit -m "feat(models) 前端/看图榜、四色 Gemini、图标 40px" -m "sync 脚本扩展为 text/webdev/vision 三榜（159 / 128 个模型）；页面加偏好榜切换，评分列与排序跟随；Gemini 换四色星芒；厂商标 40px、图形 29px，行距与表头缩进同步。"
+          git push origin HEAD:master
