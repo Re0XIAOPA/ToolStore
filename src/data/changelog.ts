@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '模型榜图标放大，Gemini / Claude 改用系列标',
+    tags: ['模型'],
+    items: [
+      '厂商标从 22px 放大到 28px（图标 20px），和「模型名 + 厂商名」两行文字对得上，不显得缩在角落。',
+      '有独立标识的系列不再借厂商标：Gemini 全系用 Gemini 星芒、Claude 全系用 Claude 放射标，其余仍按厂商。',
+      'Google 换成官方四色 G（之前是单色蓝，看着不对味）。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '模型榜加上厂商标，厂商名统一口径',
     tags: ['模型'],
     items: [

@@ -22,3 +22,20 @@ export const vendorBrands: Record<string, string> = {
   OpenRouter: 'openrouter',
   'Hugging Face': 'huggingface',
 };
+
+/**
+ * 有些模型有自己独立的标识（Gemini 的星芒、Claude 的放射状），
+ * 用厂商标会显得不贴切，按模型名优先命中这些。
+ */
+const familyRules: Array<[RegExp, string]> = [
+  [/gemini/i, 'googlegemini'],
+  [/claude/i, 'claude'],
+];
+
+/** 先按模型系列找标，再退到厂商标；都没有就返回 null，由页面上首字母标 */
+export const modelBrand = (name: string, vendor: string) => {
+  for (const [pattern, slug] of familyRules) {
+    if (pattern.test(name)) return slug;
+  }
+  return vendorBrands[vendor] ?? null;
+};

@@ -4265,7 +4265,7 @@ button {
 .model-cell--name {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-width: 0;
 }
 
@@ -4273,17 +4273,17 @@ button {
 .model-brand {
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   flex: none;
-  border-radius: 6px;
+  border-radius: 7px;
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .model-brand img {
-  width: 15px;
-  height: 15px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
 }
 
@@ -4295,7 +4295,7 @@ button {
   border-radius: 6px;
   background: #f2f2f4;
   color: #6e6e73;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 650;
   letter-spacing: 0;
 }

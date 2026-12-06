@@ -4,12 +4,12 @@ import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import board from '../data/models.json';
 import { formatCnDate } from '../lib/date';
-import { vendorBrands } from '../data/vendor-brands';
+import { modelBrand } from '../data/vendor-brands';
 import { withBase } from '../lib/url';
 
 /** 品牌标只在文件确实存在时才输出，缺图不会变成破图标 */
-const brandOf = (vendor: string) => {
-  const slug = vendorBrands[vendor];
+const brandOf = (name: string, vendor: string) => {
+  const slug = modelBrand(name, vendor);
   if (!slug) return null;
   const rel = `/images/models/brands/${slug}.svg`;
   return fs.existsSync(path.join(process.cwd(), 'public', rel)) ? rel : null;
@@ -111,8 +111,8 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             <span class="model-cell model-cell--name" role="cell">
               <span class="model-brand" aria-hidden="true">
                 {
-                  brandOf(model.vendor) ? (
-                    <img src={withBase(brandOf(model.vendor)!)} alt="" loading="lazy" decoding="async" />
+                  brandOf(model.name, model.vendor) ? (
+                    <img src={withBase(brandOf(model.name, model.vendor)!)} alt="" loading="lazy" decoding="async" />
                   ) : (
                     <span class="model-brand__mono">{model.vendor.slice(0, 1)}</span>
                   )
