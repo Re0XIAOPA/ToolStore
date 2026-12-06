@@ -1,0 +1,27 @@
+TYPES_OK
+SLUG_OK
+GOUGOU_OK
+ORDER_OK
+CL_OK
+SLUG_CARD_OK
+CSS_OK
+RANK_OK
+DONE
+== grep ==
+src/data/airports/naixi.ts:14:  rank: 1,
+src/data/airports/naixi.ts:15:  showcase: 1,
+src/data/airports/dingji.ts:13:  rank: 2,
+src/data/airports/dingji.ts:14:  showcase: 2,
+src/data/airports/zaoan.ts:12:  rank: 3,
+src/data/airports/hongxing.ts:13:  rank: 4,
+src/data/airports/hongxing.ts:14:  showcase: 3,
+src/data/airports/apex.ts:18:  rank: 12,
+src/data/airports/apex.ts:19:  showcase: 6,
+src/data/airports/gougou.ts:4
+src/styles/global.css:2
+src/pages/airports/[slug].astro:1
+[2m07:51:22[22m   [34m└─[39m [2m/tools/index.html[22m [2m(+2ms)[22m 
+[2m07:51:22[22m [32m✓ Completed in 257ms.
+[39m
+[2m07:51:22[22m [34m[build][39m 82 page(s) built in [1m1.46s[22m
+[2m07:51:22[22m [34m[build][39m [1mComplete![22m

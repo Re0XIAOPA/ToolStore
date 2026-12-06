@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-06',
+    title: '狗狗加速套餐补全，精选改回常驻机场打头',
+    tags: ['机场'],
+    items: [
+      '狗狗加速按官网补齐四档套餐：标准 160 GB、高级 200 GB、豪华 500 GB、团队 5 TB，含各周期价格、速率、设备数与节点规模；协议改为 AnyTLS / Hysteria2 / Mieru / Naive / VMess。',
+      '套餐支持分周期标价，「购买方式」里会带上各档实际价格；每档节点规模也会显示。',
+      '本期值得看与机场列表都改回常驻机场打头：奶昔、顶级、早安云、红杏在前，Apex 不再排第一。',
+    ],
+  },
+  {
+    date: '2026-12-06',
     title: '本期值得看换成 kitty、TAG、Apex',
     tags: ['机场'],
     items: [

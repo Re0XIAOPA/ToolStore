@@ -45,6 +45,10 @@ export interface AirportPlan {
   speed?: string;
   /** 支持设备数 */
   devices?: string;
+  /** 分周期价格，如 [{ cycle: '月付', price: '¥ 16.90' }]；写了就在「购买方式」里带上各周期价 */
+  prices?: Array<{ cycle: BillingCycle; price: string }>;
+  /** 这一档的节点概况，如 65 节点 · 23 个地区；写不写都行 */
+  nodes?: string;
   /** 是否标「推荐」 */
   recommended?: boolean;
 }

@@ -39,6 +39,8 @@ const freePath = withBase('/airports/free');
 
 const lines = airport.lines ?? [];
 const plans = airport.plans ?? [];
+const priceOf = (plan: (typeof plans)[number], cycle: string) =>
+  plan.prices?.find((item) => item.cycle === cycle)?.price;
 const nodes = airport.nodes ?? [];
 const protocols = airport.protocols ?? [];
 const tags = airport.tags ?? [];
@@ -420,12 +422,18 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                             {plan.recommended && <span class="rec">推荐</span>}
                             {plan.price && <span class="plan-sub">{plan.price}</span>}
                           </td>
-                          <td>{plan.traffic ?? '—'}</td>
+                          <td>
+                            {plan.traffic ?? '—'}
+                            {plan.nodes && <span class="plan-sub">{plan.nodes}</span>}
+                          </td>
                           <td>
                             {plan.billing?.length ? (
                               <span class="billing">
                                 {plan.billing.map((cycle) => (
-                                  <span>{cycle}</span>
+                                  <span>
+                                    {cycle}
+                                    {priceOf(plan, cycle) && ` ${priceOf(plan, cycle)}`}
+                                  </span>
                                 ))}
                               </span>
                             ) : (
@@ -461,9 +469,12 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                             <div class="row">
                               <dt>购买方式</dt>
                               <dd>
-                                <span class="billing">
+                                <span class="billing billing--rows">
                                   {plan.billing.map((cycle) => (
-                                    <span>{cycle}</span>
+                                    <span>
+                                      {cycle}
+                                      {priceOf(plan, cycle) && ` ${priceOf(plan, cycle)}`}
+                                    </span>
                                   ))}
                                 </span>
                               </dd>
@@ -475,6 +486,14 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                             <div class="row">
                               <dt>网络速率</dt>
                               <dd>{plan.speed}</dd>
+                            </div>
+                          )
+                        }
+                        {
+                          plan.nodes && (
+                            <div class="row">
+                              <dt>节点</dt>
+                              <dd>{plan.nodes}</dd>
                             </div>
                           )
                         }

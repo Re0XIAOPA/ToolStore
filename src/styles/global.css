@@ -2096,6 +2096,17 @@ button {
   color: var(--muted);
 }
 
+.plan-card__meta .billing--rows {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.plan-card__meta .billing--rows span {
+  white-space: nowrap;
+}
+
 .plan-card__meta dd {
   display: flex;
   justify-content: flex-end;

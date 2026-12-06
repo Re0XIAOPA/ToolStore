@@ -10,6 +10,8 @@ const dingji: Airport = {
   ],
   logo: '/images/airports/dingjijichang.jpg',
   mark: { text: '顶', from: '#f7971e', to: '#ffd200' },
+  rank: 2,
+  showcase: 2,
   category: 'paid',
   lines: ['direct'],
   featured: true,

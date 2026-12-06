@@ -10,6 +10,8 @@ const hongxing: Airport = {
   ],
   logo: '/images/airports/hongxing.png',
   mark: { text: '红', from: '#dc2626', to: '#f97316' },
+  rank: 4,
+  showcase: 3,
   category: 'paid',
   lines: ['dedicated'],
   featured: true,
