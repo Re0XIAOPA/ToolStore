@@ -116,10 +116,10 @@ body {
 @keyframes loading-flow {
   /* 色带从右往左流，和进度条向右推进的方向相反，像液体被往里推 */
   from {
-    background-position: 220% 50%;
+    background-position: 0% 50%;
   }
   to {
-    background-position: 0% 50%;
+    background-position: 220% 50%;
   }
 }
 
