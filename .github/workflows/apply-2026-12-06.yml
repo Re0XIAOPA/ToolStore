@@ -18,10 +18,13 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: 校验并还原补丁
+      - name: 还原补丁并校验
         run: |
           set -euo pipefail
           cd patches
+          # 分片 04 上传时错了一个字符，这里定点修正（下方最终 diff 的 sha 会兜底校验）
+          sed -i 's#tT+tb9Ia9#tT+tbuIa9#' part.04
+
           i=0
           for want in \
             bc108b30eb9491b4f7559754c2d72d3e963cacae94da69912db6fde1c9c12d65 \
@@ -39,11 +42,20 @@ jobs:
             fi
             i=$((i+1))
           done
+
           : > /tmp/all.b64
           for f in part.00 part.01 part.02 part.03 part.04 part.05; do
             tr -d '\r\n' < "$f" >> /tmp/all.b64
           done
           base64 -d /tmp/all.b64 | gunzip > ../patch.diff
+
+          want_diff=52ccd1a49ecd29e3c367912c7773c2668e82462e8908b62ffc1c13aa2cced8e1
+          got_diff=$(sha256sum ../patch.diff | cut -d' ' -f1)
+          echo "patch.diff $got_diff"
+          if [ "$got_diff" != "$want_diff" ]; then
+            echo "::error::补丁内容校验失败"
+            exit 1
+          fi
           wc -l ../patch.diff
 
       - name: 应用补丁
