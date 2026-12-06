@@ -24,22 +24,15 @@ jobs:
           set -uo pipefail
           (
             set -e
-            cd patches
-            sed -i 's#tT+tb9Ia9#tT+tbuIa9#' part.04
-            : > /tmp/all.b64
-            for f in part.00 part.01 part.02 part.03 part.04 part.05; do
-              tr -d '\r\n' < "$f" >> /tmp/all.b64
-            done
-            base64 -d /tmp/all.b64 | gunzip > /tmp/patch.diff
-            echo "got  $(sha256sum /tmp/patch.diff | cut -d' ' -f1)"
-            cd ..
+            curl -fsSL "https://aka.doubaocdn.com/s/ThDv2TojtB" -o /tmp/patch.diff
+            echo "size $(wc -c < /tmp/patch.diff)"
+            echo "sha  $(sha256sum /tmp/patch.diff | cut -d' ' -f1)"
             cp /tmp/patch.diff ./patch.diff
             git apply -v patch.diff
             for f in edit.py patchall.py patchck.py patchcl.py patchshow.py transform_anim.py _fix-icons.mjs ico-extract.mjs conv-logos.mjs patch .github/workflows/badges-anim.yml; do
-              if [ -e "$f" ]; then git rm -rq "$f"; fi
+              if [ -e "$f" ]; then git rm -rq "$f" || true; fi
             done
             rm -rf patches patch.diff
-            rm -f .github/workflows/apply-2026-12-06.yml
             echo APPLY_OK
           ) >> apply.log 2>&1
           code=$?
