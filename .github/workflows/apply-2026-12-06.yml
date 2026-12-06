@@ -15,7 +15,8 @@ env:
   LOG: apply.log
 
 jobs:
-  应用:
+  apply:
+    name: 应用补丁
     runs-on: ubuntu-latest
     steps:
       - name: 检出仓库
@@ -101,16 +102,15 @@ jobs:
 - 清理历史一次性脚本，新增提交规范"
           git push
 
-      - name: 失败时上传日志
+      - name: 失败时落盘日志
         if: failure()
         run: |
           set +e
           git config user.name "toolstore-bot"
           git config user.email "bot@users.noreply.github.com"
           tail -120 apply.log > apply-failure.txt 2>/dev/null
-          cp apply.log apply-failure.log 2>/dev/null
           git checkout -- . 2>/dev/null
-          git add -f apply-failure.txt apply-failure.log 2>/dev/null
-          git commit -m "chore(ci): 失败诊断" -m "临时文件，定位后删除" 2>/dev/null
+          git add -f apply-failure.txt 2>/dev/null
+          git commit -m "chore(ci): 失败诊断" 2>/dev/null
           git push 2>/dev/null
           exit 0
