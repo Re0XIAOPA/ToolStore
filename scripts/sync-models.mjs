@@ -5,10 +5,9 @@
  * 为什么用 OpenRouter：它把各家模型的上下文长度、输入/输出价格、模态、是否开源权重
  * 统一成一份免鉴权的 JSON，结构稳定、许可干净，适合在构建期抓取。
  *
- * 不做的事：
- * - 不编造「综合评分」。不同维度量纲不同，硬算平均分只会得到一个没人信的排名，
- *   页面按维度单独排序，谁排第一取决于你选哪一列。
- * - 不抓 Arena 分数。社区快照接口从 2026-11 起返回空数据，等它恢复再接。
+ * 评分来源：LMArena（lmarena-ai/leaderboard-dataset）的 text 榜 overall 分类，
+ * 由 HuggingFace datasets-server 提供，属于人类偏好对战的 Elo 式评分。
+ * 只做「名字对齐」，不插值、不补分：对不上的模型 score 为 null。
  *
  * 输出：src/data/models.json
  * 用法：node scripts/sync-models.mjs [--dry]
@@ -21,6 +20,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'src', 'data', 'models.json');
 const API = process.env.MODELS_API || 'https://openrouter.ai/api/v1/models';
 const MIN_MODELS = 50;
+const ARENA_API =
+  'https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&where=%22category%22%3D%27overall%27';
+const ARENA_PAGE = 100;
 const dry = process.argv.includes('--dry');
 
 const log = (...args) => console.log('[models]', ...args);
@@ -73,6 +75,55 @@ const splitVendor = (fullName, id) => {
   return { vendor: prettyVendor(prefix || 'Other'), name: fullName || id };
 };
 
+/** 名字归一：忽略大小写、括号里的档位、标点和空格 */
+const normName = (value) =>
+  String(value ?? '')
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/[^a-z0-9]+/g, '');
+
+/**
+ * 抓 Arena 总榜。只有 overall 分类（约 400 行），分页拉完；
+ * 拿不到就返回空表，模型页照常出，不因为一个外部榜单挂掉整站同步。
+ */
+async function fetchArena() {
+  const rows = [];
+  try {
+    for (let offset = 0; offset < 1200; offset += ARENA_PAGE) {
+      const res = await fetch(`${ARENA_API}&offset=${offset}&length=${ARENA_PAGE}`, {
+        headers: { accept: 'application/json', 'user-agent': 'toolstore-models-sync' },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      const batch = Array.isArray(payload?.rows) ? payload.rows.map((item) => item.row) : [];
+      rows.push(...batch);
+      if (!batch.length || offset + ARENA_PAGE >= (payload?.num_rows_total ?? 0)) break;
+    }
+  } catch (error) {
+    log(`Arena 抓取失败，跳过评分：${error.message}`);
+    return new Map();
+  }
+
+  /** 同名不同档（High/Max）保留分最高的一条，页面上标注「同系列取最高」 */
+  const map = new Map();
+  for (const row of rows) {
+    const rating = Number(row?.rating);
+    if (!Number.isFinite(rating)) continue;
+    const key = normName(row.model_name);
+    if (!key) continue;
+    const prev = map.get(key);
+    const next = {
+      rating: Math.round(rating * 10) / 10,
+      rank: Number.isFinite(Number(row.rank)) ? Number(row.rank) : null,
+      votes: Number.isFinite(Number(row.vote_count)) ? Math.round(Number(row.vote_count)) : null,
+      name: row.model_name,
+    };
+    if (!prev || next.rating > prev.rating) map.set(key, next);
+  }
+  log(`Arena 总榜 ${rows.length} 行，去重后 ${map.size} 个模型`);
+  return map;
+}
+
 async function main() {
   const res = await fetch(API, {
     headers: { accept: 'application/json', 'user-agent': 'toolstore-models-sync' },
@@ -81,6 +132,8 @@ async function main() {
   const payload = await res.json();
   const raw = Array.isArray(payload?.data) ? payload.data : [];
   log(`上游返回 ${raw.length} 个模型`);
+
+  const arena = await fetchArena();
 
   const models = raw
     .filter((item) => item?.id && item?.name)
@@ -98,6 +151,7 @@ async function main() {
         openWeight: Boolean(item.is_open_weight),
         modalities: inputs.filter((m) => m !== 'text'),
         created: item.created ?? 0,
+        arena: arena.get(normName(name)) ?? null,
       };
     })
     .filter((item) => item.context > 0)
@@ -115,8 +169,13 @@ async function main() {
       sourceUrl: 'https://openrouter.ai/models',
       count: models.length,
       vendors: vendors.length,
-      /** Arena Elo 暂缺：上游快照接口从 2026-11 起返回空，恢复后再接 */
-      note: '价格单位为美元 / 百万 token，数据来自 OpenRouter 公开目录，仅作参考。',
+      scored: models.filter((m) => m.arena).length,
+      arena: {
+        source: 'LMArena text (overall)',
+        sourceUrl: 'https://lmarena.ai/leaderboard',
+        matched: models.filter((m) => m.arena).length,
+      },
+      note: '价格单位为美元 / 百万 token，数据来自 OpenRouter 公开目录；评分来自 LMArena 人类偏好对战，同系列多档位取最高分，仅作参考。',
     },
     vendors,
     models,

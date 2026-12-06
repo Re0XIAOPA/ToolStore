@@ -617,21 +617,27 @@ button {
     height: 20px;
   }
 
-  /* 全屏抽屉：盖住整页，header 留在最上层当标题栏 */
+  /* 全屏抽屉：盖住整页，header 留在最上层当标题栏。
+     iOS Safari 上必须用 dvh，并且打开时去掉 header 的毛玻璃——
+     backdrop-filter 会建立 containing block，fixed 子元素会退化成相对 header 定位，
+     表现就是抽屉只有上面一截、下面露出正文。 */
   .nav-links {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: calc(var(--nav-h) + 10px) 18px 40px;
+    height: 100vh;
+    height: 100dvh;
+    padding: calc(var(--nav-h) + 10px) 18px calc(40px + env(safe-area-inset-bottom));
     border: 0;
     border-radius: 0;
     background: #fbfbfd;
-    -webkit-backdrop-filter: saturate(180%) blur(22px);
-    backdrop-filter: saturate(180%) blur(22px);
     box-shadow: none;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -654,7 +660,9 @@ button {
 
   body.nav-open .site-header {
     background: transparent;
-    z-index: 40;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
   }
 
   /* 抽屉铺满时，品牌和关闭按钮要浮在它上面，否则像被蒙住 */
@@ -991,8 +999,8 @@ button {
 }
 
 .hero__stats {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
   align-items: center;
   justify-content: center;
   gap: 0;
@@ -1000,15 +1008,14 @@ button {
   padding: 18px 8px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  max-width: 720px;
+  max-width: 880px;
   margin-left: auto;
   margin-right: auto;
 }
 
 .hero__stat {
-  flex: 1 1 0;
-  min-width: 120px;
-  padding: 4px 18px;
+  min-width: 0;
+  padding: 4px 12px;
   text-align: center;
 }
 
@@ -1018,7 +1025,7 @@ button {
 
 .hero__stat strong {
   display: block;
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 650;
   letter-spacing: -0.02em;
 }
@@ -1037,20 +1044,35 @@ button {
     padding-top: calc(72px + var(--nav-h));
   }
 
+  /* 手机上固定两列：项数会变（现在 6 项），用 grid 比 flex-wrap 稳 */
   .hero__stats {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 6px 0;
   }
 
   .hero__stat {
-    flex: 1 1 40%;
+    flex: none;
+    min-width: 0;
+    padding: 14px 8px;
   }
 
   .hero__stat + .hero__stat {
     border-left: 0;
   }
 
-  .hero__stat:nth-child(n + 3) {
-    margin-top: 14px;
+  /* 2、4、6 项右侧补一条竖线，3、5 项上方补横线，像真正的表格 */
+  .hero__stat:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+
+  .hero__stat:nth-child(2n + 1):not(:first-child) {
+    border-top: 1px solid var(--line);
+  }
+
+  .hero__stat:nth-child(even):not(:nth-child(2)) {
+    border-top: 1px solid var(--line);
   }
 
   .hero h1 {
@@ -1811,18 +1833,51 @@ button {
 }
 
 @media (max-width: 560px) {
-  /* 按钮个数会变（3 个、4 个），用等分 flex 而不是固定列数，免得换行 */
+  /* 默认横向滚动：分类多的页面（机场 9 项）不能让按钮被压扁 */
   .segmented {
-    display: flex;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     padding: 4px;
-    border-radius: 16px;
+    border-radius: 980px;
+    scroll-snap-type: x proximity;
   }
 
   .segmented button {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+    scroll-snap-align: center;
+  }
+
+  /* 只有按钮少（≤4 个）时，才铺满等分，避免右边空一截 */
+  /* 横向可滚动时右/左边缘做渐隐，别把最后一个按钮切得像坏了 */
+  .segmented[data-fade='end'] {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+  }
+
+  .segmented[data-fade='start'] {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 26px);
+    mask-image: linear-gradient(90deg, transparent, #000 26px);
+  }
+
+  .segmented[data-fade='both'] {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+  }
+
+  .segmented--fit {
+    display: flex;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .segmented--fit button {
+    flex: 1 1 0;
     padding: 10px 6px;
     font-size: 12.5px;
+    text-align: center;
   }
 }
 
@@ -2379,6 +2434,40 @@ button {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* 未加载的截图：占位块，点击才去下载真图 */
+.shot-lazy {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 132px;
+  border-style: dashed !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  background: rgba(0, 0, 0, 0.02) !important;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.shot-lazy:hover {
+  border-color: rgba(0, 113, 227, 0.35) !important;
+  background: rgba(0, 113, 227, 0.03) !important;
+}
+
+.shot-lazy__hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.shot-lazy__hint--error {
+  color: #b45309;
+}
+
+.shot-lazy[data-loaded='1'] {
+  display: block !important;
+  min-height: 0;
+  border-style: solid !important;
+  border-color: var(--line) !important;
+  background: var(--bg-soft) !important;
 }
 
 /* 折叠区里的普通内容（测试报告等） */
@@ -4128,7 +4217,7 @@ button {
 
 .model-row {
   display: grid;
-  grid-template-columns: 46px minmax(200px, 1.7fr) 96px 104px 104px 168px;
+  grid-template-columns: 44px minmax(180px, 1.7fr) 62px 88px 96px 96px 150px;
   gap: 14px;
   align-items: center;
   padding: 12px 18px;
@@ -4182,6 +4271,12 @@ button {
 
 .model-cell__k {
   display: none;
+}
+
+/* 有 Arena 分的行，数字稍微加重，扫一眼就能挑出来 */
+.model-cell--score.is-scored {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .model-tag {

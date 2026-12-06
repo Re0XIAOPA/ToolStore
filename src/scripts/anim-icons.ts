@@ -58,6 +58,8 @@ async function mount(el: HTMLElement): Promise<any> {
     autoplay: false,
     animationData: data,
   });
+  const speed = Number(el.dataset.animSpeed);
+  if (Number.isFinite(speed) && speed > 0) anim.setSpeed(speed);
   anims.set(el, anim);
   return anim;
 }

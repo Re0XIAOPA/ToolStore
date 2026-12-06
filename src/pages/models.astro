@@ -5,8 +5,10 @@ import { formatCnDate } from '../lib/date';
 
 const { meta, models } = board;
 
-/** 默认按上下文从大到小，其它维度在浏览器里重排，不重复渲染整张表 */
-const rows = [...models].sort((a, b) => b.context - a.context);
+/** 默认按 Arena 评分从高到低（没评分的沉底），其它维度在浏览器里重排 */
+const rows = [...models].sort(
+  (a, b) => (b.arena?.rating ?? -1) - (a.arena?.rating ?? -1) || b.context - a.context,
+);
 
 const fmtContext = (value: number) => {
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(value % 1_000_000 === 0 ? 0 : 1)}M`;
@@ -21,24 +23,25 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
 ---
 
 <BaseLayout
-  title="模型榜 — 上下文、价格与开源权重"
-  description="按上下文长度、输入价格、输出价格单独排序的大模型目录，数据来自 OpenRouter 公开目录，每天多次更新。"
+  title="模型榜 — Arena 评分、上下文与价格"
+  description="LMArena 人类偏好评分领衔的模型榜，可再按上下文长度、输入价格、输出价格、上新时间单列排序，数据每天多次更新。"
 >
   <div class="container">
     <header class="page-head">
       <span class="eyebrow">Models</span>
       <h1 class="page-title">模型榜</h1>
       <p class="page-sub">
-        收录 {meta.count} 个模型、{meta.vendors} 家厂商。这里不做「综合分」——不同维度的量纲根本没法加权，所以每一列都能单独排序：想看谁上下文最长、谁最便宜、谁刚更新，切一下就行。
+        收录 {meta.count} 个模型、{meta.vendors} 家厂商。评分是 <strong>LMArena 的人类偏好分</strong>，不是我们加权算出来的；{meta.scored} 个模型对上了榜，其余的只列上下文和价格，不补分。每一列都能单独排序：想看谁最强、谁最长、谁最便宜、谁刚上新，切一下就行。
       </p>
       <p class="small muted" style="margin-top: 12px;">
-        数据来自 OpenRouter 公开目录，{updatedAt} {generatedTime} UTC 生成，随站点同步（每天 3 轮）自动更新。价格为美元 / 百万 token，仅作参考。
+        模型与价格来自 OpenRouter 公开目录，评分来自 LMArena text 总榜（同系列多档位取最高分）；{updatedAt} {generatedTime} UTC 生成，随站点同步（每天 3 轮）自动更新。价格为美元 / 百万 token，仅作参考。
       </p>
     </header>
 
     <div class="toolbar">
-      <div class="segmented" role="group" aria-label="排序维度">
-        <button type="button" class="is-active" data-sort="context">上下文</button>
+      <div class="segmented segmented--fit" role="group" aria-label="排序维度">
+        <button type="button" class="is-active" data-sort="arena">评分</button>
+        <button type="button" data-sort="context">上下文</button>
         <button type="button" data-sort="priceIn">输入价</button>
         <button type="button" data-sort="priceOut">输出价</button>
         <button type="button" data-sort="created">最近上新</button>
@@ -71,6 +74,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       <div class="model-row model-row--head" role="row">
         <span class="model-cell model-cell--rank" role="columnheader">#</span>
         <span class="model-cell model-cell--name" role="columnheader">模型</span>
+        <span class="model-cell model-cell--num" role="columnheader" data-col="arena">评分</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="context">上下文</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="priceIn">输入 / 百万</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="priceOut">输出 / 百万</span>
@@ -83,6 +87,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             class="model-row"
             role="row"
             data-name={`${model.name} ${model.vendor}`.toLowerCase()}
+            data-arena={model.arena?.rating ?? 0}
             data-context={model.context}
             data-price-in={model.priceIn}
             data-price-out={model.priceOut}
@@ -94,6 +99,10 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             <span class="model-cell model-cell--name" role="cell">
               <span class="model-name">{model.name}</span>
               <span class="model-vendor">{model.vendor}</span>
+            </span>
+            <span class:list={['model-cell', 'model-cell--num', 'model-cell--score', model.arena && 'is-scored']} role="cell">
+              <span class="model-cell__k">评分</span>
+              {model.arena ? model.arena.rating.toFixed(1) : '—'}
             </span>
             <span class="model-cell model-cell--num" role="cell">
               <span class="model-cell__k">上下文</span>{fmtContext(model.context)}
@@ -122,7 +131,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
 </BaseLayout>
 
 <script>
-  type SortKey = 'context' | 'priceIn' | 'priceOut' | 'created';
+  type SortKey = 'arena' | 'context' | 'priceIn' | 'priceOut' | 'created';
 
   const table = document.getElementById('model-table');
   const search = document.getElementById('model-search') as HTMLInputElement | null;
@@ -134,10 +143,9 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
   if (table) {
     const rows = Array.from(table.querySelectorAll<HTMLElement>('.model-row:not(.model-row--head)'));
 
-    const readNum = (row: HTMLElement, key: SortKey) =>
-      Number(row.dataset[key === 'priceIn' ? 'priceIn' : key === 'priceOut' ? 'priceOut' : key] ?? 0);
+    const readNum = (row: HTMLElement, key: SortKey) => Number(row.dataset[key] ?? 0);
 
-    let sortKey: SortKey = 'context';
+    let sortKey: SortKey = 'arena';
 
     const apply = () => {
       const keyword = (search?.value ?? '').trim().toLowerCase();
@@ -154,6 +162,13 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       visible.sort((a, b) => {
         const av = readNum(a, sortKey);
         const bv = readNum(b, sortKey);
+        // 评分：没对上的（0）永远沉底，不参与比较
+        if (sortKey === 'arena') {
+          if (av === 0 && bv !== 0) return 1;
+          if (bv === 0 && av !== 0) return -1;
+          if (av !== bv) return bv - av;
+          return Number(b.dataset.context) - Number(a.dataset.context);
+        }
         // 价格维度：便宜的在前；0 就是免费额度，同样排最前
         if (sortKey === 'priceIn' || sortKey === 'priceOut') {
           if (av !== bv) return av - bv;

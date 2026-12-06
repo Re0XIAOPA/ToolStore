@@ -7,6 +7,7 @@ import { paidAirports, freeAirports } from '../data/airports';
 import { tools } from '../data/tools';
 import { navCategories, navItemCount } from '../data/nav';
 import { changelog } from '../data/changelog';
+import modelBoard from '../data/models.json';
 import { formatCnDateShort } from '../lib/date';
 import { sortByBadgeThenRank } from '../lib/sort';
 import { withBase } from '../lib/url';
@@ -58,12 +59,20 @@ const recentLogs = changelog.slice(0, 6);
           <span>付费机场</span>
         </div>
         <div class="hero__stat">
+          <strong>{freeAirports.length}</strong>
+          <span>免费机场</span>
+        </div>
+        <div class="hero__stat">
           <strong>{tools.length}</strong>
           <span>代理客户端</span>
         </div>
         <div class="hero__stat">
           <strong>{navItemCount}</strong>
           <span>导航站点</span>
+        </div>
+        <div class="hero__stat">
+          <strong>{modelBoard.meta.count}</strong>
+          <span>个模型</span>
         </div>
         <div class="hero__stat">
           <strong>{changelog.length}</strong>

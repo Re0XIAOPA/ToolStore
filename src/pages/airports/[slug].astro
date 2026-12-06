@@ -519,8 +519,15 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                     </summary>
                     <div class="shot-acc__body">
                       {planShots.map((shot) => (
-                        <a href={withBase(shot.src)} target="_blank" rel="noopener noreferrer">
-                          <img src={withBase(shot.src)} alt={shot.alt ?? ''} loading="lazy" decoding="async" />
+                        <a
+                          class="shot-lazy"
+                          href={withBase(shot.src)}
+                          data-shot-src={withBase(shot.src)}
+                          data-shot-alt={shot.alt ?? '套餐截图'}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span class="shot-lazy__hint">点击加载截图</span>
                         </a>
                       ))}
                     </div>
@@ -542,8 +549,15 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
                 <div class="acc-body">
                   <div class="report-grid">
                     {reports.map((report) => (
-                      <a href={withBase(report.src)} target="_blank" rel="noopener noreferrer">
-                        <img src={withBase(report.src)} alt={report.alt ?? ''} loading="lazy" decoding="async" />
+                      <a
+                        class="shot-lazy"
+                        href={withBase(report.src)}
+                        data-shot-src={withBase(report.src)}
+                        data-shot-alt={report.alt ?? '测试报告'}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span class="shot-lazy__hint">点击加载报告</span>
                       </a>
                     ))}
                   </div>

@@ -79,6 +79,79 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     </script>
     <script>
       /**
+       * 手机上的分段按钮是一行横向滚动的，滚动到边上时给边缘做渐隐，
+       * 免得最后一个按钮像被裁掉了。
+       */
+      const markSegmentedFade = () => {
+        document.querySelectorAll<HTMLElement>('.segmented').forEach((bar) => {
+          const scrollable = bar.scrollWidth - bar.clientWidth > 4;
+          if (!scrollable) {
+            bar.removeAttribute('data-fade');
+            return;
+          }
+          const atStart = bar.scrollLeft <= 2;
+          const atEnd = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 2;
+          bar.dataset.fade = atStart ? 'end' : atEnd ? 'start' : 'both';
+        });
+      };
+
+      const refreshSegmentedFade = () => {
+        window.requestAnimationFrame(markSegmentedFade);
+      };
+
+      refreshSegmentedFade();
+      window.addEventListener('load', refreshSegmentedFade);
+      window.addEventListener('resize', refreshSegmentedFade);
+      document.addEventListener('astro:page-load', refreshSegmentedFade);
+      document.querySelectorAll<HTMLElement>('.segmented').forEach((bar) => {
+        bar.addEventListener('scroll', markSegmentedFade, { passive: true });
+      });
+    </script>
+    <script>
+      /**
+       * 详情页大图：默认只渲染占位块，点一下才去下载真图。
+       * 截图动辄几百 KB，详情页首屏不该为折叠区里的图付流量。
+       * 用 capture 阶段拦下第一次点击，避免被全站图片预览抢走。
+       */
+      type ShotWindow = Window & { __toolstoreShotBound?: boolean };
+      const shotWindow = window as ShotWindow;
+
+      if (!shotWindow.__toolstoreShotBound) {
+        shotWindow.__toolstoreShotBound = true;
+
+        document.addEventListener(
+          'click',
+          (event) => {
+            const link = (event.target as Element | null)?.closest?.('[data-shot-src]') as HTMLAnchorElement | null;
+            if (!link || link.dataset.loaded === '1') return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const img = document.createElement('img');
+            img.src = link.dataset.shotSrc as string;
+            img.alt = link.dataset.shotAlt ?? '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.addEventListener('load', () => {
+              link.dataset.loaded = '1';
+            });
+            img.addEventListener('error', () => {
+              link.replaceChildren(Object.assign(document.createElement('span'), {
+                className: 'shot-lazy__hint shot-lazy__hint--error',
+                textContent: '加载失败，点这里直接打开原图',
+              }));
+              link.dataset.loaded = '1';
+            });
+
+            link.replaceChildren(img);
+          },
+          { capture: true }
+        );
+      }
+    </script>
+    <script>
+      /**
        * 机场卡片上的「优惠码」标签：按访问者本地时间判定，全部过期就隐藏。
        * 只隐藏、不删除，时间没到或者标签本来就没有有效期时保持原样；
        * 页面停留超过一分钟会重新判定，部署后不用重新构建也能自动消失。

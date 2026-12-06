@@ -18,6 +18,9 @@ export default defineConfig({
   trailingSlash: flatUrls ? 'never' : 'ignore',
   build: {
     format: flatUrls ? 'file' : 'directory',
+    // 全站样式内联进 HTML：一次请求就能拿到首屏样式，
+    // 代价是每页多几 KB，但省掉一个阻塞渲染的 CSS 请求。
+    inlineStylesheets: 'always',
   },
   prefetch: {
     prefetchAll: true,

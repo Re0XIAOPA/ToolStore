@@ -30,8 +30,13 @@ import exploreIcon from './anim/explore.svg?raw';
 import fileTextIcon from './anim/file-text.svg?raw';
 import chevronUp from './anim/chevron-up.svg?raw';
 import menuMorph from './anim/menu-v2.svg?raw';
+import toolIcon from './anim/tool.svg?raw';
+import linkIcon from './anim/link.svg?raw';
+import usersIcon from './anim/users.svg?raw';
 
 interface Props {
+  /** 播放倍速：状态切换类动画（菜单开合）默认偏慢，可以单独调快 */
+  speed?: number;
   name:
     | 'bag'
     | 'menu'
@@ -60,6 +65,9 @@ interface Props {
     | 'chart'
     | 'explore'
     | 'doc'
+    | 'tool'
+    | 'link'
+    | 'users'
     | 'chevron-up'
     | 'menu-morph'
     | 'check-circle';
@@ -97,12 +105,16 @@ const ANIM: Record<string, { id: string; svg: string; mode: 'hover' | 'loop' }> 
   'book-open': { id: 'book-open', svg: bookOpenIcon, mode: 'hover' },
   chart: { id: 'bar-chart', svg: chartIcon, mode: 'hover' },
   explore: { id: 'explore', svg: exploreIcon, mode: 'hover' },
+  tool: { id: 'tool', svg: toolIcon, mode: 'hover' },
+  link: { id: 'link', svg: linkIcon, mode: 'hover' },
+  users: { id: 'users', svg: usersIcon, mode: 'hover' },
   doc: { id: 'file-text', svg: fileTextIcon, mode: 'hover' },
   'chevron-up': { id: 'chevron-up', svg: chevronUp, mode: 'hover' },
   // 汉堡 ↔ 关闭：点一下正放，再点倒放
   'menu-morph': { id: 'menu-v2', svg: menuMorph, mode: 'hover' },
 };
 
+const { speed } = Astro.props;
 const anim = ANIM[name];
 ---
 
@@ -113,6 +125,7 @@ const anim = ANIM[name];
       data-anim={`/anim/${anim.id}.json`}
       data-anim-mode={anim.mode}
       data-anim-eager={eager ? '1' : undefined}
+      data-anim-speed={speed ? String(speed) : undefined}
       aria-hidden="true"
     >
       <Fragment set:html={anim.svg} />
