@@ -1,0 +1,39 @@
+name: badges-anim
+on:
+  push:
+    paths:
+      - ".github/workflows/badges-anim.yml"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: patch
+        run: |
+          git apply patch/01.patch patch/02.patch 2>&1 | tee diag.txt
+          python3 edit.py 2>&1 | tee -a diag.txt
+          mkdir -p public/anim .anim-tmp
+          for i in shopping-bag menu arrow-right chevron-right chevron-left chevron-down external-link download info box grid shield check globe zap alert-circle star check-circle; do
+            curl -fsSL -m 25 "https://useanimations.com/icons/$i.json" -o "public/anim/$i.json" || echo "fail json $i" >> diag.txt
+            curl -fsSL -m 25 "https://useanimations.com/icons/$i/$i.svg" -o ".anim-tmp/$i.svg" || echo "fail svg $i" >> diag.txt
+          done
+          python3 transform_anim.py 2>&1 | tail -3 | tee -a diag.txt
+          rm -rf .anim-tmp
+          echo "== anim files ==" >> diag.txt
+          ls public/anim | wc -l >> diag.txt
+          ls src/components/anim | wc -l >> diag.txt
+          npm i lottie-web@5.13.0 --no-audit --no-fund >> diag.txt 2>&1
+          npm run build 2>&1 | tail -6 >> diag.txt
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@users.noreply.github.com"
+          rm -rf patch edit.py transform_anim.py
+          git add -A src public package.json package-lock.json diag.txt
+          git commit -m "feat: 机场常规/热门徽章与排序；全站图标换成 useAnimations 动态图标" || echo nothing
+          git push
