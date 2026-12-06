@@ -22,8 +22,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'src', 'data', 'models.json');
 const API = process.env.MODELS_API || 'https://openrouter.ai/api/v1/models';
 const MIN_MODELS = 50;
-const ARENA_API =
-  'https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=text&split=latest&where=%22category%22%3D%27overall%27';
+/** LMArena 的榜单配置：总榜、前端（webdev）、看图（vision），都是 HF datasets-server 的 overall 分类 */
+const ARENA_BOARDS = {
+  arena: 'text',
+  webdev: 'webdev',
+  vision: 'vision',
+};
+const arenaUrl = (config) =>
+  `https://datasets-server.huggingface.co/filter?dataset=lmarena-ai%2Fleaderboard-dataset&config=${config}&split=latest&where=%22category%22%3D%27overall%27`;
 const ARENA_PAGE = 100;
 const EPOCH_ZIP = process.env.EPOCH_ZIP || 'https://epoch.ai/data/benchmark_data.zip';
 const MODELS_DEV = process.env.MODELS_DEV_API || 'https://models.dev/api.json';
@@ -126,11 +132,12 @@ const normName = (value) =>
  * 抓 Arena 总榜。只有 overall 分类（约 400 行），分页拉完；
  * 拿不到就返回空表，模型页照常出，不因为一个外部榜单挂掉整站同步。
  */
-async function fetchArena() {
+async function fetchArena(config, label) {
   const rows = [];
+  const BASE = arenaUrl(config);
   try {
     for (let offset = 0; offset < 1200; offset += ARENA_PAGE) {
-      const res = await fetch(`${ARENA_API}&offset=${offset}&length=${ARENA_PAGE}`, {
+      const res = await fetch(`${BASE}&offset=${offset}&length=${ARENA_PAGE}`, {
         headers: { accept: 'application/json', 'user-agent': 'toolstore-models-sync' },
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -140,7 +147,7 @@ async function fetchArena() {
       if (!batch.length || offset + ARENA_PAGE >= (payload?.num_rows_total ?? 0)) break;
     }
   } catch (error) {
-    log(`Arena 抓取失败，跳过评分：${error.message}`);
+    log(`Arena ${label} 抓取失败，跳过：${error.message}`);
     return new Map();
   }
 
@@ -160,7 +167,7 @@ async function fetchArena() {
     };
     if (!prev || next.rating > prev.rating) map.set(key, next);
   }
-  log(`Arena 总榜 ${rows.length} 行，去重后 ${map.size} 个模型`);
+  log(`Arena ${label} 榜 ${rows.length} 行，去重后 ${map.size} 个模型`);
   return map;
 }
 
@@ -304,7 +311,9 @@ async function main() {
   const raw = Array.isArray(payload?.data) ? payload.data : [];
   log(`上游返回 ${raw.length} 个模型`);
 
-  const arena = await fetchArena();
+  const arena = await fetchArena(ARENA_BOARDS.arena, '总榜');
+  const webdev = await fetchArena(ARENA_BOARDS.webdev, '前端');
+  const vision = await fetchArena(ARENA_BOARDS.vision, '看图');
   const epoch = await fetchEpoch();
   const md = await fetchModelsDev();
 
@@ -325,6 +334,8 @@ async function main() {
         modalities: inputs.filter((m) => m !== 'text'),
         created: item.created ?? 0,
         arena: arena.get(normName(name)) ?? null,
+        webdev: webdev.get(normName(name))?.rating ?? null,
+        vision: vision.get(normName(name))?.rating ?? null,
         eci: epoch.get(normName(name)) ?? epoch.get(normId(item.id)) ?? null,
         released: md.get(item.id.toLowerCase())?.release_date ?? md.get(item.id.split(':')[0].toLowerCase())?.release_date ?? null,
       };
@@ -349,6 +360,8 @@ async function main() {
         source: 'LMArena text (overall)',
         sourceUrl: 'https://lmarena.ai/leaderboard',
         matched: models.filter((m) => m.arena).length,
+        webdev: models.filter((m) => m.webdev).length,
+        vision: models.filter((m) => m.vision).length,
       },
       modelsdev: {
         source: 'models.dev',

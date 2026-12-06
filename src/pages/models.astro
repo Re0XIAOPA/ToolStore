@@ -64,10 +64,10 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       <span class="eyebrow">Models</span>
       <h1 class="page-title">模型榜</h1>
       <p class="page-sub">
-        收录 {meta.count} 个模型、{meta.vendors} 家厂商。两列分数都是“搬”来的，不是我们加权算的：<strong>评分</strong>是 LMArena 的人类偏好分（{meta.scored} 个模型对上），<strong>能力</strong>是 Epoch AI 的 ECI 指数（{meta.epoch?.matched ?? 0} 个模型对上）。对不上的显示 <code>—</code> 并排在最后，不做插值、不补分。每一列都能单独排序：想看谁最强、谁最长、谁最便宜、谁刚上新，切一下就行。
+        收录 {meta.count} 个模型、{meta.vendors} 家厂商。两列分数都是“搬”来的，不是我们加权算的：<strong>评分</strong>是 LMArena 的人类偏好分（{meta.scored} 个模型对上），<strong>能力</strong>是 Epoch AI 的 ECI 指数（{meta.epoch?.matched ?? 0} 个模型对上）。对不上的显示 <code>—</code> 并排在最后，不做插值、不补分。「偏好榜」可以在总榜、前端、看图之间切，评分列跟着换，排序也跟着换。每一列都能单独排序：想看谁最强、谁最长、谁最便宜、谁刚上新，切一下就行。
       </p>
       <p class="small muted" style="margin-top: 12px;">
-        模型与价格来自 OpenRouter 公开目录，评分来自 LMArena text 总榜（同系列多档位取最高分），能力来自 Epoch AI Capabilities Index（CC BY 4.0，数据源 Epoch AI，epoch.ai/benchmarks），发布日与部分厂商名来自 models.dev（MIT）；{updatedAt} {generatedTime} UTC 生成，随站点同步（每天 3 轮）自动更新。价格为美元 / 百万 token，仅作参考。
+        模型与价格来自 OpenRouter 公开目录，评分来自 LMArena 的 text 总榜 / webdev 前端榜 / vision 看图榜（同系列多档位取最高分，切换「偏好榜」看不同维度），能力来自 Epoch AI Capabilities Index（CC BY 4.0，数据源 Epoch AI，epoch.ai/benchmarks），发布日与部分厂商名来自 models.dev（MIT）；{updatedAt} {generatedTime} UTC 生成，随站点同步（每天 3 轮）自动更新。价格为美元 / 百万 token，仅作参考。
       </p>
     </header>
 
@@ -104,6 +104,18 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       </p>
     </div>
 
+    <div class="model-board">
+      <span class="model-board__label">偏好榜</span>
+      <div class="segmented segmented--sub" id="arena-board" role="group" aria-label="切换偏好榜">
+        <button type="button" class="is-active" data-board="arena">总榜</button>
+        <button type="button" data-board="webdev">前端</button>
+        <button type="button" data-board="vision">看图</button>
+      </div>
+      <span class="small muted" id="arena-board-note" style="margin-left: 2px;">
+        总榜 {meta.arena?.matched ?? 0} 个模型有分 · 前端 {meta.arena?.webdev ?? 0} · 看图 {meta.arena?.vision ?? 0}
+      </span>
+    </div>
+
     <div class="model-table" id="model-table" role="table" aria-label="模型榜">
       <div class="model-row model-row--head" role="row">
         <span class="model-cell model-cell--rank" role="columnheader">#</span>
@@ -124,6 +136,8 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             role="row"
             data-name={`${model.name} ${model.vendor}`.toLowerCase()}
             data-arena={model.arena?.rating ?? 0}
+            data-webdev={model.webdev ?? 0}
+            data-vision={model.vision ?? 0}
             data-eci={model.eci?.value ?? 0}
             data-context={model.context}
             data-price-in={model.priceIn}
@@ -163,7 +177,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             </span>
             <span class:list={['model-cell', 'model-cell--num', 'model-cell--score', model.arena && 'is-scored']} role="cell">
               <span class="model-cell__k">评分</span>
-              {model.arena ? model.arena.rating.toFixed(1) : '—'}
+              <span class="js-score">{model.arena ? model.arena.rating.toFixed(1) : '—'}</span>
             </span>
             <span class:list={['model-cell', 'model-cell--num', 'model-cell--score', model.eci && 'is-scored']} role="cell">
               <span class="model-cell__k">能力</span>
@@ -201,6 +215,9 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
 
 <script>
   type SortKey = 'arena' | 'eci' | 'context' | 'priceIn' | 'priceOut' | 'created';
+  type BoardKey = 'arena' | 'webdev' | 'vision';
+
+  const BOARD_LABEL: Record<BoardKey, string> = { arena: '评分', webdev: '前端', vision: '看图' };
 
   const table = document.getElementById('model-table');
   const search = document.getElementById('model-search') as HTMLInputElement | null;
@@ -212,9 +229,27 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
   if (table) {
     const rows = Array.from(table.querySelectorAll<HTMLElement>('.model-row:not(.model-row--head)'));
 
-    const readNum = (row: HTMLElement, key: SortKey) => Number(row.dataset[key] ?? 0);
+    const readNum = (row: HTMLElement, key: SortKey) =>
+      Number(row.dataset[key === 'arena' ? board : key] ?? 0);
 
     let sortKey: SortKey = 'arena';
+    let board: BoardKey = 'arena';
+
+    const scoreButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#arena-board [data-board]'));
+    const scoreHeader = document.querySelector('.model-row--head .model-cell--name + .model-cell--num');
+
+    /** 切换偏好榜：评分列换成该榜的分数，排序也跟着换，避免“列里是总榜、排的是前端” */
+    const setBoard = (next: BoardKey) => {
+      board = next;
+      if (scoreHeader) scoreHeader.textContent = BOARD_LABEL[next];
+      rows.forEach((row) => {
+        const value = Number(row.dataset[next] ?? 0);
+        const cell = row.querySelector('.js-score');
+        if (cell) cell.textContent = value > 0 ? value.toFixed(1) : '—';
+        row.querySelector('.model-cell--score')?.classList.toggle('is-scored', value > 0);
+      });
+      scoreButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.board === next));
+    };
 
     const apply = () => {
       const keyword = (search?.value ?? '').trim().toLowerCase();
@@ -263,6 +298,13 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       buttons.forEach((button) => button.classList.toggle('is-active', button.dataset.sort === sortKey));
       if (countEl) countEl.textContent = String(visible.length);
     };
+
+    scoreButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        setBoard((button.dataset.board as BoardKey) ?? 'arena');
+        apply();
+      });
+    });
 
     buttons.forEach((button) => {
       button.addEventListener('click', () => {

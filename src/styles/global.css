@@ -4227,6 +4227,28 @@ button {
   accent-color: var(--blue);
 }
 
+.model-board {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 22px 0 10px;
+}
+
+.model-board__label {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.segmented--sub {
+  padding: 2px;
+}
+
+.segmented--sub button {
+  padding: 5px 11px;
+  font-size: 12.5px;
+}
+
 .model-table {
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -4239,7 +4261,7 @@ button {
   grid-template-columns: 44px minmax(180px, 1.7fr) 62px 58px 78px 88px 88px 62px 136px;
   gap: 14px;
   align-items: center;
-  padding: 12px 18px;
+  padding: 13px 18px;
   border-top: 1px solid var(--line);
   font-size: 13.5px;
 }
@@ -4280,24 +4302,24 @@ button {
 
 /* 表头「模型」跟着内容缩进：和图标同宽 + 间距，让列标题压住模型名，而不是压住图标 */
 .model-row--head .model-cell--name {
-  padding-left: 45px;
+  padding-left: 51px;
 }
 
 /* 厂商标：有官方矢量标的放图标，没有的用首字母块，尺寸与灰阶统一 */
 .model-brand {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   flex: none;
-  border-radius: 8px;
+  border-radius: 9px;
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .model-brand img {
-  width: 24px;
-  height: 24px;
+  width: 29px;
+  height: 29px;
   object-fit: contain;
 }
 

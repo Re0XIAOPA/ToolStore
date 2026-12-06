@@ -3,6 +3,17 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '模型榜：前端 / 看图榜、四色 Gemini、图标 40px',
+    tags: ['模型'],
+    items: [
+      'LMArena 再接两个榜：webdev（前端）159 个模型、vision（看图）128 个，和 text 总榜一样免鉴权、构建期拉取。',
+      '表格上方加「偏好榜」切换（总榜 / 前端 / 看图），评分列和排序一起换，不会出现「列里是总榜、排的是前端」。',
+      'Gemini 换回四色星芒（蓝红黄绿渐变），不再是单色紫。',
+      '厂商标 34px 再放大到 40px（图形 29px），行距和表头缩进同步调整。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '接入 models.dev，上新时间换成真实发布日',
     tags: ['模型'],
     items: [
