@@ -64,16 +64,18 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       <span class="eyebrow">Models</span>
       <h1 class="page-title">模型榜</h1>
       <p class="page-sub">
-        收录 {meta.count} 个模型、{meta.vendors} 家厂商。<strong>评分</strong>是 LMArena 的人类偏好分（{meta.scored} 个有分），<strong>能力</strong>是 Epoch AI 的 ECI 指数（{meta.epoch?.matched ?? 0} 个有分），都是搬来的，不是我们加权算的；对不上的显示 <code>—</code> 并沉底，不插值、不补分。「偏好榜」可切总榜 / 前端 / 看图，评分列和排序一起换。
+        收录 {meta.count} 个模型、{meta.vendors} 家厂商。<strong>评分</strong>是 LMArena 的人类偏好分，<strong>能力</strong>是 Epoch AI 的 ECI 指数（{meta.epoch?.matched ?? 0} 个有分），都是搬来的，不是我们加权算的；对不上的显示 <code>—</code> 并沉底，不插值、不补分。最前面三个是 LMArena 的偏好榜（总榜「 197 / 编程 159 / 视觉 128 个有分），切了就同时换评分列和排序。
       </p>
       <p class="small muted" style="margin-top: 12px;">
-        模型与价格来自 OpenRouter，评分来自 LMArena 三榜（同系列取最高分），能力来自 Epoch AI（CC BY 4.0），发布日与厂商名来自 models.dev（MIT）；{updatedAt} {generatedTime} UTC 生成，每天 3 轮自动更新。价格为美元 / 百万 token。
+        模型与价格来自 OpenRouter，评分来自 LMArena 总榜 / 编程（WebDev） / 视觉（Vision）三榜（同系列取最高分），能力来自 Epoch AI（CC BY 4.0），发布日与厂商名来自 models.dev（MIT）；{updatedAt} {generatedTime} UTC 生成，每天 3 轮自动更新。价格为美元 / 百万 token。
       </p>
     </header>
 
     <div class="toolbar">
       <div class="segmented segmented--fit" role="group" aria-label="排序维度">
-        <button type="button" class="is-active" data-sort="arena">评分</button>
+        <button type="button" class="is-active" data-sort="arena" data-board="arena">总榜</button>
+        <button type="button" data-sort="arena" data-board="webdev">编程</button>
+        <button type="button" data-sort="arena" data-board="vision">视觉</button>
         <button type="button" data-sort="eci">能力</button>
         <button type="button" data-sort="context">上下文</button>
         <button type="button" data-sort="priceIn">输入价</button>
@@ -102,18 +104,6 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
       <p class="small muted" style="margin: 0 0 0 auto;">
         当前显示 <strong id="model-count" style="color: var(--ink);">{rows.length}</strong> 个
       </p>
-    </div>
-
-    <div class="model-board">
-      <span class="model-board__label">偏好榜</span>
-      <div class="segmented segmented--sub" id="arena-board" role="group" aria-label="切换偏好榜">
-        <button type="button" class="is-active" data-board="arena">总榜</button>
-        <button type="button" data-board="webdev">前端</button>
-        <button type="button" data-board="vision">看图</button>
-      </div>
-      <span class="small muted" id="arena-board-note" style="margin-left: 2px;">
-        总榜 {meta.arena?.matched ?? 0} 个模型有分 · 前端 {meta.arena?.webdev ?? 0} · 看图 {meta.arena?.vision ?? 0}
-      </span>
     </div>
 
     <div class="model-table" id="model-table" role="table" aria-label="模型榜">
@@ -192,7 +182,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
             <span class="model-cell model-cell--num" role="cell">
               <span class="model-cell__k">输出</span>{fmtPrice(model.priceOut)}
             </span>
-            <span class:list={['model-cell', 'model-cell--num', 'model-cell--date', dateOf(model)?.approx && 'is-approx']} role="cell">
+            <span class:list={['model-cell', 'model-cell--num', 'model-cell--date', false]} role="cell">
               <span class="model-cell__k">上新</span>
               {dateOf(model) ? <time datetime={dateOf(model)!.iso} title={dateOf(model)!.title}>{fmtDate(dateOf(model)!.iso)}</time> : '—'}
             </span>
@@ -208,7 +198,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
     </div>
 
     <p class="small muted" style="margin-top: 18px;">
-      排序说明：能力列是 Epoch AI 用多个硬基准拟合的单一刻度，越高越强，不是各基准分的平均；价格低的在前，0 即免费额度；「最近上新」按发布日，没有发布日的退回收录时间。缺值的排在最后。
+      排序说明：能力列是 Epoch AI 用多个硬基准拟合的单一刻度，越高越强，不是各基准分的平均；价格低的在前，0 即免费额度；「最近上新」按发布日，没有发布日的退回收录时间；缺值的排在最后。
     </p>
   </div>
 </BaseLayout>
@@ -217,7 +207,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
   type SortKey = 'arena' | 'eci' | 'context' | 'priceIn' | 'priceOut' | 'created';
   type BoardKey = 'arena' | 'webdev' | 'vision';
 
-  const BOARD_LABEL: Record<BoardKey, string> = { arena: '评分', webdev: '前端', vision: '看图' };
+  const BOARD_LABEL: Record<BoardKey, string> = { arena: '评分', webdev: '编程', vision: '视觉' };
 
   const table = document.getElementById('model-table');
   const search = document.getElementById('model-search') as HTMLInputElement | null;
@@ -235,7 +225,7 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
     let sortKey: SortKey = 'arena';
     let board: BoardKey = 'arena';
 
-    const scoreButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#arena-board [data-board]'));
+    const scoreButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented [data-board]'));
     const scoreHeader = document.querySelector('.model-row--head .model-cell--name + .model-cell--num');
 
     /** 切换偏好榜：评分列换成该榜的分数，排序也跟着换，避免“列里是总榜、排的是前端” */
@@ -295,23 +285,34 @@ const generatedTime = `${String(generated.getUTCHours()).padStart(2, '0')}:${Str
         if (rank) rank.textContent = String(index + 1);
       });
 
-      buttons.forEach((button) => button.classList.toggle('is-active', button.dataset.sort === sortKey));
+      // 偏好榜按钮和普通排序按钮共用一个 segmented，选中态要分开算：
+      // 榜按钮只在「按评分排 + 就是当前榜」时高亮，其余按钮按 sortKey 高亮
+      buttons.forEach((button) => {
+        const isBoard = Boolean(button.dataset.board);
+        const active = isBoard
+          ? sortKey === 'arena' && button.dataset.board === board
+          : button.dataset.sort === sortKey;
+        button.classList.toggle('is-active', active);
+      });
       if (countEl) countEl.textContent = String(visible.length);
     };
 
     scoreButtons.forEach((button) => {
       button.addEventListener('click', () => {
         setBoard((button.dataset.board as BoardKey) ?? 'arena');
+        sortKey = 'arena';
         apply();
       });
     });
 
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        sortKey = (button.dataset.sort as SortKey) ?? 'context';
-        apply();
+    buttons
+      .filter((button) => !button.dataset.board)
+      .forEach((button) => {
+        button.addEventListener('click', () => {
+          sortKey = (button.dataset.sort as SortKey) ?? 'context';
+          apply();
+        });
       });
-    });
 
     let timer = 0;
     search?.addEventListener('input', () => {
