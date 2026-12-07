@@ -71,10 +71,9 @@ jobs:
           user_email: github-actions[bot]@users.noreply.github.com
           commit_message: "chore(deploy): 发布 ${{ github.sha }}"
 
-  # 归档页面的讨论顺手锁掉：只在 push 时跑一次，幂等，不影响发布
+  # 归档页面的讨论顺手锁掉：每次 push 跑一次，手动发布也跑，幂等，不影响发布
   lock-archived:
     name: 锁定已归档页面的讨论
-    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: 检出仓库
