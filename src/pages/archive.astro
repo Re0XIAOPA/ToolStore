@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { goneAirports } from '../data/airports';
+import { tools } from '../data/tools';
+import { formatCnDate } from '../lib/date';
+import { withBase } from '../lib/url';
+
+/**
+ * 归档总页。
+ * 三个来源各管各的目录，这里只负责汇总：
+ *   - 文档：src/content/docs/_archive/*.md（frontmatter 写 archivedAt）
+ *   - 机场：src/data/airports/gone/*.ts（跑路即归档，文件里写 archivedAt）
+ *   - 工具：src/data/tools.ts 里写了 archivedAt 的条目
+ * 组内一律按归档时间倒序，最新的排最前。
+ */
+
+type Entry = {
+  name: string;
+  href: string;
+  date: string;
+  note?: string;
+  meta?: string;
+};
+
+const archivedDocs = (await getCollection('docs'))
+  .filter((doc) => doc.data.archivedAt)
+  .map<Entry>((doc) => ({
+    name: doc.data.title,
+    href: withBase(`/docs/${doc.id}`),
+    date: doc.data.archivedAt!,
+    note: doc.data.archiveNote ?? doc.data.description,
+    meta: `原「${doc.data.group ?? '机场'}」分组`,
+  }));
+
+const archivedAirports = goneAirports.map<Entry>((airport) => ({
+  name: airport.name,
+  href: withBase(`/airports/${airport.slug}`),
+  date: airport.archivedAt ?? '',
+  note: airport.goneNote ?? airport.tagline,
+  meta: airport.category === 'free' ? '免费机场' : '付费机场',
+}));
+
+const archivedTools = tools
+  .filter((tool) => tool.archivedAt)
+  .map<Entry>((tool) => ({
+    name: tool.name,
+    href: withBase(`/tools/${tool.slug}`),
+    date: tool.archivedAt!,
+    note: tool.tagline,
+    meta: tool.core ? `${tool.core} 内核` : undefined,
+  }));
+
+const byDate = (a: Entry, b: Entry) => (b.date || '').localeCompare(a.date || '');
+const groups = [
+  { title: '机场', hint: '已停止运营的机场，仅作存档。', items: archivedAirports.sort(byDate) },
+  { title: '工具', hint: '不再维护的客户端，仅作存档。', items: archivedTools.sort(byDate) },
+  { title: '文档', hint: '内容已过时或被合并的文章，仅作存档。', items: archivedDocs.sort(byDate) },
+].filter((group) => group.items.length > 0);
+
+const total = groups.reduce((sum, group) => sum + group.items.length, 0);
+---
+
+<BaseLayout
+  title="归档"
+  description="已停止运营的机场、不再维护的工具、内容过时的文档，统一收在这里。条目按归档时间倒序，只作存档，链接已停用、不再接收评论。"
+>
+  <div class="legal-index docs-index archive-index">
+    <header class="legal-head">
+      <span class="eyebrow">Archive</span>
+      <h1>归档</h1>
+      <p class="legal-desc">
+        停止运营的机场、不再维护的工具、内容过时的文档，统一收在这里。按归档时间倒序排列，最新的在最前。
+        归档只作存档：页面里的外链已停用，也不再接收新的评论。
+      </p>
+      <p class="legal-updated">共 {total} 条 · 三类各自归档</p>
+    </header>
+
+    {
+      groups.map((group) => (
+        <section class="docs-group archive-group">
+          <h2 class="docs-group__title">
+            {group.title}
+            <span class="archive-group__count">{group.items.length}</span>
+          </h2>
+          <p class="archive-group__hint">{group.hint}</p>
+          <ul class="legal-list">
+            {group.items.map((item) => (
+              <li>
+                <a href={item.href} class="archive-item">
+                  <span class="archive-item__main">
+                    <span class="legal-list__title">
+                      {item.name}
+                      <span class="chip chip--archive">已归档</span>
+                    </span>
+                    <span class="legal-list__desc">{item.note}</span>
+                  </span>
+                  <span class="archive-item__side">
+                    {item.meta && <span class="archive-item__meta">{item.meta}</span>}
+                    <span class="legal-list__date">
+                      {item.date ? `归档于 ${formatCnDate(item.date)}` : '归档时间待补'}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    {
+      total === 0 && (
+        <p class="archive-empty">目前还没有归档内容。</p>
+      )
+    }
+  </div>
+</BaseLayout>

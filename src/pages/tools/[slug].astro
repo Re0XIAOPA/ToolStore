@@ -50,10 +50,23 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
 
 <BaseLayout title={`${tool.name} — 客户端下载`} description={`${tool.tagline ? `${tool.name}：${tool.tagline}。` : ``}${versionText}支持 ${platforms.join('、')}，提供官方安装包下载。`}>
   <div class="container">
-    <a class="back-link" href={withBase('/tools')}>
+    <a class="back-link" href={withBase(tool.archivedAt ? '/archive' : '/tools')}>
       <Icon name="chevron-left" />
-      返回代理工具
+      {tool.archivedAt ? '返回归档' : '返回代理工具'}
     </a>
+
+    {
+      tool.archivedAt && (
+        <div class="archive-banner" role="note">
+          <span class="chip chip--archive">已归档</span>
+          <p>
+            <strong>这个客户端已于 {formatCnDate(tool.archivedAt)} 归档</strong>
+            {tool.archiveNote ? `，${tool.archiveNote}` : '，不再维护'}。
+            下载与评论区都已停用，只留存档信息。
+          </p>
+        </div>
+      )
+    }
 
     <div class="detail-hero">
       <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="lg" />
@@ -68,6 +81,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
           <span class:list={['chip', tool.status === 'stopped' ? 'chip--muted' : 'chip--ok']}>
             {toolStatusLabels[tool.status ?? 'active']}
           </span>
+          {tool.archivedAt && <span class="chip chip--archive">已归档</span>}
           {tool.core && <span class="chip">内核 · {tool.core}</span>}
           <span class="chip">{licenseText}</span>
           {store?.paid && <span class="chip chip--outline">{store.price}</span>}
@@ -351,7 +365,18 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
       )
     }
 
-    <Comments title="使用讨论" note="安装、配置卡住可以在下面提问，用 GitHub 账号登录即可发言。" />
+    {
+      tool.archivedAt ? (
+        <section class="comments comments--closed">
+          <div class="comments__head">
+            <h2>评论区已关闭</h2>
+            <p>{formatCnDate(tool.archivedAt)} 归档，该客户端已不再维护，不再接收新的讨论。</p>
+          </div>
+        </section>
+      ) : (
+        <Comments title="使用讨论" note="安装、配置卡住可以在下面提问，用 GitHub 账号登录即可发言。" />
+      )
+    }
   </div>
 </BaseLayout>
 

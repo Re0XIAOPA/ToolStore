@@ -24,7 +24,12 @@ const legal = defineCollection({
  * 新增文章只要往 src/content/docs 丢一个 .md，列表页和详情页自动出现。
  */
 const docs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/docs' }),
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/docs',
+    // 归档文章放在 ./docs/_archive/ 下，URL 仍然是 /docs/<文件名>，旧链接不会断
+    generateId: ({ entry }) => entry.replace(/^_archive\//, '').replace(/\.md$/, ''),
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -37,6 +42,17 @@ const docs = defineCollection({
     order: z.number().default(99),
     /** 阅读时长（分钟），手写比算字数更诚实 */
     minutes: z.number().default(5),
+    /**
+     * 归档时间，YYYY-MM-DD：写了就是已归档。
+     * 归档文章的 Markdown 要放进 src/content/docs/_archive/，两处必须同时满足，
+     * 只写字段不挪目录（或挪了目录不写日期）构建时会报错，避免半归档状态。
+     */
+    archivedAt: z
+      .union([z.string(), z.date()])
+      .transform((value) => (typeof value === 'string' ? value.slice(0, 10) : value.toISOString().slice(0, 10)))
+      .optional(),
+    /** 归档原因，一句话，例如「内容已并入《怎么挑机场》」 */
+    archiveNote: z.string().optional(),
   }),
 });
 

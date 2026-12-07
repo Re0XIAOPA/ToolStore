@@ -3,6 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Icon from '../../components/Icon.astro';
 import { tools, platformOrder } from '../../data/tools';
+
+/** 归档的客户端不进列表，只在 /archive 出现 */
+const activeTools = tools.filter((tool) => !tool.archivedAt);
 ---
 
 <BaseLayout
@@ -44,12 +47,12 @@ import { tools, platformOrder } from '../../data/tools';
     </div>
 
     <p class="small muted" style="margin: -8px 0 20px;">
-      当前显示 <strong id="tool-count" style="color: var(--ink);">{tools.length}</strong> 款客户端。版本信息同步自官方 Release。
+      当前显示 <strong id="tool-count" style="color: var(--ink);">{activeTools.length}</strong> 款客户端。版本信息同步自官方 Release。
     </p>
 
     <div class="grid grid--3" id="tool-grid">
       {
-        tools.map((tool) => (
+        activeTools.map((tool) => (
           <ToolCard
             tool={tool}
             searchText={[tool.name, tool.tagline, tool.description, tool.downloads.map((item) => `${item.platform} ${item.format} ${item.file ?? ''}`).join(' ')].join(' ')}

@@ -245,6 +245,13 @@ export interface Tool {
   version?: string;
   /** 信息同步日期 */
   updated: string;
+  /**
+   * 归档时间，YYYY-MM-DD：填了就是已归档（不再在 /tools 列表出现，只在 /archive 汇总）。
+   * 页面会停用下载与评论，只保留存档信息。
+   */
+  archivedAt?: string;
+  /** 归档原因，一句话 */
+  archiveNote?: string;
   /** 软件截图，可选 */
   gallery?: Gallery;
   downloads: ToolDownload[];

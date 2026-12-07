@@ -4,9 +4,10 @@ import { getCollection } from 'astro:content';
 import { formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
 
-const docs = (await getCollection('docs')).sort(
-  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
-);
+/** 归档文章不进列表，只在 /archive 出现 */
+const docs = (await getCollection('docs'))
+  .filter((doc) => !doc.data.archivedAt)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
 /** 分组固定顺序：机场 → 工具 → AI，组内按 order */
 const GROUP_ORDER = ['说明', '机场', '工具', 'AI'];

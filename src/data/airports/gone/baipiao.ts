@@ -26,6 +26,7 @@ const baipiao: Airport = {
   ],
   planShots: [],
   reports: [],
+  archivedAt: '2026-12-04',
   goneNote: '2026-12-04 检查时发现已停止运营，官网与订阅失效，免费套餐不再发放。',
   updated: '2025-08-19',
 };

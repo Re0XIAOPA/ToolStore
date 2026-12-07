@@ -3,6 +3,19 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '新增归档：跑路机场、停更工具、过时文档统一收进 /archive',
+    tags: ['站点'],
+    items: [
+      '归档总页在 /archive，只从页脚进，不占导航栏。按机场、工具、文档三类分组，组内按归档时间倒序，最新的排最前。',
+      '归档的机场就是已跑路：文件放 src/data/airports/gone/，页面里写归档日期，列表和筛选自动归到「已跑路」。',
+      '文档归档：Markdown 挪进 src/content/docs/_archive/ 并在 frontmatter 写 archivedAt，URL 不变、旧链接不会断。',
+      '归档状态只有「在归档目录 + 写了归档日期」一个真相，缺一半直接构建失败，不会出现半归档还能评论的页面。',
+      '归档页会标「已归档」和归档日期，正文外链变灰且点不动，评论区换成「评论区已关闭」，不再收新讨论。',
+      '归档文章之间才互相串上一篇/下一篇，不会从归档文跳到还在更新的文章。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '机场、工具、文档加上评论区',
     tags: ['站点'],
     items: [

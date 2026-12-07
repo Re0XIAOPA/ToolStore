@@ -41,6 +41,7 @@ const needay: Airport = {
     { src: '/images/airports-imgs/needay-plan.png', alt: 'Needay 套餐长图' },
   ],
   reports: [],
+  archivedAt: '2026-12-04',
   goneNote: '2026-12-04 检查时发现已停止运营，官网失联，订阅无法更新，客服不再回复。',
   updated: '2025-11-14',
 };

@@ -7,66 +7,152 @@ import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
+
+  // 归档只有一个真相：文件在 _archive/ 且写了 archivedAt。
+  // 只满足一半就直接让构建失败，避免出现「看着归档了、其实还能评论」的文章。
+  const broken = docs.filter((doc) => {
+    const inFolder = Boolean(doc.filePath?.includes('/_archive/'));
+    return inFolder !== Boolean(doc.data.archivedAt);
+  });
+  if (broken.length > 0) {
+    throw new Error(
+      `归档状态不完整：${broken
+        .map(
+          (doc) =>
+            `${doc.id}${
+              doc.filePath?.includes('/_archive/')
+                ? '（在 _archive 目录但没写 archivedAt）'
+                : '（写了 archivedAt 但不在 _archive 目录）'
+            }`,
+        )
+        .join('；')}`,
+    );
+  }
+
   return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
 }
 
 const { doc } = Astro.props;
-const { title, description, updated, minutes, group } = doc.data;
+const { title, description, updated, minutes, group, archivedAt, archiveNote } = doc.data;
 const { Content } = await render(doc);
+const isArchived = Boolean(archivedAt);
 
-// 上下篇只在同一组内串，避免从「机场」跳到「AI」
+// 上下篇只在同一组、且归档状态一致的文章之间串，避免从归档文跳到还在更新的文章
 const all = (await getCollection('docs'))
   .filter((item) => (item.data.group ?? '机场') === (group ?? '机场'))
-  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+  .filter((item) => Boolean(item.data.archivedAt) === isArchived)
+  .sort((a, b) =>
+    isArchived
+      ? (b.data.archivedAt ?? '').localeCompare(a.data.archivedAt ?? '')
+      : (a.data.order ?? 99) - (b.data.order ?? 99),
+  );
 const index = all.findIndex((item) => item.id === doc.id);
 const prev = index > 0 ? all[index - 1] : null;
 const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
 ---
 
 <BaseLayout title={`${title} — 文档`} description={description}>
-  <article class="legal-page doc-page">
+  <article class:list={['legal-page doc-page', isArchived && 'doc-page--archived']}>
     <nav class="legal-breadcrumb" aria-label="位置">
       <a href={withBase('/')}>首页</a>
       <span aria-hidden="true">/</span>
-      <a href={withBase('/docs')}>文档</a>
-      <span aria-hidden="true">/</span>
+      {
+        isArchived ? (
+          <>
+            <a href={withBase('/archive')}>归档</a>
+            <span aria-hidden="true">/</span>
+          </>
+        ) : (
+          <>
+            <a href={withBase('/docs')}>文档</a>
+            <span aria-hidden="true">/</span>
+          </>
+        )
+      }
       <span>{title}</span>
     </nav>
 
+    {
+      isArchived && (
+        <div class="archive-banner" role="note">
+          <span class="chip chip--archive">已归档</span>
+          <p>
+            <strong>这篇已于 {formatCnDate(archivedAt!)} 归档</strong>
+            {archiveNote ? `，${archiveNote}` : '，内容不再更新'}。
+            正文里的链接已停用、评论区已关闭；要看最新写法，回
+            <a href={withBase('/docs')}>文档与教程</a>。
+          </p>
+        </div>
+      )
+    }
+
     <header class="legal-head">
-      <p class="doc-meta">{group} · {minutes} 分钟阅读</p>
+      <p class="doc-meta">{isArchived ? '已归档' : group} · {minutes} 分钟阅读</p>
       <h1>{title}</h1>
       <p class="legal-desc">{description}</p>
-      <p class="legal-updated">最后更新：{formatCnDate(updated)}</p>
+      <p class="legal-updated">
+        {isArchived ? `归档于 ${formatCnDate(archivedAt!)}` : `最后更新：${formatCnDate(updated)}`}
+      </p>
     </header>
 
-    <div class="legal-body doc-body">
+    <div class:list={['legal-body', 'doc-body', isArchived && 'doc-body--locked']}>
       <Content />
     </div>
 
-    <nav class="doc-nav" aria-label="上一篇 / 下一篇">
-      {
-        prev ? (
-          <a href={withBase(`/docs/${prev.id}`)} class="doc-nav__item">
-            <span class="doc-nav__hint">上一篇</span>
-            <span class="doc-nav__title">{prev.data.title}</span>
-          </a>
-        ) : (
-          <span />
-        )
-      }
-      {
-        next ? (
-          <a href={withBase(`/docs/${next.id}`)} class="doc-nav__item doc-nav__item--next">
-            <span class="doc-nav__hint">下一篇</span>
-            <span class="doc-nav__title">{next.data.title}</span>
-          </a>
-        ) : (
-          <span />
-        )
-      }
-    </nav>
+    {
+      (prev || next) && (
+        <nav class="doc-nav" aria-label="上一篇 / 下一篇">
+          {prev ? (
+            <a href={withBase(`/docs/${prev.id}`)} class="doc-nav__item">
+              <span class="doc-nav__hint">上一篇</span>
+              <span class="doc-nav__title">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <a href={withBase(`/docs/${next.id}`)} class="doc-nav__item doc-nav__item--next">
+              <span class="doc-nav__hint">下一篇</span>
+              <span class="doc-nav__title">{next.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+        </nav>
+      )
+    }
   </article>
 
-  <Comments title="这篇写得怎么样" note="发现错误、有补充，直接在下面留言；同意或觉得有用可以点个表情反应。" />
+  {
+    isArchived ? (
+      <section class="comments comments--closed">
+        <div class="comments__head">
+          <h2>评论区已关闭</h2>
+          <p>这篇已归档，不再收新的讨论。有问题请到还在更新的文档，或用页脚的「反馈与建议」提。</p>
+        </div>
+      </section>
+    ) : (
+      <Comments title="这篇写得怎么样" note="发现错误、有补充，直接在下面留言；同意或觉得有用可以点个表情反应。" />
+    )
+  }
 </BaseLayout>
+
+{
+  isArchived && (
+    <script is:inline>
+      // 归档页里的链接一律点不动：灰掉 + 拦掉点击，免得跳到过期内容
+      (() => {
+        const body = document.querySelector('.doc-body--locked');
+        if (!body) return;
+        body.querySelectorAll('a').forEach((a) => {
+          a.setAttribute('aria-disabled', 'true');
+          a.setAttribute('tabindex', '-1');
+          a.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+          });
+        });
+      })();
+    </script>
+  )
+}
