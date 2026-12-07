@@ -1,9 +1,9 @@
 ---
-title: 模型榜怎么看才不被数字骗
+title: 模型榜的数据来源与读法
 description: 评分、能力、用量、价格分别是什么来源，哪些能横向比，哪些只能当参考。
 updated: 2026-12-07
 group: AI
-order: 2
+order: 5
 minutes: 6
 ---
 

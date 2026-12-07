@@ -3,6 +3,19 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '教程改为一台工具一篇',
+    tags: ['文档'],
+    items: [
+      '工具组拆成 Clash Verge Rev、Shadowrocket、v2rayN 三篇独立安装教程，每篇覆盖下载、安装、导入订阅、开代理和常见问题。',
+      '原来的通用「客户端怎么选」「订阅导入」「协议速查」撤掉，内容并进对应的客户端教程，避免一个人要翻三篇才装好。',
+      'AI 组改成 WorkBuddy、ChatGPT 与 Codex、Claude、Gemini 四篇，分别讲下载、注册验证、订阅支付和封号风险。',
+      'Claude 篇单独说明不支持中国大陆地区、IP 频繁变动和代充带来的封号风险，以及被封后的申诉路径。',
+      'ChatGPT 与 Gemini 篇补了 GitHub、Google 账号的连带封禁风险：机房 IP 注册、一注册就跑自动化都容易被判 spam。',
+      '模型榜读法一篇保留在 AI 组末尾，标题改为陈述句。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '文档与教程按类别重排',
     tags: ['文档'],
     items: [
