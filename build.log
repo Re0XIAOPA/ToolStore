@@ -1,147 +1,147 @@
-[2m14:35:00[22m [34m[content][39m Syncing content
-[2m14:35:00[22m [34m[content][39m Synced content
-[2m14:35:00[22m [34m[types][39m Generated [2m492ms[22m
-[2m14:35:00[22m [34m[build][39m output: [34m"static"[39m
-[2m14:35:00[22m [34m[build][39m mode: [34m"static"[39m
-[2m14:35:00[22m [34m[build][39m directory: [34m/home/runner/work/ToolStore/ToolStore/dist/[39m
-[2m14:35:00[22m [34m[build][39m Collecting build info...
-[2m14:35:00[22m [34m[build][39m [32m✓ Completed in 506ms.[39m
-[2m14:35:00[22m [34m[build][39m Building static entrypoints...
-[2m14:35:01[22m [34m[vite][39m [32m✓ built in 1.03s[39m
-[2m14:35:01[22m [34m[build][39m [32m✓ Completed in 1.06s.[39m
+[2m14:44:40[22m [34m[content][39m Syncing content
+[2m14:44:41[22m [34m[content][39m Synced content
+[2m14:44:41[22m [34m[types][39m Generated [2m656ms[22m
+[2m14:44:41[22m [34m[build][39m output: [34m"static"[39m
+[2m14:44:41[22m [34m[build][39m mode: [34m"static"[39m
+[2m14:44:41[22m [34m[build][39m directory: [34m/home/runner/work/ToolStore/ToolStore/dist/[39m
+[2m14:44:41[22m [34m[build][39m Collecting build info...
+[2m14:44:41[22m [34m[build][39m [32m✓ Completed in 670ms.[39m
+[2m14:44:41[22m [34m[build][39m Building static entrypoints...
+[2m14:44:42[22m [34m[vite][39m [32m✓ built in 1.54s[39m
+[2m14:44:42[22m [34m[build][39m [32m✓ Completed in 1.57s.[39m
 
 [42m[30m building client (vite) [39m[49m
-[2m14:35:01[22m [34m[vite][39m transforming...
-[2m14:35:02[22m [34m[vite][39m [32m✓[39m 35 modules transformed.
-[2m14:35:02[22m [34m[vite][39m rendering chunks...
-[2m14:35:02[22m [34m[vite][39m computing gzip size...
-[2m14:35:02[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mpage.IvKoM_B8.js                                               [39m[1m[2m  0.05 kB[22m[1m[22m[2m │ gzip:  0.07 kB[22m
-[2m14:35:02[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mindex.BbWtjHji.js                                              [39m[1m[2m  2.30 kB[22m[1m[22m[2m │ gzip:  1.05 kB[22m
-[2m14:35:02[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mBaseLayout.astro_astro_type_script_index_4_lang.pATXipWl.js    [39m[1m[2m  3.13 kB[22m[1m[22m[2m │ gzip:  1.49 kB[22m
-[2m14:35:02[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mImageZoom.astro_astro_type_script_index_0_lang.s7qgNc6Z.js     [39m[1m[2m  7.04 kB[22m[1m[22m[2m │ gzip:  2.79 kB[22m
-[2m14:35:02[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mClientRouter.astro_astro_type_script_index_0_lang.BFfqj1ee.js  [39m[1m[2m 13.11 kB[22m[1m[22m[2m │ gzip:  4.54 kB[22m
-[2m14:35:02[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mlottie_light.NK8VuQ0v.js                                       [39m[1m[2m170.10 kB[22m[1m[22m[2m │ gzip: 48.60 kB[22m
-[2m14:35:02[22m [34m[vite][39m [32m✓ built in 480ms[39m
+[2m14:44:42[22m [34m[vite][39m transforming...
+[2m14:44:43[22m [34m[vite][39m [32m✓[39m 35 modules transformed.
+[2m14:44:43[22m [34m[vite][39m rendering chunks...
+[2m14:44:43[22m [34m[vite][39m computing gzip size...
+[2m14:44:43[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mpage.IvKoM_B8.js                                               [39m[1m[2m  0.05 kB[22m[1m[22m[2m │ gzip:  0.07 kB[22m
+[2m14:44:43[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mindex.BbWtjHji.js                                              [39m[1m[2m  2.30 kB[22m[1m[22m[2m │ gzip:  1.05 kB[22m
+[2m14:44:43[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mBaseLayout.astro_astro_type_script_index_4_lang.pATXipWl.js    [39m[1m[2m  3.13 kB[22m[1m[22m[2m │ gzip:  1.49 kB[22m
+[2m14:44:43[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mImageZoom.astro_astro_type_script_index_0_lang.s7qgNc6Z.js     [39m[1m[2m  7.04 kB[22m[1m[22m[2m │ gzip:  2.79 kB[22m
+[2m14:44:43[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mClientRouter.astro_astro_type_script_index_0_lang.BFfqj1ee.js  [39m[1m[2m 13.11 kB[22m[1m[22m[2m │ gzip:  4.54 kB[22m
+[2m14:44:43[22m [34m[vite][39m [2mdist/[22m[2m_astro/[22m[36mlottie_light.NK8VuQ0v.js                                       [39m[1m[2m170.10 kB[22m[1m[22m[2m │ gzip: 48.60 kB[22m
+[2m14:44:43[22m [34m[vite][39m [32m✓ built in 581ms[39m
 
 [42m[30m generating static routes [39m[49m
-[2m14:35:02[22m [32m▶[39m src/pages/404.astro
-[2m14:35:02[22m   [34m└─[39m [2m/404.html[22m [2m(+8ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/airports/[slug].astro
-[2m14:35:02[22m   [34m├─[39m [2m/airports/naixi/index.html[22m [2m(+5ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/dingji/index.html[22m [2m(+3ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/hongxing/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/zaoan/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/tag/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/kitty/index.html[22m [2m(+3ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/apex/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/kuromis/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/ronancat/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/aptvpn/index.html[22m [2m(+3ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/cokecloud/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/fscloud/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/hywcloud/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/inets/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/m78/index.html[22m [2m(+4ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/mitce/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/mujika/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/novonet/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/phantom/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/sailing/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/tapcloud/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/bbxy/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/chuixueyun/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/cishan/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/gougou/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/hongye/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/huahaiyun/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/kuailei/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/laogou/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/liangxinyun/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/mojie/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/peiqian/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/shenlong/index.html[22m [2m(+3ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/candytally/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/wuguijiasu/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/xinghuayun/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/yifen/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/yiyuan/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/falco/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/yunan/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/yuntu/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/huaxia/index.html[22m [2m(+8ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/lemao/index.html[22m [2m(+4ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/rustyun/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/needay/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/baipiao/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/magicat/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/airports/xiaofeiyun/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m└─[39m [2m/airports/xingclouds/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/airports/free.astro
-[2m14:35:02[22m   [34m└─[39m [2m/airports/free/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/airports/index.astro
-[2m14:35:02[22m   [34m└─[39m [2m/airports/index.html[22m [2m(+4ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/changelog.astro
-[2m14:35:02[22m   [34m└─[39m [2m/changelog/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/docs/[slug].astro
-[2m14:35:02[22m   [34m├─[39m [2m/docs/airport-down/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/clash-verge/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/choose-airport/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/gemini/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/claude/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/how-to-read-models/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/line-types/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/maintenance-note/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/shadowrocket/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/chatgpt-codex/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/docs/v2rayn/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m└─[39m [2m/docs/workbuddy/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/docs/index.astro
-[2m14:35:02[22m   [34m└─[39m [2m/docs/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/index.astro
-[2m14:35:02[22m   [34m└─[39m [2m/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/legal/[slug].astro
-[2m14:35:02[22m   [34m├─[39m [2m/legal/content/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/legal/cookie/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/legal/privacy/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/legal/terms/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m└─[39m [2m/legal/license/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/legal/index.astro
-[2m14:35:02[22m   [34m└─[39m [2m/legal/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/models.astro
-[2m14:35:02[22m   [34m└─[39m [2m/models/index.html[22m [2m(+28ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/nav/index.astro
-[2m14:35:02[22m   [34m└─[39m [2m/nav/index.html[22m [2m(+3ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/speedtest.astro
-[2m14:35:02[22m   [34m└─[39m [2m/speedtest/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/tools/[slug].astro
-[2m14:35:02[22m   [34m├─[39m [2m/tools/clash-verge/index.html[22m [2m(+3ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/mihomo-party/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/clash-meta/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/shadowrocket/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/bettbox/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/clash-nyanpasu/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/clashmi/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/flclash/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/gui-for-clash/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/gui-for-singbox/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/hiddify/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/karing/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/nekobox/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/npv-tunnel/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/oneclick/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/quantumult-x/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/sing-box/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/stash/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/streisand/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/surfboard/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/surge/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/v2box/index.html[22m [2m(+3ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/v2rayn/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m   [34m├─[39m [2m/tools/v2rayng/index.html[22m [2m(+1ms)[22m 
-[2m14:35:02[22m   [34m└─[39m [2m/tools/v2rayu/index.html[22m [2m(+2ms)[22m 
-[2m14:35:02[22m [32m▶[39m src/pages/tools/index.astro
-[2m14:35:02[22m   [34m└─[39m [2m/tools/index.html[22m [2m(+3ms)[22m 
-[2m14:35:02[22m [32m✓ Completed in 318ms.
+[2m14:44:43[22m [32m▶[39m src/pages/404.astro
+[2m14:44:43[22m   [34m└─[39m [2m/404.html[22m [2m(+9ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/airports/[slug].astro
+[2m14:44:43[22m   [34m├─[39m [2m/airports/naixi/index.html[22m [2m(+12ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/dingji/index.html[22m [2m(+4ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/hongxing/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/zaoan/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/tag/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/kitty/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/apex/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/kuromis/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/ronancat/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/aptvpn/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/cokecloud/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/fscloud/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/hywcloud/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/inets/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/m78/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/mitce/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/mujika/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/novonet/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/phantom/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/sailing/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/tapcloud/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/bbxy/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/chuixueyun/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/cishan/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/gougou/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/hongye/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/huahaiyun/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/kuailei/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/laogou/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/liangxinyun/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/mojie/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/peiqian/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/shenlong/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/candytally/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/wuguijiasu/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/xinghuayun/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/yifen/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/yiyuan/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/falco/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/yunan/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/yuntu/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/huaxia/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/lemao/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/rustyun/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/needay/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/baipiao/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/magicat/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/airports/xiaofeiyun/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m└─[39m [2m/airports/xingclouds/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/airports/free.astro
+[2m14:44:43[22m   [34m└─[39m [2m/airports/free/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/airports/index.astro
+[2m14:44:43[22m   [34m└─[39m [2m/airports/index.html[22m [2m(+13ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/changelog.astro
+[2m14:44:43[22m   [34m└─[39m [2m/changelog/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/docs/[slug].astro
+[2m14:44:43[22m   [34m├─[39m [2m/docs/airport-down/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/clash-verge/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/choose-airport/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/claude/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/gemini/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/how-to-read-models/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/maintenance-note/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/line-types/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/shadowrocket/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/chatgpt-codex/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/docs/v2rayn/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m└─[39m [2m/docs/workbuddy/index.html[22m [2m(+1ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/docs/index.astro
+[2m14:44:43[22m   [34m└─[39m [2m/docs/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/index.astro
+[2m14:44:43[22m   [34m└─[39m [2m/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/legal/[slug].astro
+[2m14:44:43[22m   [34m├─[39m [2m/legal/content/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/legal/cookie/index.html[22m [2m(+1ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/legal/privacy/index.html[22m [2m(+1ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/legal/terms/index.html[22m [2m(+1ms)[22m 
+[2m14:44:43[22m   [34m└─[39m [2m/legal/license/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/legal/index.astro
+[2m14:44:43[22m   [34m└─[39m [2m/legal/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/models.astro
+[2m14:44:43[22m   [34m└─[39m [2m/models/index.html[22m [2m(+26ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/nav/index.astro
+[2m14:44:43[22m   [34m└─[39m [2m/nav/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/speedtest.astro
+[2m14:44:43[22m   [34m└─[39m [2m/speedtest/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/tools/[slug].astro
+[2m14:44:43[22m   [34m├─[39m [2m/tools/clash-verge/index.html[22m [2m(+4ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/mihomo-party/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/clash-meta/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/shadowrocket/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/bettbox/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/clash-nyanpasu/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/clashmi/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/flclash/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/gui-for-clash/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/gui-for-singbox/index.html[22m [2m(+9ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/hiddify/index.html[22m [2m(+3ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/karing/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/nekobox/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/npv-tunnel/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/oneclick/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/quantumult-x/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/sing-box/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/stash/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/streisand/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/surfboard/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/surge/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/v2box/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/v2rayn/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m├─[39m [2m/tools/v2rayng/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m   [34m└─[39m [2m/tools/v2rayu/index.html[22m [2m(+2ms)[22m 
+[2m14:44:43[22m [32m▶[39m src/pages/tools/index.astro
+[2m14:44:43[22m   [34m└─[39m [2m/tools/index.html[22m [2m(+4ms)[22m 
+[2m14:44:43[22m [32m✓ Completed in 407ms.
 [39m
-[2m14:35:02[22m [34m[build][39m 102 page(s) built in [1m2.39s[22m
-[2m14:35:02[22m [34m[build][39m [1mComplete![22m
+[2m14:44:43[22m [34m[build][39m 102 page(s) built in [1m3.25s[22m
+[2m14:44:43[22m [34m[build][39m [1mComplete![22m
