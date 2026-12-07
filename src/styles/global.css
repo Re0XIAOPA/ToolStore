@@ -3943,6 +3943,66 @@ button {
   }
 }
 
+/* ---------- giscus 评论区 ---------- */
+.comments {
+  max-width: 760px;
+  margin: 56px auto 0;
+  padding: 0 24px 56px;
+}
+
+.comments__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.comments__head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.comments__head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.giscus {
+  min-height: 60px;
+  color-scheme: light;
+}
+
+.giscus-fallback {
+  margin: 0;
+  padding: 18px 20px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.giscus-fallback a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .comments {
+    margin-top: 40px;
+    padding: 0 20px 44px;
+  }
+}
+
 /* ---------- 文档配图 ---------- */
 .doc-page img {
   display: block;

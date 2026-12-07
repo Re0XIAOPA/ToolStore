@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import Comments from '../../components/Comments.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
@@ -66,4 +67,6 @@ const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
       }
     </nav>
   </article>
+
+  <Comments title="这篇写得怎么样" note="发现错误、有补充，直接在下面留言；同意或觉得有用可以点个表情反应。" />
 </BaseLayout>

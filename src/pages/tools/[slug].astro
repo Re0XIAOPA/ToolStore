@@ -1,4 +1,5 @@
 ---
+import Comments from '../../components/Comments.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import AppGallery from '../../components/AppGallery.astro';
@@ -349,6 +350,8 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
         </section>
       )
     }
+
+    <Comments title="使用讨论" note="安装、配置卡住可以在下面提问，用 GitHub 账号登录即可发言。" />
   </div>
 </BaseLayout>
 

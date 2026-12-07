@@ -1,0 +1,45 @@
+---
+/**
+ * giscus 评论区：数据存在仓库的 GitHub Discussions 里，按 pathname 绑定页面。
+ * 改配置只需要改下面 script 的 data-* 属性（repo / repo-id / category / category-id）。
+ * 表情反应由 data-reactions-enabled="1" 开启。
+ */
+const { title = '评论', note = '用 GitHub 账号参与，可以回复、点赞，也可以加表情反应。' } = Astro.props;
+---
+
+<section class="comments" aria-labelledby="comments-title">
+  <div class="comments__head">
+    <h2 id="comments-title">{title}</h2>
+    <p>{note}</p>
+  </div>
+  <div class="giscus"></div>
+  <script
+    is:inline
+    src="https://giscus.app/client.js"
+    data-repo="Re0XIAOPA/ToolStore"
+    data-repo-id="R_kgDOMjhhxQ"
+    data-category="Announcements"
+    data-category-id="DIC_kwDOMjhhxc4Czd2d"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="bottom"
+    data-theme="light"
+    data-lang="zh-CN"
+    crossorigin="anonymous"
+    async></script>
+  <script is:inline>
+    (() => {
+      const box = document.querySelector('.giscus');
+      if (!box) return;
+      // 国内网络下 GitHub 有时连不上，8 秒还没出 iframe 就给个兜底入口
+      window.setTimeout(() => {
+        if (box.querySelector('iframe')) return;
+        box.innerHTML =
+          '<p class="giscus-fallback">评论区没加载出来，可能是网络访问不了 GitHub。' +
+          '可以到 <a href="https://github.com/Re0XIAOPA/ToolStore/discussions" target="_blank" rel="noopener">GitHub Discussions</a> 参与讨论。</p>';
+      }, 8000);
+    })();
+  </script>
+</section>
