@@ -9,7 +9,7 @@ const docs = (await getCollection('docs')).sort(
 );
 
 /** 分组固定顺序：机场 → 工具 → AI，组内按 order */
-const GROUP_ORDER = ['机场', '工具', 'AI'];
+const GROUP_ORDER = ['机场', '工具', 'AI', '说明'];
 const groups = docs.reduce<Record<string, typeof docs>>((acc, doc) => {
   const key = doc.data.group ?? '机场';
   (acc[key] ??= []).push(doc);
@@ -22,13 +22,13 @@ const orderedGroups = Object.entries(groups).sort(
 );
 ---
 
-<BaseLayout title="文档与教程" description="机场、代理工具、AI 工具三类实操教程：线路怎么选、客户端怎么装、账号怎么注册和避坑。">
+<BaseLayout title="文档与教程" description="机场、代理工具、AI 工具三类实操教程，外加文档维护说明：线路怎么选、客户端怎么装、账号怎么注册和避坑。">
   <div class="legal-index docs-index">
     <header class="legal-head">
       <span class="eyebrow">Docs</span>
       <h1>文档与教程</h1>
       <p class="legal-desc">
-        机场类讲线路选择、测速判断和打不开怎么办；工具类是一台客户端一篇安装教程；AI 类覆盖下载、注册、验证、支付和封号风险。都是能照着做的步骤。
+        机场类讲线路选择、测速判断和打不开怎么办；工具类是一台客户端一篇安装教程；AI 类覆盖下载、注册、验证、支付和封号风险。最后是文档现状与维护节奏说明。
       </p>
     </header>
 

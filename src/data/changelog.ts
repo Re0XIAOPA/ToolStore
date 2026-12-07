@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '新增「说明」分类',
+    tags: ['文档'],
+    items: [
+      '文档与教程新增第四组「说明」，用来放站务类内容，不混在教程里。',
+      '第一篇《文档现状与后续维护说明》：列出目前缺图、缺客户端、AI 部分有时效性等缺口，说明更新不定期、按「修错 > 补图 > 补客户端 > 新内容」的顺序推进。',
+      '写清反馈路径：页脚「反馈与建议」直达 GitHub Issues，提问题时带上文章位置和现象。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '教程改为一台工具一篇',
     tags: ['文档'],
     items: [
