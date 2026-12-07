@@ -32,8 +32,8 @@ const docs = defineCollection({
     updated: z
       .union([z.string(), z.date()])
       .transform((value) => (typeof value === 'string' ? value.slice(0, 10) : value.toISOString().slice(0, 10))),
-    /** 分组：入门 / 进阶 / 工具 */
-    group: z.string().default('入门'),
+    /** 分组：机场 / 工具 / AI */
+    group: z.string().default('机场'),
     order: z.number().default(99),
     /** 阅读时长（分钟），手写比算字数更诚实 */
     minutes: z.number().default(5),

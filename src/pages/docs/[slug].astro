@@ -13,9 +13,10 @@ const { doc } = Astro.props;
 const { title, description, updated, minutes, group } = doc.data;
 const { Content } = await render(doc);
 
-const all = (await getCollection('docs')).sort(
-  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
-);
+// 上下篇只在同一组内串，避免从「机场」跳到「AI」
+const all = (await getCollection('docs'))
+  .filter((item) => (item.data.group ?? '机场') === (group ?? '机场'))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 const index = all.findIndex((item) => item.id === doc.id);
 const prev = index > 0 ? all[index - 1] : null;
 const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;

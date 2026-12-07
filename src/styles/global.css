@@ -3943,6 +3943,17 @@ button {
   }
 }
 
+/* ---------- 文档配图 ---------- */
+.doc-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 22px 0;
+  border: 1px solid var(--line, #e6e6ea);
+  border-radius: 12px;
+  background: #fafafa;
+}
+
 /* ---------- 条款 / 政策页（Markdown 渲染） ---------- */
 .legal-page,
 .legal-index {

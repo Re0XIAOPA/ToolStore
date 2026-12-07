@@ -8,26 +8,32 @@ const docs = (await getCollection('docs')).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99),
 );
 
-/** 按 group 分组，保持组内 order */
+/** 分组固定顺序：机场 → 工具 → AI，组内按 order */
+const GROUP_ORDER = ['机场', '工具', 'AI'];
 const groups = docs.reduce<Record<string, typeof docs>>((acc, doc) => {
-  const key = doc.data.group ?? '入门';
+  const key = doc.data.group ?? '机场';
   (acc[key] ??= []).push(doc);
   return acc;
 }, {});
+const orderedGroups = Object.entries(groups).sort(
+  (a, b) =>
+    (GROUP_ORDER.indexOf(a[0]) === -1 ? 99 : GROUP_ORDER.indexOf(a[0])) -
+    (GROUP_ORDER.indexOf(b[0]) === -1 ? 99 : GROUP_ORDER.indexOf(b[0])),
+);
 ---
 
-<BaseLayout title="文档与教程" description="机场挑选、测速判断、订阅导入与协议速查，写给第一次配代理的人的实操文档。">
+<BaseLayout title="文档与教程" description="按机场、工具、AI 三类整理的实操教程：怎么挑机场、客户端怎么装、AI 工具怎么用，遇到问题先看这里。">
   <div class="legal-index docs-index">
     <header class="legal-head">
       <span class="eyebrow">Docs</span>
       <h1>文档与教程</h1>
       <p class="legal-desc">
-        把踩过的坑写成能照着做的步骤：怎么挑机场、测速该看哪几个数、订阅怎么导入、协议之间差在哪。不吹参数，只讲判断方法。
+        按类别整理：机场怎么挑、线路怎么选、打不开怎么办；客户端怎么装、订阅怎么导入；AI 工具怎么下载、模型榜怎么读。都是能照着做的步骤。
       </p>
     </header>
 
     {
-      Object.entries(groups).map(([group, items]) => (
+      orderedGroups.map(([group, items]) => (
         <section class="docs-group">
           <h2 class="docs-group__title">{group}</h2>
           <ul class="legal-list">
