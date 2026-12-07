@@ -455,6 +455,14 @@ async function main() {
     models,
   };
 
+  // 用量对不上的时候要能查：把两侧的 slug 各打几个样本出来
+  if (usage) {
+    const slugs = [...usage.totals.keys()];
+    const canon = models.map((m) => m.id).slice(0, 4);
+    log(`用量 slug 样本：${slugs.slice(0, 4).join(' | ')}`);
+    log(`目录 id 样本：${canon.join(' | ')}`);
+    log(`用量命中 ${models.filter((m) => m.usage).length} / ${usage.totals.size}`);
+  }
   log(`保留 ${models.length} 个模型，${vendors.length} 个厂商，最大上下文 ${models[0].context}`);
   if (dry) {
     log('dry run，不写文件');
