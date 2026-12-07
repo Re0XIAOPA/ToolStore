@@ -62,6 +62,8 @@ jobs:
           fi
           git add src/data/models.json
           git commit -m "chore(data): 同步模型榜（$(date -u +%Y-%m-%d\ %H:%M) UTC）"
+          # 抓取要跑两三分钟，期间可能有人手推或另一轮同步推了 master，先变基再推
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
