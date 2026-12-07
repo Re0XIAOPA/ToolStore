@@ -102,9 +102,10 @@ async function listDiscussions() {
   return nodes;
 }
 
+/** 锁 / 解锁；不传 lockReason，避免枚举值的兼容问题 */
 async function setLocked(id, locked) {
   const mutation = locked
-    ? `mutation ($id: ID!) { lockLockable(input: { lockableId: $id, lockReason: OUTDATED }) { lockedRecord { locked } } }`
+    ? `mutation ($id: ID!) { lockLockable(input: { lockableId: $id }) { lockedRecord { locked } } }`
     : `mutation ($id: ID!) { unlockLockable(input: { lockableId: $id }) { lockedRecord { locked } } }`;
   await graphql(mutation, { id });
 }
