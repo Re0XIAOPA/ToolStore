@@ -1,0 +1,49 @@
+name: 补丁 p36
+on:
+  push:
+    paths:
+      - .github/workflows/patch-p36.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: 下载并解包
+        run: |
+          for i in 1 2 3 4; do
+            if curl -fsSL "https://aka.doubaocdn.com/s/pYQAeNtSVm" -o pkg.tar.gz; then break; fi
+            sleep 6
+          done
+          test -s pkg.tar.gz || { echo "下载失败"; exit 1; }
+          tar xzf pkg.tar.gz
+          ls -a src/content/docs/_archive/
+      - name: 构建校验
+        run: |
+          npm ci --silent
+          npx astro build > build.log 2>&1 || { tail -40 build.log; exit 1; }
+          test -f dist/archive/index.html || { echo "archive 页没生成"; exit 1; }
+          grep -q '归档于' dist/archive/index.html || { echo "archive 页缺归档日期"; exit 1; }
+          grep -q '评论区已关闭' dist/airports/baipiao/index.html || { echo "跑路页评论没关"; exit 1; }
+          if grep -q 'giscus.app/client.js' dist/airports/baipiao/index.html; then echo "跑路页还在渲染评论"; exit 1; fi
+          echo "校验通过"
+      - name: 提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "没有变化"; else
+            git commit -m "feat(site): 新增归档机制，跑路机场与过时文档统一收进 /archive" -m "归档只有一个真相：文件在归档目录 + frontmatter 写归档日期，缺一半构建直接失败；归档页停用外链、关闭评论，按归档时间倒序汇总在页脚入口。"
+            git pull --rebase --autostash origin master
+            git push
+          fi
+      - name: 触发部署
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml -R "$GITHUB_REPOSITORY" || true
