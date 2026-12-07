@@ -41,6 +41,9 @@ jobs:
 
       - name: 抓取模型 / 评分 / 能力 / 发布日
         run: node scripts/sync-models.mjs
+        env:
+          # 只读数据集的身份校验，不产生推理调用；没配则用量列留空，不影响其它列
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
 
       - name: 复查数据没有塌方
         run: node scripts/check-models.mjs
