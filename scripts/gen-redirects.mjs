@@ -29,6 +29,15 @@ const pages = (await walk(dist)).filter((file) => {
   return rel !== 'index.html' && rel !== '404.html';
 });
 
+// 已下线或合并的旧教程，跳到内容最接近的新教程
+const LEGACY = [
+  ['/docs/client-guide', '/docs/clash-verge'],
+  ['/docs/import-subscription', '/docs/clash-verge'],
+  ['/docs/protocol-basics', '/docs/clash-verge'],
+  ['/docs/ai-tools-install', '/docs/chatgpt-codex'],
+  ['/docs/speed-test', '/docs/choose-airport'],
+];
+
 const rules = pages.map((file) => {
   const rel = relative(dist, file).split(sep).join('/').replace(/\.html$/, '');
   const from = `${base}/${rel}/`;
@@ -42,5 +51,11 @@ const header = [
   '',
 ].join('\n');
 
-await writeFile(join(dist, '_redirects'), header + rules.join('\n') + '\n', 'utf8');
-console.log(`_redirects 已生成：${rules.length} 条`);
+const legacyRules = LEGACY.map(([from, to]) => `${base}${from} ${base}${to} 301`);
+
+await writeFile(
+  join(dist, '_redirects'),
+  header + rules.join('\n') + '\n' + '# 旧教程 -> 对应新教程\n' + legacyRules.join('\n') + '\n',
+  'utf8',
+);
+console.log(`_redirects 已生成：${rules.length} 条扁平跳转 + ${legacyRules.length} 条旧教程跳转`);

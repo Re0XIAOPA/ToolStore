@@ -1,6 +1,0 @@
-# 旧教程地址永久重定向到对应的新教程（Cloudflare Pages / Netlify 语法）
-/docs/client-guide          /docs/clash-verge  301
-/docs/import-subscription   /docs/clash-verge  301
-/docs/protocol-basics       /docs/clash-verge  301
-/docs/ai-tools-install      /docs/chatgpt-codex 301
-/docs/speed-test            /docs/choose-airport 301
