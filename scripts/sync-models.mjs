@@ -12,7 +12,7 @@
  * 输出：src/data/models.json
  * 用法：node scripts/sync-models.mjs [--dry]
  */
-import { writeFile, mkdtemp, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -343,6 +343,17 @@ async function fetchEpoch() {
   return map;
 }
 
+/** 上一轮快照：某个榜临时 500 时沿用旧值，避免整列被洗成空 */
+async function readPrev() {
+  try {
+    const text = await readFile(OUT, 'utf8');
+    const prev = JSON.parse(text);
+    return Array.isArray(prev?.models) ? new Map(prev.models.map((m) => [m.id, m])) : new Map();
+  } catch {
+    return new Map();
+  }
+}
+
 async function main() {
   const res = await fetch(API, {
     headers: { accept: 'application/json', 'user-agent': 'toolstore-models-sync' },
@@ -357,6 +368,7 @@ async function main() {
   const vision = await fetchArena(ARENA_BOARDS.vision, '看图');
   const epoch = await fetchEpoch();
   const md = await fetchModelsDev();
+  const prev = await readPrev();
   // 用量抓不到只跳过这一列，不拖垮整轮同步
   let usage = null;
   try {
@@ -376,6 +388,7 @@ async function main() {
       const ordered = ['text', ...inputs.filter((m) => m !== 'text').sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b))];
       return {
         id: item.id,
+        _canonical: item.canonical_slug ?? item.id,
         name,
         vendor,
         context: item.context_length ?? 0,
@@ -385,8 +398,9 @@ async function main() {
         modalities: ordered,
         created: item.created ?? 0,
         arena: arena.get(normName(name)) ?? null,
-        webdev: webdev.get(normName(name))?.rating ?? null,
-        vision: vision.get(normName(name))?.rating ?? null,
+        // 榜单临时 500 时（抓回来 0 行）沿上一轮的值，别把整列洗空
+        webdev: webdev.size ? (webdev.get(normName(name))?.rating ?? null) : (prev.get(item.id)?.webdev ?? null),
+        vision: vision.size ? (vision.get(normName(name))?.rating ?? null) : (prev.get(item.id)?.vision ?? null),
         eci: epoch.get(normName(name)) ?? epoch.get(normId(item.id)) ?? null,
         released: md.get(item.id.toLowerCase())?.release_date ?? md.get(item.id.split(':')[0].toLowerCase())?.release_date ?? null,
         // 目录里的 id 是简称，Data API 用的是带日期的规范 slug（canonical_slug），
@@ -411,6 +425,25 @@ async function main() {
   if (models.length < MIN_MODELS) {
     throw new Error(`模型数 ${models.length} 低于阈值 ${MIN_MODELS}，放弃写入，避免坏数据覆盖`);
   }
+
+  // 同一底模的 batch / TEE / :free 变体会共享同一份用量，
+  // 只留 id 最短的那条（通常就是底模本身），其余置空，免得一个模型霸占前几名
+  if (usage) {
+    const owner = new Map();
+    for (const m of models) {
+      if (!m.usage) continue;
+      const key = m._canonical ?? m.id;
+      const cur = owner.get(key);
+      if (!cur || m.id.length < cur.id.length) owner.set(key, m);
+    }
+    for (const m of models) {
+      if (!m.usage) continue;
+      const key = m._canonical ?? m.id;
+      if (owner.get(key) !== m) m.usage = null;
+    }
+  }
+  // 临时字段不带进 JSON
+  for (const m of models) delete m._canonical;
 
   const vendors = [...new Set(models.map((m) => m.vendor))].sort((a, b) => a.localeCompare(b));
   const output = {
@@ -462,6 +495,9 @@ async function main() {
     log(`用量 slug 样本：${slugs.slice(0, 4).join(' | ')}`);
     log(`目录 id 样本：${canon.join(' | ')}`);
     log(`用量命中 ${models.filter((m) => m.usage).length} / ${usage.totals.size}`);
+  }
+  if (!webdev.size || !vision.size) {
+    log(`榜单兜底：${!webdev.size ? 'webdev ' : ''}${!vision.size ? 'vision ' : ''}本轮缺失，沿用上一轮快照`);
   }
   log(`保留 ${models.length} 个模型，${vendors.length} 个厂商，最大上下文 ${models[0].context}`);
   if (dry) {
