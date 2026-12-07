@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  # 归档页面要把 Discussions 里对应的讨论锁掉，需要 discussions 写权限
+  discussions: write
 
 concurrency:
   group: pages
@@ -68,3 +70,16 @@ jobs:
           user_name: github-actions[bot]
           user_email: github-actions[bot]@users.noreply.github.com
           commit_message: "chore(deploy): 发布 ${{ github.sha }}"
+
+  # 归档页面的讨论顺手锁掉：只在 push 时跑一次，幂等，不影响发布
+  lock-archived:
+    name: 锁定已归档页面的讨论
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+      - name: 同步讨论锁定状态
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-archive-locks.mjs
