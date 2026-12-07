@@ -389,8 +389,15 @@ async function main() {
         vision: vision.get(normName(name))?.rating ?? null,
         eci: epoch.get(normName(name)) ?? epoch.get(normId(item.id)) ?? null,
         released: md.get(item.id.toLowerCase())?.release_date ?? md.get(item.id.split(':')[0].toLowerCase())?.release_date ?? null,
-        // 按 permaslug 对；带 :free 之类的变体落在同一个底模上，退回前缀再对一次
-        usage: usage?.totals.get(item.id) ?? usage?.totals.get(item.id.split(':')[0]) ?? null,
+        // 目录里的 id 是简称，Data API 用的是带日期的规范 slug（canonical_slug），
+        // 所以先按 canonical 对，再退回去掉 ~ 前缀和 :变体 的写法
+        usage: usage
+          ? (usage.totals.get(item.canonical_slug) ??
+            usage.totals.get((item.canonical_slug ?? '').replace(/^~/, '')) ??
+            usage.totals.get((item.id ?? '').replace(/^~/, '').split(':')[0]) ??
+            usage.totals.get(item.id) ??
+            null)
+          : null,
       };
     })
     .filter((item) => item.context > 0)
