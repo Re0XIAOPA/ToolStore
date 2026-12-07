@@ -4241,7 +4241,7 @@ button {
 
 .model-row {
   display: grid;
-  grid-template-columns: 44px minmax(176px, 1.6fr) 62px 58px 78px 88px 88px 62px 152px;
+  grid-template-columns: 44px minmax(176px, 1.6fr) 62px 58px 78px 74px 88px 88px 62px 152px;
   gap: 14px;
   align-items: center;
   padding: 13px 18px;

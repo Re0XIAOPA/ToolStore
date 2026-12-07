@@ -3,6 +3,18 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-07',
+    title: '模型榜加上「用量」列',
+    tags: ['模型'],
+    items: [
+      '接入 OpenRouter Data API（rankings-daily，CC BY 4.0），按 permaslug 对到每个模型，显示全平台近 7 天的 token 消耗。',
+      '这是全站聚合统计，不是任何单个账户的用量；key 只用于身份校验，不产生推理、不扣额度。',
+      '单日只有前 50 有数，所以合并最近 7 天；没进过榜的显示破折号并沉底。',
+      '新增「用量」排序按钮，和评分、能力、上下文一样点一下就重排。',
+      '脚本没拿到 key 或接口失败时只跳过这一列，不影响整轮同步。',
+    ],
+  },
+  {
+    date: '2026-12-07',
     title: '模型榜改为每天 6 轮自动同步',
     tags: ['模型'],
     items: [

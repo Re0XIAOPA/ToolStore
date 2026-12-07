@@ -42,6 +42,17 @@ const fmtContext = (value: number) => {
 
 const fmtPrice = (value: number) => (value === 0 ? '免费' : `$${value}`);
 
+/** 近 7 天全平台 token 用量，按量级缩写；没有数据的显示破折号 */
+const fmtTokens = (value?: number | null) => {
+  if (!value) return '—';
+  // 去掉没意义的尾零：987.0B 显示成 987B，4.82T 保留两位
+  const cut = (v: number, digits: number) => v.toFixed(digits).replace(/\.0+$/, '').replace(/(\.\d)0$/, '$1');
+  if (value >= 1e12) return `${cut(value / 1e12, 2)}T`;
+  if (value >= 1e9) return `${cut(value / 1e9, 1)}B`;
+  if (value >= 1e6) return `${cut(value / 1e6, 1)}M`;
+  return `${Math.round(value / 1000)}K`;
+};
+
 /** 上新日期：优先 models.dev 的发布日，缺的退回 OpenRouter 收录时间（页面上用浅色区分） */
 const dateOf = (model: { released?: string | null; created?: number }) => {
   if (model.released) return { iso: model.released, approx: false, title: '发布日（models.dev）' };
@@ -85,6 +96,7 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
         <button type="button" data-sort="arena" data-board="vision">视觉</button>
         <button type="button" data-sort="eci">能力</button>
         <button type="button" data-sort="context">上下文</button>
+        <button type="button" data-sort="usage">用量</button>
         <button type="button" data-sort="priceIn">输入价</button>
         <button type="button" data-sort="priceOut">输出价</button>
         <button type="button" data-sort="created">最近上新</button>
@@ -120,6 +132,7 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
         <span class="model-cell model-cell--num" role="columnheader" data-col="arena">评分</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="eci">能力</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="context">上下文</span>
+        <span class="model-cell model-cell--num" role="columnheader" data-col="usage">用量</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="priceIn">输入 / 百万</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="priceOut">输出 / 百万</span>
         <span class="model-cell model-cell--num" role="columnheader" data-col="created">上新</span>
@@ -137,6 +150,7 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
             data-vision={model.vision ?? 0}
             data-eci={model.eci?.value ?? 0}
             data-context={model.context}
+            data-usage={model.usage ?? 0}
             data-price-in={model.priceIn}
             data-price-out={model.priceOut}
             data-created={dateOf(model) ? Math.floor(new Date(dateOf(model)!.iso + 'T00:00:00Z').getTime() / 1000) : 0}
@@ -183,6 +197,9 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
             <span class="model-cell model-cell--num" role="cell">
               <span class="model-cell__k">上下文</span>{fmtContext(model.context)}
             </span>
+            <span class:list={['model-cell', 'model-cell--num', model.usage && 'is-scored']} role="cell" title={model.usage ? `${model.usage.toLocaleString()} tokens / 近 7 天` : '近 7 天没进过前 50'}>
+              <span class="model-cell__k">用量</span>{fmtTokens(model.usage)}
+            </span>
             <span class="model-cell model-cell--num" role="cell">
               <span class="model-cell__k">输入</span>{fmtPrice(model.priceIn)}
             </span>
@@ -207,13 +224,13 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
     </div>
 
     <p class="small muted" style="margin-top: 18px;">
-      排序说明：能力列是 Epoch AI 用多个硬基准拟合的单一刻度，越高越强，不是各基准分的平均；价格低的在前，0 即免费额度；「最近上新」按发布日，没有发布日的退回收录时间；缺值的排在最后。
+      排序说明：能力列是 Epoch AI 用多个硬基准拟合的单一刻度，越高越强，不是各基准分的平均；价格低的在前，0 即免费额度；「最近上新」按发布日，没有发布日的退回收录时间；缺值的排在最后；「用量」是 OpenRouter 全平台近 7 天的 token 消耗，只有进过每天前 50 的模型才有数。
     </p>
   </div>
 </BaseLayout>
 
 <script>
-  type SortKey = 'arena' | 'eci' | 'context' | 'priceIn' | 'priceOut' | 'created';
+  type SortKey = 'arena' | 'eci' | 'context' | 'usage' | 'priceIn' | 'priceOut' | 'created';
   type BoardKey = 'arena' | 'webdev' | 'vision';
 
   const BOARD_LABEL: Record<BoardKey, string> = { arena: '评分', webdev: '编程', vision: '视觉' };
@@ -266,7 +283,7 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
         const av = readNum(a, sortKey);
         const bv = readNum(b, sortKey);
         // 评分 / 能力：没对上的（0）永远沉底，不参与比较
-        if (sortKey === 'arena' || sortKey === 'eci') {
+        if (sortKey === 'arena' || sortKey === 'eci' || sortKey === 'usage') {
           if (av === 0 && bv !== 0) return 1;
           if (bv === 0 && av !== 0) return -1;
           if (av !== bv) return bv - av;

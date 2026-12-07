@@ -33,6 +33,10 @@ const arenaUrl = (config) =>
 const ARENA_PAGE = 100;
 const EPOCH_ZIP = process.env.EPOCH_ZIP || 'https://epoch.ai/data/benchmark_data.zip';
 const MODELS_DEV = process.env.MODELS_DEV_API || 'https://models.dev/api.json';
+// OpenRouter Data API：全平台每日 token 用量（top 50 + other），CC BY 4.0，只读数据集、不扣额度
+const DATA_API = process.env.OPENROUTER_DATA_API || 'https://openrouter.ai/api/v1/datasets/rankings-daily';
+// 取最近 7 天：单日只有 top 50，合并一周才能多对上一些模型
+const USAGE_DAYS = 7;
 const dry = process.argv.includes('--dry');
 
 const log = (...args) => console.log('[models]', ...args);
@@ -213,6 +217,43 @@ async function fetchModelsDev() {
 }
 
 /** 极简 CSV 解析：处理双引号包裹与转义引号，够读 Epoch 的表头 */
+/**
+ * 近 7 天全平台用量。取的是聚合统计，不是调用者自己账户的用量：
+ * key 只用来过身份校验，这个端点不产生推理、不扣额度（credit limit = 0 照样能用）。
+ * other 行是「top 50 之外」的汇总，不能算到某个模型头上，直接丢掉。
+ */
+async function fetchUsage() {
+  const key = process.env.OPENROUTER_KEY;
+  if (!key) {
+    log('未配置 OPENROUTER_KEY，用量列留空');
+    return null;
+  }
+  const day = 24 * 60 * 60 * 1000;
+  const end = new Date(new Date().setUTCHours(0, 0, 0, 0) - day);
+  const start = new Date(end.getTime() - (USAGE_DAYS - 1) * day);
+  const iso = (d) => d.toISOString().slice(0, 10);
+  const url = `${DATA_API}?start_date=${iso(start)}&end_date=${iso(end)}`;
+  const res = await fetch(url, {
+    headers: {
+      accept: 'application/json',
+      authorization: `Bearer ${key}`,
+      'user-agent': 'toolstore-models-sync',
+    },
+  });
+  if (!res.ok) throw new Error(`Data API HTTP ${res.status}`);
+  const payload = await res.json();
+  const rows = Array.isArray(payload?.data) ? payload.data : [];
+  const totals = new Map();
+  for (const row of rows) {
+    const slug = row?.model_permaslug;
+    const tokens = Number(row?.total_tokens);
+    if (!slug || slug === 'other' || !Number.isFinite(tokens) || tokens <= 0) continue;
+    totals.set(slug, (totals.get(slug) ?? 0) + tokens);
+  }
+  log(`用量 ${rows.length} 行，覆盖 ${totals.size} 个模型（${iso(start)} ~ ${iso(end)}）`);
+  return { totals, from: iso(start), to: iso(end) };
+}
+
 function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -316,6 +357,13 @@ async function main() {
   const vision = await fetchArena(ARENA_BOARDS.vision, '看图');
   const epoch = await fetchEpoch();
   const md = await fetchModelsDev();
+  // 用量抓不到只跳过这一列，不拖垮整轮同步
+  let usage = null;
+  try {
+    usage = await fetchUsage();
+  } catch (error) {
+    log(`用量列跳过：${error.message}`);
+  }
 
   const models = raw
     .filter((item) => item?.id && item?.name)
@@ -341,6 +389,8 @@ async function main() {
         vision: vision.get(normName(name))?.rating ?? null,
         eci: epoch.get(normName(name)) ?? epoch.get(normId(item.id)) ?? null,
         released: md.get(item.id.toLowerCase())?.release_date ?? md.get(item.id.split(':')[0].toLowerCase())?.release_date ?? null,
+        // 按 permaslug 对；带 :free 之类的变体落在同一个底模上，退回前缀再对一次
+        usage: usage?.totals.get(item.id) ?? usage?.totals.get(item.id.split(':')[0]) ?? null,
       };
     })
     .filter((item) => item.context > 0)
@@ -377,6 +427,15 @@ async function main() {
         license: 'MIT',
         matched: models.filter((m) => m.released).length,
       },
+      usage: usage
+        ? {
+            source: 'OpenRouter Data API',
+            sourceUrl: 'https://openrouter.ai/rankings',
+            license: 'CC BY 4.0',
+            window: `${usage.from} ~ ${usage.to}`,
+            matched: models.filter((m) => m.usage).length,
+          }
+        : null,
       epoch: {
         source: 'Epoch AI Capabilities Index',
         sourceUrl: 'https://epoch.ai/benchmarks',
