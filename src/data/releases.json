@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T23:28:11.774Z",
+  "generatedAt": "2026-12-09T11:00:29.538Z",
   "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"5cd4de7161eddcf5600332a7d488b7673898aba166ea96a2eebc3f2f280a13ad\"",
+      "etag": "W/\"ffb3bafd5a61f525b2025504c116ea793ce67fbf888054c19827682c4a96ca7e\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -201,7 +201,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/mihomo-party": {
-      "etag": "W/\"75dbaacef557235e2ae6e91eb4ba0e6d0a6a2f6f58f3e1e8be302e980562ae4b\"",
+      "etag": "W/\"f0b988204f78dc8c9b663627181632db491a936f808267fae3dee4e8853dead6\"",
       "tag": "v2.0.5",
       "publishedAt": "2026-11-20T04:09:45Z",
       "assets": [
@@ -654,7 +654,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"83f2a94750d66a64b8c01028f0d59c8181887a0674967401c2c21953f699eb23\"",
+      "etag": "W/\"c28ca7872f9f4f1d7abd10b15bb6625cf617f32dda8d2636121c09915e6ebcd7\"",
       "tag": "v2.11.37",
       "publishedAt": "2026-11-11T06:52:15Z",
       "assets": [
@@ -692,7 +692,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"7466c5ad7d45e97f9e1abeab5f214a784777091b2b54b9c7d1e13a07a82d7937\"",
+      "etag": "W/\"7152a3a42dc32d5f4a1ae81c28adbdeddcf6542234cc99d31d52e4ee66ef9a3e\"",
       "tag": "v0.9.5",
       "publishedAt": "2026-11-26T08:31:49Z",
       "assets": [
@@ -815,7 +815,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"33f56fb4f357f6934bad4b8b1a7ad6d456418ba1afb772138cb5087cb0549fbf\"",
+      "etag": "W/\"923034d5fd46387e97f97d46eacb631ff06be604cdd24171ca8d3891a18c57e3\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -918,7 +918,7 @@
       "license": ""
     },
     "karingx/karing": {
-      "etag": "W/\"03e2bd38b4108bcb9f751a77926f9fa971688881722f7d22fd911be88f92452d\"",
+      "etag": "W/\"0a2581852c04b465e4cdffdc71d7b5d7ce3564202300cd54f8c56a5dfde52933\"",
       "tag": "v1.2.26.2934",
       "publishedAt": "2026-11-19T03:17:40Z",
       "assets": [
@@ -976,65 +976,65 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"6c2477b556a572078b7c5ff0a9b22e463bf9a5cb75cad9955f862f0b7d7691e8\"",
-      "tag": "v1.0.33.1905",
-      "publishedAt": "2026-11-22T06:38:43Z",
+      "etag": "W/\"15d4bea203aacc1d7947aabae2859a0604846110b02ec57af474ca444413e2e7\"",
+      "tag": "v1.0.34.2003",
+      "publishedAt": "2026-12-07T05:34:48Z",
       "assets": [
         {
-          "name": "clashmi_1.0.33.1905_android_arm.apk",
-          "size": 90329859,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_android_arm.apk"
+          "name": "clashmi_1.0.34.2003_android_arm.apk",
+          "size": 90914719,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_android_arm.apk"
         },
         {
-          "name": "clashmi_1.0.33.1905_android_arm64-v8a.apk",
-          "size": 53433001,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_android_arm64-v8a.apk"
+          "name": "clashmi_1.0.34.2003_android_arm64-v8a.apk",
+          "size": 53673425,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_android_arm64-v8a.apk"
         },
         {
-          "name": "clashmi_1.0.33.1905_android_armeabi-v7a.apk",
-          "size": 53665277,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_android_armeabi-v7a.apk"
+          "name": "clashmi_1.0.34.2003_android_armeabi-v7a.apk",
+          "size": 54011145,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_android_armeabi-v7a.apk"
         },
         {
-          "name": "clashmi_1.0.33.1905_linux_amd64.AppImage",
-          "size": 62380536,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_linux_amd64.AppImage"
+          "name": "clashmi_1.0.34.2003_linux_amd64.AppImage",
+          "size": 62556664,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_linux_amd64.AppImage"
         },
         {
-          "name": "clashmi_1.0.33.1905_linux_amd64.deb",
-          "size": 45968560,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_linux_amd64.deb"
+          "name": "clashmi_1.0.34.2003_linux_amd64.deb",
+          "size": 46126874,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_linux_amd64.deb"
         },
         {
-          "name": "clashmi_1.0.33.1905_linux_amd64.rpm",
-          "size": 56531145,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_linux_amd64.rpm"
+          "name": "clashmi_1.0.34.2003_linux_amd64.rpm",
+          "size": 56731172,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_linux_amd64.rpm"
         },
         {
-          "name": "clashmi_1.0.33.1905_macos_universal.dmg",
-          "size": 95764960,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_macos_universal.dmg"
+          "name": "clashmi_1.0.34.2003_macos_universal.dmg",
+          "size": 96166560,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_macos_universal.dmg"
         },
         {
-          "name": "clashmi_1.0.33.1905_macos_universal.pkg",
-          "size": 96030101,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_macos_universal.pkg"
+          "name": "clashmi_1.0.34.2003_macos_universal.pkg",
+          "size": 96471386,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_macos_universal.pkg"
         },
         {
-          "name": "clashmi_1.0.33.1905_windows_x64.exe",
-          "size": 46220845,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_windows_x64.exe"
+          "name": "clashmi_1.0.34.2003_windows_x64.exe",
+          "size": 46337774,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_windows_x64.exe"
         },
         {
-          "name": "clashmi_1.0.33.1905_windows_x64.zip",
-          "size": 67218011,
-          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.33.1905/clashmi_1.0.33.1905_windows_x64.zip"
+          "name": "clashmi_1.0.34.2003_windows_x64.zip",
+          "size": 67358364,
+          "browser_download_url": "https://github.com/KaringX/clashmi/releases/download/v1.0.34.2003/clashmi_1.0.34.2003_windows_x64.zip"
         }
       ],
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"240061d62ce632932c471b476a727d67ef7a4c4b33e587feb87cfeee107e6ad0\"",
+      "etag": "W/\"01d65631e4f4f94b44f7a0305c7da778a73a9f5bc195aa0bc02d758c64e19444\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1247,7 +1247,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"7a92ce31fae0c350e4db2a0339f49dffa22446a339e6d7a80deeedecb02ffaa4\"",
+      "etag": "W/\"014158a57ee8ce9f3f93afc429b46db18bb6c29a3c607f4ced47e9b888fed56d\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1360,7 +1360,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"6ad3ad04cbe5e7a2ff4a987b11e8908b2738991e3743499142dacf118bf12754\"",
+      "etag": "W/\"7107239d7551d96b47f68518ddedb9e530b98d4dbb1fa846a216a65020e765cb\"",
       "tag": "v1.14.8",
       "publishedAt": "2026-12-06T05:54:34Z",
       "assets": [
@@ -2208,7 +2208,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"409e7c01954cc5f1cefb0cff5fcc9049d9dc02d9c5e88913a39677501207eaa9\"",
+      "etag": "W/\"fafe45214ec30f5eff7cbed0c5dbbe21b40b086b59a49e7e4c28329ee9051cd3\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2256,7 +2256,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"26ad17a9f841a68eb0ab223bb4d241d8b5e047d47250a93dbf8f6413120690ce\"",
+      "etag": "W/\"df9d14dcebb2936fac24601c838c7c6714aa23a291d047b20b4679ebb1457f9e\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2299,7 +2299,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"2ff98d580e6a03a2ac9e6669c3003233ee4f951a19e7940a7046e835e2e9adae\"",
+      "etag": "W/\"e5921c959405168c5928b021a952ab09a4a7d9b40b9548c53ac32df804b9bde1\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2327,40 +2327,40 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"774d57d94e5fb2a400b7bc41a1bb26384f21d3cd3d806f4387a892ac750f4145\"",
-      "tag": "mobile-2.36.1",
-      "publishedAt": "2026-11-28T10:14:00Z",
+      "etag": "W/\"d78fce86a0394f9f1bb565d5d7fac77749bbd787448197d019ffdc4f4adb8178\"",
+      "tag": "mobile-2.37.0",
+      "publishedAt": "2026-12-09T02:19:43Z",
       "assets": [
         {
           "name": "mobile-arm64-v8a-release.apk",
-          "size": 25979898,
-          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.36.1/mobile-arm64-v8a-release.apk"
+          "size": 26318524,
+          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.37.0/mobile-arm64-v8a-release.apk"
         },
         {
           "name": "mobile-armeabi-v7a-release.apk",
-          "size": 25967636,
-          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.36.1/mobile-armeabi-v7a-release.apk"
+          "size": 26302168,
+          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.37.0/mobile-armeabi-v7a-release.apk"
         },
         {
           "name": "mobile-universal-release.apk",
-          "size": 66643709,
-          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.36.1/mobile-universal-release.apk"
+          "size": 67072704,
+          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.37.0/mobile-universal-release.apk"
         },
         {
           "name": "mobile-x86-release.apk",
-          "size": 27331434,
-          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.36.1/mobile-x86-release.apk"
+          "size": 27719206,
+          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.37.0/mobile-x86-release.apk"
         },
         {
           "name": "mobile-x86_64-release.apk",
-          "size": 26790798,
-          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.36.1/mobile-x86_64-release.apk"
+          "size": 27129421,
+          "browser_download_url": "https://github.com/getsurfboard/surfboard/releases/download/mobile-2.37.0/mobile-x86_64-release.apk"
         }
       ],
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"2cebfb969c3dab7b3ad4e3a9f8e16e066001627451d358f244e32276ffa636f7\"",
+      "etag": "W/\"074be320f9c338f16067e32abdd6565c9e23519e8ef4d01deceda70f1cc9c199\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2383,7 +2383,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"fe3f686dd5bc8580224a2c881bc120685686e9dded5af857e7a3dcccccaf34bf\"",
+      "etag": "W/\"61f243a9d15447cee1d9dc5cb38aee72ab73109a70f832dfb3e3e2c45fb4c8e8\"",
       "tag": "v2.5.10",
       "publishedAt": "2026-11-03T10:04:21Z",
       "assets": [
@@ -2506,7 +2506,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"ee9e7bb358e498a36d474fdff2b291f2783502e1189fadf44541d4fa16dd8e8e\"",
+      "etag": "W/\"962f5654d43f20070c1b8caee7afdbf025f2123b6681d34fdf6164765af7992e\"",
       "tag": "v1.20.3",
       "publishedAt": "2026-12-01T16:26:08Z",
       "assets": [
