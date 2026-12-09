@@ -2,6 +2,9 @@ name: 补丁-39（Apex 热门套餐、评论初始化修复）
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/patch-p39.yml
 
 permissions:
   contents: write
