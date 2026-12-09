@@ -1,0 +1,45 @@
+name: 补丁-40（截图/报告改为平铺自动懒加载）
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/patch-p40.yml
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    name: 打补丁并校验构建
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+      - name: 准备 Node 环境
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: 下载补丁包
+        run: |
+          mkdir -p /tmp/pkg
+          for i in 1 2 3; do
+            curl -fsSL -o /tmp/pkg/p.tgz "https://aka.doubaocdn.com/s/GeGJjWD9fU" && break
+            sleep 3
+          done
+          tar xzf /tmp/pkg/p.tgz -C .
+      - name: 安装依赖
+        run: npm ci
+      - name: 构建校验
+        run: npm run build
+        env:
+          BASE_PATH: /
+          FLAT_URLS: 1
+      - name: 提交补丁
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/
+          git commit -m "refactor(airports): 套餐截图与测试报告改为平铺展示，进入视口自动懒加载"
+          git push origin HEAD:master
