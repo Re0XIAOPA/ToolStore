@@ -2435,6 +2435,19 @@ button {
   padding: 0 22px 22px;
 }
 
+.shot-item {
+  margin: 0;
+  min-width: 0;
+}
+
+.shot-lazy__caption {
+  margin: 8px 4px 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .shot-lazy {
   position: relative;
   display: flex;

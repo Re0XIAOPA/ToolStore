@@ -341,6 +341,7 @@ gallery: {                // 官网 / 后台预览，一行横滑
 
 - **坑**：`planShots` 渲染在「套餐信息」区块内部，`plans` 为空时套餐截图也不会显示（即使写了 `planShots`）。
 - `reports` 独立成块，没有数据就整个字段删掉，别写 `[]`。
+- 图注自动生成：套餐图显示「机场名套餐图」、测速图显示「机场名测速图」；多张时末尾加（1）（2）序号，单张不编号。
 - `gallery` 的详细字段（视频、按系统分组、`autoPlatform`）见 [gallery.README.md](./gallery.README.md)。
 
 ### 4.12 `updated`
