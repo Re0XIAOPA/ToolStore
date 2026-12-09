@@ -109,8 +109,9 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     </script>
     <script>
       /**
-       * 详情页截图/报告：进入视口附近自动懒加载真图，不用先点折叠面板。
-       * 图没加载出来时点击先拦一次、触发加载；加载完成后点击放行（开原图/预览）。
+       * 详情页截图/报告：收在默认折叠的面板里，展开时加载真图；
+       * 面板外的图进入视口附近自动懒加载。图没加载出来时点击先拦一次、触发加载；
+       * 加载完成后点击放行（开原图/预览）。
        */
       type ShotWindow = Window & { __toolstoreShotBound?: boolean };
       const shotWindow = window as ShotWindow;
@@ -122,7 +123,8 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
 
         const img = document.createElement('img');
         img.alt = link.dataset.shotAlt ?? '';
-        img.loading = 'lazy';
+        // 折叠面板刚展开时插入的懒加载图片可能被浏览器判定为暂不加载，统一用 eager 稳妥加载
+        img.loading = 'eager';
         img.decoding = 'async';
         // 先插入容器再赋 src：未挂载到 DOM 的懒加载图片不会发起请求
         link.replaceChildren(img);
@@ -163,8 +165,20 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
         }
       };
 
+      const bindAcc = (details: HTMLDetailsElement) => {
+        if (details.dataset.shotAccBound === '1') return;
+        details.dataset.shotAccBound = '1';
+        // 折叠时子树不显示，IO 不会触发；面板展开时直接加载里面的图
+        details.addEventListener('toggle', () => {
+          if (details.open) {
+            details.querySelectorAll<HTMLAnchorElement>('[data-shot-src]').forEach(loadShot);
+          }
+        });
+      };
+
       const init = () => {
         document.querySelectorAll<HTMLAnchorElement>('[data-shot-src]').forEach(bindShot);
+        document.querySelectorAll<HTMLDetailsElement>('details.shot-acc').forEach(bindAcc);
       };
 
       if (!shotWindow.__toolstoreShotBound) {

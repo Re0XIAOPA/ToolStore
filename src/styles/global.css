@@ -2357,17 +2357,74 @@ button {
   white-space: nowrap;
 }
 
-/* 折叠截图 */
-/* 套餐截图 / 测试报告：平铺网格，图进入视口附近自动懒加载 */
-.shot-sub {
-  margin-top: 22px;
+/* 套餐截图 / 测试报告：默认折叠，点开展开；图进入视口附近自动懒加载 */
+.shot-acc {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  overflow: hidden;
 }
 
-.shot-sub__title {
-  margin: 0 0 12px;
+.shot-acc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
   color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.shot-acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.shot-acc__hint {
+  flex: 1;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 400;
+  text-align: right;
+}
+
+.shot-acc summary .plus {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--bg-soft);
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.shot-acc summary .plus::before,
+.shot-acc summary .plus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  height: 1.5px;
+  background: var(--muted);
+  transform: translate(-50%, -50%);
+}
+
+.shot-acc summary .plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+  transition: opacity 0.2s var(--ease);
+}
+
+.shot-acc[open] summary .plus::after {
+  opacity: 0;
+}
+
+.shot-acc[open] summary .plus {
+  background: var(--blue-soft);
 }
 
 .shot-grid,
@@ -2375,10 +2432,7 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 14px;
-}
-
-.report-grid {
-  margin-top: 16px;
+  padding: 0 22px 22px;
 }
 
 .shot-lazy {
@@ -3366,6 +3420,7 @@ button {
 /* ---------- 图片全屏预览 ---------- */
 
 .shot-grid a,
+.report-grid a,
 [data-zoom] {
   cursor: zoom-in;
 }
