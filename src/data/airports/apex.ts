@@ -6,7 +6,7 @@ const apex: Airport = {
   tagline: '五毛节点：六国直连，年付 ¥6 起',
   description: [
     'Apex Network（五毛节点）走美、日、韩、港、新、马六国直连，支持 VLESS Reality 与 Hysteria2，韩国另有 Trojan 节点，官方标称千兆带宽、原生解锁 ChatGPT / YouTube / TikTok / Prime 等流媒体与 AI 服务。',
-    '套餐是纯年付制：Nano ¥6/年给 50G/月、2 台设备；Pro ¥19.99/年给 1000G/月、4 台设备、全区六国；Max ¥36/年不限流量、5 台设备。另有 Flex 永久流量包，1 TB 起 ¥12，之后每加 0.5 TB 再 ¥6（折合 ¥12/TB），最高 5 TB，买断不限期、用完为止。',
+    '套餐是纯年付制：Nano ¥6/年给 25G/月、2 台设备；Pro ¥17/年给 800G/月、4 台设备、全区六国；Max ¥36/年不限流量、5 台设备。另有 Flex 永久流量包，1 TB 起 ¥12，之后每加 0.5 TB 再 ¥6（折合 ¥12/TB），最高 5 TB，买断不限期、用完为止。',
     '第三方 Impart 单线程测速（2026-12-05，北京联通 2Gbps 后端）：香港 Reality 平均 853 Mbps / 延迟 83ms，新加坡 921 Mbps / 113ms，日本 746 Mbps / 152ms，韩国 Trojan 623 Mbps，美国 Reality 379 Mbps / 235ms，马来 249 Mbps。仅供参考，以你当地实际线路为准。',
   ],
   logo: '/images/airports/apex.png',
@@ -14,7 +14,8 @@ const apex: Airport = {
   category: 'paid',
   lines: ['direct'],
   deal: true,
-  dealNote: '年付 ¥6 · 50G/月（折合 ¥0.50/月）',
+  dealNote: '年付 ¥6 · 25G/月（折合 ¥0.50/月）',
+  featured: true,
   rank: 12,
   showcase: 6,
   tags: ['六国直连', '年付低价', 'VLESS Reality', 'Hysteria2', '流媒体解锁'],
@@ -32,7 +33,7 @@ const apex: Airport = {
   plans: [
     {
       name: 'Nano',
-      traffic: '50 GB / 月',
+      traffic: '25 GB / 月',
       price: '年付 ¥6 · 两年付 ¥12',
       billing: ['年付', '两年付'],
       speed: '千兆',
@@ -40,8 +41,8 @@ const apex: Airport = {
     },
     {
       name: 'Pro',
-      traffic: '1000 GB / 月',
-      price: '年付 ¥19.99 · 两年付 ¥39.98',
+      traffic: '800 GB / 月',
+      price: '年付 ¥17 · 两年付 ¥34',
       billing: ['年付', '两年付'],
       speed: '千兆',
       devices: '4 台',
@@ -74,7 +75,7 @@ const apex: Airport = {
     { src: '/images/airports/apex-speed-1.jpg', alt: 'Impart 单线程测速 2026-12-05 12:50，14 条节点，香港 853 Mbps / 新加坡 921 Mbps' },
     { src: '/images/airports/apex-speed-2.jpg', alt: 'Impart 单线程测速 2026-12-05 02:58，12 条节点，香港 973 Mbps / 新加坡 941 Mbps' },
   ],
-  updated: '2026-12-05',
+  updated: '2026-12-09',
 };
 
 export default apex;
