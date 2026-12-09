@@ -1618,7 +1618,7 @@ button {
 }
 
 /* 截图没法划字，改用灰度 + 一条深灰删除线压在上面 */
-.detail-body--gone .shot-acc__body a,
+.detail-body--gone .shot-grid a,
 .detail-body--gone .report-grid a {
   position: relative;
   display: inline-block;
@@ -1626,7 +1626,7 @@ button {
   opacity: 0.55;
 }
 
-.detail-body--gone .shot-acc__body a::after,
+.detail-body--gone .shot-grid a::after,
 .detail-body--gone .report-grid a::after {
   content: '';
   position: absolute;
@@ -2358,104 +2358,45 @@ button {
 }
 
 /* 折叠截图 */
-.shot-acc {
-  margin-top: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: #fff;
-  overflow: hidden;
+/* 套餐截图 / 测试报告：平铺网格，图进入视口附近自动懒加载 */
+.shot-sub {
+  margin-top: 22px;
 }
 
-.shot-acc summary {
+.shot-sub__title {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shot-grid,
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.report-grid {
+  margin-top: 16px;
+}
+
+.shot-lazy {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 18px 22px;
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-
-.shot-acc summary::-webkit-details-marker {
-  display: none;
-}
-
-.shot-acc summary .plus {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--bg-soft);
-  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
-}
-
-.shot-acc summary .plus::before,
-.shot-acc summary .plus::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 9px;
-  height: 1.5px;
-  background: var(--muted);
-  transform: translate(-50%, -50%);
-}
-
-.shot-acc summary .plus::after {
-  transform: translate(-50%, -50%) rotate(90deg);
-  transition: opacity 0.2s var(--ease);
-}
-
-.shot-acc[open] summary .plus::after {
-  opacity: 0;
-}
-
-.shot-acc[open] summary .plus {
-  background: var(--blue-soft);
-}
-
-.shot-acc__body {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
-  padding: 4px 22px 22px;
-}
-
-.shot-acc__body a {
-  display: block;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--bg-soft);
-}
-
-.shot-acc__body img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-/* 未加载的截图：占位块，点击才去下载真图 */
-.shot-lazy {
-  display: flex !important;
-  align-items: center;
   justify-content: center;
-  min-height: 132px;
-  border-style: dashed !important;
-  border-color: rgba(0, 0, 0, 0.12) !important;
-  background: rgba(0, 0, 0, 0.02) !important;
+  min-height: 150px;
+  overflow: hidden;
+  border: 1px dashed rgba(0, 0, 0, 0.14);
+  border-radius: 16px;
+  background: var(--bg-soft);
   transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
 .shot-lazy:hover {
-  border-color: rgba(0, 113, 227, 0.35) !important;
-  background: rgba(0, 113, 227, 0.03) !important;
+  border-color: rgba(0, 113, 227, 0.35);
+  background: rgba(0, 113, 227, 0.03);
 }
 
 .shot-lazy__hint {
@@ -2464,24 +2405,45 @@ button {
 }
 
 .shot-lazy__hint--error {
+  padding: 0 16px;
   color: #b45309;
+  text-align: center;
+}
+
+/* 加载中：实线占位，文案后补省略号 */
+.shot-lazy.is-loading {
+  border-style: solid;
+  border-color: var(--line);
+}
+
+.shot-lazy.is-loading .shot-lazy__hint::after {
+  content: "…";
 }
 
 .shot-lazy[data-loaded='1'] {
-  display: block !important;
+  display: block;
   min-height: 0;
-  border-style: solid !important;
-  border-color: var(--line) !important;
-  background: var(--bg-soft) !important;
+  border-style: solid;
+  border-color: var(--line);
+  background: var(--bg-soft);
 }
 
-/* 折叠区里的普通内容（测试报告等） */
-.acc-body {
-  padding: 4px 22px 22px;
+.shot-lazy img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.report-grid img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
 }
 
 @media (max-width: 640px) {
-  .shot-acc__body {
+  .shot-grid,
+  .report-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -2524,33 +2486,6 @@ button {
   margin: -6px 0 14px;
   color: var(--muted-2);
   font-size: 11.5px;
-}
-
-/* 测试报告 */
-.report-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.report-grid a {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--bg-soft);
-}
-
-.report-grid img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-}
-
-@media (max-width: 640px) {
-  .report-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .empty-note {
@@ -3430,7 +3365,7 @@ button {
 
 /* ---------- 图片全屏预览 ---------- */
 
-.shot-acc__body a,
+.shot-grid a,
 [data-zoom] {
   cursor: zoom-in;
 }

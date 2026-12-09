@@ -132,10 +132,8 @@ public/images/
 | `nodes` | AirportNode[] | — | 不显示「节点与线路」，卡片不计「N 个地区」 | 节点表格、基本信息「节点地区」 |
 | `protocols` | string[] | — | 不显示 | 基本信息「支持协议」、卡片搜索 |
 | `plans` | AirportPlan[] | — | 不显示「套餐信息」，卡片不计「套餐 N 档」 | 套餐表格 / 移动端套餐卡片 |
-| `planShots` | Shot[] | — | 不显示「套餐截图」折叠区 | 套餐截图（**依赖 `plans` 存在**） |
-| `planShotsOpen` | boolean | — | `false`（收起） | 套餐截图默认展开 |
-| `reports` | Shot[] | — | 不显示「测试报告」折叠区 | 测速 / 测试报告 |
-| `reportsOpen` | boolean | — | `false`（收起） | 测试报告默认展开 |
+| `planShots` | Shot[] | — | 不显示「套餐截图」 | 套餐截图（**依赖 `plans` 存在**），进入视口自动懒加载 |
+| `reports` | Shot[] | — | 不显示「测试报告」 | 测速 / 测试报告，进入视口自动懒加载 |
 | `gallery` | Gallery | — | 不显示「页面截图」 | 官网 / 后台预览行 |
 | `updated` | string | 建议写 | `SITE_UPDATED`（`src/data/site.ts`） | 详情页「最近校对」 |
 
@@ -327,12 +325,10 @@ plans: [
 planShots: [
   { src: '/images/airports-imgs/cokecloud-plan.png', alt: '套餐价目表' },
 ],
-planShotsOpen: true,      // 默认展开；不写默认收起
 
 reports: [
   { src: '/images/airports-imgs/example-report.png', alt: '晚高峰测速' },
 ],
-reportsOpen: false,       // 默认收起（可省略）
 
 gallery: {                // 官网 / 后台预览，一行横滑
   layout: 'row',          // row = 不分系统一行；platform = 按系统分组
@@ -540,7 +536,6 @@ export default <slug>;
   planShots: [
     { src: '/images/airports-imgs/example-dedicated-plan.png', alt: '套餐价目表' },
   ],
-  planShotsOpen: false,                               // 默认收起，可省略
   updated: '2026-12-01',
 }
 ```
@@ -701,12 +696,10 @@ const demo: Airport = {
   planShots: [                                    // 可选：价目表长截图（依赖 plans 存在）
     { src: '/images/airports-imgs/example-plans.webp', alt: '套餐价目表（示例图）' },
   ],
-  planShotsOpen: true,                            // 可选：默认展开
 
   reports: [                                      // 可选：测速 / 测试报告
     { src: '/images/airports-imgs/example-report.png', alt: '晚高峰测速（示例图）' },
   ],
-  reportsOpen: true,                              // 可选：默认展开
 
   gallery: {                                      // 可选：官网 / 后台截图
     layout: 'row',                                // row = 一行；platform = 按系统分组
@@ -786,7 +779,7 @@ await sharp({ create: { width: 512, height: 512, channels: 4, background } })
 1. **`updated` 不参与排序**，只是「最近校对」。排序 = `rank` + A-Z；不要再加 `sort` / `order` 字段。
 2. **不要写空占位**：`description: []`、`tags: []`、`reports: []`、「暂无数据」都会让页面白占一块，直接不写这个字段。
 3. **`planShots` 依赖 `plans`**：没有套餐就没有「套餐信息」区块，套餐截图也跟着不显示。
-4. **截图折叠默认收起**，要默认展开写 `planShotsOpen: true` / `reportsOpen: true`；没有数据时折叠区根本不出现。
+4. **截图与报告平铺展示**，图片进入视口附近自动懒加载；没有数据时对应区块根本不出现。
 5. **节点 `count` 是条数**，不是地区数；不写按 1 条，页面显示「香港」而不是「香港 × 1」。
 6. **国旗由 `code` 驱动**，写错或不在 `public/images/flags/` 里就不显示（不会破图），也不会影响文字。
 7. **同地区不同线路 / 倍率 / 协议必须拆行**，否则表格会被一个 `count` 混掉。

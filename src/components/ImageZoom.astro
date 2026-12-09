@@ -538,7 +538,7 @@
         return;
       }
 
-      const trigger = target.closest('[data-zoom], .shot-acc__body a, .report-grid a') as HTMLElement | null;
+      const trigger = target.closest('[data-zoom], .shot-grid a, .report-grid a') as HTMLElement | null;
       if (!trigger) return;
 
       const img =

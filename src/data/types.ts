@@ -194,12 +194,8 @@ export interface Airport {
   plans?: AirportPlan[];
   /** 套餐截图 */
   planShots?: Shot[];
-  /** 套餐截图折叠区默认展开；不写或 false 则默认收起 */
-  planShotsOpen?: boolean;
   /** 测试报告 / 测速截图 */
   reports?: Shot[];
-  /** 测试报告折叠区默认展开；不写或 false 则默认收起 */
-  reportsOpen?: boolean;
   /** 页面截图（机场官网 / 用户后台长什么样），可选 */
   gallery?: Gallery;
   /** 最近校对的日期，YYYY-MM-DD；不写则用全站默认日期 */

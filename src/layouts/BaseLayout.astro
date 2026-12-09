@@ -109,46 +109,82 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     </script>
     <script>
       /**
-       * 详情页大图：默认只渲染占位块，点一下才去下载真图。
-       * 截图动辄几百 KB，详情页首屏不该为折叠区里的图付流量。
-       * 用 capture 阶段拦下第一次点击，避免被全站图片预览抢走。
+       * 详情页截图/报告：进入视口附近自动懒加载真图，不用先点折叠面板。
+       * 图没加载出来时点击先拦一次、触发加载；加载完成后点击放行（开原图/预览）。
        */
       type ShotWindow = Window & { __toolstoreShotBound?: boolean };
       const shotWindow = window as ShotWindow;
 
+      const loadShot = (link: HTMLAnchorElement) => {
+        if (link.dataset.loaded === '1' || link.dataset.loading === '1') return;
+        link.dataset.loading = '1';
+        link.classList.add('is-loading');
+
+        const img = document.createElement('img');
+        img.alt = link.dataset.shotAlt ?? '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        // 先插入容器再赋 src：未挂载到 DOM 的懒加载图片不会发起请求
+        link.replaceChildren(img);
+        img.src = link.dataset.shotSrc as string;
+        img.addEventListener('load', () => {
+          link.dataset.loaded = '1';
+          link.dataset.loading = '0';
+          link.classList.remove('is-loading');
+        });
+        img.addEventListener('error', () => {
+          link.dataset.loaded = '1';
+          link.dataset.loading = '0';
+          link.classList.remove('is-loading');
+          link.replaceChildren(Object.assign(document.createElement('span'), {
+            className: 'shot-lazy__hint shot-lazy__hint--error',
+            textContent: '加载失败，点这里直接打开原图',
+          }));
+        });
+      };
+
+      const bindShot = (link: HTMLAnchorElement) => {
+        if (link.dataset.shotBound === '1') return;
+        link.dataset.shotBound = '1';
+
+        let io: IntersectionObserver | null = null;
+        if ('IntersectionObserver' in window) {
+          io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                loadShot(link);
+                io?.unobserve(link);
+              }
+            });
+          }, { rootMargin: '240px 0px' });
+          io.observe(link);
+        } else {
+          loadShot(link);
+        }
+      };
+
+      const init = () => {
+        document.querySelectorAll<HTMLAnchorElement>('[data-shot-src]').forEach(bindShot);
+      };
+
       if (!shotWindow.__toolstoreShotBound) {
         shotWindow.__toolstoreShotBound = true;
-
         document.addEventListener(
           'click',
           (event) => {
             const link = (event.target as Element | null)?.closest?.('[data-shot-src]') as HTMLAnchorElement | null;
             if (!link || link.dataset.loaded === '1') return;
-
+            // 还没加载出来：拦掉跳转，先把图挂上
             event.preventDefault();
             event.stopPropagation();
-
-            const img = document.createElement('img');
-            img.src = link.dataset.shotSrc as string;
-            img.alt = link.dataset.shotAlt ?? '';
-            img.loading = 'lazy';
-            img.decoding = 'async';
-            img.addEventListener('load', () => {
-              link.dataset.loaded = '1';
-            });
-            img.addEventListener('error', () => {
-              link.replaceChildren(Object.assign(document.createElement('span'), {
-                className: 'shot-lazy__hint shot-lazy__hint--error',
-                textContent: '加载失败，点这里直接打开原图',
-              }));
-              link.dataset.loaded = '1';
-            });
-
-            link.replaceChildren(img);
+            loadShot(link);
           },
           { capture: true }
         );
       }
+
+      init();
+      document.addEventListener('astro:page-load', init);
     </script>
     <script>
       /**
