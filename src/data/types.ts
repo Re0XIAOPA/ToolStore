@@ -285,6 +285,8 @@ export interface NavItem {
   logo?: string;
   mark?: Mark;
   tags?: string[];
+  /** 只在 AI 分类里用：按工具类型再分一层，text 文本 / code 编程 / vision 视觉 */
+  kind?: 'text' | 'code' | 'vision';
 }
 
 export interface NavCategory {

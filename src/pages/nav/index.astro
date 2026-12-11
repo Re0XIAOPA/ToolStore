@@ -52,6 +52,15 @@ import { navCategories, navItemCount } from '../../data/nav';
               <span class="count">{category.items.length} 个站点</span>
             </div>
 
+            {category.id === 'ai' && (
+              <div class="segmented segmented--sub" role="group" aria-label="按 AI 类型筛选" data-ai-kinds hidden>
+                <button type="button" class="is-active" data-kind="all">全部</button>
+                <button type="button" data-kind="text">文本</button>
+                <button type="button" data-kind="code">编程</button>
+                <button type="button" data-kind="vision">视觉</button>
+              </div>
+            )}
+
             <div class="grid grid--3">
               {category.items.map((item) => (
                 <a
@@ -60,6 +69,7 @@ import { navCategories, navItemCount } from '../../data/nav';
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cat={category.id}
+                  data-kind={item.kind}
                   data-search={[item.name, item.desc, (item.tags ?? []).join(' '), category.title].join(' ').toLocaleLowerCase('zh-CN')}
                 >
                   <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="nav-card__icon" bare />
@@ -100,14 +110,20 @@ import { navCategories, navItemCount } from '../../data/nav';
     const empty = document.getElementById('nav-empty');
 
     let activeCategory = 'all';
+    let activeKind = 'all';
     let keyword = '';
+
+    const kindBar = document.querySelector<HTMLElement>('[data-ai-kinds]');
+    const kindButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ai-kinds] button'));
 
     const apply = () => {
       let visible = 0;
       cards.forEach((card) => {
         const matchesCategory = activeCategory === 'all' || card.dataset.cat === activeCategory;
+        const matchesKind =
+          activeKind === 'all' || (card.dataset.cat === 'ai' && card.dataset.kind === activeKind);
         const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
-        const show = matchesCategory && matchesKeyword;
+        const show = matchesCategory && matchesKind && matchesKeyword;
         card.hidden = !show;
         if (show) visible += 1;
       });
@@ -117,6 +133,7 @@ import { navCategories, navItemCount } from '../../data/nav';
         section.hidden = shown === 0;
       });
 
+      if (kindBar) kindBar.hidden = activeCategory !== 'ai';
       if (countEl) countEl.textContent = String(visible);
       if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
     };
@@ -126,6 +143,19 @@ import { navCategories, navItemCount } from '../../data/nav';
         buttons.forEach((item) => item.classList.remove('is-active'));
         button.classList.add('is-active');
         activeCategory = button.dataset.cat ?? 'all';
+        if (activeCategory !== 'ai') {
+          activeKind = 'all';
+          kindButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.kind === 'all'));
+        }
+        apply();
+      });
+    });
+
+    kindButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        kindButtons.forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        activeKind = button.dataset.kind ?? 'all';
         apply();
       });
     });

@@ -172,7 +172,9 @@ const year = new Date().getFullYear();
       try {
         var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
         if (cached && Date.now() - cached.at < REFRESH_MS) {
-          if (Number.isFinite(cached.total)) paint('total', cached.total);
+          // 累计按定义不可能小于今日：请求偶尔丢一次也不让数字看起来倒挂
+          var cTotal = Number.isFinite(cached.total) ? cached.total : cached.today;
+          if (Number.isFinite(cTotal)) paint('total', Math.max(cTotal, cached.today || 0));
           if (Number.isFinite(cached.today)) paint('today', cached.today);
           return;
         }
@@ -198,7 +200,8 @@ const year = new Date().getFullYear();
           if (todayEl) todayEl.textContent = '—';
           return;
         }
-        if (t !== null) paint('total', t);
+        var shown = t === null ? d : d === null ? t : Math.max(t, d);
+        if (shown !== null && shown !== undefined) paint('total', shown);
         if (d !== null) paint('today', d);
         try {
           sessionStorage.setItem(cacheKey, JSON.stringify({ total: t, today: d, at: Date.now() }));

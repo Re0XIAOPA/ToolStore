@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import { withBase } from '../lib/url';
+
+interface Props {
+  /** 当前文章的 id，用于高亮 */
+  current?: string;
+}
+
+const { current } = Astro.props;
+
+/** 归档文章不进目录：正文里链接已停用，放进来只会点进死胡同 */
+const docs = (await getCollection('docs'))
+  .filter((doc) => !doc.data.archivedAt)
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+
+const GROUP_ORDER = ['说明', '机场', '工具', 'AI'];
+const groups = docs.reduce<Record<string, typeof docs>>((acc, doc) => {
+  const key = doc.data.group ?? '机场';
+  (acc[key] ??= []).push(doc);
+  return acc;
+}, {});
+const ordered = Object.entries(groups).sort(
+  (a, b) =>
+    (GROUP_ORDER.indexOf(a[0]) === -1 ? 99 : GROUP_ORDER.indexOf(a[0])) -
+    (GROUP_ORDER.indexOf(b[0]) === -1 ? 99 : GROUP_ORDER.indexOf(b[0])),
+);
+---
+
+<aside class="docs-rail" aria-label="文档目录">
+  <details class="docs-rail__box" open>
+    <summary class="docs-rail__summary">
+      <span>文档目录</span>
+      <span class="docs-rail__count">{docs.length}</span>
+    </summary>
+    <nav class="docs-rail__nav">
+      {
+        ordered.map(([group, items]) => (
+          <div class="docs-rail__group">
+            <p class="docs-rail__label">{group}</p>
+            <ul>
+              {items.map((doc) => (
+                <li>
+                  <a
+                    href={withBase(`/docs/${doc.id}`)}
+                    class:list={['docs-rail__link', current === doc.id && 'is-current']}
+                    aria-current={current === doc.id ? 'page' : undefined}
+                  >
+                    {doc.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </details>
+</aside>
+
+<script is:inline>
+  // 窄屏先把目录折起来，正文在上面，需要时点开
+  (() => {
+    const fit = () => {
+      document.querySelectorAll('.docs-rail__box').forEach((box) => {
+        if (box.dataset.sized === 'true') return;
+        box.dataset.sized = 'true';
+        if (window.matchMedia('(max-width: 980px)').matches) box.open = false;
+      });
+    };
+    fit();
+    document.addEventListener('astro:page-load', fit);
+  })();
+</script>

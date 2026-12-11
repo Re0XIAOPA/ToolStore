@@ -1875,6 +1875,16 @@ button {
   color: var(--ink);
 }
 
+.segmented--sub {
+  margin: -6px 0 22px;
+}
+
+.segmented--sub button {
+  min-width: 64px;
+  padding: 7px 16px;
+  font-size: 13px;
+}
+
 .segmented button.is-active {
   background: #fff;
   color: var(--ink);
@@ -3003,8 +3013,10 @@ button {
 }
 
 .nav-cat__head .count {
+  flex: none;
   color: var(--muted);
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .nav-cat__head p {
@@ -4204,6 +4216,135 @@ button {
   padding: 40px 24px 80px;
 }
 
+/* ---------- 文档与教程：跟主体同宽，左侧一列目录 ---------- */
+.docs-index {
+  max-width: var(--maxw);
+}
+
+.docs-index .legal-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.docs-index .legal-list a {
+  height: 100%;
+  align-content: start;
+}
+
+.docs-shell {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 48px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.docs-main {
+  min-width: 0;
+}
+
+.docs-main .legal-page {
+  max-width: 860px;
+  margin: 0;
+  padding: 0;
+}
+
+.docs-rail {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  align-self: start;
+  max-height: calc(100vh - var(--nav-h) - 48px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+
+.docs-rail__box {
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.docs-rail__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.docs-rail__summary::-webkit-details-marker {
+  display: none;
+}
+
+.docs-rail__count {
+  color: var(--muted-2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.docs-rail__label {
+  margin: 14px 0 4px;
+  color: var(--muted-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.docs-rail__group:first-child .docs-rail__label {
+  margin-top: 8px;
+}
+
+.docs-rail__nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs-rail__link {
+  display: block;
+  margin: 1px 0 1px -8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.docs-rail__link:hover {
+  color: var(--ink);
+  background: rgba(15, 23, 42, 0.05);
+}
+
+.docs-rail__link.is-current {
+  color: var(--blue);
+  background: rgba(37, 99, 235, 0.09);
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .docs-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 26px 20px 64px;
+  }
+
+  .docs-rail {
+    order: -1;
+    position: static;
+    max-height: none;
+  }
+
+  .docs-main .legal-page {
+    max-width: none;
+  }
+}
+
 .legal-breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -4445,10 +4586,20 @@ button {
   margin: 0 2px;
 }
 
+@media (max-width: 900px) {
+  .docs-index .legal-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 640px) {
   .legal-page,
   .legal-index {
     padding: 26px 20px 64px;
+  }
+
+  .docs-rail__box {
+    padding: 12px 14px 14px;
   }
 
   .legal-head h1 {
