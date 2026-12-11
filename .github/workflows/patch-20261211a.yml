@@ -1,0 +1,41 @@
+name: 一次性补丁 · GetCloud 与新样式
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/patch-20261211a.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 下载补丁包
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -fsSL -o /tmp/patch.tgz "https://aka.doubaocdn.com/s/lo7hhAkLUQ"; then
+              echo "下载成功"; break
+            fi
+            echo "第 $i 次下载失败，5 秒后重试"; sleep 5
+          done
+          test -s /tmp/patch.tgz
+          tar -xzf /tmp/patch.tgz -C .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 构建校验
+        run: BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: 提交并推送
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "toolstore-bot@users.noreply.github.com"
+          git add -A src
+          if git diff --cached --quiet; then
+            echo "没有需要提交的改动"
+            exit 0
+          fi
+          git commit -m "feat: 新增 GetCloud 机场，导航下拉描述淡一档，评论宽度对齐主体，跑路页预览同步灰化"
+          git push origin HEAD:master
