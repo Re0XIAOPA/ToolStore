@@ -1944,6 +1944,11 @@ button {
 
 /* ---------- 搜索框 ---------- */
 
+.toolbar > .search {
+  flex: 1 1 240px;
+  max-width: 100%;
+}
+
 .search {
   position: relative;
   display: flex;
@@ -1991,6 +1996,8 @@ button {
   justify-content: space-between;
   gap: 18px;
   margin: 32px 0 28px;
+  /* 从分类速览点过来时，别被无障碍锚点贴到视口最顶上 */
+  scroll-margin-top: 24px;
 }
 
 /* ---------- 列表排序 ---------- */
@@ -2986,6 +2993,140 @@ button {
 }
 
 /* ---------- 网址导航 ---------- */
+
+/* 分类速览：左边分类、右边子类，一行一类，扫一眼就知道每类里有什么 */
+.nav-index {
+  margin: 0 0 30px;
+  padding: 20px 24px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-index__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.nav-index__head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.nav-index__head p {
+  margin: 0;
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+.nav-index__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-index__row {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.nav-index__row:first-child {
+  border-top: 0;
+}
+
+.nav-index__cat {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 3px 8px 3px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.18s var(--ease);
+}
+
+.nav-index__cat em {
+  color: var(--muted-2);
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-index__cat:hover {
+  color: var(--blue);
+}
+
+.nav-index__subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav-index__sub {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 980px;
+  background: var(--bg-soft);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+
+.nav-index__sub em {
+  color: var(--muted-2);
+  font-style: normal;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-index__sub:hover {
+  border-color: var(--line-strong);
+  background: #fff;
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .nav-index {
+    padding: 16px 16px 10px;
+  }
+
+  .nav-index__head {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  /* 手机上把子类收起，只留 8 行分类直达，避免一屏全是索引 */
+  .nav-index__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .nav-index__subs {
+    display: none;
+  }
+}
 
 .nav-cat {
   padding: 52px 0;

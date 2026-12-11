@@ -285,14 +285,16 @@ export interface NavItem {
   logo?: string;
   mark?: Mark;
   tags?: string[];
-  /** 只在 AI 分类里用：按工具类型再分一层，text 文本 / code 编程 / vision 视觉 */
-  kind?: 'text' | 'code' | 'vision';
+  /** 所属子类 id，对应 NavCategory.subs 里的某一项；筛选行按它切分 */
+  sub?: string;
 }
 
 export interface NavCategory {
   id: string;
   title: string;
   subtitle?: string;
+  /** 子标签：分类内部再分一层（如邮件 → 常用邮箱 / 域名邮箱 / 自建邮局…） */
+  subs?: Array<{ id: string; label: string }>;
   items: NavItem[];
 }
 

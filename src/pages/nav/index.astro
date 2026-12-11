@@ -3,20 +3,57 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import Icon from '../../components/Icon.astro';
 import { navCategories, navItemCount } from '../../data/nav';
+
+const overview = navCategories.map((category) => ({
+  id: category.id,
+  title: category.title,
+  total: category.items.length,
+  subs: (category.subs ?? []).map((sub) => ({
+    ...sub,
+    count: category.items.filter((item) => item.sub === sub.id).length,
+  })),
+}));
 ---
 
 <BaseLayout
-  title="网址导航 — AI、流媒体、社交与网络监控"
-  description="按 AI、流媒体、社交媒体、电子邮件、网络监控分类整理常用网站，支持分类筛选与关键词搜索。"
+  title="网址导航 — AI、邮箱、开发、游戏与硬件工具"
+  description="按 AI、电子邮件、网络监控、代码与开发、游戏平台、社交媒体、硬件与驱动、流媒体分类整理常用网站，支持分类与子类筛选、关键词搜索。"
 >
   <div class="container">
     <header class="page-head">
       <span class="eyebrow">Directory</span>
       <h1 class="page-title">网址导航</h1>
       <p class="page-sub">
-        把每天都要打开的站点收在一页。按用途分成 {navCategories.length} 类，需要时点一下就能直达。
+        把每天都要打开的站点收在一页。{navCategories.length} 个分类、{navItemCount} 个站点，分类下面再套一层子类，需要哪个就点哪个。
       </p>
     </header>
+
+    <nav class="nav-index" aria-label="分类速览">
+      <div class="nav-index__head">
+        <h2>分类速览</h2>
+        <p>点分类或子类，直接筛到那一片。</p>
+      </div>
+      <ul class="nav-index__list">
+        {
+          overview.map((category) => (
+            <li class="nav-index__row">
+              <button type="button" class="nav-index__cat" data-jump-cat={category.id}>
+                <span>{category.title}</span>
+                <em>{category.total}</em>
+              </button>
+              <div class="nav-index__subs">
+                {category.subs.map((sub) => (
+                  <button type="button" class="nav-index__sub" data-jump-cat={category.id} data-jump-sub={sub.id}>
+                    <span>{sub.label}</span>
+                    <em>{sub.count}</em>
+                  </button>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
     <div class="toolbar">
       <div class="segmented" role="group" aria-label="按分类筛选">
@@ -52,12 +89,20 @@ import { navCategories, navItemCount } from '../../data/nav';
               <span class="count">{category.items.length} 个站点</span>
             </div>
 
-            {category.id === 'ai' && (
-              <div class="segmented segmented--sub" role="group" aria-label="按 AI 类型筛选" data-ai-kinds hidden>
-                <button type="button" class="is-active" data-kind="all">全部</button>
-                <button type="button" data-kind="text">文本</button>
-                <button type="button" data-kind="code">编程</button>
-                <button type="button" data-kind="vision">视觉</button>
+            {(category.subs?.length ?? 0) > 0 && (
+              <div
+                class="segmented segmented--sub"
+                role="group"
+                aria-label={`按${category.title}类型筛选`}
+                data-subs={category.id}
+                hidden
+              >
+                <button type="button" class="is-active" data-sub="all">全部</button>
+                {(category.subs ?? []).map((sub) => (
+                  <button type="button" data-sub={sub.id}>
+                    {sub.label}
+                  </button>
+                ))}
               </div>
             )}
 
@@ -69,8 +114,10 @@ import { navCategories, navItemCount } from '../../data/nav';
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cat={category.id}
-                  data-kind={item.kind}
-                  data-search={[item.name, item.desc, (item.tags ?? []).join(' '), category.title].join(' ').toLocaleLowerCase('zh-CN')}
+                  data-sub={item.sub ?? ''}
+                  data-search={[item.name, item.desc, (item.tags ?? []).join(' '), category.title]
+                    .join(' ')
+                    .toLocaleLowerCase('zh-CN')}
                 >
                   <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="nav-card__icon" bare />
                   <div class="nav-card__text">
@@ -104,26 +151,45 @@ import { navCategories, navItemCount } from '../../data/nav';
 
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.nav-card[data-cat]'));
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-cat]'));
+    const catButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('.segmented[aria-label="按分类筛选"] button')
+    );
     const input = document.querySelector<HTMLInputElement>('#nav-search');
     const countEl = document.getElementById('nav-count');
     const empty = document.getElementById('nav-empty');
+    const jumpButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-jump-cat]'));
+
+    const subBars = Array.from(document.querySelectorAll<HTMLElement>('[data-subs]')).map((bar) => ({
+      id: bar.dataset.subs ?? '',
+      el: bar,
+      buttons: Array.from(bar.querySelectorAll<HTMLButtonElement>('button')),
+    }));
 
     let activeCategory = 'all';
-    let activeKind = 'all';
+    let activeSub = 'all';
     let keyword = '';
 
-    const kindBar = document.querySelector<HTMLElement>('[data-ai-kinds]');
-    const kindButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ai-kinds] button'));
+    const syncSubBars = () => {
+      subBars.forEach((bar) => {
+        bar.el.hidden = bar.id !== activeCategory;
+        bar.buttons.forEach((button) =>
+          button.classList.toggle('is-active', (button.dataset.sub ?? 'all') === activeSub)
+        );
+        const active = bar.el.querySelector<HTMLElement>('button.is-active');
+        if (bar.el.scrollWidth > bar.el.clientWidth && active) {
+          active.scrollIntoView({ block: 'nearest', inline: 'center' });
+        }
+      });
+    };
 
     const apply = () => {
       let visible = 0;
       cards.forEach((card) => {
         const matchesCategory = activeCategory === 'all' || card.dataset.cat === activeCategory;
-        const matchesKind =
-          activeKind === 'all' || (card.dataset.cat === 'ai' && card.dataset.kind === activeKind);
+        const matchesSub =
+          activeSub === 'all' || (card.dataset.cat === activeCategory && card.dataset.sub === activeSub);
         const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
-        const show = matchesCategory && matchesKind && matchesKeyword;
+        const show = matchesCategory && matchesSub && matchesKeyword;
         card.hidden = !show;
         if (show) visible += 1;
       });
@@ -133,30 +199,37 @@ import { navCategories, navItemCount } from '../../data/nav';
         section.hidden = shown === 0;
       });
 
-      if (kindBar) kindBar.hidden = activeCategory !== 'ai';
+      catButtons.forEach((button) =>
+        button.classList.toggle('is-active', (button.dataset.cat ?? 'all') === activeCategory)
+      );
       if (countEl) countEl.textContent = String(visible);
       if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+      syncSubBars();
     };
 
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        buttons.forEach((item) => item.classList.remove('is-active'));
-        button.classList.add('is-active');
-        activeCategory = button.dataset.cat ?? 'all';
-        if (activeCategory !== 'ai') {
-          activeKind = 'all';
-          kindButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.kind === 'all'));
-        }
-        apply();
+    const setCategory = (id: string, sub = 'all') => {
+      activeCategory = id;
+      activeSub = sub;
+      apply();
+    };
+
+    catButtons.forEach((button) => {
+      button.addEventListener('click', () => setCategory(button.dataset.cat ?? 'all'));
+    });
+
+    subBars.forEach((bar) => {
+      bar.buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          activeSub = button.dataset.sub ?? 'all';
+          apply();
+        });
       });
     });
 
-    kindButtons.forEach((button) => {
+    jumpButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        kindButtons.forEach((item) => item.classList.remove('is-active'));
-        button.classList.add('is-active');
-        activeKind = button.dataset.kind ?? 'all';
-        apply();
+        setCategory(button.dataset.jumpCat ?? 'all', button.dataset.jumpSub ?? 'all');
+        document.querySelector<HTMLElement>('.toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
 
@@ -171,5 +244,3 @@ import { navCategories, navItemCount } from '../../data/nav';
   init();
   document.addEventListener('astro:page-load', init);
 </script>
-
-
