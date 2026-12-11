@@ -20,6 +20,11 @@ interface Props {
 
 const { tool, searchText = '', searchWeakText = '', searchName = tool.name } = Astro.props;
 const platforms = toolPlatforms(tool);
+const category = tool.category ?? 'client';
+/** 没有安装包的条目（路由器插件 / Web 面板 / 鸿蒙 HAP）改说获取方式，不显示「0 个安装包」 */
+const fetchLabel =
+  category === 'router' ? 'OpenWrt 插件' : category === 'dashboard' ? 'Web 面板' : category === 'harmony' ? 'HAP / 自签名' : '';
+const hasDownloads = tool.downloads.length > 0;
 // 卡片上只提示付费价格，免费条目由授权标注兜住，避免多贴一个无意义的标签
 const store = storeInfo(tool);
 const paidPrice = store?.paid ? store.price : undefined;
@@ -29,6 +34,8 @@ const paidPrice = store?.paid ? store.price : undefined;
   class="card tool-card"
   href={withBase(`/tools/${tool.slug}`)}
   data-platforms={platforms.join(' ')}
+  data-cat={category}
+  data-tv={tool.tv ? '1' : '0'}
   data-search={searchText.toLocaleLowerCase('zh-CN')}
   data-search-weak={searchWeakText.toLocaleLowerCase('zh-CN')}
   data-search-name={searchName.toLocaleLowerCase('zh-CN')}
@@ -46,7 +53,9 @@ const paidPrice = store?.paid ? store.price : undefined;
   <div class="os-row">
     {platforms.map((platform) => <OsIcon platform={platform} />)}
     {paidPrice && <span class="tool-price">{paidPrice}</span>}
-    <span class="os-icon muted" style="margin-left: auto;">{tool.downloads.length} 个安装包</span>
+    <span class="os-icon muted" style="margin-left: auto;">
+      {hasDownloads ? `${tool.downloads.length} 个安装包` : fetchLabel}
+    </span>
   </div>
 
   <div class="tool-card__foot">
@@ -62,7 +71,7 @@ const paidPrice = store?.paid ? store.price : undefined;
       {tool.core && <span class="tool-card__core">{tool.core}</span>}
       {tool.version && <span class="tool-card__version">{tool.version}</span>}
     </span>
-    <span class="more">下载与版本 <Icon name="chevron-right" class="icon-arrow" /></span>
+    <span class="more">{hasDownloads ? '下载与版本' : '项目主页'} <Icon name="chevron-right" class="icon-arrow" /></span>
   </div>
 </a>
 

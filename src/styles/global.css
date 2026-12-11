@@ -1808,6 +1808,14 @@ button {
   display: none;
 }
 
+/* 类目行有 6 个按钮，手机上横滚会把后面两个藏掉，直接换行铺开 */
+@media (max-width: 600px) {
+  #tool-cats {
+    flex-wrap: wrap;
+    border-radius: 22px;
+  }
+}
+
 .segmented button {
   flex: 0 0 auto;
   /* 至少 72px：两个字的分类（全部 / 直连 / 编程）也不会被压成一个圆点 */
@@ -3987,9 +3995,39 @@ button {
 }
 
 /* ---------- giscus 评论区 ---------- */
+.model-more {
+  margin: 24px 0 0;
+  text-align: center;
+}
+
+.model-more[hidden] {
+  display: none;
+}
+
 .comments {
   margin: 56px auto 0;
   padding: 0 0 56px;
+}
+
+/**
+ * 详情页的评论区跟着正文列走：上面是「正文 + 300px 侧栏」两栏，
+ * 评论如果铺满整行，会比正文宽出一整条侧栏，看着像另一块页面。
+ * 这里用同一个 300px + 56px 间距收回来，左边缘和正文对齐。
+ */
+@media (min-width: 961px) {
+  .comments--column {
+    max-width: calc(100% - 356px);
+  }
+}
+
+.comments .giscus,
+.comments .giscus iframe {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+.is-hidden {
+  display: none !important;
 }
 
 .comments__head {

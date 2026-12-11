@@ -29,6 +29,9 @@ const brandOf = (name: string, vendor: string) => {
 
 const { meta, models } = board;
 
+/** 首屏只铺 100 行：474 个模型全量渲染，手机上一进页面就会卡一下 */
+const PAGE_SIZE = 100;
+
 /** 默认按 Arena 评分从高到低（没评分的沉底），其它维度在浏览器里重排 */
 const rows = [...models].sort(
   (a, b) => (b.arena?.rating ?? -1) - (a.arena?.rating ?? -1) || b.context - a.context,
@@ -121,7 +124,8 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
         <span>只看免费额度</span>
       </label>
       <p class="small muted" style="margin: 0 0 0 auto;">
-        当前显示 <strong id="model-count" style="color: var(--ink);">{rows.length}</strong> 个
+        已显示 <strong id="model-count" style="color: var(--ink);">{Math.min(PAGE_SIZE, rows.length)}</strong> / 共
+        <span id="model-total">{rows.length}</span> 个
       </p>
     </div>
 
@@ -140,7 +144,7 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
       </div>
 
       {
-        rows.map((model) => (
+        rows.map((model, rowIndex) => (
           <div
             class="model-row"
             role="row"
@@ -156,6 +160,7 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
             data-created={dateOf(model) ? Math.floor(new Date(dateOf(model)!.iso + 'T00:00:00Z').getTime() / 1000) : 0}
             data-open={model.openWeight ? '1' : '0'}
             data-free={model.priceIn === 0 && model.priceOut === 0 ? '1' : '0'}
+            hidden={rowIndex >= PAGE_SIZE}
           >
             <span class="model-cell model-cell--rank" role="cell"></span>
             <span class="model-cell model-cell--name" role="cell">
@@ -223,6 +228,10 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
       }
     </div>
 
+    <p class="model-more" id="model-more-wrap" hidden>
+      <button type="button" class="btn" id="model-more">显示全部</button>
+    </p>
+
     <p class="small muted" style="margin-top: 18px;">
       排序说明：能力列是 Epoch AI 用多个硬基准拟合的单一刻度，越高越强，不是各基准分的平均；价格低的在前，0 即免费额度；「最近上新」按发布日，没有发布日的退回收录时间；缺值的排在最后；「用量」是 OpenRouter 全平台近 7 天的 token 消耗，只有进过每天前 50 的模型才有数。
     </p>
@@ -235,11 +244,17 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
 
   const BOARD_LABEL: Record<BoardKey, string> = { arena: '评分', webdev: '编程', vision: '视觉' };
 
+  /** 首屏渲染多少行；点「显示全部」之后不再截断 */
+  const PAGE_SIZE = 100;
+
   const table = document.getElementById('model-table');
+  const moreWrap = document.getElementById('model-more-wrap');
+  const moreButton = document.getElementById('model-more');
   const search = document.getElementById('model-search') as HTMLInputElement | null;
   const onlyOpen = document.getElementById('only-open') as HTMLInputElement | null;
   const onlyFree = document.getElementById('only-free') as HTMLInputElement | null;
   const countEl = document.getElementById('model-count');
+  const totalEl = document.getElementById('model-total');
   const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented [data-sort]'));
 
   if (table) {
@@ -250,6 +265,7 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
 
     let sortKey: SortKey = 'arena';
     let board: BoardKey = 'arena';
+    let expanded = false;
 
     const scoreButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented [data-board]'));
     const scoreHeader = document.querySelector('.model-row--head .model-cell--name + .model-cell--num');
@@ -298,18 +314,25 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
         return Number(b.dataset.context) - Number(a.dataset.context);
       });
 
-      const shown = new Set(visible);
-      rows.forEach((row) => {
-        row.hidden = !shown.has(row);
-      });
-
       // 先按新顺序重排到 DOM 末尾，再写序号：两件事必须用同一个数组，
-      // 否则序号是排好的、行还是旧顺序。
+      // 否则序号是排好的、行还是旧顺序。超出首屏上限的先隐藏，DOM 不动。
+      const limit = expanded ? visible.length : PAGE_SIZE;
+      // 先全部收起来，再按当前筛选顺序放出去，避免上一轮被筛掉的行留在页面上
+      rows.forEach((row) => {
+        row.hidden = true;
+      });
       visible.forEach((row, index) => {
         table.appendChild(row);
         const rank = row.querySelector('.model-cell--rank');
         if (rank) rank.textContent = String(index + 1);
+        row.hidden = index >= limit;
       });
+
+      if (moreWrap && moreButton) {
+        const rest = visible.length - Math.min(limit, visible.length);
+        moreWrap.hidden = rest <= 0;
+        moreButton.textContent = `显示全部 ${visible.length} 个模型`;
+      }
 
       // 偏好榜按钮和普通排序按钮共用一个 segmented，选中态要分开算：
       // 榜按钮只在「按评分排 + 就是当前榜」时高亮，其余按钮按 sortKey 高亮
@@ -320,13 +343,15 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
           : button.dataset.sort === sortKey;
         button.classList.toggle('is-active', active);
       });
-      if (countEl) countEl.textContent = String(visible.length);
+      if (countEl) countEl.textContent = String(Math.min(limit, visible.length));
+      if (totalEl) totalEl.textContent = String(visible.length);
     };
 
     scoreButtons.forEach((button) => {
       button.addEventListener('click', () => {
         setBoard((button.dataset.board as BoardKey) ?? 'arena');
         sortKey = 'arena';
+        expanded = false;
         apply();
       });
     });
@@ -336,17 +361,32 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
       .forEach((button) => {
         button.addEventListener('click', () => {
           sortKey = (button.dataset.sort as SortKey) ?? 'context';
+          expanded = false;
           apply();
         });
       });
 
+    moreButton?.addEventListener('click', () => {
+      expanded = true;
+      apply();
+    });
+
     let timer = 0;
     search?.addEventListener('input', () => {
       window.clearTimeout(timer);
-      timer = window.setTimeout(apply, 120);
+      timer = window.setTimeout(() => {
+        expanded = false;
+        apply();
+      }, 120);
     });
-    onlyOpen?.addEventListener('change', apply);
-    onlyFree?.addEventListener('change', apply);
+    onlyOpen?.addEventListener('change', () => {
+      expanded = false;
+      apply();
+    });
+    onlyFree?.addEventListener('change', () => {
+      expanded = false;
+      apply();
+    });
 
     apply();
   }

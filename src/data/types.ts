@@ -232,6 +232,9 @@ export interface ToolDownload {
 /** 客户端维护状态 */
 export type ToolStatus = 'active' | 'stopped';
 
+/** 工具类目：客户端（默认）/ 路由器插件 / 控制面板 / 鸿蒙客户端 */
+export type ToolCategory = 'client' | 'router' | 'dashboard' | 'harmony';
+
 export interface Tool {
   slug: string;
   name: string;
@@ -244,6 +247,10 @@ export interface Tool {
   repo?: string;
   homepage?: string;
   license: 'open' | 'closed';
+  /** 类目，不写就是客户端；路由器插件 / 控制面板没有安装包，只有项目入口 */
+  category?: ToolCategory;
+  /** 支持电视端（tvOS / Android TV）：列表里会被「电视端」类目收进去 */
+  tv?: boolean;
   /** 开源协议标识，如 MIT / GPL-3.0 / Apache-2.0；由 GitHub 仓库自动获取，闭源为空 */
   licenseSpdx?: string;
   /** 维护状态，默认维护中；停更的写 'stopped'，卡片与详情页会标注 */

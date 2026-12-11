@@ -10,6 +10,7 @@
 const {
   title = '评论',
   note = '用 GitHub 账号参与，可以回复、点赞，也可以加表情反应。',
+  class: className = '',
 } = Astro.props;
 
 const config = {
@@ -27,7 +28,7 @@ const config = {
 };
 ---
 
-<section class="comments" aria-labelledby="comments-title">
+<section class:list={['comments', className]} aria-labelledby="comments-title">
   <div class="comments__head">
     <h2 id="comments-title">{title}</h2>
     <p>{note}</p>

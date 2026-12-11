@@ -248,3 +248,21 @@ npm run build                # 构建（会真正合并快照）
 
 图标放 `public/images/tools/`，必须是真 PNG（WebP 改后缀会被部分浏览器拒），正方形，最长边 512。名字建议与 `slug` 对应，便于查找。
 
+---
+
+## 类目（category / tv）
+
+`category` 决定条目在工具页的哪一栏、详情页的入口形态，默认 `'client'`：
+
+| 值 | 含义 | 获取方式 |
+| --- | --- | --- |
+| `client` | 有独立安装包的客户端 | 按平台列官方 Release / App Store |
+| `router` | OpenWrt / LuCI 插件，如 OpenClash、ShellCrash | 仓库或 `.ipk` 进固件，没有单文件下载 |
+| `dashboard` | Web 控制面板，如 Metacubexd、S-UI | 部署后浏览器访问，没有安装包 |
+| `harmony` | HarmonyOS NEXT 原生客户端 | 发布的是未签名 HAP，需自签名 |
+
+`tv: true` 只作标记，把 tvOS 版客户端（Surge、Loon 等）归进工具页「电视端」筛选。它不是新的 `category`，条目的平台列表仍然照旧写。
+
+`category` 不是 `client` 时，`downloads` 一律留空数组，卡片与详情页会自动改文案（右下角写「OpenWrt 插件 / Web 面板 / HAP · 自签名」，按钮写「项目主页」），详情页把下载区换成「获取方式」块。**不要为了凑齐下载区去硬塞一个无关的 zip / ipk 直链。**
+
+图标找不到官方 logo 时写 `mark: { text, from, to }` 生成字母标，不要拿仓库作者头像顶替。

@@ -43,12 +43,26 @@ const related = tools
   .slice(0, 3);
 
 const store = storeInfo(tool);
+const category = tool.category ?? 'client';
+/** 类目文案：详情页顶部和「兼容性」共用 */
+const categoryLabel =
+  category === 'router'
+    ? '路由器插件'
+    : category === 'dashboard'
+      ? 'Web 控制面板'
+      : category === 'harmony'
+        ? '鸿蒙客户端'
+        : '代理工具';
+const hasDownloads = downloadRows.length > 0;
 const versionText = tool.version ? `版本 ${tool.version}，` : '';
 /** 授权文案：开源带协议，闭源不写协议 */
 const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${tool.licenseSpdx}` : '开源') : '闭源 / 商店';
 ---
 
-<BaseLayout title={`${tool.name} — 客户端下载`} description={`${tool.tagline ? `${tool.name}：${tool.tagline}。` : ``}${versionText}支持 ${platforms.join('、')}，提供官方安装包下载。`}>
+<BaseLayout
+  title={`${tool.name} — ${categoryLabel}`}
+  description={`${tool.tagline ? `${tool.name}：${tool.tagline}。` : ``}${versionText}${platforms.length ? `支持 ${platforms.join('、')}，提供官方安装包下载。` : `${categoryLabel}，提供官方项目入口与说明。`}`}
+>
   <div class="container">
     <a class="back-link" href={withBase(tool.archivedAt ? '/archive' : '/tools')}>
       <Icon name="chevron-left" />
@@ -72,7 +86,9 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
       <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="lg" />
 
       <div class="detail-hero__main">
-        <p class="detail-kicker">{tool.license === 'open' ? '开源客户端' : '商店客户端'} · 代理工具</p>
+        <p class="detail-kicker">
+          {category === 'client' ? `${tool.license === 'open' ? '开源客户端' : '商店客户端'} · 代理工具` : `${categoryLabel} · 开源项目`}
+        </p>
         <h1 class="detail-title">{tool.name}</h1>
         {tool.tagline && <p class="detail-tagline">{tool.tagline}</p>}
 
@@ -88,7 +104,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
         </div>
 
         <div class="detail-actions detail-actions--stack">
-          <a class="btn btn--primary js-os-download" href="#downloads">
+          <a class:list={['btn', 'btn--primary', 'js-os-download', !hasDownloads && 'is-hidden']} href={hasDownloads ? '#downloads' : (tool.repo ?? tool.homepage ?? '#downloads')}>
             <span class="js-os-label">直接下载</span>
             <Icon name="download" class="icon-arrow" />
           </a>
@@ -142,7 +158,39 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
           </ul>
         </section>
 
-        <section class="block" id="downloads">
+        {
+          !hasDownloads && (
+            <section class="block" id="downloads">
+              <div class="block-head">
+                <h2>获取方式</h2>
+                <span class="hint">{categoryLabel} · 无独立安装包</span>
+              </div>
+              <p>
+                {category === 'router'
+                  ? '这类是 OpenWrt 插件，按仓库说明加进固件或直接装 ipk，不需要单独下载客户端。'
+                  : category === 'dashboard'
+                    ? '这类是 Web 控制面板，跑在浏览器里，部署方式见仓库说明。'
+                    : '鸿蒙客户端发布的是 HAP，需要自行签名后安装，具体步骤见仓库说明。'}
+              </p>
+              <div class="detail-actions">
+                {tool.repo && (
+                  <a class="btn btn--primary" href={tool.repo} target="_blank" rel="noopener noreferrer">
+                    GitHub 仓库
+                    <Icon name="external" class="icon-arrow" />
+                  </a>
+                )}
+                {tool.homepage && (
+                  <a class="btn" href={tool.homepage} target="_blank" rel="noopener noreferrer">
+                    项目主页
+                    <Icon name="external" class="icon-arrow" />
+                  </a>
+                )}
+              </div>
+            </section>
+          )
+        }
+
+        <section class:list={['block', !hasDownloads && 'is-hidden']} id="downloads-packages">
           <div class="block-head">
             <h2>下载与版本</h2>
             <span class="hint">共 {tool.downloads.length} 个安装包</span>
@@ -249,16 +297,16 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
         <section class="block">
           <div class="block-head">
             <h2>兼容性</h2>
-            <span class="hint">{platforms.length} 个平台</span>
+            <span class="hint">{platforms.length ? `${platforms.length} 个平台` : '无独立安装包'}</span>
           </div>
           <dl class="facts facts--two">
             <div class="fact">
-              <dt>支持平台</dt>
-              <dd>{platforms.join(' / ')}</dd>
+              <dt>{platforms.length ? '支持平台' : '类目'}</dt>
+              <dd>{platforms.length ? platforms.join(' / ') : categoryLabel}</dd>
             </div>
             <div class="fact">
               <dt>安装包</dt>
-              <dd>{tool.downloads.length} 个文件 · 按官方 Release 标注</dd>
+              <dd>{hasDownloads ? `${tool.downloads.length} 个文件 · 按官方 Release 标注` : '无独立安装包'}</dd>
             </div>
             <div class="fact">
               <dt>授权方式</dt>
@@ -310,12 +358,14 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
                 </div>
               )
             }
-            <div class="row">
-              <dt>平台</dt>
-              <dd class="os-icons">
-                {platforms.map((platform) => <OsIcon platform={platform} />)}
-              </dd>
-            </div>
+            {platforms.length > 0 && (
+              <div class="row">
+                <dt>平台</dt>
+                <dd class="os-icons">
+                  {platforms.map((platform) => <OsIcon platform={platform} />)}
+                </dd>
+              </div>
+            )}
             <div class="row">
               <dt>仓库</dt>
               <dd>
@@ -374,7 +424,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
           </div>
         </section>
       ) : (
-        <Comments title="使用讨论" note="安装、配置卡住可以在下面提问，用 GitHub 账号登录即可发言。" />
+        <Comments class="comments--column" title="使用讨论" note="安装、配置卡住可以在下面提问，用 GitHub 账号登录即可发言。" />
       )
     }
   </div>

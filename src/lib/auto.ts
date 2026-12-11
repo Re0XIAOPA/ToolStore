@@ -115,6 +115,8 @@ export function defineTool(spec: ToolSpec): Tool {
     mark: spec.mark,
     repo: spec.repo,
     homepage: spec.homepage,
+    category: spec.category,
+    tv: spec.tv,
     license: spdx ? 'open' : (spec.license ?? 'closed'),
     licenseSpdx: spdx,
     highlights: spec.highlights,

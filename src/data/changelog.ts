@@ -3,6 +3,20 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-11',
+    title: '工具分四类收录：电视端、路由器插件、Web 面板、鸿蒙客户端',
+    tags: ['工具', '站点'],
+    items: [
+      '工具页加了一条类目：全部 / 客户端 / 电视端 / 路由器 / 控制面板 / 鸿蒙。客户端之外的三类大多没有安装包（LuCI 插件、Web 面板、HAP），所以不再按平台切，而是直接给项目入口。',
+      '新增 19 个条目：OpenClash、PassWall 2、ShellCrash、OpenWrt-nikki、dae、Lucky、openwrt-packages，控制面板 Metacubexd、sing-box-dashboard、S-UI、v2rayA、doona，鸿蒙 ClashBox、TunBox、NekoBox for HarmonyOS、ArkClash、Hey、FlClash（鸿蒙）。',
+      'Surge、Stash、Shadowrocket、Quantumult X、sing-box、Karing、Loon 用 tv 标记归到「电视端」筛选，版本仍走原来的 Release / App Store 同步。',
+      '无安装包的条目详情页去掉「直接下载」，换成按类目写的「获取方式」，说明插件怎么进固件、面板怎么部署、HAP 为什么要自签名。',
+      '新补了 Loon、Egern、Potatso、Shadowsocks、Throne、OpenClash、dae、v2rayA、doona、Hey、Metacubexd、sing-box-dashboard、S-UI、ArkClash、TunBox、ShadowsocksX-NG 的项目图标；上游不提供 logo 的几个（ClashBox、Lucky、PassWall 2、ShellCrash、OpenWrt-nikki、openwrt-packages）用字母标。',
+      '模型榜首屏只铺 100 行，剩下的点「显示全部 474 个模型」再展开；切排序、换榜单、搜索、勾筛选都会回到首屏，不再一进页面就渲染 474 行。',
+      '详情页评论区宽度对齐正文列（桌面端从铺满 1152 收到 796），giscus iframe 跟着容器走，不再比正文宽一条侧栏。',
+    ],
+  },
+  {
+    date: '2026-12-11',
     title: '补齐客户端：Loon / Egern / Potatso，Surge 改名、Clash Party 更名',
     tags: ['工具'],
     items: [
