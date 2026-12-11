@@ -3,6 +3,28 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-11',
+    title: '补齐客户端：Loon / Egern / Potatso，Surge 改名、Clash Party 更名',
+    tags: ['工具'],
+    items: [
+      '新增 Loon（App Store 美区 US$7.99）、Egern、Potatso 三个 iOS 客户端，价格与版本由商店同步自动填。',
+      'Surge 5 改名为 Surge：官网换到 nssurge.com，说明它是免费下载加内购（Feature Subscription US$14.99、Surge Pro US$49.99），商店链接跟到当前的 Surge 6。',
+      'Mihomo Party 上游已改名 Clash Party，条目随之更名，链接还是 /tools/mihomo-party，旧地址不会断。',
+      '补录 Shadowsocks（Android 官方）、Throne（原 NekoRay）、ShadowsocksX-NG（已停更，标注停止维护）。',
+      'Surfboard 补上官网入口（getsurfboard.com 中文页）。',
+      '工具页搜索换成和机场一致的两档权重：名称、标语、内核、亮点算高相关，说明和安装包文件名只做兜底；多关键词全部命中才显示，输入防抖 110ms。',
+    ],
+  },
+  {
+    date: '2026-12-11',
+    title: '常规徽章动画播完整，机场排序回到时间优先',
+    tags: ['站点', '机场'],
+    items: [
+      '常规徽章（打勾）原来只是悬停播放，鼠标在图标内部移动会不断把动画打回第 0 帧，看起来像卡在开头。现在进视口先完整播一遍，悬停再重播，且播放中不会被反复重置。',
+      'kuromis、Ronancat、GetCloud 之前写了手写序号被钉在 12-01 那批前面，现在去掉序号，回到按更新时间倒序：GetCloud（12-11）在最前，其余顺次往下。',
+    ],
+  },
+  {
+    date: '2026-12-11',
     title: '导航去掉「社区」，页脚重新归类',
     tags: ['站点'],
     items: [

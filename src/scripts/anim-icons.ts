@@ -68,6 +68,9 @@ async function play(el: HTMLElement) {
   try {
     const anim = await mount(el);
     if (!anim) return;
+    // 正在播的时候不要重置：鼠标在图标内部划过子元素会反复触发 mouseover，
+    // 每次都 goToAndPlay(0) 就会一直卡在开头几帧，看起来像「播不完」。
+    if (!anim.isPaused && anim.currentFrame > 0) return;
     anim.setDirection(1);
     anim.goToAndPlay(0, true);
   } catch {
@@ -93,7 +96,11 @@ function bindGlobal() {
       if (!canHover) return;
       const target = event.target as HTMLElement | null;
       const el = target?.closest?.<HTMLElement>('[data-anim]:not([data-anim-eager])');
-      if (el) play(el);
+      if (!el) return;
+      // 从图标里的某条路径移到另一条路径也会冒泡出 mouseover，这种不算「重新进入」
+      const from = event.relatedTarget as Node | null;
+      if (from && el.contains(from)) return;
+      play(el);
     },
     { passive: true }
   );

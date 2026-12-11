@@ -55,7 +55,21 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
         activeTools.map((tool) => (
           <ToolCard
             tool={tool}
-            searchText={[tool.name, tool.tagline, tool.description, tool.downloads.map((item) => `${item.platform} ${item.format} ${item.file ?? ''}`).join(' ')].join(' ')}
+            searchText={[
+              tool.name,
+              tool.tagline,
+              tool.core,
+              tool.license === 'open' ? '开源' : '闭源',
+              ...(tool.highlights ?? []),
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            searchWeakText={[
+              tool.description,
+              tool.downloads.map((item) => `${item.platform} ${item.format} ${item.file ?? ''}`).join(' '),
+            ]
+              .filter(Boolean)
+              .join(' ')}
           />
         ))
       }
@@ -72,6 +86,7 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
 </BaseLayout>
 
 <script>
+  /** 搜索：多关键词 AND，强字段（名称/标语/内核/亮点）权重高，弱字段（说明/文件名）只作兜底 */
   const init = () => {
     const grid = document.getElementById('tool-grid');
     if (!grid || grid.dataset.filterReady === 'true') return;
@@ -84,18 +99,51 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
     const empty = document.getElementById('tool-empty');
 
     let activePlatform = 'all';
-    let keyword = '';
+    let tokens: string[] = [];
+    let timer = 0;
+
+    /** 每个关键词：强字段命中 +3，弱字段 +1，全命中才算匹配 */
+    const score = (card: HTMLElement) => {
+      const strong = card.dataset.search ?? '';
+      const weak = card.dataset.searchWeak ?? '';
+      if (tokens.length === 0) return 0;
+      let total = 0;
+      for (const token of tokens) {
+        let hit = 0;
+        if (strong.includes(token)) hit += 3;
+        else if (weak.includes(token)) hit += 1;
+        if (hit === 0) return -1;
+        total += hit;
+      }
+      return total;
+    };
 
     const apply = () => {
       let visible = 0;
+      const ranked: Array<{ card: HTMLElement; score: number }> = [];
+
       cards.forEach((card) => {
         const platforms = (card.dataset.platforms ?? '').split(' ').filter(Boolean);
         const matchesPlatform = activePlatform === 'all' || platforms.includes(activePlatform);
-        const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
-        const show = matchesPlatform && matchesKeyword;
+        const hit = matchesPlatform ? score(card) : -1;
+        const show = matchesPlatform && hit >= 0;
         card.hidden = !show;
-        if (show) visible += 1;
+        if (!show) return;
+        visible += 1;
+        if (tokens.length) ranked.push({ card, score: hit });
       });
+
+      // 有关键词时按相关度重排，无关键词时恢复默认顺序（页面构建顺序）
+      if (tokens.length) {
+        ranked.sort((a, b) => b.score - a.score);
+        ranked.forEach((item, index) => {
+          item.card.style.order = String(index);
+        });
+      } else {
+        cards.forEach((card) => {
+          card.style.order = '';
+        });
+      }
 
       if (countEl) countEl.textContent = String(visible);
       if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
@@ -111,8 +159,15 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
     });
 
     input?.addEventListener('input', () => {
-      keyword = input.value.trim().toLocaleLowerCase('zh-CN');
-      apply();
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        tokens = input.value
+          .trim()
+          .toLocaleLowerCase('zh-CN')
+          .split(/\s+/)
+          .filter(Boolean);
+        apply();
+      }, 110);
     });
 
     apply();
@@ -121,4 +176,3 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
   init();
   document.addEventListener('astro:page-load', init);
 </script>
-

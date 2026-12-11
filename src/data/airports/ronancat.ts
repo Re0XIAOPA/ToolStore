@@ -11,7 +11,6 @@ const ronancat: Airport = {
   logo: '/images/airports/ronancat.png',
   mark: { text: 'R', from: '#f59e0b', to: '#ef4444' },
   category: 'paid',
-  rank: 9,
   lines: ['relay'],
   tags: ['分类套餐', '家宽', '公益', 'Demo 数据'],
   site: 'https://ronancat.com/r/toolstore',

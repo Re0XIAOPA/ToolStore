@@ -13,7 +13,6 @@ const getcloud: Airport = {
   mark: { text: 'GC', from: '#1d976c', to: '#0b6e52' },
   category: 'paid',
   lines: ['dedicated'],
-  rank: 15,
   tags: ['专线机场', '三档套餐', '流媒体解锁', 'AI 解锁', '智能负载均衡'],
   aliases: ['WgetCloud', 'getcloud'],
   site: 'https://invite.wgetcloud.ltd/auth/register?code=lVCZPL',

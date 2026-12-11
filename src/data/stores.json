@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T02:52:21.825Z",
+  "generatedAt": "2026-12-11T08:37:00.789Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -8,6 +8,22 @@
       "currency": "USD",
       "releasedAt": "2026-10-29",
       "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
+    },
+    "1239860606": {
+      "id": "1239860606",
+      "version": "3.5.0",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-12-03",
+      "url": "https://apps.apple.com/us/app/potatso/id1239860606"
+    },
+    "1373567447": {
+      "id": "1373567447",
+      "version": "3.5.4",
+      "price": "$7.99",
+      "currency": "USD",
+      "releasedAt": "2026-12-10",
+      "url": "https://apps.apple.com/us/app/loon/id1373567447"
     },
     "1442620678": {
       "id": "1442620678",
@@ -19,10 +35,10 @@
     },
     "1443988620": {
       "id": "1443988620",
-      "version": "1.9.0",
+      "version": "1.9.1",
       "price": "$9.99",
       "currency": "USD",
-      "releasedAt": "2026-12-03",
+      "releasedAt": "2026-12-11",
       "url": "https://apps.apple.com/us/app/quantumult-x/id1443988620"
     },
     "1545555197": {
@@ -40,6 +56,14 @@
       "currency": "USD",
       "releasedAt": "2026-11-14",
       "url": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349"
+    },
+    "1616105820": {
+      "id": "1616105820",
+      "version": "2.21.0",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-11-04",
+      "url": "https://apps.apple.com/us/app/egern/id1616105820"
     },
     "1629465476": {
       "id": "1629465476",

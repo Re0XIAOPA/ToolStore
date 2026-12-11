@@ -93,7 +93,7 @@ npm run sync
 
 `tools.ts` 里数组的**位置不影响顺序**，导出时统一由 `src/lib/sort.ts` 的 `sortByRankThenName` 计算：
 
-1. **常用（手动权重）**：写 `rank: 1`、`rank: 2`……数字越小越靠前；不写视为无限大，排在所有写了的后面。当前前四：Clash Verge Rev → Mihomo Party → Clash Meta for Android → Shadowrocket。
+1. **常用（手动权重）**：写 `rank: 1`、`rank: 2`……数字越小越靠前；不写视为无限大，排在所有写了的后面。当前前四：Clash Verge Rev → Clash Party（原 Mihomo Party）→ Clash Meta for Android → Shadowrocket。
 2. **自动排序（A-Z）**：`rank` 相同或都没写时按 `name` 排，先分桶（英文/数字整体在中文前面），桶内英文按小写字符串、中文按无声调全拼比较。
 
 `recommended` 只控制首页推荐位，不参与排序；新增工具直接追加到数组末尾也不会乱序。
