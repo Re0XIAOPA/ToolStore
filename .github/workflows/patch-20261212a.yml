@@ -1,0 +1,34 @@
+name: patch-20261212a
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-20261212a.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download patch
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -fsSL -o /tmp/p.tgz 'https://aka.doubaocdn.com/s/abrdzUVYeM' && break || sleep 10
+          done
+          ls -lh /tmp/p.tgz
+          tar -xzf /tmp/p.tgz -C .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Build
+        run: BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@toolstore.local'
+          git add -A src scripts public
+          git commit -m 'feat: 文档头部返回到顶、元信息单行；在线动漫补 4 站；模型同步容忍 Arena 总榜抖动' || echo 'no changes'
+          git pull --rebase --autostash origin master
+          git push origin HEAD:master
