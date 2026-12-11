@@ -1,0 +1,34 @@
+name: patch-20261211v
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-20261211v.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download patch
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -fsSL -o /tmp/p.tgz 'https://aka.doubaocdn.com/s/JjES2lfnbM' && break || sleep 10
+          done
+          ls -lh /tmp/p.tgz
+          tar -xzf /tmp/p.tgz -C .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Build
+        run: BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@toolstore.local'
+          git add -A src public
+          git commit -m 'feat: 导航新增编程工具与ACG分类、游戏平台Galgame二级、补全图标' || echo 'no changes'
+          git pull --rebase --autostash origin master
+          git push origin HEAD:master
