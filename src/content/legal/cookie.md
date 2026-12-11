@@ -25,10 +25,9 @@ order: 4
 
 ## 三·五、访问计数
 
-页脚数字由两个开源小服务提供，都不写 Cookie：
+页脚数字由一个开源小服务提供，不写 Cookie：
 
-- **FiniCounter**（`finicounter.eu.org`）按域名累计访问次数；
-- **Abacus**（`abacus.jasoncameron.dev`）按「日期」分桶存今天的访问次数。
+- **Abacus**（`abacus.jasoncameron.dev`）：一个计数器存累计访问，另一个按「日期」分桶存今天的访问次数，两个数同源，所以今日不会超过累计。
 
 请求只带当前域名和当天日期，页面上不记录 IP，也不生成任何用户标识。
 

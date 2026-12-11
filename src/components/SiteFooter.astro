@@ -84,9 +84,9 @@ const year = new Date().getFullYear();
       <span class="footer-meta">
         <span>Copyright © 2023–{year} ToolStore. All rights reserved.</span>
         <span class="footer-views" aria-label="访问统计">
-          <span>累计访问 <strong id="finicount_views">—</strong></span>
+          <span>累计访问 <strong id="finicount_views" data-views="total">—</strong></span>
           <span class="footer-views__sep">·</span>
-          <span>今日 <strong id="site-views-today">—</strong></span>
+          <span>今日 <strong id="site-views-today" data-views="today">—</strong></span>
         </span>
       </span>
       <span class="footer-stack">
@@ -100,74 +100,111 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
-<script is:inline async src="//finicounter.eu.org/finicounter.js"></script>
 <script is:inline>
   /**
-   * 今日访问量：FiniCounter 只按域名给一个累计数，没有「今天」这一维，
-   * 这里用 Abacus 按日期分桶（每天一个新 key，第二天自然从 1 开始）。
-   * 每个标签页当天只 hit 一次，之后用 get 读最新值；站内翻页、切回标签页都会刷新数字。
+   * 页脚访问量：累计与今日都走同一个计数服务（Abacus），一个来源，数字才对得上。
+   * 累计 = /total 这个计数器，今日 = 按日期分桶的 key（第二天自然从 1 开始）。
+   * 每个标签页对同一个计数器只 hit 一次（其余用 get），所以刷新页面不会虚增。
    */
   (function () {
+    var NAMESPACE = 'toolstore-awafuns';
+    var BASE = 'https://abacus.jasoncameron.dev/';
     var REFRESH_MS = 60 * 1000;
 
-    var load = function () {
-      var el = document.getElementById('site-views-today');
-      if (!el) return;
-
+    var hits = function () {
       var now = new Date();
       var day =
         now.getFullYear() +
         String(now.getMonth() + 1).padStart(2, '0') +
         String(now.getDate()).padStart(2, '0');
-      var key = 'toolstore-today-' + day;
-      var cacheKey = 'ts_today_' + day;
-      var hitKey = 'ts_today_hit_' + day;
-
-      var paint = function (value) {
-        el.textContent = Number(value).toLocaleString('en-US');
-        try {
-          sessionStorage.setItem(cacheKey, JSON.stringify({ value: Number(value), at: Date.now() }));
-        } catch (error) {
-          /* 存不下就算了 */
-        }
+      return {
+        day: day,
+        total: 'total',
+        today: 'toolstore-today-' + day,
       };
+    };
+
+    var read = function (key, mode) {
+      return fetch(BASE + mode + '/' + NAMESPACE + '/' + key, { cache: 'no-store' })
+        .then(function (res) {
+          return res.ok ? res.json() : Promise.reject(res.status);
+        })
+        .then(function (data) {
+          var value = Number(data && data.value);
+          if (!Number.isFinite(value)) throw new Error('empty');
+          return value;
+        });
+    };
+
+    var countOnce = function (key, flag) {
+      var fresh = true;
+      try {
+        fresh = !sessionStorage.getItem(flag);
+      } catch (error) {
+        /* 存储不可用时退化成每次 hit */
+      }
+      var request = fresh ? read(key, 'hit') : read(key, 'get').catch(function () {
+        return read(key, 'hit');
+      });
+      return request.then(function (value) {
+        try {
+          sessionStorage.setItem(flag, '1');
+        } catch (error) {
+          /* 忽略 */
+        }
+        return value;
+      });
+    };
+
+    var paint = function (name, value) {
+      var el = document.querySelector('[data-views="' + name + '"]');
+      if (el) el.textContent = Number(value).toLocaleString('en-US');
+    };
+
+    var load = function () {
+      var totalEl = document.querySelector('[data-views="total"]');
+      var todayEl = document.querySelector('[data-views="today"]');
+      if (!totalEl && !todayEl) return;
+
+      var keys = hits();
+      var cacheKey = 'ts_views_' + keys.day;
 
       try {
         var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
         if (cached && Date.now() - cached.at < REFRESH_MS) {
-          paint(cached.value);
+          if (Number.isFinite(cached.total)) paint('total', cached.total);
+          if (Number.isFinite(cached.today)) paint('today', cached.today);
           return;
         }
       } catch (error) {
         /* 存储不可用就当没缓存 */
       }
 
-      var firstHit = true;
-      try {
-        firstHit = !sessionStorage.getItem(hitKey);
-      } catch (error) {
-        /* 存储不可用时退化成每次 hit */
-      }
+      var total = countOnce(keys.total, 'ts_hit_total');
+      var today = countOnce(keys.today, 'ts_hit_today_' + keys.day);
 
-      var read = function (mode) {
-        return fetch('https://abacus.jasoncameron.dev/' + mode + '/toolstore-awafuns/' + key, { cache: 'no-store' })
-          .then(function (res) {
-            return res.ok ? res.json() : Promise.reject(res.status);
-          })
-          .then(function (data) {
-            var value = Number(data && data.value);
-            if (!Number.isFinite(value)) throw new Error('empty');
-            paint(value);
-            try {
-              sessionStorage.setItem(hitKey, '1');
-            } catch (error) {
-              /* 忽略 */
-            }
-          });
-      };
-
-      (firstHit ? read('hit') : read('get').catch(function () { return read('hit'); })).catch(function () {
-        el.textContent = '—';
+      Promise.all([
+        total.catch(function () {
+          return null;
+        }),
+        today.catch(function () {
+          return null;
+        }),
+      ]).then(function (values) {
+        var t = values[0];
+        var d = values[1];
+        if (t === null && d === null) {
+          if (totalEl) totalEl.textContent = '—';
+          if (todayEl) todayEl.textContent = '—';
+          return;
+        }
+        if (t !== null) paint('total', t);
+        if (d !== null) paint('today', d);
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ total: t, today: d, at: Date.now() }));
+        } catch (error) {
+          /* 忽略 */
+        }
       });
     };
 
