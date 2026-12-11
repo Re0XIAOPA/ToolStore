@@ -1,0 +1,42 @@
+name: 补丁（动画收帧与搜索权重）
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-20261211e.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 下载改动包
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -fsSL --retry 3 --retry-delay 3 -o /tmp/patch.tgz "https://aka.doubaocdn.com/s/gGDlwUHpHV" && break
+            echo "retry $i"; sleep 5
+          done
+          tar -xzf /tmp/patch.tgz -C .
+          git status --short
+
+      - name: 安装依赖
+        run: npm ci --no-audit --no-fund
+
+      - name: 构建校验
+        env:
+          BASE_PATH: /
+          FLAT_URLS: '1'
+        run: npm run build
+
+      - name: 提交并推送
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src
+          if git diff --cached --quiet; then echo "没有改动"; exit 0; fi
+          git commit -m "fix(tools): 图标动画收帧，搜索给名称与平台别名加权"
+          git pull --rebase --autostash origin master
+          git push origin HEAD:master
