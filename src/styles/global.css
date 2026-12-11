@@ -1935,8 +1935,18 @@ button {
 /* ---------- 搜索框 ---------- */
 
 .toolbar > .search {
-  flex: 1 1 240px;
-  max-width: 100%;
+  /* 固定宽度：不让分段多少反过来挤扁或撑满搜索框 */
+  flex: 0 1 380px;
+  min-width: 240px;
+  max-width: 380px;
+}
+
+@media (max-width: 720px) {
+  .toolbar > .search {
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: none;
+  }
 }
 
 .search {
@@ -4335,6 +4345,23 @@ button {
   color: var(--blue);
 }
 
+/* 文档详情：面包屑 + 返回，标题过长时截断 */
+.docs-breadcrumb {
+  margin-bottom: 4px;
+}
+
+.docs-breadcrumb__here {
+  max-width: 46ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-2);
+}
+
+.docs-single .back-link {
+  margin: 6px 0 20px;
+}
+
 .legal-head h1 {
   margin: 0 0 10px;
   font-size: 34px;
@@ -4852,7 +4879,7 @@ button {
 }
 
 .doc-meta {
-  margin: 0 0 10px;
+  margin: 6px 0 0;
   color: var(--muted);
   font-size: 12.5px;
   letter-spacing: 0.04em;

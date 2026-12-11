@@ -1,4 +1,5 @@
 ---
+badge: 新手
 title: WorkBuddy 下载安装与使用教程
 description: 腾讯出品的 AI 办公 Agent，支持 Windows 和 macOS，微信扫码即可登录。
 updated: 2026-12-07
