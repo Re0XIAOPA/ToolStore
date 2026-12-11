@@ -60,6 +60,11 @@ async function mount(el: HTMLElement): Promise<any> {
   });
   const speed = Number(el.dataset.animSpeed);
   if (Number.isFinite(speed) && speed > 0) anim.setSpeed(speed);
+  // 部分动画源尾部有一两帧空帧，播完固定停在最后一帧，保证图标是完整的
+  anim.addEventListener('complete', () => {
+    if (el.dataset.animMode === 'loop') return;
+    anim.goToAndStop(anim.totalFrames - 1, true);
+  });
   anims.set(el, anim);
   return anim;
 }

@@ -14,9 +14,11 @@ interface Props {
   searchText?: string;
   /** 弱匹配字段：说明、安装包文件名，命中后排后面 */
   searchWeakText?: string;
+  /** 名称单独留一份，命中名称比命中其它字段更靠前 */
+  searchName?: string;
 }
 
-const { tool, searchText = '', searchWeakText = '' } = Astro.props;
+const { tool, searchText = '', searchWeakText = '', searchName = tool.name } = Astro.props;
 const platforms = toolPlatforms(tool);
 // 卡片上只提示付费价格，免费条目由授权标注兜住，避免多贴一个无意义的标签
 const store = storeInfo(tool);
@@ -29,6 +31,7 @@ const paidPrice = store?.paid ? store.price : undefined;
   data-platforms={platforms.join(' ')}
   data-search={searchText.toLocaleLowerCase('zh-CN')}
   data-search-weak={searchWeakText.toLocaleLowerCase('zh-CN')}
+  data-search-name={searchName.toLocaleLowerCase('zh-CN')}
 >
   <div class="tool-card__top">
     <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="md" />

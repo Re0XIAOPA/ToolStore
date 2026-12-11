@@ -6,11 +6,20 @@ import { tools, platformOrder } from '../../data/tools';
 
 /** 归档的客户端不进列表，只在 /archive 出现 */
 const activeTools = tools.filter((tool) => !tool.archivedAt);
+
+/** 平台的中文别名：搜「安卓」「苹果」「微软」也能命中 */
+const platformAliases: Record<string, string> = {
+  Windows: 'windows 微软 电脑 pc',
+  macOS: 'macos mac 苹果',
+  Linux: 'linux 电脑',
+  Android: 'android 安卓 手机',
+  iOS: 'ios 苹果 iphone ipad 手机',
+};
 ---
 
 <BaseLayout
   title="代理工具 — 客户端下载与版本"
-  description="Clash Verge、Mihomo Party、sing-box、Shadowrocket 等代理客户端，按 Windows、macOS、Linux、Android、iOS 标注官方安装包与版本。"
+  description="Clash Verge、Clash Party、sing-box、Shadowrocket 等代理客户端，按 Windows、macOS、Linux、Android、iOS 标注官方安装包与版本。"
 >
   <div class="container">
     <header class="page-head">
@@ -24,7 +33,7 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
     <div class="tip" style="margin: 24px 0 8px;">
       <Icon name="spark" />
       <p style="margin: 0;">
-        <strong>不知道选哪个？</strong>Windows / macOS 优先 Clash Verge Rev 或 Mihomo Party；Android 用 Clash Meta for Android；iOS 用 Shadowrocket 或 Stash；想少折腾可以选 Hiddify。
+        <strong>不知道选哪个？</strong>Windows / macOS 优先 Clash Verge Rev 或 Clash Party；Android 用 Clash Meta for Android；iOS 用 Shadowrocket 或 Stash；想少折腾可以选 Hiddify。
       </p>
     </div>
 
@@ -52,15 +61,19 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
 
     <div class="grid grid--3" id="tool-grid">
       {
-        activeTools.map((tool) => (
+        activeTools.map((tool) => {
+          const platforms = [...new Set(tool.downloads.map((item) => item.platform))];
+          return (
           <ToolCard
             tool={tool}
+            searchName={tool.name}
             searchText={[
               tool.name,
               tool.tagline,
               tool.core,
               tool.license === 'open' ? '开源' : '闭源',
               ...(tool.highlights ?? []),
+              ...platforms.map((platform) => platformAliases[platform] ?? platform),
             ]
               .filter(Boolean)
               .join(' ')}
@@ -71,7 +84,8 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
               .filter(Boolean)
               .join(' ')}
           />
-        ))
+          );
+        })
       }
     </div>
 
@@ -106,11 +120,13 @@ const activeTools = tools.filter((tool) => !tool.archivedAt);
     const score = (card: HTMLElement) => {
       const strong = card.dataset.search ?? '';
       const weak = card.dataset.searchWeak ?? '';
+      const name = card.dataset.searchName ?? '';
       if (tokens.length === 0) return 0;
       let total = 0;
       for (const token of tokens) {
         let hit = 0;
-        if (strong.includes(token)) hit += 3;
+        if (name.includes(token)) hit += 4;
+        else if (strong.includes(token)) hit += 3;
         else if (weak.includes(token)) hit += 1;
         if (hit === 0) return -1;
         total += hit;
