@@ -980,7 +980,7 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '面向 HarmonyOS NEXT 的 Clash 客户端，基于 mihomo 内核，支持订阅导入、规则分流与代理组管理。鸿蒙的 VPN 权限和签名流程与 Android 不同，安装前先看仓库说明。',
     logo: '',
-    mark: { text: 'CB', from: '#c7c7cc', to: '#8e8e93' },
+    mark: { text: 'CB', from: 'var(--blue)', to: 'var(--blue-hover)' },
     repo: 'https://github.com/xiaobaigroup/ClashBox',
     license: 'open',
     status: 'active',
@@ -1105,7 +1105,7 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       'OpenWrt 的老牌分流插件第二代，支持 Xray 与 sing-box 内核、按域名和 IP 分流、多节点负载。适合已经有一套自建节点、只需要在路由器上做规则的用户。',
     logo: '',
-    mark: { text: 'PW', from: '#c7c7cc', to: '#8e8e93' },
+    mark: { text: 'PW', from: 'var(--blue)', to: 'var(--blue-hover)' },
     repo: 'https://github.com/Openwrt-Passwall/openwrt-passwall2',
     category: 'router',
     license: 'open',
@@ -1123,7 +1123,7 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '一条命令装完的 Shell 脚本方案，在路由器命令行里管理 sing-box 与 mihomo 内核，带在线订阅、定时更新和自启。没有 Web 界面，适合喜欢 SSH 的用户。',
     logo: '',
-    mark: { text: 'SC', from: '#c7c7cc', to: '#8e8e93' },
+    mark: { text: 'SC', from: 'var(--blue)', to: 'var(--blue-hover)' },
     repo: 'https://github.com/juewuy/ShellCrash',
     category: 'router',
     license: 'open',
@@ -1141,7 +1141,7 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '新一代 OpenWrt 代理插件，直接跑 mihomo 内核，LuCI 界面比老插件清爽，支持订阅、规则集与 TUN。项目更新比较勤，适合追新内核的用户。',
     logo: '',
-    mark: { text: 'NK', from: '#c7c7cc', to: '#8e8e93' },
+    mark: { text: 'NK', from: 'var(--blue)', to: 'var(--blue-hover)' },
     repo: 'https://github.com/nikkinikki-org/OpenWrt-nikki',
     category: 'router',
     license: 'open',
@@ -1194,7 +1194,7 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '装在路由器或 NAS 上的网络工具箱：端口转发、STUN 内网穿透、动态 DNS、反向代理、Web 服务都在一个后台里配。不是代理客户端，但做自建服务基本绕不开。',
     logo: '',
-    mark: { text: 'LK', from: '#c7c7cc', to: '#8e8e93' },
+    mark: { text: 'LK', from: 'var(--blue)', to: 'var(--blue-hover)' },
     repo: 'https://github.com/gdy666/lucky',
     category: 'router',
     license: 'open',
@@ -1211,7 +1211,7 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '常用的 OpenWrt 插件软件源合集，把代理、去广告、Docker 等插件喂给编译脚本用。自己编译固件时把源加进去，就不用一个个找仓库。',
     logo: '',
-    mark: { text: 'OP', from: '#c7c7cc', to: '#8e8e93' },
+    mark: { text: 'OP', from: 'var(--blue)', to: 'var(--blue-hover)' },
     repo: 'https://github.com/kenzok8/openwrt-packages',
     category: 'router',
     license: 'open',

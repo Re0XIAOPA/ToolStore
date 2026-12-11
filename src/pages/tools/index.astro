@@ -180,11 +180,14 @@ const platformAliases: Record<string, string> = {
       else url.searchParams.set('os', activePlatform);
       history.replaceState(history.state, '', url);
 
+      // 类目和平台都要带出去，否则在平台（如 iOS）里点进详情，返回会丢掉该平台
+      const from = activeCat !== 'all' ? `cat:${activeCat}` : activePlatform !== 'all' ? `os:${activePlatform}` : '';
+
       cards.forEach((card) => {
         const anchor = card as HTMLAnchorElement;
         const base = (anchor.getAttribute('href') ?? '').split('?')[0];
         if (!base) return;
-        anchor.setAttribute('href', activeCat === 'all' ? base : `${base}?from=${activeCat}`);
+        anchor.setAttribute('href', from ? `${base}?from=${encodeURIComponent(from)}` : base);
       });
     };
 

@@ -111,23 +111,16 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
           {store?.paid && <span class="chip chip--outline">{store.price}</span>}
         </div>
 
-        <div class="detail-actions detail-actions--stack">
+        <div class:list={['detail-actions', 'detail-actions--stack', !hasDownloads && !tool.homepage && 'is-empty']}>
           <a class:list={['btn', 'btn--primary', 'js-os-download', !hasDownloads && 'is-hidden']} href={hasDownloads ? '#downloads' : (tool.repo ?? tool.homepage ?? '#downloads')}>
             <span class="js-os-label">直接下载</span>
             <Icon name="download" class="icon-arrow" />
           </a>
           {
-            tool.repo && (
-              <a class="btn" href={tool.repo} target="_blank" rel="noopener noreferrer">
-                GitHub 仓库
-                <Icon name="external" class="icon-arrow" />
-              </a>
-            )
-          }
-          {
             tool.homepage && (
               <a class="btn btn--link" href={tool.homepage} target="_blank" rel="noopener noreferrer">
                 官方网站
+                <Icon name="external" class="icon-arrow" />
               </a>
             )
           }
@@ -175,30 +168,11 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
               </div>
               <p>
                 {category === 'router'
-                  ? '这类是 OpenWrt 插件：装进固件后由 LuCI 里配置，也可以直接下载 ipk 手动安装。官方构建产物就在 Releases 里。'
+                  ? '这类是 OpenWrt 插件：装进固件后由 LuCI 里配置，插件包由固件源或项目仓库提供，仓库里就是全部源码与说明。'
                   : category === 'dashboard'
-                    ? '这类是 Web 控制面板：跑在路由器或 NAS 的浏览器里，先按仓库说明部署服务端，再用浏览器打开。构建产物在 Releases 里。'
-                    : '鸿蒙客户端发布的是 HAP，需要自行签名后安装；签名步骤见仓库说明，构建产物在 Releases 里。'}
+                    ? '这类是 Web 控制面板：部署在路由器或 NAS 上，用浏览器打开使用，它本身就是一套 Web 服务，没有独立客户端。'
+                    : '鸿蒙客户端发布的是 HAP，需要自行签名后安装；签名步骤与构建方式见仓库说明。'}
               </p>
-              <div class="detail-actions">
-                {tool.repo && (
-                  <a
-                    class="btn btn--primary"
-                    href={`${tool.repo}/releases`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Icon name="download" />
-                    Releases 下载
-                  </a>
-                )}
-                {tool.homepage && tool.homepage !== tool.repo && (
-                  <a class="btn" href={tool.homepage} target="_blank" rel="noopener noreferrer">
-                    项目主页
-                    <Icon name="external" class="icon-arrow" />
-                  </a>
-                )}
-              </div>
             </section>
           )
         }
@@ -379,17 +353,27 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
                 </dd>
               </div>
             )}
-            <div class="row">
-              <dt>仓库</dt>
-              <dd>
-                {tool.repo ? <a href={tool.repo} target="_blank" rel="noopener noreferrer">GitHub ↗</a> : '无公开仓库'}
-              </dd>
-            </div>
           </dl>
 
           <p class="aside-note">
-            版本号来自项目最新 Release。客户端仅提供代理能力，不附带任何节点，请自行准备订阅。
+            {tool.version
+              ? '版本号来自项目最新 Release。客户端仅提供代理能力，不附带任何节点，请自行准备订阅。'
+              : '项目还没有发布版本，部署与使用说明见仓库。客户端仅提供代理能力，不附带任何节点，请自行准备订阅。'}
           </p>
+
+          {
+            tool.repo && (
+              <a
+                class="btn aside-repo"
+                href={tool.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                打开项目仓库
+                <Icon name="external" class="icon-arrow" />
+              </a>
+            )
+          }
 
         </div>
       </aside>
@@ -439,7 +423,10 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
     if (!link) return;
     const from = new URLSearchParams(location.search).get('from');
     if (!from) return;
-    link.href = `${listPath}?cat=${encodeURIComponent(from)}`;
+    // from 形如 cat:router / os:iOS；早期只带类目名，兜底当类目处理
+    const [kind, value] = from.includes(':') ? from.split(':') : ['cat', from];
+    if (!value) return;
+    link.href = `${listPath}?${kind === 'os' ? 'os' : 'cat'}=${encodeURIComponent(value)}`;
   };
 
   syncBackLink();

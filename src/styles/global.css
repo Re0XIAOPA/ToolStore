@@ -2075,6 +2075,16 @@ button {
   margin-top: 28px;
 }
 
+/* 项目信息里的仓库入口：整块按钮，压在同一条信息栏里 */
+.aside-repo {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.detail-actions.is-empty {
+  display: none;
+}
+
 .detail-feedback-note {
   margin-top: 10px;
   color: var(--muted);
@@ -2136,8 +2146,11 @@ button {
     width: 100%;
   }
 
+  /* 官网是文字链样式，但位置要和按钮对齐：占满一行、文案居中 */
   .detail-actions--stack .btn--link {
-    align-self: flex-start;
+    align-self: stretch;
+    min-height: 44px;
+    justify-content: center;
   }
 }
 
