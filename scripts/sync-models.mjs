@@ -132,6 +132,28 @@ const normName = (value) =>
     .replace(/\([^)]*\)/g, ' ')
     .replace(/[^a-z0-9]+/g, '');
 
+
+/** 带退避重试的 GET JSON：HuggingFace datasets-server 偶发 502/504，重试几次再判定失败 */
+async function getJson(url, { tries = 3, label = '请求', headers = {} } = {}) {
+  let last;
+  for (let attempt = 1; attempt <= tries; attempt += 1) {
+    try {
+      const res = await fetch(url, {
+        headers: { accept: 'application/json', 'user-agent': 'toolstore-models-sync', ...headers },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (error) {
+      last = error;
+      if (attempt === tries) break;
+      const wait = attempt * 4000;
+      log(`${label} 第 ${attempt} 次失败（${error.message}），${wait / 1000}s 后重试`);
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
+  }
+  throw last;
+}
+
 /**
  * 抓 Arena 总榜。只有 overall 分类（约 400 行），分页拉完；
  * 拿不到就返回空表，模型页照常出，不因为一个外部榜单挂掉整站同步。
@@ -141,11 +163,10 @@ async function fetchArena(config, label) {
   const BASE = arenaUrl(config);
   try {
     for (let offset = 0; offset < 1200; offset += ARENA_PAGE) {
-      const res = await fetch(`${BASE}&offset=${offset}&length=${ARENA_PAGE}`, {
-        headers: { accept: 'application/json', 'user-agent': 'toolstore-models-sync' },
+      const payload = await getJson(`${BASE}&offset=${offset}&length=${ARENA_PAGE}`, {
+        tries: 4,
+        label: `Arena ${label}（offset ${offset}）`,
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const payload = await res.json();
       const batch = Array.isArray(payload?.rows) ? payload.rows.map((item) => item.row) : [];
       rows.push(...batch);
       if (!batch.length || offset + ARENA_PAGE >= (payload?.num_rows_total ?? 0)) break;
