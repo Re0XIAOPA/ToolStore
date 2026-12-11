@@ -90,7 +90,13 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
     }
 
     <div class="detail-hero">
-      <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="lg" />
+      <AppIcon
+        name={tool.name}
+        logo={tool.logo || undefined}
+        mark={tool.mark}
+        glyph={category === 'client' ? undefined : category}
+        size="lg"
+      />
 
       <div class="detail-hero__main">
         <p class="detail-kicker">

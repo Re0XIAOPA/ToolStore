@@ -1740,6 +1740,20 @@ button {
   margin: 10px 0;
 }
 
+.app-icon--glyph {
+  display: grid;
+  place-items: center;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.app-icon--glyph svg {
+  width: 52%;
+  height: 52%;
+  color: var(--muted);
+}
+
 .os-icon {
   display: inline-flex;
   align-items: center;
@@ -1831,11 +1845,21 @@ button {
   display: none;
 }
 
-/* 类目行只有四个按钮，一行放得下；平台行按需横向滚动，不换行 */
+/* 平台与类目共用一行：放不下就横向滚动，中间用一道细线分开两组 */
 @media (max-width: 600px) {
   #tool-os {
     width: 100%;
   }
+}
+
+.segmented__split {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 1px;
+  height: 18px;
+  margin: 0 5px;
+  background: var(--line-strong);
+  opacity: 0.75;
 }
 
 .segmented button {
@@ -3799,6 +3823,32 @@ button {
 .gallery-group[hidden] {
   display: none;
 }
+
+/* 商店截图默认只展开一台设备，其余折在这颗按钮后面 */
+.gallery-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 980px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: color 0.18s var(--ease), border-color 0.18s var(--ease);
+}
+
+.gallery-more:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.gallery-more[hidden] {
+  display: none;
+}
 .gallery-group__label {
   margin: 0 0 8px;
   font-size: 13px;
@@ -3847,10 +3897,10 @@ button {
   cursor: pointer;
 }
 .gallery-nav--prev {
-  left: -8px;
+  left: -34px;
 }
 .gallery-nav--next {
-  right: -8px;
+  right: -34px;
 }
 .gallery-nav[disabled] {
   opacity: 0;
@@ -3916,11 +3966,9 @@ button {
     width: 30px;
     height: 30px;
   }
-  .gallery-nav--prev {
-    left: -4px;
-  }
-  .gallery-nav--next {
-    right: -4px;
+  /* 手机上卡片几乎铺满，箭头没地方站又挡内容：触屏直接横滑，不显示箭头 */
+  .gallery-carousel.is-scrollable .gallery-nav {
+    display: none;
   }
 }
 
@@ -4032,16 +4080,11 @@ button {
 }
 
 /**
- * 详情页的评论区跟着正文列走：上面是「正文 + 300px 侧栏」两栏，
- * 评论如果铺满整行，会比正文宽出一整条侧栏，看着像另一块页面。
- * 这里用同一个 300px + 56px 间距收回来，左边缘和正文对齐。
+ * 详情页的评论区跟其它区块同宽、同一条中线：.comments 本身 margin: auto，
+ * 这里不再缩到正文列（缩了会跟正文错位），宽度交给容器。
  */
-@media (min-width: 961px) {
-  .comments--column {
-    max-width: calc(100% - 356px);
-    /* 居中会让评论块比正文右移一条，左边缘跟着正文走 */
-    margin-inline-start: 0;
-  }
+.comments--column {
+  max-width: none;
 }
 
 .comments .giscus,

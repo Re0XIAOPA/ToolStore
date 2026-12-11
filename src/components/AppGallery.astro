@@ -54,6 +54,9 @@ const groups =
         }))
         .filter((group) => group.shots.length > 0)
     : [{ key: '', label: '', shots: visible }];
+
+/** 商店截图那种按设备分组（iPhone / iPad / Apple TV）的画廊：默认只展开一组，其余折叠 */
+const deviceGrouped = groups.some((group) => ['iphone', 'ipad', 'appletv'].includes(group.key));
 ---
 
 {
@@ -127,6 +130,12 @@ const groups =
           </div>
         ))}
       </div>
+
+      {deviceGrouped && (
+        <button class="gallery-more" type="button" data-gallery-more hidden>
+          展开其它设备截图
+        </button>
+      )}
     </section>
   )
 }
@@ -147,26 +156,68 @@ const groups =
 
   const init = () => {
     const device = detect(navigator.userAgent || '');
-    document.querySelectorAll<HTMLElement>('.gallery[data-auto-platform="true"]').forEach((root) => {
-      if (!device) return;
 
-      // 商店截图按设备分组：只有手机 / 平板 / 电视才筛，桌面把三组都留着
-      const deviceGrouped = Boolean(root.querySelector('.gallery-group[data-group="iphone"]'));
-      if (deviceGrouped && !['iphone', 'ipad', 'appletv'].includes(device)) return;
+    /** 商店截图：手机上只看自己那台设备，桌面上先展开 iPhone，其余设备折在按钮后面 */
+    const settle = (root: HTMLElement) => {
+      if (root.dataset.gallerySettled === 'true') return;
+      root.dataset.gallerySettled = 'true';
+      const groups = Array.from(root.querySelectorAll<HTMLElement>('.gallery-group')).filter(
+        (group) => !group.hidden,
+      );
+      const more = root.parentElement?.querySelector<HTMLButtonElement>('[data-gallery-more]');
+      if (!more) return;
+      if (groups.length < 2) {
+        more.hidden = true;
+        return;
+      }
 
-      // 旧的按系统分组的画廊用 ios / macos 这类 key，这里把识别结果对回去
-      const aliases: Record<string, string[]> = {
-        iphone: ['iphone', 'ios'],
-        ipad: ['ipad', 'ios'],
+      const folded = groups.slice(1);
+      const names = folded
+        .map((group) => group.querySelector('.gallery-group__label')?.textContent?.trim() ?? '')
+        .filter(Boolean);
+      const shots = folded.reduce((total, group) => total + group.querySelectorAll('.gallery-card').length, 0);
+
+      const paint = (expanded: boolean) => {
+        folded.forEach((group) => {
+          group.hidden = !expanded;
+        });
+        more.textContent = expanded
+          ? `收起 ${names.join('、')} 截图`
+          : `展开 ${names.join('、')} 截图（${shots} 张）`;
+        more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
       };
-      const wanted = new Set([device, ...(aliases[device] ?? [])]);
 
-      root.querySelectorAll<HTMLElement>('.gallery-group').forEach((group) => {
-        const key = group.dataset.group || '';
-        // 通用组永远保留；其它组只留与当前设备一致的
-        const keep = key === '' || wanted.has(key);
-        group.hidden = !keep;
-      });
+      let expanded = false;
+      paint(false);
+      more.hidden = false;
+      more.onclick = () => {
+        expanded = !expanded;
+        paint(expanded);
+        if (expanded) root.querySelector('.gallery-group[data-group][hidden]')?.scrollIntoView?.({ block: 'nearest' });
+      };
+    };
+
+    document.querySelectorAll<HTMLElement>('.gallery[data-auto-platform="true"]').forEach((root) => {
+      if (device) {
+        const deviceGrouped = Boolean(root.querySelector('.gallery-group[data-group="iphone"]'));
+        // 手机 / 平板 / 电视只留自己那组；桌面（windows / macos / linux）三组都留着
+        const deviceOnly = ['iphone', 'ipad', 'appletv'].includes(device);
+        if (!deviceGrouped || deviceOnly) {
+          // 旧的按系统分组的画廊用 ios / macos 这类 key，这里把识别结果对回去
+          const aliases: Record<string, string[]> = {
+            iphone: ['iphone', 'ios'],
+            ipad: ['ipad', 'ios'],
+          };
+          const wanted = new Set([device, ...(aliases[device] ?? [])]);
+          root.querySelectorAll<HTMLElement>('.gallery-group').forEach((group) => {
+            const key = group.dataset.group || '';
+            const keep = key === '' || wanted.has(key);
+            group.hidden = !keep;
+          });
+        }
+      }
+
+      settle(root);
     });
 
     // 截图横向浏览：用左右按钮翻页，不露出滚动条，也不做拖拽

@@ -47,16 +47,7 @@ const platformAliases: Record<string, string> = {
     </div>
 
     <div class="toolbar">
-      <div class="segmented" role="group" aria-label="按类目筛选" id="tool-cats">
-        <button type="button" class="is-active" data-cat="all">全部</button>
-        <button type="button" data-cat="router">路由器</button>
-        <button type="button" data-cat="dashboard">控制面板</button>
-        <button type="button" data-cat="harmony">鸿蒙</button>
-      </div>
-    </div>
-
-    <div class="toolbar">
-      <div class="segmented" role="group" aria-label="按平台筛选" id="tool-os">
+      <div class="segmented" role="group" aria-label="按平台或类目筛选" id="tool-os">
         <button type="button" class="is-active" data-platform="all">全部</button>
         {
           platformOrder.map((platform) => (
@@ -65,7 +56,10 @@ const platformAliases: Record<string, string> = {
             </button>
           ))
         }
-        <button type="button" data-platform="Apple TV">Apple TV</button>
+        <span class="segmented__split" aria-hidden="true"></span>
+        <button type="button" data-cat="router">路由器</button>
+        <button type="button" data-cat="dashboard">控制面板</button>
+        <button type="button" data-cat="harmony">鸿蒙</button>
       </div>
 
       <label class="search">
@@ -120,13 +114,12 @@ const platformAliases: Record<string, string> = {
 
 <script>
   /**
-   * 筛选与搜索：
-   * - 类目（路由器 / 控制面板 / 鸿蒙）与平台两层筛选，互相叠加；「全部」= 不穿类目，客户端本来就在里面；
-   * - 三个非客户端类目没有平台安装包，选它们时平台那行收起；
-   * - 搜索多关键词 AND，名称命中权重最高，说明与文件名只做兜底，输入防抖 110ms；
-   * - 类目与平台写进地址栏（?cat=router&os=Mac），从详情页返回时筛选还在。
+   * 一行筛选：平台（Windows / Mac / Linux / Android / iOS）与类目（路由器 / 控制面板 / 鸿蒙）并排，
+   * 放不下就横向滚动，不再单开一行。两者互斥：选了类目平台归零，选了平台类目归零。
+   * 搜索多关键词 AND，名称命中权重最高，说明与文件名只做兜底，输入防抖 110ms。
+   * 类目与平台写进地址栏（?cat=router&os=Mac），从详情页返回时筛选还在。
    */
-  const PLATFORM_KEYS = ['Windows', 'macOS', 'Linux', 'Android', 'iOS', 'Apple TV'];
+  const PLATFORM_KEYS = ['Windows', 'macOS', 'Linux', 'Android', 'iOS'];
 
   const init = () => {
     const grid = document.getElementById('tool-grid');
@@ -134,15 +127,17 @@ const platformAliases: Record<string, string> = {
     grid.dataset.filterReady = 'true';
 
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-cat]'));
-    const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#tool-cats button[data-cat]'));
-    const osButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#tool-os button[data-platform]'));
-    const osRow = document.getElementById('tool-os');
+    const allButton = document.querySelector<HTMLButtonElement>('#tool-os button[data-platform="all"]');
+    const osButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('#tool-os button[data-platform]'),
+    ).filter((button) => button.dataset.platform !== 'all');
+    const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('#tool-os button[data-cat]'));
     const input = document.querySelector<HTMLInputElement>('#tool-search');
     const countEl = document.getElementById('tool-count');
     const empty = document.getElementById('tool-empty');
 
     const params = new URLSearchParams(location.search);
-    const cats = new Set(catButtons.map((button) => button.dataset.cat ?? 'all'));
+    const cats = new Set(catButtons.map((button) => button.dataset.cat ?? ''));
     const initialCat = params.get('cat') ?? 'all';
     const initialOs = params.get('os') ?? 'all';
 
@@ -169,10 +164,8 @@ const platformAliases: Record<string, string> = {
       return total;
     };
 
-    /** Apple TV 不是安装包里的平台字段，靠 tv 标记识别 */
     const matchPlatform = (card: HTMLElement) => {
       if (activePlatform === 'all') return true;
-      if (activePlatform === 'Apple TV') return card.dataset.tv === '1';
       const platforms = (card.dataset.platforms ?? '').split(' ').filter(Boolean);
       return platforms.includes(activePlatform);
     };
@@ -197,13 +190,13 @@ const platformAliases: Record<string, string> = {
     };
 
     const syncControls = () => {
-      catButtons.forEach((button) => {
-        button.classList.toggle('is-active', (button.dataset.cat ?? 'all') === activeCat);
-      });
+      allButton?.classList.toggle('is-active', activeCat === 'all' && activePlatform === 'all');
       osButtons.forEach((button) => {
-        button.classList.toggle('is-active', (button.dataset.platform ?? 'all') === activePlatform);
+        button.classList.toggle('is-active', (button.dataset.platform ?? '') === activePlatform);
       });
-      if (osRow) osRow.hidden = activeCat !== 'all';
+      catButtons.forEach((button) => {
+        button.classList.toggle('is-active', (button.dataset.cat ?? '') === activeCat);
+      });
     };
 
     const apply = () => {
@@ -238,9 +231,10 @@ const platformAliases: Record<string, string> = {
 
     catButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        activeCat = button.dataset.cat ?? 'all';
-        // 路由器 / 面板 / 鸿蒙没有平台安装包，平台筛选收起并归零
-        if (activeCat !== 'all' && activePlatform !== 'all') activePlatform = 'all';
+        const next = button.dataset.cat ?? '';
+        activeCat = activeCat === next ? 'all' : next;
+        // 类目与平台共用一行，互斥：选类目就把平台归零
+        activePlatform = 'all';
         syncControls();
         syncUrl();
         apply();
@@ -249,11 +243,21 @@ const platformAliases: Record<string, string> = {
 
     osButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        activePlatform = button.dataset.platform ?? 'all';
+        const next = button.dataset.platform ?? '';
+        activePlatform = activePlatform === next ? 'all' : next;
+        activeCat = 'all';
         syncControls();
         syncUrl();
         apply();
       });
+    });
+
+    allButton?.addEventListener('click', () => {
+      activeCat = 'all';
+      activePlatform = 'all';
+      syncControls();
+      syncUrl();
+      apply();
     });
 
     input?.addEventListener('input', () => {

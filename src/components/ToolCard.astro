@@ -2,6 +2,7 @@
 import AppIcon from './AppIcon.astro';
 import Icon from './Icon.astro';
 import OsIcon from './OsIcon.astro';
+import CategoryIcon from './CategoryIcon.astro';
 import { toolPlatforms } from '../data/tools';
 import { storeInfo } from '../lib/price';
 import { toolStatusLabels } from '../lib/auto';
@@ -41,7 +42,13 @@ const paidPrice = store?.paid ? store.price : undefined;
   data-search-name={searchName.toLocaleLowerCase('zh-CN')}
 >
   <div class="tool-card__top">
-    <AppIcon name={tool.name} logo={tool.logo} mark={tool.mark} size="md" />
+    <AppIcon
+      name={tool.name}
+      logo={tool.logo || undefined}
+      mark={tool.mark}
+      glyph={category === 'client' ? undefined : category}
+      size="md"
+    />
     <div class="tool-card__heading">
       <h3 class="tool-card__name">{tool.name}</h3>
       {tool.tagline && <p class="tool-card__tagline">{tool.tagline}</p>}
@@ -51,6 +58,7 @@ const paidPrice = store?.paid ? store.price : undefined;
   {tool.description && <p class="tool-card__desc">{tool.description}</p>}
 
   <div class="os-row">
+    {category !== 'client' && <CategoryIcon category={category} />}
     {platforms.map((platform) => <OsIcon platform={platform} />)}
     {paidPrice && <span class="tool-price">{paidPrice}</span>}
     <span class="os-icon muted" style="margin-left: auto;">

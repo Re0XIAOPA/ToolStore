@@ -1,0 +1,30 @@
+---
+/**
+ * 类目在图卡/详情页里的那枚小图标，包一层 .os-icon：
+ * 尺寸、颜色跟 Windows / Mac 这些平台图标完全一致。
+ */
+import CategoryGlyph from './CategoryGlyph.astro';
+
+interface Props {
+  category?: string;
+  class?: string;
+}
+
+const { category = '', class: className = '' } = Astro.props;
+
+const LABEL: Record<string, string> = {
+  router: '路由器插件',
+  dashboard: 'Web 控制面板',
+  harmony: '鸿蒙客户端',
+};
+
+const label = LABEL[category] ?? '';
+---
+
+{
+  label && (
+    <span class:list={['os-icon', className]} title={label} aria-label={label}>
+      <CategoryGlyph category={category} />
+    </span>
+  )
+}

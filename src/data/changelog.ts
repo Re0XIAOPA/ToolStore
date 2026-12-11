@@ -3,6 +3,20 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-11',
+    title: '筛选收成一行，类目补上图标，商店截图默认只看一台',
+    tags: ['工具', '站点'],
+    items: [
+      '平台和类目挤到同一行了：全部 / Windows / Mac / Linux / Android / iOS，一道细线之后是路由器 / 控制面板 / 鸿蒙；放不下就横向滑，不再单开一行。两者互斥，选了类目平台归零，反过来也一样。',
+      'Apple TV 那个筛选去掉了——电视端客户端本来就在 iOS 和全部里，多一个按钮反而绕。',
+      '没有品牌图的六个条目（ClashBox、Lucky、PassWall 2、ShellCrash、OpenWrt-nikki、openwrt-packages）不再用字母色块，换成类目线条图：路由器画路由器、控制面板画浏览器窗口、鸿蒙用华为标记，跟平台图标同一套灰，没有品牌色。',
+      '卡片底部的图标行也补了这枚类目图标，插件与面板不再只剩右边一行字。详情页大图标、类目行同样跟着走。',
+      '商店截图默认只展开 iPhone，iPad 与 Apple TV 折在「展开 iPad、Apple TV 截图（9 张）」按钮后面，点一下全铺开。',
+      '截图区的左右箭头挪到内容外侧，不再压住缩略图；手机上直接横滑，箭头不显示。',
+      '评论区宽度跟其它区块对齐（同一列、居中），不再缩到比正文窄一条。',
+    ],
+  },
+  {
+    date: '2026-12-11',
     title: '类目缩成四个，商店截图补齐，页脚加了访问量',
     tags: ['工具', '站点'],
     items: [
