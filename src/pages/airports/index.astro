@@ -16,9 +16,18 @@ const allCards: Airport[] = [...paidAirports, ...goneAirports];
 /** 分组权重：常规 0 / 热门 1 / 普通 2 / 已跑路 3（跑路一律垫底） */
 const groupWeight = (airport: Airport) => (airport.status === 'gone' ? 3 : badgeWeight(airport));
 
+/** 手写序号：写了 rank 就按 1、2、3 排；没写的视为无限大，交给更新时间 */
+const rankKey = (airport: Airport) =>
+  Number.isFinite(airport.rank) ? Number(airport.rank) : Number.POSITIVE_INFINITY;
+
+/**
+ * 默认顺序：分组 → 手写序号 → 更新时间倒序 → 名称。
+ * `updated` 允许写到秒（2026-12-01 12:00:06），比较用完整时间戳，页面只显示日期。
+ */
 const byTime = [...allCards].sort(
   (a, b) =>
     groupWeight(a) - groupWeight(b) ||
+    rankKey(a) - rankKey(b) ||
     (b.updated ?? '').localeCompare(a.updated ?? '') ||
     compareName(a.name, b.name)
 );

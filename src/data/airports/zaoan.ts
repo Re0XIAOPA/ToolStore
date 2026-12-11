@@ -10,7 +10,7 @@ const zaoan: Airport = {
   logo: '/images/airports/zaoan.png',
   mark: { text: '早', from: '#f6d365', to: '#fda085' },
   regular: true,
-  rank: 3,
+  rank: 4,
   category: 'paid',
   lines: ['relay'],
   tags: ['稳定', '高速', '性价比', '备用'],

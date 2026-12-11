@@ -11,7 +11,7 @@ const hongxing: Airport = {
   logo: '/images/airports/hongxing.png',
   mark: { text: '红', from: '#dc2626', to: '#f97316' },
   regular: true,
-  rank: 4,
+  rank: 3,
   showcase: 3,
   category: 'paid',
   lines: ['dedicated'],

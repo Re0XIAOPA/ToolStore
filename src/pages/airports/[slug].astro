@@ -6,7 +6,7 @@ import AppGallery from '../../components/AppGallery.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
 import { airports, allAirports, lineLabels, SITE_UPDATED } from '../../data/airports';
-import { formatCnDate } from '../../lib/date';
+import { dateOnly, formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
 import { feedbackHref } from '../../lib/feedback';
 import { flagSrc } from '../../lib/flag';
@@ -613,7 +613,7 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
             }
             <div class="row">
               <dt>更新</dt>
-              <dd>{checkedAt}</dd>
+              <dd>{dateOnly(checkedAt)}</dd>
             </div>
             {
               airport.deal && (

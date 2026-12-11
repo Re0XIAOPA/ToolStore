@@ -7,7 +7,7 @@ import Icon from '../../components/Icon.astro';
 import OsIcon from '../../components/OsIcon.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import { tools, toolPlatforms, platformOrder } from '../../data/tools';
-import { formatCnDate } from '../../lib/date';
+import { dateOnly, formatCnDate } from '../../lib/date';
 import { formatPrice, storeInfo } from '../../lib/price';
 import { toolStatusLabels } from '../../lib/auto';
 import { canMirror, githubMirrors } from '../../data/mirrors';
@@ -282,7 +282,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
             </div>
             <div class="row">
               <dt>最近更新</dt>
-              <dd>{tool.updated}</dd>
+              <dd>{dateOnly(tool.updated)}</dd>
             </div>
             {tool.core && (
               <div class="row">

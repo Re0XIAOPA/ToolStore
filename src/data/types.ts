@@ -149,8 +149,8 @@ export interface Airport {
   /** 首页「本期值得看」顺序：数字越小越靠前；有 featured 的也会进这块，不写 showcase 的排在后面 */
   showcase?: number;
   /**
-   * 常用权重：数字越小越靠前；不写则交给 A-Z 自动排序。
-   * 排序模型是「常用(rank) > 自动(英文优先，再按拼音)」，见 src/lib/sort.ts。
+   * 手写序号：列表里谁是 1、谁是 2 就写 1、2、3，数字越小越靠前。
+   * 不写则按「更新时间」倒序（常规 > 热门 > 普通 的分组不变），见 src/lib/sort.ts。
    */
   rank?: number;
   /**
@@ -200,7 +200,10 @@ export interface Airport {
   reports?: Shot[];
   /** 页面截图（机场官网 / 用户后台长什么样），可选 */
   gallery?: Gallery;
-  /** 最近校对的日期，YYYY-MM-DD；不写则用全站默认日期 */
+  /**
+   * 最近校对时间。可以精确到秒：`2026-12-01 12:00:06`（页面只显示日期，秒只用来排序）。
+   * 不写则用全站默认日期。
+   */
   updated?: string;
 }
 

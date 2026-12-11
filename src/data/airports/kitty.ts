@@ -12,7 +12,7 @@ const kitty: Airport = {
   mark: { text: 'K', from: '#ec4899', to: '#8b5cf6' },
   category: 'paid',
   featured: true,
-  rank: 11,
+  rank: 6,
   showcase: 5,
   lines: ['direct'],
   deal: true,

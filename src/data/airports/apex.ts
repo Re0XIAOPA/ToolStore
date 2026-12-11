@@ -16,7 +16,7 @@ const apex: Airport = {
   deal: true,
   dealNote: '年付 ¥6 · 25G/月（折合 ¥0.50/月）',
   featured: true,
-  rank: 12,
+  rank: 7,
   showcase: 6,
   tags: ['六国直连', '年付低价', 'VLESS Reality', 'Hysteria2', '流媒体解锁'],
   site: 'https://apexkey.top/register?ref=9R68HUQS',
