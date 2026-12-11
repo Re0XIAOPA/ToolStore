@@ -1875,16 +1875,6 @@ button {
   color: var(--ink);
 }
 
-.segmented--sub {
-  margin: -6px 0 22px;
-}
-
-.segmented--sub button {
-  min-width: 64px;
-  padding: 7px 16px;
-  font-size: 13px;
-}
-
 .segmented button.is-active {
   background: #fff;
   color: var(--ink);
@@ -2994,138 +2984,69 @@ button {
 
 /* ---------- 网址导航 ---------- */
 
-/* 分类速览：左边分类、右边子类，一行一类，扫一眼就知道每类里有什么 */
-.nav-index {
-  margin: 0 0 30px;
-  padding: 20px 24px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--panel);
-  box-shadow: var(--shadow-sm);
-}
-
-.nav-index__head {
+/* 二级分类：细长的下划线 tab，和上面一级分类的白底胶囊明显区分 */
+.subtabs {
   display: flex;
+  align-items: flex-end;
+  gap: 0;
+  margin: -4px 0 26px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+.subtabs button {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
   align-items: baseline;
-  gap: 12px;
-  margin-bottom: 10px;
-}
-
-.nav-index__head h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-}
-
-.nav-index__head p {
-  margin: 0;
-  color: var(--muted-2);
-  font-size: 13px;
-}
-
-.nav-index__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav-index__row {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  align-items: start;
-  gap: 14px;
-  padding: 7px 0;
-  border-top: 1px solid var(--line);
-}
-
-.nav-index__row:first-child {
-  border-top: 0;
-}
-
-.nav-index__cat {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 3px 8px 3px 0;
+  gap: 5px;
+  margin-right: 26px;
+  padding: 4px 0 10px;
   border: 0;
-  background: transparent;
-  color: var(--ink);
+  background: none;
+  color: var(--muted);
   font: inherit;
-  font-size: 14px;
-  font-weight: 650;
-  text-align: left;
+  font-size: 13.5px;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 0.18s var(--ease);
 }
 
-.nav-index__cat em {
-  color: var(--muted-2);
-  font-style: normal;
-  font-size: 12px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
+.subtabs button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.18s var(--ease);
 }
 
-.nav-index__cat:hover {
-  color: var(--blue);
-}
-
-.nav-index__subs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.nav-index__sub {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 3px 10px;
-  border: 1px solid transparent;
-  border-radius: 980px;
-  background: var(--bg-soft);
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 12.5px;
-  cursor: pointer;
-  transition: background 0.18s var(--ease), color 0.18s var(--ease),
-    border-color 0.18s var(--ease);
-}
-
-.nav-index__sub em {
+.subtabs button em {
   color: var(--muted-2);
   font-style: normal;
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }
 
-.nav-index__sub:hover {
-  border-color: var(--line-strong);
-  background: #fff;
+.subtabs button:hover {
   color: var(--ink);
 }
 
-@media (max-width: 640px) {
-  .nav-index {
-    padding: 16px 16px 10px;
-  }
+.subtabs button.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
 
-  .nav-index__head {
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  /* 手机上把子类收起，只留 8 行分类直达，避免一屏全是索引 */
-  .nav-index__row {
-    grid-template-columns: 1fr;
-    gap: 4px;
-    padding: 8px 0;
-  }
-
-  .nav-index__subs {
-    display: none;
-  }
+.subtabs button.is-active::after {
+  background: var(--ink);
 }
 
 .nav-cat {
@@ -4371,117 +4292,28 @@ button {
   align-content: start;
 }
 
-.docs-shell {
-  display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
-  gap: 48px;
-  max-width: var(--maxw);
+.docs-single {
+  padding-top: 8px;
+}
+
+/* 文档正文一列到底：容器跟主体同宽，正文列收在 880px 里，读起来不费眼 */
+.docs-col {
+  max-width: 880px;
   margin: 0 auto;
-  padding: 40px 24px 80px;
 }
 
-.docs-main {
-  min-width: 0;
-}
-
-.docs-main .legal-page {
-  max-width: 860px;
+.docs-col .legal-page {
+  max-width: none;
   margin: 0;
   padding: 0;
 }
 
-.docs-rail {
-  position: sticky;
-  top: calc(var(--nav-h) + 24px);
-  align-self: start;
-  max-height: calc(100vh - var(--nav-h) - 48px);
-  overflow: auto;
-  scrollbar-width: thin;
+.docs-single .back-link {
+  margin: 6px 0 20px;
 }
 
-.docs-rail__box {
-  padding: 14px 16px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--panel);
-}
-
-.docs-rail__summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 650;
-  cursor: pointer;
-  list-style: none;
-}
-
-.docs-rail__summary::-webkit-details-marker {
-  display: none;
-}
-
-.docs-rail__count {
-  color: var(--muted-2);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.docs-rail__label {
-  margin: 14px 0 4px;
-  color: var(--muted-2);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-}
-
-.docs-rail__group:first-child .docs-rail__label {
-  margin-top: 8px;
-}
-
-.docs-rail__nav ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.docs-rail__link {
-  display: block;
-  margin: 1px 0 1px -8px;
-  padding: 6px 8px;
-  border-radius: 8px;
-  color: var(--ink-2);
-  font-size: 13px;
-  line-height: 1.55;
-  transition: background 0.18s var(--ease), color 0.18s var(--ease);
-}
-
-.docs-rail__link:hover {
-  color: var(--ink);
-  background: rgba(15, 23, 42, 0.05);
-}
-
-.docs-rail__link.is-current {
-  color: var(--blue);
-  background: rgba(37, 99, 235, 0.09);
-  font-weight: 600;
-}
-
-@media (max-width: 980px) {
-  .docs-shell {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-    padding: 26px 20px 64px;
-  }
-
-  .docs-rail {
-    order: -1;
-    position: static;
-    max-height: none;
-  }
-
-  .docs-main .legal-page {
+@media (max-width: 900px) {
+  .docs-col {
     max-width: none;
   }
 }
@@ -4737,10 +4569,6 @@ button {
   .legal-page,
   .legal-index {
     padding: 26px 20px 64px;
-  }
-
-  .docs-rail__box {
-    padding: 12px 14px 14px;
   }
 
   .legal-head h1 {

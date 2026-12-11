@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Comments from '../../components/Comments.astro';
-import DocsRail from '../../components/DocsRail.astro';
+import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
@@ -53,28 +53,14 @@ const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
 ---
 
 <BaseLayout title={`${title} — 文档`} description={description}>
-  <div class="docs-shell">
-    <DocsRail current={doc.id} />
-    <div class="docs-main">
-      <article class:list={['legal-page doc-page', isArchived && 'doc-page--archived']}>
-    <nav class="legal-breadcrumb" aria-label="位置">
-      <a href={withBase('/')}>首页</a>
-      <span aria-hidden="true">/</span>
-      {
-        isArchived ? (
-          <>
-            <a href={withBase('/archive')}>归档</a>
-            <span aria-hidden="true">/</span>
-          </>
-        ) : (
-          <>
-            <a href={withBase('/docs')}>文档</a>
-            <span aria-hidden="true">/</span>
-          </>
-        )
-      }
-      <span>{title}</span>
-    </nav>
+  <div class="container docs-single">
+    <div class="docs-col">
+    <a class="back-link" href={withBase(isArchived ? '/archive' : '/docs')}>
+      <Icon name="chevron-left" />
+      {isArchived ? '返回归档' : '返回文档与教程'}
+    </a>
+
+    <article class:list={['legal-page doc-page', isArchived && 'doc-page--archived']}>
 
     {
       isArchived && (

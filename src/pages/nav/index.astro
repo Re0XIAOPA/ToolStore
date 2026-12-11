@@ -4,15 +4,15 @@ import AppIcon from '../../components/AppIcon.astro';
 import Icon from '../../components/Icon.astro';
 import { navCategories, navItemCount } from '../../data/nav';
 
-const overview = navCategories.map((category) => ({
-  id: category.id,
-  title: category.title,
-  total: category.items.length,
-  subs: (category.subs ?? []).map((sub) => ({
-    ...sub,
-    count: category.items.filter((item) => item.sub === sub.id).length,
-  })),
-}));
+const summary = navCategories.map((category) => {
+  const counts: Record<string, number> = {};
+  for (const sub of category.subs ?? []) {
+    counts[sub.id] = category.items.filter((item) => item.sub === sub.id).length;
+  }
+  return { id: category.id, counts };
+});
+const subCount = (categoryId: string, subId: string) =>
+  summary.find((entry) => entry.id === categoryId)?.counts[subId] ?? 0;
 ---
 
 <BaseLayout
@@ -24,36 +24,9 @@ const overview = navCategories.map((category) => ({
       <span class="eyebrow">Directory</span>
       <h1 class="page-title">网址导航</h1>
       <p class="page-sub">
-        把每天都要打开的站点收在一页。{navCategories.length} 个分类、{navItemCount} 个站点，分类下面再套一层子类，需要哪个就点哪个。
+        把每天都要打开的站点收在一页。{navCategories.length} 个分类、{navItemCount} 个站点，每个分类下面还按用途细分。
       </p>
     </header>
-
-    <nav class="nav-index" aria-label="分类速览">
-      <div class="nav-index__head">
-        <h2>分类速览</h2>
-        <p>点分类或子类，直接筛到那一片。</p>
-      </div>
-      <ul class="nav-index__list">
-        {
-          overview.map((category) => (
-            <li class="nav-index__row">
-              <button type="button" class="nav-index__cat" data-jump-cat={category.id}>
-                <span>{category.title}</span>
-                <em>{category.total}</em>
-              </button>
-              <div class="nav-index__subs">
-                {category.subs.map((sub) => (
-                  <button type="button" class="nav-index__sub" data-jump-cat={category.id} data-jump-sub={sub.id}>
-                    <span>{sub.label}</span>
-                    <em>{sub.count}</em>
-                  </button>
-                ))}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
 
     <div class="toolbar">
       <div class="segmented" role="group" aria-label="按分类筛选">
@@ -90,17 +63,14 @@ const overview = navCategories.map((category) => ({
             </div>
 
             {(category.subs?.length ?? 0) > 0 && (
-              <div
-                class="segmented segmented--sub"
-                role="group"
-                aria-label={`按${category.title}类型筛选`}
-                data-subs={category.id}
-                hidden
-              >
-                <button type="button" class="is-active" data-sub="all">全部</button>
+              <div class="subtabs" role="group" aria-label={`${category.title}的细分`} data-subs={category.id}>
+                <button type="button" class="is-active" data-sub="all">
+                  全部
+                </button>
                 {(category.subs ?? []).map((sub) => (
                   <button type="button" data-sub={sub.id}>
                     {sub.label}
+                    <em>{subCount(category.id, sub.id)}</em>
                   </button>
                 ))}
               </div>
@@ -145,9 +115,9 @@ const overview = navCategories.map((category) => ({
 
 <script>
   const init = () => {
-    const grid = document.getElementById('nav-sections');
-    if (!grid || grid.dataset.filterReady === 'true') return;
-    grid.dataset.filterReady = 'true';
+    const root = document.getElementById('nav-sections');
+    if (!root || root.dataset.filterReady === 'true') return;
+    root.dataset.filterReady = 'true';
 
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-section]'));
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.nav-card[data-cat]'));
@@ -157,37 +127,21 @@ const overview = navCategories.map((category) => ({
     const input = document.querySelector<HTMLInputElement>('#nav-search');
     const countEl = document.getElementById('nav-count');
     const empty = document.getElementById('nav-empty');
-    const jumpButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-jump-cat]'));
 
-    const subBars = Array.from(document.querySelectorAll<HTMLElement>('[data-subs]')).map((bar) => ({
-      id: bar.dataset.subs ?? '',
-      el: bar,
-      buttons: Array.from(bar.querySelectorAll<HTMLButtonElement>('button')),
-    }));
+    // 每个分类各记一份子类选择：「全部」视图下八段各自筛自己的，互不干扰
+    const subState = new Map<string, string>();
+    sections.forEach((section) => subState.set(section.dataset.section ?? '', 'all'));
 
     let activeCategory = 'all';
-    let activeSub = 'all';
     let keyword = '';
-
-    const syncSubBars = () => {
-      subBars.forEach((bar) => {
-        bar.el.hidden = bar.id !== activeCategory;
-        bar.buttons.forEach((button) =>
-          button.classList.toggle('is-active', (button.dataset.sub ?? 'all') === activeSub)
-        );
-        const active = bar.el.querySelector<HTMLElement>('button.is-active');
-        if (bar.el.scrollWidth > bar.el.clientWidth && active) {
-          active.scrollIntoView({ block: 'nearest', inline: 'center' });
-        }
-      });
-    };
 
     const apply = () => {
       let visible = 0;
       cards.forEach((card) => {
-        const matchesCategory = activeCategory === 'all' || card.dataset.cat === activeCategory;
-        const matchesSub =
-          activeSub === 'all' || (card.dataset.cat === activeCategory && card.dataset.sub === activeSub);
+        const cat = card.dataset.cat ?? '';
+        const matchesCategory = activeCategory === 'all' || cat === activeCategory;
+        const chosenSub = subState.get(cat) ?? 'all';
+        const matchesSub = chosenSub === 'all' || card.dataset.sub === chosenSub;
         const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
         const show = matchesCategory && matchesSub && matchesKeyword;
         card.hidden = !show;
@@ -195,8 +149,12 @@ const overview = navCategories.map((category) => ({
       });
 
       sections.forEach((section) => {
+        const id = section.dataset.section ?? '';
         const shown = section.querySelectorAll<HTMLElement>('.nav-card:not([hidden])').length;
         section.hidden = shown === 0;
+        section.querySelectorAll<HTMLButtonElement>('[data-sub]').forEach((button) => {
+          button.classList.toggle('is-active', (button.dataset.sub ?? 'all') === (subState.get(id) ?? 'all'));
+        });
       });
 
       catButtons.forEach((button) =>
@@ -204,32 +162,29 @@ const overview = navCategories.map((category) => ({
       );
       if (countEl) countEl.textContent = String(visible);
       if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
-      syncSubBars();
-    };
-
-    const setCategory = (id: string, sub = 'all') => {
-      activeCategory = id;
-      activeSub = sub;
-      apply();
     };
 
     catButtons.forEach((button) => {
-      button.addEventListener('click', () => setCategory(button.dataset.cat ?? 'all'));
-    });
-
-    subBars.forEach((bar) => {
-      bar.buttons.forEach((button) => {
-        button.addEventListener('click', () => {
-          activeSub = button.dataset.sub ?? 'all';
-          apply();
-        });
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.cat ?? 'all';
+        apply();
+        if (activeCategory !== 'all') {
+          const target = document.querySelector<HTMLElement>(`[data-section="${activeCategory}"]`);
+          if (target) {
+            const top = target.getBoundingClientRect().top + window.scrollY - 60;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+        }
       });
     });
 
-    jumpButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        setCategory(button.dataset.jumpCat ?? 'all', button.dataset.jumpSub ?? 'all');
-        document.querySelector<HTMLElement>('.toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    sections.forEach((section) => {
+      const id = section.dataset.section ?? '';
+      section.querySelectorAll<HTMLButtonElement>('[data-sub]').forEach((button) => {
+        button.addEventListener('click', () => {
+          subState.set(id, button.dataset.sub ?? 'all');
+          apply();
+        });
       });
     });
 
