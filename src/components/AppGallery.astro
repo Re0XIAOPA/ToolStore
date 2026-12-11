@@ -57,6 +57,10 @@ const groups =
 
 /** 商店截图那种按设备分组（iPhone / iPad / Apple TV）的画廊：默认只展开一组，其余折叠 */
 const deviceGrouped = groups.some((group) => ['iphone', 'ipad', 'appletv'].includes(group.key));
+
+/** App Store 式设备行：图标 + 设备名 + 右侧箭头 */
+const DEVICE_KEYS = ['iphone', 'ipad', 'appletv'];
+const deviceRows = groups.filter((group) => DEVICE_KEYS.includes(group.key));
 ---
 
 {
@@ -132,8 +136,46 @@ const deviceGrouped = groups.some((group) => ['iphone', 'ipad', 'appletv'].inclu
       </div>
 
       {deviceGrouped && (
-        <button class="gallery-more" type="button" data-gallery-more hidden>
-          展开其它设备截图
+        <button class="gallery-more" type="button" data-gallery-more aria-expanded="false" hidden>
+          <span class="gallery-more__devices" aria-hidden="true">
+            {deviceRows.map((group) => (
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                {group.key === 'iphone' && (
+                  <>
+                    <rect x="7.2" y="2.5" width="9.6" height="19" rx="2.4" />
+                    <path d="M10.8 19.2h2.4" />
+                  </>
+                )}
+                {group.key === 'ipad' && (
+                  <>
+                    <rect x="4.4" y="2.8" width="15.2" height="18.4" rx="2" />
+                    <path d="M10.8 18.4h2.4" />
+                  </>
+                )}
+                {group.key === 'appletv' && (
+                  <>
+                    <rect x="2.6" y="4.6" width="18.8" height="12.2" rx="2" />
+                    <path d="M8.2 20.4h7.6" />
+                  </>
+                )}
+              </svg>
+            ))}
+          </span>
+          <span class="gallery-more__label">{deviceRows.map((group) => group.label).join('、')}</span>
+          <span class="gallery-more__chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16">
+              <path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
         </button>
       )}
     </section>
@@ -172,19 +214,18 @@ const deviceGrouped = groups.some((group) => ['iphone', 'ipad', 'appletv'].inclu
       }
 
       const folded = groups.slice(1);
-      const names = folded
+      const names = groups
         .map((group) => group.querySelector('.gallery-group__label')?.textContent?.trim() ?? '')
         .filter(Boolean);
-      const shots = folded.reduce((total, group) => total + group.querySelectorAll('.gallery-card').length, 0);
+      const label = more.querySelector<HTMLElement>('.gallery-more__label');
 
       const paint = (expanded: boolean) => {
         folded.forEach((group) => {
           group.hidden = !expanded;
         });
-        more.textContent = expanded
-          ? `收起 ${names.join('、')} 截图`
-          : `展开 ${names.join('、')} 截图（${shots} 张）`;
+        if (label) label.textContent = names.join('、');
         more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        more.setAttribute('aria-label', expanded ? `收起${names.join('、')}截图` : `展开${names.join('、')}截图`);
       };
 
       let expanded = false;

@@ -92,8 +92,8 @@ const year = new Date().getFullYear();
       <span class="footer-stack">
         Astro · TypeScript · Cloudflare Pages
         <span class="footer-stack__sep">/</span>
-        图标 <a href="https://useanimations.com/" target="_blank" rel="noopener noreferrer">useAnimations</a>（MIT） ·
-        动画 <a href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener noreferrer">lottie-web</a>（MIT） ·
+        <a href="https://useanimations.com/" target="_blank" rel="noopener noreferrer">useAnimations</a> ·
+        <a href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener noreferrer">lottie-web</a> ·
         <a href={withBase('/legal/license')}>许可与致谢</a>
       </span>
     </div>
@@ -105,46 +105,76 @@ const year = new Date().getFullYear();
   /**
    * 今日访问量：FiniCounter 只按域名给一个累计数，没有「今天」这一维，
    * 这里用 Abacus 按日期分桶（每天一个新 key，第二天自然从 1 开始）。
-   * 结果在 sessionStorage 里放 5 分钟，站内翻页不会每次重打请求。
+   * 每个标签页当天只 hit 一次，之后用 get 读最新值；站内翻页、切回标签页都会刷新数字。
    */
   (function () {
-    var el = document.getElementById('site-views-today');
-    if (!el) return;
+    var REFRESH_MS = 60 * 1000;
 
-    var now = new Date();
-    var day =
-      now.getFullYear() +
-      String(now.getMonth() + 1).padStart(2, '0') +
-      String(now.getDate()).padStart(2, '0');
-    var key = 'toolstore-today-' + day;
-    var cacheKey = 'ts_today_' + day;
+    var load = function () {
+      var el = document.getElementById('site-views-today');
+      if (!el) return;
 
-    try {
-      var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
-      if (cached && Date.now() - cached.at < 5 * 60 * 1000) {
-        el.textContent = Number(cached.value).toLocaleString('en-US');
-        return;
-      }
-    } catch (error) {
-      /* 存储不可用就当没缓存 */
-    }
+      var now = new Date();
+      var day =
+        now.getFullYear() +
+        String(now.getMonth() + 1).padStart(2, '0') +
+        String(now.getDate()).padStart(2, '0');
+      var key = 'toolstore-today-' + day;
+      var cacheKey = 'ts_today_' + day;
+      var hitKey = 'ts_today_hit_' + day;
 
-    fetch('https://abacus.jasoncameron.dev/hit/toolstore-awafuns/' + key, { cache: 'no-store' })
-      .then(function (res) {
-        return res.ok ? res.json() : Promise.reject(res.status);
-      })
-      .then(function (data) {
-        var value = Number(data && data.value);
-        if (!Number.isFinite(value)) return;
-        el.textContent = value.toLocaleString('en-US');
+      var paint = function (value) {
+        el.textContent = Number(value).toLocaleString('en-US');
         try {
-          sessionStorage.setItem(cacheKey, JSON.stringify({ value: value, at: Date.now() }));
+          sessionStorage.setItem(cacheKey, JSON.stringify({ value: Number(value), at: Date.now() }));
         } catch (error) {
           /* 存不下就算了 */
         }
-      })
-      .catch(function () {
+      };
+
+      try {
+        var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+        if (cached && Date.now() - cached.at < REFRESH_MS) {
+          paint(cached.value);
+          return;
+        }
+      } catch (error) {
+        /* 存储不可用就当没缓存 */
+      }
+
+      var firstHit = true;
+      try {
+        firstHit = !sessionStorage.getItem(hitKey);
+      } catch (error) {
+        /* 存储不可用时退化成每次 hit */
+      }
+
+      var read = function (mode) {
+        return fetch('https://abacus.jasoncameron.dev/' + mode + '/toolstore-awafuns/' + key, { cache: 'no-store' })
+          .then(function (res) {
+            return res.ok ? res.json() : Promise.reject(res.status);
+          })
+          .then(function (data) {
+            var value = Number(data && data.value);
+            if (!Number.isFinite(value)) throw new Error('empty');
+            paint(value);
+            try {
+              sessionStorage.setItem(hitKey, '1');
+            } catch (error) {
+              /* 忽略 */
+            }
+          });
+      };
+
+      (firstHit ? read('hit') : read('get').catch(function () { return read('hit'); })).catch(function () {
         el.textContent = '—';
       });
+    };
+
+    load();
+    document.addEventListener('astro:page-load', load);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) load();
+    });
   })();
 </script>
