@@ -4518,10 +4518,39 @@ button {
   transform: translateY(-1px);
 }
 
+.legal-list__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .legal-list__title {
   color: var(--ink);
   font-size: 16px;
   font-weight: 600;
+}
+
+/* 文档卡片标题右侧的小标签：必读用实心，其余用淡底 */
+.doc-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.doc-badge[data-tone='must'] {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.doc-badge[data-tone='soft'] {
+  background: rgba(127, 127, 127, 0.12);
+  color: var(--ink-2);
 }
 
 .legal-list__desc {

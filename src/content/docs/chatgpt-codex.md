@@ -1,4 +1,5 @@
 ---
+badge: 新手
 title: ChatGPT 与 Codex 注册、下载与使用教程
 description: 网页、客户端、Codex 命令行三种用法，含注册验证、订阅支付和封号风险的说明。
 updated: 2026-12-07

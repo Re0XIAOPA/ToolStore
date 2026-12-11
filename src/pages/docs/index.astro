@@ -41,7 +41,14 @@ const orderedGroups = Object.entries(groups).sort(
             {items.map((doc) => (
               <li>
                 <a href={withBase(`/docs/${doc.id}`)}>
-                  <span class="legal-list__title">{doc.data.title}</span>
+                  <span class="legal-list__head">
+                    <span class="legal-list__title">{doc.data.title}</span>
+                    {doc.data.badge && (
+                      <span class="doc-badge" data-tone={doc.data.badge === '必读' ? 'must' : 'soft'}>
+                        {doc.data.badge}
+                      </span>
+                    )}
+                  </span>
                   <span class="legal-list__desc">{doc.data.description}</span>
                   <span class="legal-list__date">
                     {doc.data.minutes} 分钟阅读 · 更新于 {formatCnDate(doc.data.updated)}

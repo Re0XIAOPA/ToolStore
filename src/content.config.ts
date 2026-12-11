@@ -42,6 +42,8 @@ const docs = defineCollection({
     order: z.number().default(99),
     /** 阅读时长（分钟），手写比算字数更诚实 */
     minutes: z.number().default(5),
+    /** 卡片标题右侧的小标签，例如「必读」「新手」「站务」 */
+    badge: z.string().optional(),
     /**
      * 归档时间，YYYY-MM-DD：写了就是已归档。
      * 归档文章的 Markdown 要放进 src/content/docs/_archive/，两处必须同时满足，
