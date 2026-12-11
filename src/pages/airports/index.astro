@@ -3,7 +3,55 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
 import { paidAirports, freeAirports, goneAirports, lineLabels, lineOrder } from '../../data/airports';
+import { badgeWeight, compareName } from '../../lib/sort';
+import type { Airport } from '../../data/types';
 import { withBase } from '../../lib/url';
+
+/**
+ * 列表默认按「更新时间」倒序，常规 / 热门仍然霸在最前面（组内按时间）。
+ * 另外算一份 A-Z 位置，两套顺序都写进卡片的 CSS 变量，前端切换只改 style.order，不重排 DOM。
+ */
+const allCards: Airport[] = [...paidAirports, ...goneAirports];
+
+/** 分组权重：常规 0 / 热门 1 / 普通 2 / 已跑路 3（跑路一律垫底） */
+const groupWeight = (airport: Airport) => (airport.status === 'gone' ? 3 : badgeWeight(airport));
+
+const byTime = [...allCards].sort(
+  (a, b) =>
+    groupWeight(a) - groupWeight(b) ||
+    (b.updated ?? '').localeCompare(a.updated ?? '') ||
+    compareName(a.name, b.name)
+);
+const byName = [...allCards].sort(
+  (a, b) => groupWeight(a) - groupWeight(b) || compareName(a.name, b.name)
+);
+const timeOrder = new Map(byTime.map((airport, index) => [airport.slug, index]));
+const nameOrder = new Map(byName.map((airport, index) => [airport.slug, index]));
+
+/** 强字段：名称 / 别名 / 标语 / 标签；弱字段：说明、套餐、节点，命中只做后排不隐藏 */
+const strongText = (airport: Airport) =>
+  [
+    airport.name,
+    ...(airport.aliases ?? []),
+    airport.tagline,
+    airport.dealNote,
+    airport.goneNote,
+    ...(airport.tags ?? []),
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+const weakText = (airport: Airport) =>
+  [
+    ...(airport.description ?? []),
+    ...(airport.plans ?? []).map((plan) => `${plan.name} ${plan.traffic ?? ''} ${plan.price ?? ''}`),
+    ...(airport.nodes ?? []).map((node) => `${node.region} ${node.route ?? ''} ${node.protocol ?? ''}`),
+    ...(airport.protocols ?? []),
+    airport.group,
+    ...(airport.promos ?? []).map((promo) => promo.name ?? promo.code),
+  ]
+    .filter(Boolean)
+    .join(' ');
 ---
 
 <BaseLayout
@@ -40,28 +88,29 @@ import { withBase } from '../../lib/url';
 
       <label class="search">
         <Icon name="search" />
-        <input id="airport-search" type="search" placeholder="搜索机场名称、地区或标签" autocomplete="off" />
+        <input id="airport-search" type="search" placeholder="搜机场名、别名、标签或地区" autocomplete="off" />
       </label>
     </div>
 
-    <p class="small muted" style="margin: -8px 0 20px;">
-      当前显示 <strong id="airport-count" style="color: var(--ink);">{paidAirports.length}</strong> 个机场。套餐与节点为整理参考，实际以官网为准。
-    </p>
+    <div class="list-meta">
+      <p class="small muted">
+        当前显示 <strong id="airport-count" style="color: var(--ink);">{paidAirports.length}</strong> 个机场。套餐与节点为整理参考，实际以官网为准。
+      </p>
+      <div class="segmented segmented--sort" role="group" aria-label="排序方式">
+        <button type="button" class="is-active" data-sort="time">最新更新</button>
+        <button type="button" data-sort="name">名称 A-Z</button>
+      </div>
+    </div>
 
     <div class="grid grid--3 airport-grid" id="airport-grid">
       {
-        paidAirports.map((airport) => (
+        byTime.map((airport) => (
           <AirportCard
             airport={airport}
-            searchText={[airport.name, airport.tagline, airport.dealNote, (airport.tags ?? []).join(' '), (airport.description ?? []).join(' '), (airport.nodes ?? []).map((node) => node.region).join(' ')].join(' ')}
-          />
-        ))
-      }
-      {
-        goneAirports.map((airport) => (
-          <AirportCard
-            airport={airport}
-            searchText={[airport.name, airport.tagline, airport.goneNote, (airport.tags ?? []).join(' ')].join(' ')}
+            searchText={strongText(airport)}
+            searchWeakText={weakText(airport)}
+            orderTime={timeOrder.get(airport.slug)}
+            orderName={nameOrder.get(airport.slug)}
           />
         ))
       }
@@ -80,23 +129,44 @@ import { withBase } from '../../lib/url';
     grid.dataset.filterReady = 'true';
 
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-lines]'));
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.segmented button[data-line]'));
+    const lineButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('.segmented button[data-line]')
+    );
+    const sortButtons = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('.segmented button[data-sort]')
+    );
     const input = document.querySelector<HTMLInputElement>('#airport-search');
     const countEl = document.getElementById('airport-count');
     const empty = document.getElementById('airport-empty');
 
     let activeLine = 'all';
-    let keyword = '';
+    let activeSort: 'time' | 'name' = 'time';
+    let tokens: string[] = [];
 
     const validLines = new Set(['all', 'dedicated', 'relay', 'direct', 'deal', 'unknown', 'gone']);
-    const initialLine = new URLSearchParams(location.search).get('line') ?? 'all';
+    const params = new URLSearchParams(location.search);
+    const initialLine = params.get('line') ?? 'all';
     if (validLines.has(initialLine)) activeLine = initialLine;
+    if (params.get('sort') === 'name') activeSort = 'name';
 
-    /** 把当前分类同步进地址栏，并给所有卡片补上 from，详情页返回时能回到同一分类 */
-    const syncFilter = () => {
+    /** 搜索字段只在初始化时解析一次，输入过程中只做字符串比较，不重复读 DOM */
+    const index = cards.map((card) => ({
+      card,
+      strong: card.dataset.search ?? '',
+      weak: card.dataset.searchWeak ?? '',
+      time: Number(card.style.getPropertyValue('--ord-time')) || 0,
+      name: Number(card.style.getPropertyValue('--ord-name')) || 0,
+    }));
+
+    const lineOf = (card: HTMLElement) => (card.dataset.lines ?? '').split(' ').filter(Boolean);
+
+    /** 把当前筛选与排序同步进地址栏，并给卡片补 from，详情页返回时能回到同一分类 */
+    const syncUrl = () => {
       const url = new URL(location.href);
       if (activeLine === 'all') url.searchParams.delete('line');
       else url.searchParams.set('line', activeLine);
+      if (activeSort === 'time') url.searchParams.delete('sort');
+      else url.searchParams.set('sort', activeSort);
       history.replaceState(history.state, '', url);
 
       cards.forEach((card) => {
@@ -107,61 +177,111 @@ import { withBase } from '../../lib/url';
       });
     };
 
+    /**
+     * 关键词打分：命中名称 / 别名 / 标签 +3，只命中说明、套餐、节点 +1；
+     * 多个关键词按空格拆开，必须全部命中才显示，总分高的排前面。
+     */
+    const scoreOf = (entry: (typeof index)[number]) => {
+      let score = 0;
+      for (const token of tokens) {
+        if (entry.strong.includes(token)) {
+          score += 3;
+          if (entry.strong.startsWith(token)) score += 2;
+        } else if (entry.weak.includes(token)) {
+          score += 1;
+        } else {
+          return -1;
+        }
+      }
+      return score;
+    };
+
     const apply = () => {
-      let visible = 0;
-      cards.forEach((card) => {
-        const lines = (card.dataset.lines ?? '').split(' ').filter(Boolean);
+      const searching = tokens.length > 0;
+      const mode = searching ? 'search' : activeSort;
+      grid.dataset.sort = mode;
+
+      const matchesLine = (card: HTMLElement) => {
+        const lines = lineOf(card);
         const isDeal = card.dataset.deal === 'true';
         const isGone = card.dataset.gone === 'true';
-        const matchesLine =
-          activeLine === 'gone'
-            ? isGone
-            : isGone
-              ? false
-              : activeLine === 'all'
-                ? true
-                : activeLine === 'deal'
-                  ? isDeal
-                  : activeLine === 'unknown'
-                    ? lines.length === 0
-                    : lines.includes(activeLine);
-        const matchesKeyword = keyword === '' || (card.dataset.search ?? '').includes(keyword);
-        const show = matchesLine && matchesKeyword;
-        card.hidden = !show;
-        if (show) visible += 1;
+        if (activeLine === 'gone') return isGone;
+        if (isGone) return false;
+        if (activeLine === 'all') return true;
+        if (activeLine === 'deal') return isDeal;
+        if (activeLine === 'unknown') return lines.length === 0;
+        return lines.includes(activeLine);
+      };
+
+      const shown: Array<{ entry: (typeof index)[number]; score: number }> = [];
+      index.forEach((entry) => {
+        if (!matchesLine(entry.card)) {
+          entry.card.hidden = true;
+          return;
+        }
+        const score = searching ? scoreOf(entry) : 0;
+        if (score < 0) {
+          entry.card.hidden = true;
+          return;
+        }
+        entry.card.hidden = false;
+        shown.push({ entry, score });
       });
 
-      if (countEl) countEl.textContent = String(visible);
+      // 搜索时按相关度排；同分回落到当前排序方式（最新 / A-Z）
+      if (searching) {
+        shown.sort((a, b) => b.score - a.score || a.entry.time - b.entry.time);
+        shown.forEach((item, i) => item.entry.card.style.setProperty('--ord-rank', String(i)));
+      }
+
+      if (countEl) countEl.textContent = String(shown.length);
       if (empty) {
-        empty.textContent =
-          activeLine === 'gone'
+        empty.textContent = searching
+          ? '没有匹配的机场：试试更短的关键词，或换个名称 / 别名 / 标签。'
+          : activeLine === 'gone'
             ? '目前还没有收录已跑路的机场。'
             : '没有匹配的机场，试试其他线路分类或关键词。';
-        empty.style.display = visible === 0 ? 'block' : 'none';
+        empty.style.display = shown.length === 0 ? 'block' : 'none';
       }
     };
 
-    buttons.forEach((button) => {
+    lineButtons.forEach((button) => {
       button.classList.toggle('is-active', (button.dataset.line ?? 'all') === activeLine);
       button.addEventListener('click', () => {
-        buttons.forEach((item) => item.classList.remove('is-active'));
+        lineButtons.forEach((item) => item.classList.remove('is-active'));
         button.classList.add('is-active');
         activeLine = button.dataset.line ?? 'all';
-        syncFilter();
+        syncUrl();
         apply();
       });
     });
 
-    input?.addEventListener('input', () => {
-      keyword = input.value.trim().toLocaleLowerCase('zh-CN');
-      apply();
+    sortButtons.forEach((button) => {
+      button.classList.toggle('is-active', (button.dataset.sort ?? 'time') === activeSort);
+      button.addEventListener('click', () => {
+        sortButtons.forEach((item) => item.classList.remove('is-active'));
+        button.classList.add('is-active');
+        activeSort = button.dataset.sort === 'name' ? 'name' : 'time';
+        syncUrl();
+        apply();
+      });
     });
 
-    syncFilter();
+    // 输入防抖：连续敲字只在停手后重排一次，避免每敲一下就整轮刷新
+    let inputTimer = 0;
+    input?.addEventListener('input', () => {
+      window.clearTimeout(inputTimer);
+      inputTimer = window.setTimeout(() => {
+        const raw = (input.value ?? '').trim().toLocaleLowerCase('zh-CN');
+        tokens = raw ? raw.split(/\s+/).filter(Boolean) : [];
+        apply();
+      }, 110);
+    });
+
+    syncUrl();
     apply();
   };
 
   init();
   document.addEventListener('astro:page-load', init);
 </script>
-

@@ -1937,6 +1937,41 @@ button {
   margin: 32px 0 28px;
 }
 
+/* ---------- 列表排序 ---------- */
+
+.list-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin: -8px 0 20px;
+}
+
+.list-meta p {
+  margin: 0;
+}
+
+/* 排序切换：比线路筛选更轻，按钮不用 72px 那么宽 */
+.segmented--sort button {
+  min-width: 0;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+/* 卡片顺序只改变量：切换排序 / 搜索相关度时浏览器直接重排，不碰 DOM */
+#airport-grid .airport-card {
+  order: var(--ord-time, 0);
+}
+
+#airport-grid[data-sort='name'] .airport-card {
+  order: var(--ord-name, 0);
+}
+
+#airport-grid[data-sort='search'] .airport-card {
+  order: var(--ord-rank, 0);
+}
+
 .empty-state {
   display: none;
   padding: 56px 24px;

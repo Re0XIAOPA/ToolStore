@@ -131,6 +131,8 @@ export interface Airport {
   description?: string[];
   /** 官方图标；不写则用 mark 渐变字母块 */
   logo?: string;
+  /** 别名 / 前身 / 英文品牌名，只参与站内搜索（如 GetCloud 的 WgetCloud、Apex 的「五毛节点」） */
+  aliases?: string[];
   /** 图标兜底（字母 + 渐变色）；有 logo 时可不写，无 logo 时必填 */
   mark?: Mark;
   /** 机场分类；放在 paid/free 数组里时可以省略，加载时按所在数组补默认值 */

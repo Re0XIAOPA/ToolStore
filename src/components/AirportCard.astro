@@ -8,12 +8,26 @@ import { isForeverEnd } from '../data/types';
 
 interface Props {
   airport: Airport;
+  /** 强字段：名称、别名、标语、标签，命中即高相关 */
   searchText?: string;
+  /** 弱字段：正文说明、套餐名、节点地区等，命中排在高相关之后 */
+  searchWeakText?: string;
+  /** 默认「最新」排序位置（常规 > 热门 > 普通，组内按更新时间倒序） */
+  orderTime?: number;
+  /** 「A-Z」排序位置（常规 > 热门 > 普通，组内按名称 / 拼音） */
+  orderName?: number;
   /** 从哪个筛选进入，详情页返回时带回对应分类（all 不用带） */
   from?: string;
 }
 
-const { airport, searchText = '', from = '' } = Astro.props;
+const {
+  airport,
+  searchText = '',
+  searchWeakText = '',
+  orderTime = 0,
+  orderName = 0,
+  from = '',
+} = Astro.props;
 const isGone = airport.status === 'gone';
 const lines = airport.lines ?? [];
 const plans = airport.plans ?? [];
@@ -60,6 +74,8 @@ const promoWindowJson = JSON.stringify(
   data-deal={String(Boolean(airport.deal))}
   data-gone={String(isGone)}
   data-search={searchText.toLocaleLowerCase('zh-CN')}
+  data-search-weak={searchWeakText.toLocaleLowerCase('zh-CN')}
+  style={`--ord-time:${orderTime};--ord-name:${orderName}`}
   hidden={isGone}
 >
   <div class="airport-card__top">
