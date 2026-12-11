@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-11T08:40:35.894Z",
+  "generatedAt": "2026-12-11T10:08:14.279Z",
   "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"222c7c43252ef0f59c0af676a5a2ddcb82815b5eb227329329f10de732d0cd30\"",
+      "etag": "W/\"74cb3509b24fb1c9bfc61ed209159b1637e04fc933c6abe550ae47276d3aec59\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -654,7 +654,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"5d34710d57a42a3e9a8072a42ec3f7a2f7a78013e840fa5a9fed53f72242246f\"",
+      "etag": "W/\"21816b7668e23c6b31e39694da6c812240a2c5847fe42e3e587ea73c6357e23b\"",
       "tag": "v2.11.37",
       "publishedAt": "2026-11-11T06:52:15Z",
       "assets": [
@@ -692,7 +692,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"5195271050a5aa9dbda1d176e441cd1dc4183f851d8949763b1958a127d41d80\"",
+      "etag": "W/\"166bfeb9fd2b17504c2130c9003e2414ca24d365e079729571d3b1c8a9c2042d\"",
       "tag": "v0.9.5",
       "publishedAt": "2026-11-26T08:31:49Z",
       "assets": [
@@ -815,7 +815,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"a08ebf8cb93cc015b715f573f2b95d708157ab7da334680f36a97246c151dd77\"",
+      "etag": "W/\"9ea267cbac9d9a2d4f068cf2739c2ff34638abc8032566ef0c52689d20b1b56e\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -918,7 +918,7 @@
       "license": ""
     },
     "karingx/karing": {
-      "etag": "W/\"cc0413a924703fd839809aa9858786de554cd6b733fabd7eaa5575dc1e9a834e\"",
+      "etag": "W/\"953c17ee8ac01672ba7f341f1553d696d7ba1b6438b12040fa8cdee9f2ff8aa9\"",
       "tag": "v1.2.26.2934",
       "publishedAt": "2026-11-19T03:17:40Z",
       "assets": [
@@ -976,7 +976,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"191cec08f152823f512aff25c517ce6605dab61b2f9331d259aafc9d340945b6\"",
+      "etag": "W/\"3447704295818338ae01cb350da72162a99581be99f1288b9c4bf67f6c9dc6dd\"",
       "tag": "v1.0.34.2003",
       "publishedAt": "2026-12-07T05:34:48Z",
       "assets": [
@@ -1034,7 +1034,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"60c1b81c0d05288e9b3037c3fa5a4f051d593b335e87af3093f898153b34e5f8\"",
+      "etag": "W/\"b995aefa20781b74261a6eb7a136a41c7559e2ec8198823a7c56e94f11b5c200\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1247,7 +1247,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"e6e8c27cdaf09f238d97a2fdb0fa2b0e9c0c8eae9249f4170d6fc932e26fd6b7\"",
+      "etag": "W/\"1af74fd6c235b4d25de92fadbf2dc918761e5401bd4c33fbf0e69bcc1d683362\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1360,7 +1360,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"333c20b8b69849b8504c7dadf726620b42e30ed908cd7fb2ae5c6d3d1e3502d6\"",
+      "etag": "W/\"e754274065af227f40c8856fe3713d1e711f8ba2476f7ca2c3a99cdf87997ba4\"",
       "tag": "v1.14.9",
       "publishedAt": "2026-12-11T00:53:01Z",
       "assets": [
@@ -2208,7 +2208,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"5355bd3a5bb5e6267e3065c20bc7c48af5af45dbf2cf1fe228c4c1a25679a2d4\"",
+      "etag": "W/\"22e6ab959286dca437f89792444cbb9453f936ca2b895d086258b02c84d0ddbf\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2256,7 +2256,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"1946c49a6898785f6cc1cd39bd9136299434c2ff2735649a37e48a530bd4af23\"",
+      "etag": "W/\"7d9213b201ac09d2dbebc2794c6a83692caa77f6839ec696d014f78e4069345d\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2299,7 +2299,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"a16c083850d6826bff9f64f7f26e85815a205e757d6627f0673d580d8831c6e0\"",
+      "etag": "W/\"73ca6eb3569ca60175500885089ab6c08e2ed88d806409c118c8c0dfec927904\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2327,7 +2327,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"ed4aad263188ddb0564205239b13c64a648ea09985869a4db2368bc463672128\"",
+      "etag": "W/\"2d0f15955a118b0ef9106cec0232fb6a1ec595af6eae29f62308a55b0299d5c5\"",
       "tag": "mobile-2.37.0",
       "publishedAt": "2026-12-09T02:19:43Z",
       "assets": [
@@ -2360,7 +2360,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"0af35e30c48141f3dfda27c238144c7e588aae4636012235fe7bb0d7a96bb04f\"",
+      "etag": "W/\"2c5c4b0e6a0395614ccfc916dbbd923a5b75dfd6bf69d2d3088ed1228b70ebfe\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2383,7 +2383,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"5fcd556b606db0931f6657be162b9315509cc297b770aa4b87c5df9c6625a3d5\"",
+      "etag": "W/\"469fa798e323b62a0e107e2ade5b39e09697cce24265575ffd5e5b2aa4ddd600\"",
       "tag": "v2.5.10",
       "publishedAt": "2026-11-03T10:04:21Z",
       "assets": [
@@ -2506,7 +2506,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"fd7bb4904769a4b1dea4d6f881019fca6b470104407063b09afa0dbd6e290bf4\"",
+      "etag": "W/\"da1e739d7dd543d1d10e0a006a41e6f277790ac5187ac2b358dc8809caa697fd\"",
       "tag": "v1.20.4",
       "publishedAt": "2026-12-09T12:14:59Z",
       "assets": [
@@ -2689,7 +2689,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"54b6b2bdfe95bb2297f19ffd6abb9a49631d821421f5854cf63c80d6cbfb95d3\"",
+      "etag": "W/\"a93c287d2b6f6465725ffb45b1284f08ffd53bc32dca181967f28dd9309a4ff3\"",
       "tag": "v2.0.5",
       "publishedAt": "2026-11-20T04:09:45Z",
       "assets": [
@@ -3142,7 +3142,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"2c5f52e3b2bf0bc2eb7dc22f57fb784490f08ebcbf1d50a774e80dae5e66bee8\"",
+      "etag": "W/\"b55b801f6d6d2f258b7f5f877865aab423bcc1bad8ac2fe711089d375d37a66c\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3160,7 +3160,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"ff023125cce8adf1316716e764b1f1a92415156a76f2dca844050b74f8bef022\"",
+      "etag": "W/\"b7afc48fc68b5c4ba89a72c507cabe4cdc0f6387249ffeed0becfb9bb406c748\"",
       "tag": "1.4.6",
       "publishedAt": "2026-12-02T01:21:40Z",
       "assets": [
@@ -3258,7 +3258,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"8f2b3d36464cab809e1613b6134e6b2513c0fb5714491b834d28882dde702ca0\"",
+      "etag": "W/\"2c6859c666513c514b43ec2a2a4b62d1f29bb099389dade22b203a3e237e1235\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3269,6 +3269,2404 @@
         }
       ],
       "license": "GPL-3.0"
+    },
+    "xiaobaigroup/clashbox": {
+      "etag": "W/\"52311b5b036b2658f9a12696324160ff69611837b894b5d278dd321d05100dfa\"",
+      "tag": "1.7.4",
+      "publishedAt": "2026-04-02T14:50:20Z",
+      "assets": [
+        {
+          "name": "ClashBox_LTS_V1_unsigned.hap",
+          "size": 107951762,
+          "browser_download_url": "https://github.com/xiaobaigroup/ClashBox/releases/download/1.7.4/ClashBox_LTS_V1_unsigned.hap"
+        }
+      ],
+      "license": "GPL-3.0"
+    },
+    "xiaoli8571/tunbox": {
+      "etag": "W/\"94fae27dfa1a62b228d8238601a259633c00d8d09448016c704fb317d03849a1\"",
+      "tag": "v0.9.9.4",
+      "publishedAt": "2026-12-09T04:25:50Z",
+      "assets": [
+        {
+          "name": "TunBox-0.9.9.4-unsigned.hap",
+          "size": 18534118,
+          "browser_download_url": "https://github.com/xiaoli8571/TunBox/releases/download/v0.9.9.4/TunBox-0.9.9.4-unsigned.hap"
+        }
+      ],
+      "license": ""
+    },
+    "xiaoli8571/nekobox4harmony": {
+      "etag": "W/\"804da8eb856bf9f45ae529c17b221c54da8ea4286b0fccf190c74577b9926b06\"",
+      "tag": "v2.7.0",
+      "publishedAt": "2026-11-01T13:00:04Z",
+      "assets": [
+        {
+          "name": "NekoBox-2.7.0-device-signed.hap",
+          "size": 17455490,
+          "browser_download_url": "https://github.com/xiaoli8571/NekoBox4Harmony/releases/download/v2.7.0/NekoBox-2.7.0-device-signed.hap"
+        },
+        {
+          "name": "NekoBox4Harmony-2.7.0-unsigned.app.zip",
+          "size": 16211874,
+          "browser_download_url": "https://github.com/xiaoli8571/NekoBox4Harmony/releases/download/v2.7.0/NekoBox4Harmony-2.7.0-unsigned.app.zip"
+        },
+        {
+          "name": "NekoBox4Harmony-2.7.0-unsigned.hap",
+          "size": 17394642,
+          "browser_download_url": "https://github.com/xiaoli8571/NekoBox4Harmony/releases/download/v2.7.0/NekoBox4Harmony-2.7.0-unsigned.hap"
+        }
+      ],
+      "license": ""
+    },
+    "vod-studio/arkclash": {
+      "etag": "W/\"392ed5b9d7d35b748dac4081f3ec9f5313aa71f7c285eb729e2fffca1c9419fc\"",
+      "tag": "v0.7.2",
+      "publishedAt": "2026-12-11T01:52:00Z",
+      "assets": [
+        {
+          "name": "ArkClash-0.7.2-tablet-pc-unsigned.hap",
+          "size": 51283902,
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.2/ArkClash-0.7.2-tablet-pc-unsigned.hap"
+        },
+        {
+          "name": "ArkClash-0.7.2-unsigned.hap",
+          "size": 51283974,
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.2/ArkClash-0.7.2-unsigned.hap"
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 202,
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.2/SHA256SUMS"
+        }
+      ],
+      "license": "GPL-3.0"
+    },
+    "popsiclelmlm/hey": {
+      "etag": "W/\"2f72a4ad663886e181647368d518e0018e0d3b96d6cc9c3a4fc17e4479f9eaa6\"",
+      "tag": "v1.3.5",
+      "publishedAt": "2026-09-22T01:55:42Z",
+      "assets": [],
+      "license": "GPL-3.0"
+    },
+    "tljk/flclash-ohos": {
+      "etag": "W/\"512343c817d736033f9ad6bd751b270073136b97af0e2d7e1f1da1c5c64390b3\"",
+      "tag": "v0.8.99+2026112001",
+      "publishedAt": "2026-11-20T11:12:04Z",
+      "assets": [
+        {
+          "name": "FlClash-0.8.99+2026112001-ohos.hap",
+          "size": 93054494,
+          "browser_download_url": "https://github.com/tljk/FlClash-ohos/releases/download/v0.8.99%2B2026112001/FlClash-0.8.99%2B2026112001-ohos.hap"
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 103,
+          "browser_download_url": "https://github.com/tljk/FlClash-ohos/releases/download/v0.8.99%2B2026112001/SHA256SUMS"
+        }
+      ],
+      "license": "GPL-3.0"
+    },
+    "vernesong/openclash": {
+      "etag": "W/\"9aefd137521de3b8d8231a854cc3ce03356897ebd832bc42a264861d4b4ef529\"",
+      "tag": "v0.48.002",
+      "publishedAt": "2026-10-12T03:40:07Z",
+      "assets": [
+        {
+          "name": "luci-app-openclash-0.48.002.apk",
+          "size": 10702048,
+          "browser_download_url": "https://github.com/vernesong/OpenClash/releases/download/v0.48.002/luci-app-openclash-0.48.002.apk"
+        },
+        {
+          "name": "luci-app-openclash_0.48.002_all.ipk",
+          "size": 10710754,
+          "browser_download_url": "https://github.com/vernesong/OpenClash/releases/download/v0.48.002/luci-app-openclash_0.48.002_all.ipk"
+        }
+      ],
+      "license": "MIT"
+    },
+    "openwrt-passwall/openwrt-passwall2": {
+      "etag": "W/\"d2eb7c76b6d122ffadb25b8a9bdde248ad97e4e144097cbfd838819ad4258674\"",
+      "tag": "26.12.1-1",
+      "publishedAt": "2026-12-01T15:12:33Z",
+      "assets": [
+        {
+          "name": "luci-app-passwall2-26.12.1-r1.apk",
+          "size": 384875,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-app-passwall2-26.12.1-r1.apk"
+        },
+        {
+          "name": "luci-app-passwall2_26.12.1-r1_all.ipk",
+          "size": 384825,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-app-passwall2_26.12.1-r1_all.ipk"
+        },
+        {
+          "name": "luci-i18n-passwall2-fa-26.12.1.apk",
+          "size": 24568,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-fa-26.12.1.apk"
+        },
+        {
+          "name": "luci-i18n-passwall2-fa_26.12.1_all.ipk",
+          "size": 24940,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-fa_26.12.1_all.ipk"
+        },
+        {
+          "name": "luci-i18n-passwall2-ru-26.12.1.apk",
+          "size": 25700,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-ru-26.12.1.apk"
+        },
+        {
+          "name": "luci-i18n-passwall2-ru_26.12.1_all.ipk",
+          "size": 26092,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-ru_26.12.1_all.ipk"
+        },
+        {
+          "name": "luci-i18n-passwall2-zh-cn-26.12.1.apk",
+          "size": 21783,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-zh-cn-26.12.1.apk"
+        },
+        {
+          "name": "luci-i18n-passwall2-zh-cn_26.12.1_all.ipk",
+          "size": 21785,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-zh-cn_26.12.1_all.ipk"
+        },
+        {
+          "name": "luci-i18n-passwall2-zh-tw-26.12.1.apk",
+          "size": 22075,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-zh-tw-26.12.1.apk"
+        },
+        {
+          "name": "luci-i18n-passwall2-zh-tw_26.12.1_all.ipk",
+          "size": 22046,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-zh-tw_26.12.1_all.ipk"
+        },
+        {
+          "name": "packages_apk_aarch64_cortex-a53.zip",
+          "size": 54060212,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_aarch64_cortex-a53.zip"
+        },
+        {
+          "name": "packages_apk_aarch64_generic.zip",
+          "size": 54082805,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_aarch64_generic.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a15_neon-vfpv4.zip",
+          "size": 54928993,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_arm_cortex-a15_neon-vfpv4.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a7_neon-vfpv4.zip",
+          "size": 54928219,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_arm_cortex-a7_neon-vfpv4.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a8_vfpv3.zip",
+          "size": 54928507,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_arm_cortex-a8_vfpv3.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a9.zip",
+          "size": 55026201,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_arm_cortex-a9.zip"
+        },
+        {
+          "name": "packages_apk_mipsel_24kc.zip",
+          "size": 54198083,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_mipsel_24kc.zip"
+        },
+        {
+          "name": "packages_apk_mipsel_mips32.zip",
+          "size": 54289312,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_mipsel_mips32.zip"
+        },
+        {
+          "name": "packages_apk_mips_24kc.zip",
+          "size": 54549035,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_mips_24kc.zip"
+        },
+        {
+          "name": "packages_apk_mips_mips32.zip",
+          "size": 54632389,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_mips_mips32.zip"
+        },
+        {
+          "name": "packages_apk_x86_64.zip",
+          "size": 58820794,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_x86_64.zip"
+        },
+        {
+          "name": "packages_ipk_aarch64_cortex-a53.zip",
+          "size": 54536121,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_aarch64_cortex-a53.zip"
+        },
+        {
+          "name": "packages_ipk_aarch64_generic.zip",
+          "size": 54556524,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_aarch64_generic.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a15_neon-vfpv4.zip",
+          "size": 55548392,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_arm_cortex-a15_neon-vfpv4.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a7_neon-vfpv4.zip",
+          "size": 55549399,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_arm_cortex-a7_neon-vfpv4.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a8_vfpv3.zip",
+          "size": 55549483,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_arm_cortex-a8_vfpv3.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a9.zip",
+          "size": 55646948,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_arm_cortex-a9.zip"
+        },
+        {
+          "name": "packages_ipk_mipsel_24kc.zip",
+          "size": 54881722,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_mipsel_24kc.zip"
+        },
+        {
+          "name": "packages_ipk_mipsel_mips32.zip",
+          "size": 54969944,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_mipsel_mips32.zip"
+        },
+        {
+          "name": "packages_ipk_mips_24kc.zip",
+          "size": 55665911,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_mips_24kc.zip"
+        },
+        {
+          "name": "packages_ipk_mips_mips32.zip",
+          "size": 55750671,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_mips_mips32.zip"
+        },
+        {
+          "name": "packages_ipk_x86_64.zip",
+          "size": 59443051,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_x86_64.zip"
+        }
+      ],
+      "license": "GPL-3.0"
+    },
+    "juewuy/shellcrash": {
+      "etag": "W/\"9f3db53aafe4c174897aef8bb6cc878d2c4492658b6b703fc0be2ca1a3707c32\"",
+      "tag": "1.9.4",
+      "publishedAt": "2026-02-15T11:33:00Z",
+      "assets": [
+        {
+          "name": "ShellCrash.tar.gz",
+          "size": 123627,
+          "browser_download_url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz"
+        }
+      ],
+      "license": "GPL-3.0"
+    },
+    "nikkinikki-org/openwrt-nikki": {
+      "etag": "W/\"3c530e882496d79cc6fcb5756e6412357f574c6921db46583238b57881f159f2\"",
+      "tag": "v1.26.2",
+      "publishedAt": "2026-10-10T09:29:47Z",
+      "assets": [
+        {
+          "name": "nikki_aarch64_cortex-a53-openwrt-24.10.tar.gz",
+          "size": 37994600,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a53-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_cortex-a53-openwrt-25.12.tar.gz",
+          "size": 37320919,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a53-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_cortex-a53-SNAPSHOT.tar.gz",
+          "size": 37291235,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a53-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_cortex-a72-openwrt-24.10.tar.gz",
+          "size": 37994670,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a72-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_cortex-a72-openwrt-25.12.tar.gz",
+          "size": 37321235,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a72-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_cortex-a72-SNAPSHOT.tar.gz",
+          "size": 37291394,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a72-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_cortex-a76-openwrt-24.10.tar.gz",
+          "size": 37990534,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a76-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_cortex-a76-openwrt-25.12.tar.gz",
+          "size": 37118996,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a76-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_cortex-a76-SNAPSHOT.tar.gz",
+          "size": 37093969,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a76-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_generic-openwrt-24.10.tar.gz",
+          "size": 37994595,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_generic-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_generic-openwrt-25.12.tar.gz",
+          "size": 37321228,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_generic-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_aarch64_generic-SNAPSHOT.tar.gz",
+          "size": 37291239,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_generic-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a15_neon-vfpv4-openwrt-24.10.tar.gz",
+          "size": 38061913,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a15_neon-vfpv4-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a15_neon-vfpv4-openwrt-25.12.tar.gz",
+          "size": 38263962,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a15_neon-vfpv4-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a15_neon-vfpv4-SNAPSHOT.tar.gz",
+          "size": 38375343,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a15_neon-vfpv4-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a5_vfpv4-openwrt-24.10.tar.gz",
+          "size": 38066297,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a5_vfpv4-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a5_vfpv4-openwrt-25.12.tar.gz",
+          "size": 38262898,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a5_vfpv4-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a5_vfpv4-SNAPSHOT.tar.gz",
+          "size": 38375397,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a5_vfpv4-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a7_neon-vfpv4-openwrt-24.10.tar.gz",
+          "size": 38064919,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a7_neon-vfpv4-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a7_neon-vfpv4-openwrt-25.12.tar.gz",
+          "size": 38263080,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a7_neon-vfpv4-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a7_neon-vfpv4-SNAPSHOT.tar.gz",
+          "size": 38375539,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a7_neon-vfpv4-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a8_vfpv3-openwrt-24.10.tar.gz",
+          "size": 38066319,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a8_vfpv3-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a8_vfpv3-openwrt-25.12.tar.gz",
+          "size": 38262864,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a8_vfpv3-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a8_vfpv3-SNAPSHOT.tar.gz",
+          "size": 38375407,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a8_vfpv3-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9-openwrt-24.10.tar.gz",
+          "size": 38130989,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9-openwrt-25.12.tar.gz",
+          "size": 38322546,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9-SNAPSHOT.tar.gz",
+          "size": 38445804,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9_neon-openwrt-24.10.tar.gz",
+          "size": 38067603,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_neon-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9_neon-openwrt-25.12.tar.gz",
+          "size": 38263141,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_neon-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9_neon-SNAPSHOT.tar.gz",
+          "size": 38376928,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_neon-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9_vfpv3-d16-openwrt-24.10.tar.gz",
+          "size": 38066455,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_vfpv3-d16-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9_vfpv3-d16-openwrt-25.12.tar.gz",
+          "size": 38262669,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_vfpv3-d16-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_arm_cortex-a9_vfpv3-d16-SNAPSHOT.tar.gz",
+          "size": 38375768,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_vfpv3-d16-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_i386_pentium4-openwrt-24.10.tar.gz",
+          "size": 38482607,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_i386_pentium4-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_i386_pentium4-openwrt-25.12.tar.gz",
+          "size": 38726219,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_i386_pentium4-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_i386_pentium4-SNAPSHOT.tar.gz",
+          "size": 38821480,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_i386_pentium4-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_loongarch64_generic-openwrt-25.12.tar.gz",
+          "size": 38631724,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_loongarch64_generic-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_loongarch64_generic-SNAPSHOT.tar.gz",
+          "size": 38482739,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_loongarch64_generic-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_mips64_octeonplus-openwrt-24.10.tar.gz",
+          "size": 36364795,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips64_octeonplus-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_mips64_octeonplus-openwrt-25.12.tar.gz",
+          "size": 35796505,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips64_octeonplus-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_mips64_octeonplus-SNAPSHOT.tar.gz",
+          "size": 35870327,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips64_octeonplus-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_24kc-openwrt-24.10.tar.gz",
+          "size": 36495487,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_24kc-openwrt-25.12.tar.gz",
+          "size": 36686418,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_24kc-SNAPSHOT.tar.gz",
+          "size": 36811571,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_24kc_24kf-openwrt-24.10.tar.gz",
+          "size": 36497423,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc_24kf-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_24kc_24kf-openwrt-25.12.tar.gz",
+          "size": 36687497,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc_24kf-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_24kc_24kf-SNAPSHOT.tar.gz",
+          "size": 36820069,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc_24kf-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_74kc-openwrt-24.10.tar.gz",
+          "size": 36493690,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_74kc-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_74kc-openwrt-25.12.tar.gz",
+          "size": 36685941,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_74kc-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_74kc-SNAPSHOT.tar.gz",
+          "size": 36812299,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_74kc-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_mips32-openwrt-24.10.tar.gz",
+          "size": 36495418,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_mips32-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_mips32-openwrt-25.12.tar.gz",
+          "size": 36685879,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_mips32-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_mipsel_mips32-SNAPSHOT.tar.gz",
+          "size": 36811531,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_mips32-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_mips_24kc-openwrt-24.10.tar.gz",
+          "size": 37147955,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_24kc-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_mips_24kc-openwrt-25.12.tar.gz",
+          "size": 36974173,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_24kc-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_mips_24kc-SNAPSHOT.tar.gz",
+          "size": 37082130,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_24kc-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_mips_4kec-openwrt-24.10.tar.gz",
+          "size": 37148058,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_4kec-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_mips_mips32-openwrt-24.10.tar.gz",
+          "size": 37147840,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_mips32-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_mips_mips32-openwrt-25.12.tar.gz",
+          "size": 36973479,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_mips32-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_mips_mips32-SNAPSHOT.tar.gz",
+          "size": 37082985,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_mips32-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_riscv64_generic-openwrt-25.12.tar.gz",
+          "size": 38134611,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_riscv64_generic-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_riscv64_generic-SNAPSHOT.tar.gz",
+          "size": 38470146,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_riscv64_generic-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_riscv64_riscv64-openwrt-24.10.tar.gz",
+          "size": 38168751,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_riscv64_riscv64-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_x86_64-openwrt-24.10.tar.gz",
+          "size": 41241642,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_x86_64-openwrt-24.10.tar.gz"
+        },
+        {
+          "name": "nikki_x86_64-openwrt-25.12.tar.gz",
+          "size": 41199887,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_x86_64-openwrt-25.12.tar.gz"
+        },
+        {
+          "name": "nikki_x86_64-SNAPSHOT.tar.gz",
+          "size": 41286610,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_x86_64-SNAPSHOT.tar.gz"
+        }
+      ],
+      "license": "GPL-3.0"
+    },
+    "daeuniverse/dae": {
+      "etag": "W/\"b0db2f2d9eb00e623e5af24cda74bdb63c5406bfc00e7694c09d34871aa2cd63\"",
+      "tag": "v2.1.3",
+      "publishedAt": "2026-11-21T06:20:08Z",
+      "assets": [
+        {
+          "name": "dae-full-src.tar.xz",
+          "size": 239661724,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-full-src.tar.xz"
+        },
+        {
+          "name": "dae-full-src.tar.xz.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-full-src.tar.xz.dgst"
+        },
+        {
+          "name": "dae-full-src.zip",
+          "size": 302308977,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-full-src.zip"
+        },
+        {
+          "name": "dae-full-src.zip.dgst",
+          "size": 367,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-full-src.zip.dgst"
+        },
+        {
+          "name": "dae-linux-arm64.deb",
+          "size": 10834980,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.deb"
+        },
+        {
+          "name": "dae-linux-arm64.deb.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.deb.dgst"
+        },
+        {
+          "name": "dae-linux-arm64.pkg.tar.zst",
+          "size": 17021581,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-arm64.pkg.tar.zst.dgst",
+          "size": 411,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-arm64.rpm",
+          "size": 10849069,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.rpm"
+        },
+        {
+          "name": "dae-linux-arm64.rpm.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-arm64.tar.xz",
+          "size": 10835264,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.tar.xz"
+        },
+        {
+          "name": "dae-linux-arm64.tar.xz.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-arm64.zip",
+          "size": 17487447,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.zip"
+        },
+        {
+          "name": "dae-linux-arm64.zip.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-arm64.zip.dgst"
+        },
+        {
+          "name": "dae-linux-armv5.tar.xz",
+          "size": 11029152,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv5.tar.xz"
+        },
+        {
+          "name": "dae-linux-armv5.tar.xz.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv5.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-armv5.zip",
+          "size": 18024404,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv5.zip"
+        },
+        {
+          "name": "dae-linux-armv5.zip.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv5.zip.dgst"
+        },
+        {
+          "name": "dae-linux-armv6.tar.xz",
+          "size": 11024040,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv6.tar.xz"
+        },
+        {
+          "name": "dae-linux-armv6.tar.xz.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv6.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-armv6.zip",
+          "size": 18009669,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv6.zip"
+        },
+        {
+          "name": "dae-linux-armv6.zip.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv6.zip.dgst"
+        },
+        {
+          "name": "dae-linux-armv7.deb",
+          "size": 11012468,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.deb"
+        },
+        {
+          "name": "dae-linux-armv7.deb.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.deb.dgst"
+        },
+        {
+          "name": "dae-linux-armv7.pkg.tar.zst",
+          "size": 17427115,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-armv7.pkg.tar.zst.dgst",
+          "size": 411,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-armv7.rpm",
+          "size": 11014293,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.rpm"
+        },
+        {
+          "name": "dae-linux-armv7.rpm.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-armv7.tar.xz",
+          "size": 11008456,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.tar.xz"
+        },
+        {
+          "name": "dae-linux-armv7.tar.xz.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-armv7.zip",
+          "size": 17991043,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.zip"
+        },
+        {
+          "name": "dae-linux-armv7.zip.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-armv7.zip.dgst"
+        },
+        {
+          "name": "dae-linux-loongarch64.deb",
+          "size": 11180080,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.deb"
+        },
+        {
+          "name": "dae-linux-loongarch64.deb.dgst",
+          "size": 403,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.deb.dgst"
+        },
+        {
+          "name": "dae-linux-loongarch64.pkg.tar.zst",
+          "size": 17522263,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-loongarch64.pkg.tar.zst.dgst",
+          "size": 435,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-loongarch64.rpm",
+          "size": 11200197,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.rpm"
+        },
+        {
+          "name": "dae-linux-loongarch64.rpm.dgst",
+          "size": 403,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-loongarch64.tar.xz",
+          "size": 11168808,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.tar.xz"
+        },
+        {
+          "name": "dae-linux-loongarch64.tar.xz.dgst",
+          "size": 415,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-loongarch64.zip",
+          "size": 18152003,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.zip"
+        },
+        {
+          "name": "dae-linux-loongarch64.zip.dgst",
+          "size": 403,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-loongarch64.zip.dgst"
+        },
+        {
+          "name": "dae-linux-mips32.deb",
+          "size": 10208012,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32.deb"
+        },
+        {
+          "name": "dae-linux-mips32.deb.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32.deb.dgst"
+        },
+        {
+          "name": "dae-linux-mips32.rpm",
+          "size": 10219873,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32.rpm"
+        },
+        {
+          "name": "dae-linux-mips32.rpm.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-mips32.tar.xz",
+          "size": 10201236,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32.tar.xz"
+        },
+        {
+          "name": "dae-linux-mips32.tar.xz.dgst",
+          "size": 395,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-mips32.zip",
+          "size": 17528064,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32.zip"
+        },
+        {
+          "name": "dae-linux-mips32.zip.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32.zip.dgst"
+        },
+        {
+          "name": "dae-linux-mips32le.deb",
+          "size": 10373588,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32le.deb"
+        },
+        {
+          "name": "dae-linux-mips32le.deb.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32le.deb.dgst"
+        },
+        {
+          "name": "dae-linux-mips32le.rpm",
+          "size": 10381233,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32le.rpm"
+        },
+        {
+          "name": "dae-linux-mips32le.rpm.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32le.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-mips32le.tar.xz",
+          "size": 10361368,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32le.tar.xz"
+        },
+        {
+          "name": "dae-linux-mips32le.tar.xz.dgst",
+          "size": 403,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32le.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-mips32le.zip",
+          "size": 17436934,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32le.zip"
+        },
+        {
+          "name": "dae-linux-mips32le.zip.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips32le.zip.dgst"
+        },
+        {
+          "name": "dae-linux-mips64.deb",
+          "size": 9952940,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64.deb"
+        },
+        {
+          "name": "dae-linux-mips64.deb.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64.deb.dgst"
+        },
+        {
+          "name": "dae-linux-mips64.rpm",
+          "size": 9958865,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64.rpm"
+        },
+        {
+          "name": "dae-linux-mips64.rpm.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-mips64.tar.xz",
+          "size": 9957100,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64.tar.xz"
+        },
+        {
+          "name": "dae-linux-mips64.tar.xz.dgst",
+          "size": 395,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-mips64.zip",
+          "size": 17144171,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64.zip"
+        },
+        {
+          "name": "dae-linux-mips64.zip.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64.zip.dgst"
+        },
+        {
+          "name": "dae-linux-mips64le.deb",
+          "size": 10108836,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64le.deb"
+        },
+        {
+          "name": "dae-linux-mips64le.deb.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64le.deb.dgst"
+        },
+        {
+          "name": "dae-linux-mips64le.rpm",
+          "size": 10117537,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64le.rpm"
+        },
+        {
+          "name": "dae-linux-mips64le.rpm.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64le.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-mips64le.tar.xz",
+          "size": 10117852,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64le.tar.xz"
+        },
+        {
+          "name": "dae-linux-mips64le.tar.xz.dgst",
+          "size": 403,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64le.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-mips64le.zip",
+          "size": 17039273,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64le.zip"
+        },
+        {
+          "name": "dae-linux-mips64le.zip.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-mips64le.zip.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64.deb",
+          "size": 10569524,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.deb"
+        },
+        {
+          "name": "dae-linux-powerpc64.deb.dgst",
+          "size": 395,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.deb.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64.pkg.tar.zst",
+          "size": 17106560,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-powerpc64.pkg.tar.zst.dgst",
+          "size": 427,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64.rpm",
+          "size": 10563577,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.rpm"
+        },
+        {
+          "name": "dae-linux-powerpc64.rpm.dgst",
+          "size": 395,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64.tar.xz",
+          "size": 10558432,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.tar.xz"
+        },
+        {
+          "name": "dae-linux-powerpc64.tar.xz.dgst",
+          "size": 407,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64.zip",
+          "size": 17690088,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.zip"
+        },
+        {
+          "name": "dae-linux-powerpc64.zip.dgst",
+          "size": 395,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64.zip.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64le.deb",
+          "size": 10771360,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.deb"
+        },
+        {
+          "name": "dae-linux-powerpc64le.deb.dgst",
+          "size": 403,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.deb.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64le.pkg.tar.zst",
+          "size": 17006633,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-powerpc64le.pkg.tar.zst.dgst",
+          "size": 435,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64le.rpm",
+          "size": 10782169,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.rpm"
+        },
+        {
+          "name": "dae-linux-powerpc64le.rpm.dgst",
+          "size": 403,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64le.tar.xz",
+          "size": 10772064,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.tar.xz"
+        },
+        {
+          "name": "dae-linux-powerpc64le.tar.xz.dgst",
+          "size": 415,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-powerpc64le.zip",
+          "size": 17617444,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.zip"
+        },
+        {
+          "name": "dae-linux-powerpc64le.zip.dgst",
+          "size": 403,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-powerpc64le.zip.dgst"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.deb",
+          "size": 11689544,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.deb"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.deb.dgst",
+          "size": 423,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.deb.dgst"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.pkg.tar.zst",
+          "size": 17630904,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.pkg.tar.zst.dgst",
+          "size": 455,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.rpm",
+          "size": 11699909,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.rpm"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.rpm.dgst",
+          "size": 423,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.tar.xz",
+          "size": 11680116,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.tar.xz"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.tar.xz.dgst",
+          "size": 435,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.zip",
+          "size": 18022745,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.zip"
+        },
+        {
+          "name": "dae-linux-riscv64_rva23u64.zip.dgst",
+          "size": 423,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-riscv64_rva23u64.zip.dgst"
+        },
+        {
+          "name": "dae-linux-s390x.deb",
+          "size": 11394400,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-s390x.deb"
+        },
+        {
+          "name": "dae-linux-s390x.deb.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-s390x.deb.dgst"
+        },
+        {
+          "name": "dae-linux-s390x.rpm",
+          "size": 11402693,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-s390x.rpm"
+        },
+        {
+          "name": "dae-linux-s390x.rpm.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-s390x.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-s390x.tar.xz",
+          "size": 11382808,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-s390x.tar.xz"
+        },
+        {
+          "name": "dae-linux-s390x.tar.xz.dgst",
+          "size": 391,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-s390x.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-s390x.zip",
+          "size": 18471599,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-s390x.zip"
+        },
+        {
+          "name": "dae-linux-s390x.zip.dgst",
+          "size": 379,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-s390x.zip.dgst"
+        },
+        {
+          "name": "dae-linux-x86_32.deb",
+          "size": 11762560,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_32.deb"
+        },
+        {
+          "name": "dae-linux-x86_32.deb.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_32.deb.dgst"
+        },
+        {
+          "name": "dae-linux-x86_32.rpm",
+          "size": 11772637,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_32.rpm"
+        },
+        {
+          "name": "dae-linux-x86_32.rpm.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_32.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-x86_32.tar.xz",
+          "size": 11769100,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_32.tar.xz"
+        },
+        {
+          "name": "dae-linux-x86_32.tar.xz.dgst",
+          "size": 395,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_32.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-x86_32.zip",
+          "size": 18247971,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_32.zip"
+        },
+        {
+          "name": "dae-linux-x86_32.zip.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_32.zip.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64.deb",
+          "size": 12369364,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.deb"
+        },
+        {
+          "name": "dae-linux-x86_64.deb.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.deb.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64.pkg.tar.zst",
+          "size": 18429684,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-x86_64.pkg.tar.zst.dgst",
+          "size": 415,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64.rpm",
+          "size": 12382793,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.rpm"
+        },
+        {
+          "name": "dae-linux-x86_64.rpm.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64.tar.xz",
+          "size": 12370568,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.tar.xz"
+        },
+        {
+          "name": "dae-linux-x86_64.tar.xz.dgst",
+          "size": 395,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64.zip",
+          "size": 18886117,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.zip"
+        },
+        {
+          "name": "dae-linux-x86_64.zip.dgst",
+          "size": 383,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64.zip.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.deb",
+          "size": 12373424,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.deb"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.deb.dgst",
+          "size": 411,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.deb.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.pkg.tar.zst",
+          "size": 18427925,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.pkg.tar.zst.dgst",
+          "size": 443,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.rpm",
+          "size": 12374145,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.rpm"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.rpm.dgst",
+          "size": 411,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.tar.xz",
+          "size": 12371552,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.tar.xz"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.tar.xz.dgst",
+          "size": 423,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.zip",
+          "size": 18886328,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.zip"
+        },
+        {
+          "name": "dae-linux-x86_64_v2_sse.zip.dgst",
+          "size": 411,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v2_sse.zip.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.deb",
+          "size": 12359896,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.deb"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.deb.dgst",
+          "size": 415,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.deb.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.pkg.tar.zst",
+          "size": 18420968,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.pkg.tar.zst"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.pkg.tar.zst.dgst",
+          "size": 447,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.pkg.tar.zst.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.rpm",
+          "size": 12363405,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.rpm"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.rpm.dgst",
+          "size": 415,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.rpm.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.tar.xz",
+          "size": 12358312,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.tar.xz"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.tar.xz.dgst",
+          "size": 427,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.tar.xz.dgst"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.zip",
+          "size": 18869449,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.zip"
+        },
+        {
+          "name": "dae-linux-x86_64_v3_avx2.zip.dgst",
+          "size": 415,
+          "browser_download_url": "https://github.com/daeuniverse/dae/releases/download/v2.1.3/dae-linux-x86_64_v3_avx2.zip.dgst"
+        }
+      ],
+      "license": "AGPL-3.0"
+    },
+    "qiusimons/luci-app-daed": {
+      "etag": "W/\"147ecb32f56061e2864f2cf2ee294a45b7c455dcb291e522e076adc356f9b1a4\"",
+      "tag": "daed_2026.07.31-r1",
+      "publishedAt": "2026-07-31T07:05:41Z",
+      "assets": [
+        {
+          "name": "daed-2026.07.31-r1-aarch64_generic-openwrt-25.12.apk",
+          "size": 23527474,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/daed-2026.07.31-r1-aarch64_generic-openwrt-25.12.apk"
+        },
+        {
+          "name": "daed-2026.07.31-r1-i386_pentium4-openwrt-25.12.apk",
+          "size": 24290137,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/daed-2026.07.31-r1-i386_pentium4-openwrt-25.12.apk"
+        },
+        {
+          "name": "daed-2026.07.31-r1-x86_64-openwrt-25.12.apk",
+          "size": 25144880,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/daed-2026.07.31-r1-x86_64-openwrt-25.12.apk"
+        },
+        {
+          "name": "daed_2026.07.31-r1_aarch64_generic-openwrt-24.10.ipk",
+          "size": 23578970,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/daed_2026.07.31-r1_aarch64_generic-openwrt-24.10.ipk"
+        },
+        {
+          "name": "daed_2026.07.31-r1_i386_pentium4-openwrt-24.10.ipk",
+          "size": 24414603,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/daed_2026.07.31-r1_i386_pentium4-openwrt-24.10.ipk"
+        },
+        {
+          "name": "daed_2026.07.31-r1_x86_64-openwrt-24.10.ipk",
+          "size": 25240813,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/daed_2026.07.31-r1_x86_64-openwrt-24.10.ipk"
+        },
+        {
+          "name": "luci-app-daed-1.4-r1-openwrt-25.12.apk",
+          "size": 64709,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/luci-app-daed-1.4-r1-openwrt-25.12.apk"
+        },
+        {
+          "name": "luci-app-daed_1.4-r1_all-openwrt-24.10.ipk",
+          "size": 64203,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/luci-app-daed_1.4-r1_all-openwrt-24.10.ipk"
+        },
+        {
+          "name": "luci-i18n-daed-zh-cn-25.283.11553.bce4b5f-openwrt-25.12.apk",
+          "size": 1455,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/luci-i18n-daed-zh-cn-25.283.11553.bce4b5f-openwrt-25.12.apk"
+        },
+        {
+          "name": "luci-i18n-daed-zh-cn_25.283.11553.bce4b5f_all-openwrt-24.10.ipk",
+          "size": 1731,
+          "browser_download_url": "https://github.com/QiuSimons/luci-app-daed/releases/download/daed_2026.07.31-r1/luci-i18n-daed-zh-cn_25.283.11553.bce4b5f_all-openwrt-24.10.ipk"
+        }
+      ],
+      "license": ""
+    },
+    "gdy666/lucky": {
+      "etag": "W/\"0029a21b839cb210ec025d5f84aa26eca571f6678c41e5ad906078468fad5f99\"",
+      "tag": "v3.5.0",
+      "publishedAt": "2026-10-29T05:42:28Z",
+      "assets": [
+        {
+          "name": "lucky_3.5.0_darwin_arm64.tar.gz",
+          "size": 16458162,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_darwin_arm64.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_darwin_arm64_wanji.tar.gz",
+          "size": 27907853,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_darwin_arm64_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_darwin_x86_64.tar.gz",
+          "size": 16917132,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_darwin_x86_64.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_darwin_x86_64_wanji.tar.gz",
+          "size": 28505656,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_darwin_x86_64_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_freebsd_arm64.tar.gz",
+          "size": 14666544,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_freebsd_arm64.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_freebsd_arm64_wanji.tar.gz",
+          "size": 24630450,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_freebsd_arm64_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_freebsd_i386.tar.gz",
+          "size": 15612297,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_freebsd_i386.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_freebsd_i386_wanji.tar.gz",
+          "size": 26135107,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_freebsd_i386_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_freebsd_x86_64.tar.gz",
+          "size": 16606244,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_freebsd_x86_64.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_freebsd_x86_64_wanji.tar.gz",
+          "size": 27904647,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_freebsd_x86_64_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_arm64.tar.gz",
+          "size": 14313676,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_arm64.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_arm64_wanji.tar.gz",
+          "size": 24200314,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_arm64_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_armv5.tar.gz",
+          "size": 14143055,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_armv5.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_armv5_wanji.tar.gz",
+          "size": 25340660,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_armv5_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_armv6.tar.gz",
+          "size": 14139213,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_armv6.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_armv6_wanji.tar.gz",
+          "size": 25336372,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_armv6_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_armv7.tar.gz",
+          "size": 14129388,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_armv7.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_armv7_wanji.tar.gz",
+          "size": 25318737,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_armv7_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_i386.tar.gz",
+          "size": 15785194,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_i386.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_i386_wanji.tar.gz",
+          "size": 26617394,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_i386_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mips64_hardfloat.tar.gz",
+          "size": 13531330,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mips64_hardfloat.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mips64_hardfloat_wanji.tar.gz",
+          "size": 22810505,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mips64_hardfloat_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mips64_softfloat.tar.gz",
+          "size": 13535893,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mips64_softfloat.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mips64_softfloat_wanji.tar.gz",
+          "size": 22810413,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mips64_softfloat_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mipsle_hardfloat.tar.gz",
+          "size": 14047761,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mipsle_hardfloat.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mipsle_hardfloat_wanji.tar.gz",
+          "size": 23627863,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mipsle_hardfloat_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mipsle_softfloat.tar.gz",
+          "size": 14048558,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mipsle_softfloat.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mipsle_softfloat_wanji.tar.gz",
+          "size": 23620523,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mipsle_softfloat_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mips_hardfloat.tar.gz",
+          "size": 13849842,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mips_hardfloat.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mips_hardfloat_wanji.tar.gz",
+          "size": 23296196,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mips_hardfloat_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mips_softfloat.tar.gz",
+          "size": 13846112,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mips_softfloat.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_mips_softfloat_wanji.tar.gz",
+          "size": 23283929,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mips_softfloat_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_riscv64.tar.gz",
+          "size": 15263094,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_riscv64.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_riscv64_wanji.tar.gz",
+          "size": 25730238,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_riscv64_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_x86_64.tar.gz",
+          "size": 16783900,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_x86_64.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Linux_x86_64_wanji.tar.gz",
+          "size": 28406239,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_x86_64_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Windows_i386.tar.gz",
+          "size": 15039875,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Windows_i386.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Windows_i386_wanji.tar.gz",
+          "size": 25026939,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Windows_i386_wanji.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Windows_x86_64.tar.gz",
+          "size": 16956816,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Windows_x86_64.tar.gz"
+        },
+        {
+          "name": "lucky_3.5.0_Windows_x86_64_wanji.tar.gz",
+          "size": 28388845,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Windows_x86_64_wanji.tar.gz"
+        },
+        {
+          "name": "Lucky_aarch64_1.deb",
+          "size": 25815274,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/Lucky_aarch64_1.deb"
+        },
+        {
+          "name": "Lucky_x86_64_1.deb",
+          "size": 28606122,
+          "browser_download_url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/Lucky_x86_64_1.deb"
+        }
+      ],
+      "license": "MIT"
+    },
+    "kenzok8/openwrt-packages": {
+      "etag": "",
+      "tag": "",
+      "publishedAt": "",
+      "assets": [],
+      "license": ""
+    },
+    "metacubex/metacubexd": {
+      "etag": "W/\"aeece4745fa6f403d400946a4d84a41f2882f56b6c6fe40a9f0cf48fed128c12\"",
+      "tag": "v1.279.1",
+      "publishedAt": "2026-12-10T19:43:12Z",
+      "assets": [
+        {
+          "name": "compressed-dist.tgz",
+          "size": 2619426,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/compressed-dist.tgz"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-linux-aarch64.pacman",
+          "size": 101659328,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-aarch64.pacman"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-linux-aarch64.rpm",
+          "size": 98706539,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-aarch64.rpm"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-linux-amd64.deb",
+          "size": 118620248,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-amd64.deb"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-linux-arm64.AppImage",
+          "size": 135870443,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-arm64.AppImage"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-linux-arm64.deb",
+          "size": 111399928,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-arm64.deb"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-linux-x64.pacman",
+          "size": 108711540,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-x64.pacman"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-linux-x86_64.AppImage",
+          "size": 137471544,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-x86_64.AppImage"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-linux-x86_64.rpm",
+          "size": 105250383,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-linux-x86_64.rpm"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-mac-arm64.dmg",
+          "size": 139945076,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-mac-arm64.dmg"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-mac-arm64.zip",
+          "size": 135555891,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-mac-arm64.zip"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-mac-x64.dmg",
+          "size": 147236050,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-mac-x64.dmg"
+        },
+        {
+          "name": "MetaCubeXD-1.279.1-mac-x64.zip",
+          "size": 142885627,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-1.279.1-mac-x64.zip"
+        },
+        {
+          "name": "MetaCubeXD-mac-arm64.dmg",
+          "size": 139945076,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-mac-arm64.dmg"
+        },
+        {
+          "name": "MetaCubeXD-mac-x64.dmg",
+          "size": 147236050,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.279.1/MetaCubeXD-mac-x64.dmg"
+        }
+      ],
+      "license": "MIT"
+    },
+    "sagernet/sing-box-dashboard": {
+      "etag": "",
+      "tag": "",
+      "publishedAt": "",
+      "assets": [],
+      "license": ""
+    },
+    "alireza0/s-ui": {
+      "etag": "W/\"b6134949cc4fa170dca8a361e5492758fc18ec9466513ffa9c38708eb7f3c02d\"",
+      "tag": "v1.6.10",
+      "publishedAt": "2026-12-03T23:51:52Z",
+      "assets": [
+        {
+          "name": "s-ui-linux-386.tar.gz",
+          "size": 39207049,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-386.tar.gz"
+        },
+        {
+          "name": "s-ui-linux-amd64.tar.gz",
+          "size": 40818990,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-amd64.tar.gz"
+        },
+        {
+          "name": "s-ui-linux-arm64.tar.gz",
+          "size": 37420376,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-arm64.tar.gz"
+        },
+        {
+          "name": "s-ui-linux-armv5.tar.gz",
+          "size": 33269362,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-armv5.tar.gz"
+        },
+        {
+          "name": "s-ui-linux-armv6.tar.gz",
+          "size": 33255103,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-armv6.tar.gz"
+        },
+        {
+          "name": "s-ui-linux-armv7.tar.gz",
+          "size": 37965240,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-armv7.tar.gz"
+        },
+        {
+          "name": "s-ui-linux-s390x.tar.gz",
+          "size": 34869350,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-s390x.tar.gz"
+        },
+        {
+          "name": "s-ui-windows-amd64.zip",
+          "size": 39854316,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-windows-amd64.zip"
+        },
+        {
+          "name": "s-ui-windows-arm64.zip",
+          "size": 35041137,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-windows-arm64.zip"
+        },
+        {
+          "name": "SHA256SUMS",
+          "size": 806,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/SHA256SUMS"
+        }
+      ],
+      "license": "GPL-3.0"
+    },
+    "v2raya/v2raya": {
+      "etag": "W/\"e7d90f77bb388ff4f9b007d70608cd2b27aa6ee162d360dece808d0357577245\"",
+      "tag": "v2.5.17",
+      "publishedAt": "2026-12-03T12:57:45Z",
+      "assets": [
+        {
+          "name": "installer_alpine_arm64_2.5.17.apk",
+          "size": 32319201,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_arm64_2.5.17.apk"
+        },
+        {
+          "name": "installer_alpine_arm64_2.5.17.apk.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_arm64_2.5.17.apk.sha256.txt"
+        },
+        {
+          "name": "installer_alpine_armv7_2.5.17.apk",
+          "size": 33201850,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_armv7_2.5.17.apk"
+        },
+        {
+          "name": "installer_alpine_armv7_2.5.17.apk.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_armv7_2.5.17.apk.sha256.txt"
+        },
+        {
+          "name": "installer_alpine_loongarch64_2.5.17.apk",
+          "size": 32878541,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_loongarch64_2.5.17.apk"
+        },
+        {
+          "name": "installer_alpine_loongarch64_2.5.17.apk.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_loongarch64_2.5.17.apk.sha256.txt"
+        },
+        {
+          "name": "installer_alpine_riscv64_2.5.17.apk",
+          "size": 33158475,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_riscv64_2.5.17.apk"
+        },
+        {
+          "name": "installer_alpine_riscv64_2.5.17.apk.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_riscv64_2.5.17.apk.sha256.txt"
+        },
+        {
+          "name": "installer_alpine_x64_2.5.17.apk",
+          "size": 34718813,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_x64_2.5.17.apk"
+        },
+        {
+          "name": "installer_alpine_x64_2.5.17.apk.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_x64_2.5.17.apk.sha256.txt"
+        },
+        {
+          "name": "installer_alpine_x86_2.5.17.apk",
+          "size": 33315017,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_x86_2.5.17.apk"
+        },
+        {
+          "name": "installer_alpine_x86_2.5.17.apk.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_x86_2.5.17.apk.sha256.txt"
+        },
+        {
+          "name": "installer_archlinux_arm64_2.5.17.pkg.tar.zst",
+          "size": 30350692,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_arm64_2.5.17.pkg.tar.zst"
+        },
+        {
+          "name": "installer_archlinux_arm64_2.5.17.pkg.tar.zst.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_arm64_2.5.17.pkg.tar.zst.sha256.txt"
+        },
+        {
+          "name": "installer_archlinux_armv7_2.5.17.pkg.tar.zst",
+          "size": 31026781,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_armv7_2.5.17.pkg.tar.zst"
+        },
+        {
+          "name": "installer_archlinux_armv7_2.5.17.pkg.tar.zst.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_armv7_2.5.17.pkg.tar.zst.sha256.txt"
+        },
+        {
+          "name": "installer_archlinux_loongarch64_2.5.17.pkg.tar.zst",
+          "size": 30623587,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_loongarch64_2.5.17.pkg.tar.zst"
+        },
+        {
+          "name": "installer_archlinux_loongarch64_2.5.17.pkg.tar.zst.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_loongarch64_2.5.17.pkg.tar.zst.sha256.txt"
+        },
+        {
+          "name": "installer_archlinux_riscv64_2.5.17.pkg.tar.zst",
+          "size": 31257572,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_riscv64_2.5.17.pkg.tar.zst"
+        },
+        {
+          "name": "installer_archlinux_riscv64_2.5.17.pkg.tar.zst.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_riscv64_2.5.17.pkg.tar.zst.sha256.txt"
+        },
+        {
+          "name": "installer_archlinux_x64_2.5.17.pkg.tar.zst",
+          "size": 32851731,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_x64_2.5.17.pkg.tar.zst"
+        },
+        {
+          "name": "installer_archlinux_x64_2.5.17.pkg.tar.zst.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_x64_2.5.17.pkg.tar.zst.sha256.txt"
+        },
+        {
+          "name": "installer_archlinux_x86_2.5.17.pkg.tar.zst",
+          "size": 31256804,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_x86_2.5.17.pkg.tar.zst"
+        },
+        {
+          "name": "installer_archlinux_x86_2.5.17.pkg.tar.zst.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_x86_2.5.17.pkg.tar.zst.sha256.txt"
+        },
+        {
+          "name": "installer_debian_arm64_2.5.17.deb",
+          "size": 30787136,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_arm64_2.5.17.deb"
+        },
+        {
+          "name": "installer_debian_arm64_2.5.17.deb.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_arm64_2.5.17.deb.sha256.txt"
+        },
+        {
+          "name": "installer_debian_armv7_2.5.17.deb",
+          "size": 31670210,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_armv7_2.5.17.deb"
+        },
+        {
+          "name": "installer_debian_armv7_2.5.17.deb.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_armv7_2.5.17.deb.sha256.txt"
+        },
+        {
+          "name": "installer_debian_loongarch64_2.5.17.deb",
+          "size": 31401960,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_loongarch64_2.5.17.deb"
+        },
+        {
+          "name": "installer_debian_loongarch64_2.5.17.deb.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_loongarch64_2.5.17.deb.sha256.txt"
+        },
+        {
+          "name": "installer_debian_riscv64_2.5.17.deb",
+          "size": 31714206,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_riscv64_2.5.17.deb"
+        },
+        {
+          "name": "installer_debian_riscv64_2.5.17.deb.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_riscv64_2.5.17.deb.sha256.txt"
+        },
+        {
+          "name": "installer_debian_x64_2.5.17.deb",
+          "size": 33117214,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x64_2.5.17.deb"
+        },
+        {
+          "name": "installer_debian_x64_2.5.17.deb.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x64_2.5.17.deb.sha256.txt"
+        },
+        {
+          "name": "installer_debian_x86_2.5.17.deb",
+          "size": 31781154,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x86_2.5.17.deb"
+        },
+        {
+          "name": "installer_debian_x86_2.5.17.deb.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x86_2.5.17.deb.sha256.txt"
+        },
+        {
+          "name": "installer_redhat_arm64_2.5.17.rpm",
+          "size": 31803934,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_arm64_2.5.17.rpm"
+        },
+        {
+          "name": "installer_redhat_arm64_2.5.17.rpm.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_arm64_2.5.17.rpm.sha256.txt"
+        },
+        {
+          "name": "installer_redhat_armv7_2.5.17.rpm",
+          "size": 32710238,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_armv7_2.5.17.rpm"
+        },
+        {
+          "name": "installer_redhat_armv7_2.5.17.rpm.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_armv7_2.5.17.rpm.sha256.txt"
+        },
+        {
+          "name": "installer_redhat_loongarch64_2.5.17.rpm",
+          "size": 32461091,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_loongarch64_2.5.17.rpm"
+        },
+        {
+          "name": "installer_redhat_loongarch64_2.5.17.rpm.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_loongarch64_2.5.17.rpm.sha256.txt"
+        },
+        {
+          "name": "installer_redhat_riscv64_2.5.17.rpm",
+          "size": 32687893,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_riscv64_2.5.17.rpm"
+        },
+        {
+          "name": "installer_redhat_riscv64_2.5.17.rpm.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_riscv64_2.5.17.rpm.sha256.txt"
+        },
+        {
+          "name": "installer_redhat_x64_2.5.17.rpm",
+          "size": 34268450,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_x64_2.5.17.rpm"
+        },
+        {
+          "name": "installer_redhat_x64_2.5.17.rpm.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_x64_2.5.17.rpm.sha256.txt"
+        },
+        {
+          "name": "installer_redhat_x86_2.5.17.rpm",
+          "size": 32867004,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_x86_2.5.17.rpm"
+        },
+        {
+          "name": "installer_redhat_x86_2.5.17.rpm.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_x86_2.5.17.rpm.sha256.txt"
+        },
+        {
+          "name": "installer_windows_inno_arm64_2.5.17.exe",
+          "size": 24513640,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_windows_inno_arm64_2.5.17.exe"
+        },
+        {
+          "name": "installer_windows_inno_arm64_2.5.17.exe.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_windows_inno_arm64_2.5.17.exe.sha256.txt"
+        },
+        {
+          "name": "installer_windows_inno_x64_2.5.17.exe",
+          "size": 26610607,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_windows_inno_x64_2.5.17.exe"
+        },
+        {
+          "name": "installer_windows_inno_x64_2.5.17.exe.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_windows_inno_x64_2.5.17.exe.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_darwin_arm64_2.5.17",
+          "size": 33756162,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_arm64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_darwin_arm64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_arm64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_darwin_x64_2.5.17",
+          "size": 35994160,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_x64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_darwin_x64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_x64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_freebsd_arm64_2.5.17",
+          "size": 32440490,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_freebsd_arm64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_freebsd_arm64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_freebsd_arm64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_freebsd_x64_2.5.17",
+          "size": 34885802,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_freebsd_x64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_freebsd_x64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_freebsd_x64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_linux_arm64_2.5.17",
+          "size": 33685664,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_arm64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_linux_arm64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_arm64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_linux_armv7_2.5.17",
+          "size": 34472096,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_armv7_2.5.17"
+        },
+        {
+          "name": "v2raya_core_linux_armv7_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_armv7_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_linux_loongarch64_2.5.17",
+          "size": 35664440,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_loongarch64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_linux_loongarch64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_loongarch64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_linux_riscv64_2.5.17",
+          "size": 31850656,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_riscv64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_linux_riscv64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_riscv64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_linux_x64_2.5.17",
+          "size": 36225184,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_x64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_linux_x64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_x64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_linux_x86_2.5.17",
+          "size": 34316448,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_x86_2.5.17"
+        },
+        {
+          "name": "v2raya_core_linux_x86_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_x86_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_openbsd_arm64_2.5.17",
+          "size": 32178459,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_openbsd_arm64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_openbsd_arm64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_openbsd_arm64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_openbsd_x64_2.5.17",
+          "size": 34631963,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_openbsd_x64_2.5.17"
+        },
+        {
+          "name": "v2raya_core_openbsd_x64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_openbsd_x64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_windows_arm64_2.5.17.exe",
+          "size": 32847360,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_windows_arm64_2.5.17.exe"
+        },
+        {
+          "name": "v2raya_core_windows_arm64_2.5.17.exe.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_windows_arm64_2.5.17.exe.sha256.txt"
+        },
+        {
+          "name": "v2raya_core_windows_x64_2.5.17.exe",
+          "size": 35779072,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_windows_x64_2.5.17.exe"
+        },
+        {
+          "name": "v2raya_core_windows_x64_2.5.17.exe.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_windows_x64_2.5.17.exe.sha256.txt"
+        },
+        {
+          "name": "v2raya_darwin_arm64_2.5.17",
+          "size": 27611250,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_arm64_2.5.17"
+        },
+        {
+          "name": "v2raya_darwin_arm64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_arm64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_darwin_x64_2.5.17",
+          "size": 29101248,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_x64_2.5.17"
+        },
+        {
+          "name": "v2raya_darwin_x64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_x64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_freebsd_arm64_2.5.17",
+          "size": 26738858,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_freebsd_arm64_2.5.17"
+        },
+        {
+          "name": "v2raya_freebsd_arm64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_freebsd_arm64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_freebsd_x64_2.5.17",
+          "size": 28303530,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_freebsd_x64_2.5.17"
+        },
+        {
+          "name": "v2raya_freebsd_x64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_freebsd_x64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_linux_arm64_2.5.17",
+          "size": 27918496,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_arm64_2.5.17"
+        },
+        {
+          "name": "v2raya_linux_arm64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_arm64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_linux_armv7_2.5.17",
+          "size": 28639392,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_armv7_2.5.17"
+        },
+        {
+          "name": "v2raya_linux_armv7_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_armv7_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_linux_loongarch64_2.5.17",
+          "size": 27748008,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_loongarch64_2.5.17"
+        },
+        {
+          "name": "v2raya_linux_loongarch64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_loongarch64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_linux_riscv64_2.5.17",
+          "size": 26214560,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_riscv64_2.5.17"
+        },
+        {
+          "name": "v2raya_linux_riscv64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_riscv64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_linux_x64_2.5.17",
+          "size": 29614240,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_x64_2.5.17"
+        },
+        {
+          "name": "v2raya_linux_x64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_x64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_linux_x86_2.5.17",
+          "size": 28164256,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_x86_2.5.17"
+        },
+        {
+          "name": "v2raya_linux_x86_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_x86_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_openbsd_arm64_2.5.17",
+          "size": 26542363,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_openbsd_arm64_2.5.17"
+        },
+        {
+          "name": "v2raya_openbsd_arm64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_openbsd_arm64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_openbsd_x64_2.5.17",
+          "size": 28266779,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_openbsd_x64_2.5.17"
+        },
+        {
+          "name": "v2raya_openbsd_x64_2.5.17.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_openbsd_x64_2.5.17.sha256.txt"
+        },
+        {
+          "name": "v2raya_windows_arm64_2.5.17.exe",
+          "size": 27186176,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_windows_arm64_2.5.17.exe"
+        },
+        {
+          "name": "v2raya_windows_arm64_2.5.17.exe.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_windows_arm64_2.5.17.exe.sha256.txt"
+        },
+        {
+          "name": "v2raya_windows_x64_2.5.17.exe",
+          "size": 29217280,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_windows_x64_2.5.17.exe"
+        },
+        {
+          "name": "v2raya_windows_x64_2.5.17.exe.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_windows_x64_2.5.17.exe.sha256.txt"
+        },
+        {
+          "name": "web.tar.gz",
+          "size": 899905,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/web.tar.gz"
+        },
+        {
+          "name": "web.tar.gz.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/web.tar.gz.sha256.txt"
+        },
+        {
+          "name": "web.zip",
+          "size": 912146,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/web.zip"
+        },
+        {
+          "name": "web.zip.sha256.txt",
+          "size": 65,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/web.zip.sha256.txt"
+        }
+      ],
+      "license": "AGPL-3.0"
+    },
+    "zakkaus/doona": {
+      "etag": "",
+      "tag": "",
+      "publishedAt": "",
+      "assets": [],
+      "license": "AGPL-3.0"
     }
   }
 }
