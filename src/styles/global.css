@@ -4319,7 +4319,7 @@ button {
 }
 
 .docs-single .back-link {
-  margin: 6px 0 20px;
+  margin: 12px 0 10px;
 }
 
 @media (max-width: 900px) {
@@ -4345,9 +4345,9 @@ button {
   color: var(--blue);
 }
 
-/* 文档详情：面包屑 + 返回，标题过长时截断 */
+/* 文档详情：返回在上、面包屑在下，标题过长时截断 */
 .docs-breadcrumb {
-  margin-bottom: 4px;
+  margin: 0 0 6px;
 }
 
 .docs-breadcrumb__here {
@@ -4359,7 +4359,7 @@ button {
 }
 
 .docs-single .back-link {
-  margin: 6px 0 20px;
+  margin: 12px 0 10px;
 }
 
 .legal-head h1 {
@@ -4879,10 +4879,26 @@ button {
 }
 
 .doc-meta {
-  margin: 6px 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 12.5px;
   letter-spacing: 0.04em;
+}
+
+/* 最后更新 + 分组 + 阅读时长压在同一行，窄屏自然折行 */
+.doc-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.doc-meta-row .doc-meta {
+  color: var(--muted);
+}
+
+.doc-meta__sep {
+  color: var(--muted-2);
 }
 
 .doc-body h2 {

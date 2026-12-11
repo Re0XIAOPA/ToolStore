@@ -55,6 +55,11 @@ const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
 <BaseLayout title={`${title} — 文档`} description={description}>
   <div class="container docs-single">
     <div class="docs-col">
+    <a class="back-link" href={withBase(isArchived ? '/archive' : '/docs')}>
+      <Icon name="chevron-left" />
+      {isArchived ? '返回归档' : '返回文档与教程'}
+    </a>
+
     <nav class="legal-breadcrumb docs-breadcrumb" aria-label="位置">
       <a href={withBase('/')}>首页</a>
       <span aria-hidden="true">/</span>
@@ -62,11 +67,6 @@ const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
       <span aria-hidden="true">/</span>
       <span class="docs-breadcrumb__here">{title}</span>
     </nav>
-
-    <a class="back-link" href={withBase(isArchived ? '/archive' : '/docs')}>
-      <Icon name="chevron-left" />
-      {isArchived ? '返回归档' : '返回文档与教程'}
-    </a>
 
     <article class:list={['legal-page doc-page', isArchived && 'doc-page--archived']}>
 
@@ -87,10 +87,11 @@ const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
     <header class="legal-head">
       <h1>{title}</h1>
       <p class="legal-desc">{description}</p>
-      <p class="legal-updated">
-        {isArchived ? `归档于 ${formatCnDate(archivedAt!)}` : `最后更新：${formatCnDate(updated)}`}
+      <p class="legal-updated doc-meta-row">
+        <span>{isArchived ? `归档于 ${formatCnDate(archivedAt!)}` : `最后更新：${formatCnDate(updated)}`}</span>
+        <span class="doc-meta__sep" aria-hidden="true">·</span>
+        <span class="doc-meta">{isArchived ? '已归档' : group} · {minutes} 分钟阅读</span>
       </p>
-      <p class="doc-meta">{isArchived ? '已归档' : group} · {minutes} 分钟阅读</p>
     </header>
 
     <div class:list={['legal-body', 'doc-body', isArchived && 'doc-body--locked']}>

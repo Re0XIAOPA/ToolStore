@@ -384,7 +384,13 @@ async function main() {
   const raw = Array.isArray(payload?.data) ? payload.data : [];
   log(`上游返回 ${raw.length} 个模型`);
 
-  const arena = await fetchArena(ARENA_BOARDS.arena, '总榜');
+  let arena = await fetchArena(ARENA_BOARDS.arena, '总榜');
+  if (arena.size === 0) {
+    // HF datasets-server 的 504 大多是几十秒的抖动，等一轮再试，别直接判死
+    log('Arena 总榜为空，30s 后重试一次');
+    await new Promise((resolve) => setTimeout(resolve, 30000));
+    arena = await fetchArena(ARENA_BOARDS.arena, '总榜');
+  }
   const webdev = await fetchArena(ARENA_BOARDS.webdev, '前端');
   const vision = await fetchArena(ARENA_BOARDS.vision, '看图');
   const epoch = await fetchEpoch();
@@ -418,7 +424,8 @@ async function main() {
         openWeight: Boolean(item.is_open_weight),
         modalities: ordered,
         created: item.created ?? 0,
-        arena: arena.get(normName(name)) ?? null,
+        // 总榜彻底抓不到（外部源挂了）就沿用上一轮评分，别把列洗成 null
+        arena: arena.size ? (arena.get(normName(name)) ?? null) : (prev.get(item.id)?.arena ?? null),
         // 榜单临时 500 时（抓回来 0 行）沿上一轮的值，别把整列洗空
         webdev: webdev.size ? (webdev.get(normName(name))?.rating ?? null) : (prev.get(item.id)?.webdev ?? null),
         vision: vision.size ? (vision.get(normName(name))?.rating ?? null) : (prev.get(item.id)?.vision ?? null),
@@ -438,9 +445,15 @@ async function main() {
     .filter((item) => item.context > 0)
     .sort((a, b) => b.context - a.context || a.name.localeCompare(b.name));
 
-  // 外部榜挂了不要静默降级：抓空就直接失败，避免把整列评分洗成 null 再推上线
+  // 总榜挂了不阻断整轮同步：arena 列已回落到上一轮的值，其余字段照常更新。
+  // 首次跑（没有上一轮数据）才会真的空，这时也只在日志里报警。
   if (arena.size === 0) {
-    throw new Error('Arena 总榜为空，放弃写入（外部源可能挂了）');
+    const carried = models.filter((m) => m.arena).length;
+    log(
+      carried > 0
+        ? `Arena 总榜本轮抓取失败，${carried} 个模型沿用上一轮评分继续写入`
+        : 'Arena 总榜本轮抓取失败，且没有历史评分可沿用，评分列将为空',
+    );
   }
 
   if (models.length < MIN_MODELS) {
