@@ -4039,6 +4039,8 @@ button {
 @media (min-width: 961px) {
   .comments--column {
     max-width: calc(100% - 356px);
+    /* 居中会让评论块比正文右移一条，左边缘跟着正文走 */
+    margin-inline-start: 0;
   }
 }
 
