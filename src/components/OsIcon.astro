@@ -20,7 +20,7 @@ const brandIcon =
         : null;
 ---
 
-<span class:list={['os-icon', className]} title={platform} aria-label={platform}>
+<span class:list={['os-icon', className]} title={platform === 'macOS' ? 'Mac' : platform} aria-label={platform === 'macOS' ? 'Mac' : platform}>
   {platform === 'Windows' ? (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <rect x="3.5" y="4.8" width="7.6" height="6.5" rx="1" />
@@ -37,5 +37,5 @@ const brandIcon =
       <circle cx="12" cy="12" r="8" />
     </svg>
   )}
-  {showLabel && <span>{platform}</span>}
+  {showLabel && <span>{platform === 'macOS' ? 'Mac' : platform}</span>}
 </span>

@@ -886,6 +886,29 @@ button {
   border-top: 1px solid var(--line);
 }
 
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.footer-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-views strong {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.footer-views__sep {
+  color: var(--line-strong);
+}
+
 .footer-bottom__inner {
   display: flex;
   flex-wrap: wrap;
@@ -1808,11 +1831,10 @@ button {
   display: none;
 }
 
-/* 类目行有 6 个按钮，手机上横滚会把后面两个藏掉，直接换行铺开 */
+/* 类目行只有四个按钮，一行放得下；平台行按需横向滚动，不换行 */
 @media (max-width: 600px) {
-  #tool-cats {
-    flex-wrap: wrap;
-    border-radius: 22px;
+  #tool-os {
+    width: 100%;
   }
 }
 

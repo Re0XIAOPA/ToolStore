@@ -11,6 +11,8 @@ import { dateOnly, formatCnDate } from '../../lib/date';
 import { formatPrice, storeInfo } from '../../lib/price';
 import { toolStatusLabels } from '../../lib/auto';
 import { canMirror, githubMirrors } from '../../data/mirrors';
+import { appStoreId } from '../../lib/appstore';
+import { storeGallery } from '../../lib/appshots';
 import { withBase } from '../../lib/url';
 import type { Tool } from '../../data/types';
 
@@ -57,6 +59,11 @@ const hasDownloads = downloadRows.length > 0;
 const versionText = tool.version ? `版本 ${tool.version}，` : '';
 /** 授权文案：开源带协议，闭源不写协议 */
 const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${tool.licenseSpdx}` : '开源') : '闭源 / 商店';
+
+/** 商店截图：优先用条目自己配的 gallery，没有就用 App Store 自动抓的那套 */
+const storeUrl =
+  tool.downloads.find((item) => item.url?.includes('apps.apple.com'))?.url ?? tool.homepage;
+const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
 ---
 
 <BaseLayout
@@ -64,7 +71,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
   description={`${tool.tagline ? `${tool.name}：${tool.tagline}。` : ``}${versionText}${platforms.length ? `支持 ${platforms.join('、')}，提供官方安装包下载。` : `${categoryLabel}，提供官方项目入口与说明。`}`}
 >
   <div class="container">
-    <a class="back-link" href={withBase(tool.archivedAt ? '/archive' : '/tools')}>
+    <a class="back-link" data-back-list href={withBase(tool.archivedAt ? '/archive' : '/tools')}>
       <Icon name="chevron-left" />
       {tool.archivedAt ? '返回归档' : '返回代理工具'}
     </a>
@@ -98,7 +105,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
             {toolStatusLabels[tool.status ?? 'active']}
           </span>
           {tool.archivedAt && <span class="chip chip--archive">已归档</span>}
-          {tool.core && <span class="chip">内核 · {tool.core}</span>}
+          {tool.core && <span class="chip">内核 · {tool.core === '自有内核' ? '自研' : tool.core}</span>}
           <span class="chip">{licenseText}</span>
           {store?.paid && <span class="chip chip--outline">{store.price}</span>}
         </div>
@@ -138,7 +145,7 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
       </aside>
     </div>
 
-    <AppGallery gallery={tool.gallery} title="软件截图" hint="界面预览 · 点击查看" />
+    <AppGallery gallery={gallery} title="软件截图" hint="商店原图 · 点击查看大图" />
 
     <div class="detail-body">
       <div class="prose">
@@ -429,6 +436,20 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
     }
   </div>
 </BaseLayout>
+
+<script define:vars={{ listPath: '/tools' }}>
+  /** 从列表的某个类目点进来时，返回链接带回该分类（列表页据此恢复筛选） */
+  const syncBackLink = () => {
+    const link = document.querySelector('[data-back-list]');
+    if (!link) return;
+    const from = new URLSearchParams(location.search).get('from');
+    if (!from) return;
+    link.href = `${listPath}?cat=${encodeURIComponent(from)}`;
+  };
+
+  syncBackLink();
+  document.addEventListener('astro:page-load', syncBackLink);
+</script>
 
 <script>
   interface DownloadItem {

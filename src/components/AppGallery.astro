@@ -20,10 +20,13 @@ const autoPlatform = Boolean(gallery?.autoPlatform);
 
 const PLATFORM_LABEL: Record<string, string> = {
   windows: 'Windows',
-  macos: 'macOS',
+  macos: 'Mac',
   linux: 'Linux',
   android: 'Android',
   ios: 'iOS',
+  iphone: 'iPhone',
+  ipad: 'iPad',
+  appletv: 'Apple TV',
 };
 
 /** 归一化平台名：兼容 Windows / macOS / iOS 这类大写写法 */
@@ -33,7 +36,9 @@ const platformKey = (value?: Platform | string): string => {
   if (key === 'macos' || key === 'mac' || key === 'osx') return 'macos';
   if (key === 'linux') return 'linux';
   if (key === 'android') return 'android';
-  if (key === 'ios' || key === 'iphone' || key === 'ipad') return 'ios';
+  if (key === 'ios') return 'ios';
+  if (key === 'iphone' || key === 'ipados' || key === 'ipad') return key === 'ipados' ? 'ipad' : key;
+  if (key === 'appletv' || key === 'tvos' || key === 'tv' || key === 'apple tv') return 'appletv';
   return '';
 };
 
@@ -129,7 +134,10 @@ const groups =
 <script>
   /** 按访问设备过滤截图：只在 gallery.autoPlatform 打开时生效，默认全部显示 */
   const detect = (ua: string): string => {
-    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    // 商店截图按设备分组时，iPhone / iPad / Apple TV 各自只看自己那组
+    if (/AppleTV|Apple TV/i.test(ua)) return 'appletv';
+    if (/iPad/i.test(ua)) return 'ipad';
+    if (/iPhone|iPod/i.test(ua)) return 'iphone';
     if (/Android/i.test(ua)) return 'android';
     if (/Windows/i.test(ua)) return 'windows';
     if (/Mac OS X|Macintosh/i.test(ua)) return 'macos';
@@ -141,10 +149,22 @@ const groups =
     const device = detect(navigator.userAgent || '');
     document.querySelectorAll<HTMLElement>('.gallery[data-auto-platform="true"]').forEach((root) => {
       if (!device) return;
+
+      // 商店截图按设备分组：只有手机 / 平板 / 电视才筛，桌面把三组都留着
+      const deviceGrouped = Boolean(root.querySelector('.gallery-group[data-group="iphone"]'));
+      if (deviceGrouped && !['iphone', 'ipad', 'appletv'].includes(device)) return;
+
+      // 旧的按系统分组的画廊用 ios / macos 这类 key，这里把识别结果对回去
+      const aliases: Record<string, string[]> = {
+        iphone: ['iphone', 'ios'],
+        ipad: ['ipad', 'ios'],
+      };
+      const wanted = new Set([device, ...(aliases[device] ?? [])]);
+
       root.querySelectorAll<HTMLElement>('.gallery-group').forEach((group) => {
         const key = group.dataset.group || '';
         // 通用组永远保留；其它组只留与当前设备一致的
-        const keep = key === '' || key === device;
+        const keep = key === '' || wanted.has(key);
         group.hidden = !keep;
       });
     });

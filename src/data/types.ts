@@ -107,8 +107,8 @@ export interface GalleryShot {
   poster?: string;
   /** 无障碍说明 */
   alt?: string;
-  /** 分类截图时归属的系统 */
-  platform?: Platform;
+  /** 分类截图时归属的系统或设备：Windows / macOS / iOS / iphone / ipad / appletv */
+  platform?: string;
 }
 
 /** 页面截图区块（App Store 式预览），整体可选 */

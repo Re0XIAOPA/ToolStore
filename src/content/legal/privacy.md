@@ -42,6 +42,8 @@ order: 2
 | Cloudflare Pages / CDN | 托管与加速 | IP、请求头、访问路径 |
 | GitHub | 代码托管、Issues 反馈 | 你在 GitHub 上主动提交的内容 |
 | 外链服务商官网 | 你点击「前往官网」后跳转 | 由该服务商按其政策处理 |
+| FiniCounter / Abacus | 页脚的累计与今日访问量 | 当前域名、当天日期，不写 Cookie |
+| Giscus（GitHub Discussions） | 详情页评论 | 由 GitHub 按其政策处理 |
 
 跳转到第三方后，本政策不再适用，请阅读对方的隐私政策。
 

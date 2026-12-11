@@ -266,3 +266,23 @@ npm run build                # 构建（会真正合并快照）
 `category` 不是 `client` 时，`downloads` 一律留空数组，卡片与详情页会自动改文案（右下角写「OpenWrt 插件 / Web 面板 / HAP · 自签名」，按钮写「项目主页」），详情页把下载区换成「获取方式」块。**不要为了凑齐下载区去硬塞一个无关的 zip / ipk 直链。**
 
 图标找不到官方 logo 时写 `mark: { text, from, to }` 生成字母标，不要拿仓库作者头像顶替。
+
+---
+
+## App Store 截图（appshots.json）
+
+`src/data/appshots.json` 是按 App Store id 存的截图索引，图片在 `public/images/shots/<slug>/`：
+
+```json
+{
+  "932747118": {
+    "slug": "shadowrocket",
+    "name": "Shadowrocket",
+    "iphone": ["/images/shots/shadowrocket/iphone-1.webp"],
+    "ipad": ["/images/shots/shadowrocket/ipad-1.webp"],
+    "tv": ["/images/shots/shadowrocket/tv-1.webp"]
+  }
+}
+```
+
+详情页会自动按 iPhone / iPad / Apple TV 分组建画廊，手机、平板、电视只显示自己那组，桌面三组都显示。图片是 `scripts/fetch-app-shots.py` 从 iTunes lookup 拉 520px 宽版本转的 webp，构建时不联网；应用换图后重跑一次脚本即可。
