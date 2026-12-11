@@ -2,7 +2,7 @@
 export type LineType = 'dedicated' | 'relay' | 'direct';
 
 /** 客户端平台 */
-export type Platform = 'Windows' | 'macOS' | 'Linux' | 'Android' | 'iOS';
+export type Platform = 'Windows' | 'macOS' | 'Linux' | 'Android' | 'iOS' | 'HarmonyOS';
 
 /** 图标兜底：没有 logo 时用字母色块 */
 export interface Mark {

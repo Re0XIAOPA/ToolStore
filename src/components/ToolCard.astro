@@ -42,13 +42,7 @@ const paidPrice = store?.paid ? store.price : undefined;
   data-search-name={searchName.toLocaleLowerCase('zh-CN')}
 >
   <div class="tool-card__top">
-    <AppIcon
-      name={tool.name}
-      logo={tool.logo || undefined}
-      mark={tool.mark}
-      glyph={category === 'client' ? undefined : category}
-      size="md"
-    />
+    <AppIcon name={tool.name} logo={tool.logo || undefined} mark={tool.mark} size="md" />
     <div class="tool-card__heading">
       <h3 class="tool-card__name">{tool.name}</h3>
       {tool.tagline && <p class="tool-card__tagline">{tool.tagline}</p>}
@@ -58,7 +52,8 @@ const paidPrice = store?.paid ? store.price : undefined;
   {tool.description && <p class="tool-card__desc">{tool.description}</p>}
 
   <div class="os-row">
-    {category !== 'client' && <CategoryIcon category={category} />}
+    {/* 类目图标是「获取方式」的标记：路由插件 / Web 面板才有，鸿蒙已经有华为的平台图标 */}
+    {(category === 'router' || category === 'dashboard') && <CategoryIcon category={category} />}
     {platforms.map((platform) => <OsIcon platform={platform} />)}
     {paidPrice && <span class="tool-price">{paidPrice}</span>}
     <span class="os-icon muted" style="margin-left: auto;">

@@ -34,9 +34,11 @@ const PLATFORM_HINT: Record<Platform, RegExp> = {
   // 注意不要把 darwin 里的 "win-" 当成 Windows，所以这里不写裸的 win-
   Windows: /\bwindows\b|win32|win64|win[-_](?:x64|x86|x86_64|amd64|arm64|32|64)|\.exe$|\.msi$/i,
   macOS: /macos|mac-os|mac_os|osx|darwin|\.dmg$|\.pkg$/i,
-  Linux: /linux|\.deb$|\.appimage$|\.rpm$|\.tar\.gz$/i,
+  // OpenWrt 是 Linux 发行版，ipk / apk 包也归到这里（面板、插件都走这条）
+  Linux: /linux|\.deb$|\.appimage$|\.rpm$|\.tar\.gz$|\.ipk$|openwrt|luci/i,
   Android: /android|\.apk$/i,
   iOS: /ios|iphone|ipad|\.ipa$/i,
+  HarmonyOS: /\.hap$|harmony|ohos/i,
 };
 
 /** macOS 专属关键词，用来把 Windows / Linux 的误判挡掉 */
@@ -54,6 +56,8 @@ const EXT_FORMAT: Record<string, string> = {
   appimage: 'AppImage',
   apk: 'APK',
   ipa: 'IPA',
+  ipk: 'IPK',
+  hap: 'HAP',
   gz: 'TAR.GZ',
 };
 
@@ -122,6 +126,12 @@ function scoreAsset(platform: Platform, rawName: string): number {
 
     case 'iOS':
       score = name.endsWith('.ipa') ? 100 : 30;
+      break;
+
+    case 'HarmonyOS':
+      score = name.endsWith('.hap') ? 100 : 20;
+      // 未签名包可以直接装，签名包会过期，优先未签名
+      if (/unsigned/.test(name)) score += 6;
       break;
   }
 

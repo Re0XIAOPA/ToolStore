@@ -2,21 +2,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { withBase } from '../lib/url';
-import CategoryGlyph from './CategoryGlyph.astro';
 
 interface Props {
   name: string;
   logo?: string;
   mark?: { text: string; from: string; to: string };
-  /** 没有品牌图时用类目线条图占位（router / dashboard / harmony），比首字母色块整齐 */
-  glyph?: string;
   size?: 'sm' | 'md' | 'lg';
   class?: string;
   /** 站点/品牌图标：真实图标不加边框与底板，直接呈现图标本身；渐变字母占位仍保留圆角方块底 */
   bare?: boolean;
 }
 
-const { name, logo, mark, glyph, size = 'md', class: className = '', bare = false } = Astro.props;
+const { name, logo, mark, size = 'md', class: className = '', bare = false } = Astro.props;
 const sizeClass = size === 'sm' ? 'app-icon--sm' : size === 'lg' ? 'app-icon--lg' : 'app-icon--md';
 const markStyle = `--from: ${mark?.from ?? '#94a3b8'}; --to: ${mark?.to ?? '#475569'};`;
 const fallback = mark?.text ?? name.slice(0, 1);
@@ -35,8 +32,7 @@ const iconSrc = size === 'lg' ? (hasLgLogo ? lgLogo : logo) : (smallLogo ?? logo
   class:list={[
     'app-icon',
     sizeClass,
-    !logo && !glyph && 'app-icon--mark',
-    !logo && glyph && 'app-icon--glyph',
+    !logo && 'app-icon--mark',
     isBare && 'app-icon--bare',
     className,
   ]}
@@ -50,8 +46,6 @@ const iconSrc = size === 'lg' ? (hasLgLogo ? lgLogo : logo) : (smallLogo ?? logo
       decoding="async"
       onerror={`this.onerror=null;this.src='${withBase(logo!)}'`}
     />
-  ) : glyph ? (
-    <CategoryGlyph category={glyph} />
   ) : (
     <span aria-hidden="true">{fallback}</span>
   )}

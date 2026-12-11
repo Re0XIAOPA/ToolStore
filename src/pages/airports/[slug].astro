@@ -750,6 +750,8 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
 
   /** 静态详情页在构建时读不到 ?from=，这里按当前地址修正返回链接和同类卡片链接 */
   const syncBackLinks = () => {
+    // 同上：只在机场详情页动返回链接，别把工具页的返回改成 /airports
+    if (!location.pathname.startsWith('/airports/')) return;
     const from = new URLSearchParams(location.search).get('from') ?? '';
     const line = isGone ? 'gone' : FILTER_LINES.includes(from) ? from : '';
     const back = isGone

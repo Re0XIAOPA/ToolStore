@@ -1692,10 +1692,14 @@ button {
 }
 
 .tool-card__version {
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
   color: var(--muted);
   font-family: var(--mono);
   font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* 卡片上标内核（Mihomo / sing-box / Xray …），和版本号同排 */
@@ -1740,20 +1744,6 @@ button {
   margin: 10px 0;
 }
 
-.app-icon--glyph {
-  display: grid;
-  place-items: center;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  box-shadow: none;
-}
-
-.app-icon--glyph svg {
-  width: 52%;
-  height: 52%;
-  color: var(--muted);
-}
-
 .os-icon {
   display: inline-flex;
   align-items: center;
@@ -1795,6 +1785,18 @@ button {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  overflow: hidden;
+}
+
+/* 底栏左侧可压缩，右侧「查看详情」永不断行 */
+.tool-card__foot .license {
+  flex: none;
+  white-space: nowrap;
+}
+
+.tool-card__foot .more {
+  flex: none;
+  white-space: nowrap;
 }
 
 .tool-card__foot {
@@ -1845,21 +1847,11 @@ button {
   display: none;
 }
 
-/* 平台与类目共用一行：放不下就横向滚动，中间用一道细线分开两组 */
+/* 平台与类目共用一行：放不下就横向滚动 */
 @media (max-width: 600px) {
   #tool-os {
     width: 100%;
   }
-}
-
-.segmented__split {
-  flex: 0 0 auto;
-  align-self: center;
-  width: 1px;
-  height: 18px;
-  margin: 0 5px;
-  background: var(--line-strong);
-  opacity: 0.75;
 }
 
 .segmented button {

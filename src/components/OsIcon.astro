@@ -1,5 +1,5 @@
 ---
-import { siAndroid, siApple, siLinux } from 'simple-icons';
+import { siAndroid, siApple, siHuawei, siLinux } from 'simple-icons';
 import type { Platform } from '../data/types';
 
 interface Props {
@@ -11,7 +11,9 @@ interface Props {
 const { platform, class: className = '', showLabel = false } = Astro.props;
 
 const brandIcon =
-  platform === 'macOS' || platform === 'iOS'
+  platform === 'HarmonyOS'
+    ? siHuawei
+    : platform === 'macOS' || platform === 'iOS'
     ? siApple
     : platform === 'Android'
       ? siAndroid

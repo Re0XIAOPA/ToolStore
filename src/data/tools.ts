@@ -980,13 +980,15 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '面向 HarmonyOS NEXT 的 Clash 客户端，基于 mihomo 内核，支持订阅导入、规则分流与代理组管理。鸿蒙的 VPN 权限和签名流程与 Android 不同，安装前先看仓库说明。',
     logo: '',
-    mark: { text: 'CB', from: '#1c92d2', to: '#0f5a80' },
+    mark: { text: 'CB', from: '#c7c7cc', to: '#8e8e93' },
     repo: 'https://github.com/xiaobaigroup/ClashBox',
     license: 'open',
     status: 'active',
     category: 'harmony',
     highlights: ['HarmonyOS NEXT 原生', 'mihomo 内核', '订阅与规则导入'],
-    downloads: [],
+    downloads: [
+      { platform: 'HarmonyOS', format: 'HAP', file: '{file}', url: '{url}', assetMatch: 'unsigned\\.hap$' },
+    ],
   },
   {
     slug: 'tunbox',
@@ -1002,7 +1004,9 @@ export const tools: Tool[] = sortByRankThenName(
     status: 'active',
     category: 'harmony',
     highlights: ['鸿蒙原生界面', 'mihomo 内核', 'AppGallery / 自签名安装'],
-    downloads: [],
+    downloads: [
+      { platform: 'HarmonyOS', format: 'HAP', file: '{file}', url: '{url}', assetMatch: 'unsigned\\.hap$' },
+    ],
   },
   {
     slug: 'nekobox-harmony',
@@ -1018,7 +1022,9 @@ export const tools: Tool[] = sortByRankThenName(
     status: 'active',
     category: 'harmony',
     highlights: ['sing-box 内核', '沿用 NekoBox 配置', '未签名 HAP'],
-    downloads: [],
+    downloads: [
+      { platform: 'HarmonyOS', format: 'HAP', file: '{file}', url: '{url}', assetMatch: 'unsigned\\.hap$' },
+    ],
   },
   {
     slug: 'arkclash',
@@ -1035,7 +1041,9 @@ export const tools: Tool[] = sortByRankThenName(
     status: 'active',
     category: 'harmony',
     highlights: ['鸿蒙原生', 'mihomo 内核', '未签名 HAP'],
-    downloads: [],
+    downloads: [
+      { platform: 'HarmonyOS', format: 'HAP', file: '{file}', url: '{url}', assetMatch: 'ArkClash-.*unsigned\\.hap$' },
+    ],
   },
   {
     slug: 'hey',
@@ -1067,7 +1075,9 @@ export const tools: Tool[] = sortByRankThenName(
     status: 'active',
     category: 'harmony',
     highlights: ['与 FlClash 同界面', 'mihomo 内核', '第三方移植'],
-    downloads: [],
+    downloads: [
+      { platform: 'HarmonyOS', format: 'HAP', file: '{file}', url: '{url}', assetMatch: 'ohos\\.hap$' },
+    ],
   },
   {
     slug: 'openclash',
@@ -1083,7 +1093,9 @@ export const tools: Tool[] = sortByRankThenName(
     license: 'open',
     status: 'active',
     highlights: ['LuCI 图形界面', '订阅与规则管理', 'TUN / 透明代理'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'IPK', file: '{file}', url: '{url}', assetMatch: 'luci-app-openclash_.*\\.ipk$' },
+    ],
   },
   {
     slug: 'passwall2',
@@ -1093,13 +1105,15 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       'OpenWrt 的老牌分流插件第二代，支持 Xray 与 sing-box 内核、按域名和 IP 分流、多节点负载。适合已经有一套自建节点、只需要在路由器上做规则的用户。',
     logo: '',
-    mark: { text: 'PW', from: '#2b5876', to: '#4e4376' },
+    mark: { text: 'PW', from: '#c7c7cc', to: '#8e8e93' },
     repo: 'https://github.com/Openwrt-Passwall/openwrt-passwall2',
     category: 'router',
     license: 'open',
     status: 'active',
     highlights: ['Xray / sing-box 内核', '域名与 IP 分流', '多节点负载'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'IPK', file: '{file}', url: '{url}', assetMatch: 'luci-app-passwall2_.*_all\\.ipk$' },
+    ],
   },
   {
     slug: 'shellcrash',
@@ -1109,13 +1123,15 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '一条命令装完的 Shell 脚本方案，在路由器命令行里管理 sing-box 与 mihomo 内核，带在线订阅、定时更新和自启。没有 Web 界面，适合喜欢 SSH 的用户。',
     logo: '',
-    mark: { text: 'SC', from: '#134e5e', to: '#71b280' },
+    mark: { text: 'SC', from: '#c7c7cc', to: '#8e8e93' },
     repo: 'https://github.com/juewuy/ShellCrash',
     category: 'router',
     license: 'open',
     status: 'active',
     highlights: ['一条命令安装', 'sing-box / mihomo 双内核', '订阅定时更新'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'TAR.GZ', file: '{file}', url: '{url}', assetMatch: 'ShellCrash\\.tar\\.gz$' },
+    ],
   },
   {
     slug: 'openwrt-nikki',
@@ -1125,13 +1141,15 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '新一代 OpenWrt 代理插件，直接跑 mihomo 内核，LuCI 界面比老插件清爽，支持订阅、规则集与 TUN。项目更新比较勤，适合追新内核的用户。',
     logo: '',
-    mark: { text: 'NK', from: '#00b09b', to: '#96c93d' },
+    mark: { text: 'NK', from: '#c7c7cc', to: '#8e8e93' },
     repo: 'https://github.com/nikkinikki-org/OpenWrt-nikki',
     category: 'router',
     license: 'open',
     status: 'active',
     highlights: ['mihomo 内核', '规则集订阅', 'LuCI 界面'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'IPK', file: '{file}', url: '{url}', assetMatch: 'nikki_x86_64-openwrt-24\\.10\\.tar\\.gz$' },
+    ],
   },
   {
     slug: 'dae',
@@ -1147,7 +1165,9 @@ export const tools: Tool[] = sortByRankThenName(
     license: 'open',
     status: 'active',
     highlights: ['eBPF 转发', '透明代理', '软路由 / Linux'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'DEB', file: '{file}', url: '{url}', assetMatch: 'dae-linux-x86_64\\.deb$' },
+    ],
   },
   {
     slug: 'luci-app-daed',
@@ -1163,7 +1183,9 @@ export const tools: Tool[] = sortByRankThenName(
     license: 'open',
     status: 'active',
     highlights: ['LuCI 管理界面', '节点与分组', '配合 daed 使用'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'IPK', file: '{file}', url: '{url}', assetMatch: 'daed_.*x86_64-openwrt-24\\.10\\.ipk$' },
+    ],
   },
   {
     slug: 'lucky',
@@ -1172,13 +1194,15 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '装在路由器或 NAS 上的网络工具箱：端口转发、STUN 内网穿透、动态 DNS、反向代理、Web 服务都在一个后台里配。不是代理客户端，但做自建服务基本绕不开。',
     logo: '',
-    mark: { text: 'LK', from: '#f7971e', to: '#ffd200' },
+    mark: { text: 'LK', from: '#c7c7cc', to: '#8e8e93' },
     repo: 'https://github.com/gdy666/lucky',
     category: 'router',
     license: 'open',
     status: 'active',
     highlights: ['端口转发', 'STUN 内网穿透', '反向代理与 DDNS'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'TAR.GZ', file: '{file}', url: '{url}', assetMatch: 'Linux_x86_64\\.tar\\.gz$' },
+    ],
   },
   {
     slug: 'openwrt-packages',
@@ -1187,7 +1211,7 @@ export const tools: Tool[] = sortByRankThenName(
     description:
       '常用的 OpenWrt 插件软件源合集，把代理、去广告、Docker 等插件喂给编译脚本用。自己编译固件时把源加进去，就不用一个个找仓库。',
     logo: '',
-    mark: { text: 'OP', from: '#136a8a', to: '#267871' },
+    mark: { text: 'OP', from: '#c7c7cc', to: '#8e8e93' },
     repo: 'https://github.com/kenzok8/openwrt-packages',
     category: 'router',
     license: 'open',
@@ -1209,7 +1233,9 @@ export const tools: Tool[] = sortByRankThenName(
     license: 'open',
     status: 'active',
     highlights: ['官方维护', '节点与代理组管理', '支持 PWA'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'DEB', file: '{file}', url: '{url}', assetMatch: 'MetaCubeXD-.*linux-amd64\\.deb$' },
+    ],
   },
   {
     slug: 'sing-box-dashboard',
@@ -1241,7 +1267,9 @@ export const tools: Tool[] = sortByRankThenName(
     license: 'open',
     status: 'active',
     highlights: ['多用户管理', '多协议入站', '流量统计与订阅'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'TAR.GZ', file: '{file}', url: '{url}', assetMatch: 's-ui-linux-amd64\\.tar\\.gz$' },
+    ],
   },
   {
     slug: 'v2raya',
@@ -1257,7 +1285,9 @@ export const tools: Tool[] = sortByRankThenName(
     license: 'open',
     status: 'active',
     highlights: ['浏览器配置', '透明代理', 'Linux / NAS / 容器'],
-    downloads: [],
+    downloads: [
+      { platform: 'Linux', format: 'DEB', file: '{file}', url: '{url}', assetMatch: 'installer_debian_x64_.*\\.deb$' },
+    ],
   },
   {
     slug: 'doona',
@@ -1282,10 +1312,15 @@ export function getTool(slug: string): Tool | undefined {
   return tools.find((tool) => tool.slug === slug);
 }
 
-/** 工具支持的平台集合 */
+/** 工具支持的平台集合：按 platformOrder 排，鸿蒙这类不在筛选里的排在最后 */
+const extraPlatforms: Platform[] = ['HarmonyOS'];
+
 export function toolPlatforms(tool: Tool): Platform[] {
   const set = new Set(tool.downloads.map((download) => download.platform));
-  return platformOrder.filter((platform) => set.has(platform));
+  return [
+    ...platformOrder.filter((platform) => set.has(platform)),
+    ...extraPlatforms.filter((platform) => set.has(platform)),
+  ];
 }
 
 

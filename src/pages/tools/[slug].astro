@@ -6,7 +6,7 @@ import AppGallery from '../../components/AppGallery.astro';
 import Icon from '../../components/Icon.astro';
 import OsIcon from '../../components/OsIcon.astro';
 import ToolCard from '../../components/ToolCard.astro';
-import { tools, toolPlatforms, platformOrder } from '../../data/tools';
+import { tools, toolPlatforms } from '../../data/tools';
 import { dateOnly, formatCnDate } from '../../lib/date';
 import { formatPrice, storeInfo } from '../../lib/price';
 import { toolStatusLabels } from '../../lib/auto';
@@ -30,7 +30,8 @@ interface Props {
 const { tool } = Astro.props;
 const platforms = toolPlatforms(tool);
 
-const groups = platformOrder
+// 按 toolPlatforms 的顺序分组：鸿蒙这类不在筛选里的平台也要出现在下载区
+const groups = platforms
   .map((platform) => ({
     platform,
     items: tool.downloads.filter((item) => item.platform === platform),
@@ -90,13 +91,7 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
     }
 
     <div class="detail-hero">
-      <AppIcon
-        name={tool.name}
-        logo={tool.logo || undefined}
-        mark={tool.mark}
-        glyph={category === 'client' ? undefined : category}
-        size="lg"
-      />
+      <AppIcon name={tool.name} logo={tool.logo || undefined} mark={tool.mark} size="lg" />
 
       <div class="detail-hero__main">
         <p class="detail-kicker">
@@ -180,19 +175,24 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
               </div>
               <p>
                 {category === 'router'
-                  ? '这类是 OpenWrt 插件，按仓库说明加进固件或直接装 ipk，不需要单独下载客户端。'
+                  ? '这类是 OpenWrt 插件：装进固件后由 LuCI 里配置，也可以直接下载 ipk 手动安装。官方构建产物就在 Releases 里。'
                   : category === 'dashboard'
-                    ? '这类是 Web 控制面板，跑在浏览器里，部署方式见仓库说明。'
-                    : '鸿蒙客户端发布的是 HAP，需要自行签名后安装，具体步骤见仓库说明。'}
+                    ? '这类是 Web 控制面板：跑在路由器或 NAS 的浏览器里，先按仓库说明部署服务端，再用浏览器打开。构建产物在 Releases 里。'
+                    : '鸿蒙客户端发布的是 HAP，需要自行签名后安装；签名步骤见仓库说明，构建产物在 Releases 里。'}
               </p>
               <div class="detail-actions">
                 {tool.repo && (
-                  <a class="btn btn--primary" href={tool.repo} target="_blank" rel="noopener noreferrer">
-                    GitHub 仓库
-                    <Icon name="external" class="icon-arrow" />
+                  <a
+                    class="btn btn--primary"
+                    href={`${tool.repo}/releases`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Icon name="download" />
+                    Releases 下载
                   </a>
                 )}
-                {tool.homepage && (
+                {tool.homepage && tool.homepage !== tool.repo && (
                   <a class="btn" href={tool.homepage} target="_blank" rel="noopener noreferrer">
                     项目主页
                     <Icon name="external" class="icon-arrow" />
@@ -391,20 +391,6 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
             版本号来自项目最新 Release。客户端仅提供代理能力，不附带任何节点，请自行准备订阅。
           </p>
 
-          {
-            tool.repo && (
-              <a
-                class="btn btn--primary"
-                href={tool.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                style="width: 100%; margin-top: 16px;"
-              >
-                打开项目主页
-                <Icon name="external" class="icon-arrow" />
-              </a>
-            )
-          }
         </div>
       </aside>
     </div>
@@ -446,6 +432,9 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
 <script define:vars={{ listPath: '/tools' }}>
   /** 从列表的某个类目点进来时，返回链接带回该分类（列表页据此恢复筛选） */
   const syncBackLink = () => {
+    // ClientRouter 切页后脚本不会重跑，document 上的监听会带着上一页的 listPath，
+    // 所以先确认当前确实在工具详情页
+    if (!location.pathname.startsWith('/tools/')) return;
     const link = document.querySelector('[data-back-list]');
     if (!link) return;
     const from = new URLSearchParams(location.search).get('from');
@@ -488,6 +477,12 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
       items = JSON.parse(dataEl.textContent || '[]') as DownloadItem[];
     } catch {
       items = [];
+    }
+
+    // 一个安装包都没有的条目，hero 里不留「查看全部安装包」——下面本来就只有「获取方式」
+    if (items.length === 0) {
+      downloadButton.remove();
+      return;
     }
 
     const platform = detectPlatform();
