@@ -202,9 +202,21 @@
         });
     };
 
+    /**
+     * 已跑路 / 已归档页面里的缩略图在正文里是黑白的，
+     * 预览层按同一套规则跟着灰，避免放大后又变回彩色。
+     */
+    const syncGone = (source: HTMLImageElement) => {
+      const gone = !!source.closest(
+        '.detail-body--gone, .detail-hero--gone, .airport-card--gone, .aside-card--gone'
+      );
+      layer.classList.toggle('is-gone', gone);
+    };
+
     const openAt = (source: HTMLImageElement) => {
       if (open) return;
       opener = source;
+      syncGone(source);
 
       const next = source.currentSrc || source.src;
       const start = () => {
@@ -256,6 +268,7 @@
 
       open = false;
       transitioning = false;
+      layer.classList.remove('is-gone');
       pointers.clear();
       pinch = null;
       dragging = false;
