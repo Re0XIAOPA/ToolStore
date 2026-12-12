@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import AirportCard from '../components/AirportCard.astro';
 import AppIcon from '../components/AppIcon.astro';
 import Icon from '../components/Icon.astro';
-import AdSlot from '../components/AdSlot.astro';
+import Spotlight from '../components/Spotlight.astro';
 import { paidAirports, freeAirports } from '../data/airports';
 import { tools } from '../data/tools';
 import { navCategories, navItemCount } from '../data/nav';
@@ -12,7 +12,7 @@ import modelBoard from '../data/models.json';
 import { formatCnDateShort } from '../lib/date';
 import { sortByBadgeThenRank } from '../lib/sort';
 import { withBase } from '../lib/url';
-import { adBanners } from '../data/sponsors';
+import { showcases } from '../data/showcase';
 
 // 「本期值得看」：常规 / 热门 / 本期精选（showcase）都算候选，组内按 showcase → rank → 名称
 const featuredAirports = sortByBadgeThenRank(
@@ -85,7 +85,7 @@ const recentLogs = changelog.slice(0, 6);
   </section>
 
   <div class="container">
-    <AdSlot id="home-primary" banners={adBanners} />
+    <Spotlight id="home-primary" banners={showcases} />
   </div>
 
   <div class="container">

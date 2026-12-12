@@ -1,6 +1,6 @@
 ---
 import { withBase } from '../lib/url';
-import type { AdBanner } from '../data/sponsors';
+import type { ShowcaseItem } from '../data/showcase';
 
 interface Props {
   /** 用于后续接入内容、统计或按页面配置投放的稳定标识 */
@@ -17,7 +17,7 @@ interface Props {
   /** 单张图（约 8:1）；和 banners 同时给时以 banners 为准 */
   image?: string;
   /** 多条横幅自动轮播，传几条轮播几条 */
-  banners?: AdBanner[];
+  banners?: ShowcaseItem[];
 }
 
 const {
@@ -33,23 +33,23 @@ const {
   banners = [],
 } = Astro.props;
 
-const slides: AdBanner[] = banners.length > 0 ? banners : image ? [{ image, href, alt: title }] : [];
+const slides: ShowcaseItem[] = banners.length > 0 ? banners : image ? [{ image, href, alt: title }] : [];
 const rotating = slides.length > 1;
 ---
 
 {
   slides.length > 0 ? (
     <aside
-      class:list={['ad-slot', 'ad-slot--image', rotating && 'ad-banner']}
-      data-ad-slot={id}
-      data-banner={rotating ? '' : undefined}
+      class:list={['tslot', 'tslot--strip', rotating && 'tslot--rotate']}
+      data-tslot={id}
+      data-rotator={rotating ? '' : undefined}
       data-interval="7000"
-      aria-label="广告位"
+      aria-label="推广位"
     >
-      <div class="ad-banner__track">
+      <div class="tslot__stage">
         {slides.map((slide, i) => (
           <a
-            class:list={['ad-banner__slide', i === 0 && 'is-active']}
+            class:list={['tslot__frame', i === 0 && 'is-active']}
             href={slide.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -68,29 +68,29 @@ const rotating = slides.length > 1;
           </a>
         ))}
       </div>
-      <span class="ad-slot__label">推广</span>
+      <span class="tslot__tag">推广</span>
       {rotating && (
-        <div class="ad-banner__dots">
+        <div class="tslot__pager">
           {slides.map((_, i) => (
             <button
               type="button"
-              class:list={['ad-banner__dot', i === 0 && 'is-active']}
+              class:list={['tslot__dot', i === 0 && 'is-active']}
               data-dot={i}
-              aria-label={`第 ${i + 1} 条广告`}
+              aria-label={`第 ${i + 1} 条推广`}
             />
           ))}
         </div>
       )}
     </aside>
   ) : (
-    <aside class:list={['ad-slot', compact && 'ad-slot--compact', variant === 'card' && 'ad-slot--card']} data-ad-slot={id} aria-label="广告位">
-      <span class="ad-slot__label">{code ? '推广' : '广告位'}</span>
-      <div class="ad-slot__content">
-        <span class="ad-slot__title">{title}</span>
-        <span class="ad-slot__meta">{meta}</span>
-        {code && <span class="ad-slot__code">优惠码：<b>{code}</b></span>}
+    <aside class:list={['tslot', compact && 'tslot--tight', variant === 'card' && 'tslot--tile']} data-tslot={id} aria-label="推广位">
+      <span class="tslot__tag">{code ? '推广' : '推广位'}</span>
+      <div class="tslot__body">
+        <span class="tslot__name">{title}</span>
+        <span class="tslot__note">{meta}</span>
+        {code && <span class="tslot__code">优惠码：<b>{code}</b></span>}
       </div>
-      <a class="ad-slot__link" href={href} target="_blank" rel="noopener noreferrer">{cta}</a>
+      <a class="tslot__link" href={href} target="_blank" rel="noopener noreferrer">{cta}</a>
     </aside>
   )
 }
@@ -100,11 +100,11 @@ const rotating = slides.length > 1;
   // 换页时不会先闪一下第一条再淡入，看着就是连续播放。非轮播时这段直接跳过
   <script is:inline>
       (function () {
-        var KEY = 'tsb:ad-banner-clock';
-        var nodes = document.querySelectorAll('[data-banner][data-interval]');
+        var KEY = 'tsb:spotlight-clock';
+        var nodes = document.querySelectorAll('[data-rotator][data-interval]');
         for (var n = 0; n < nodes.length; n++) {
           var el = nodes[n];
-          var slides = el.querySelectorAll('.ad-banner__slide');
+          var slides = el.querySelectorAll('.tslot__frame');
           var count = slides.length;
           if (count < 2) continue;
           var interval = Number(el.dataset.interval) || 7000;
@@ -122,7 +122,7 @@ const rotating = slides.length > 1;
             slides[i].setAttribute('aria-hidden', i === frame ? 'false' : 'true');
             slides[i].tabIndex = i === frame ? 0 : -1;
           }
-          var dots = el.querySelectorAll('.ad-banner__dot');
+          var dots = el.querySelectorAll('.tslot__dot');
           for (var d = 0; d < dots.length; d++) dots[d].classList.toggle('is-active', d === frame);
           el.dataset.frame = String(frame);
         }
@@ -132,7 +132,7 @@ const rotating = slides.length > 1;
 
 <script>
   /** 全站共用一条时间轴：epoch 是第 0 帧的起点，换页、刷新都接着它算，不从头播 */
-  const CLOCK_KEY = 'tsb:ad-banner-clock';
+  const CLOCK_KEY = 'tsb:spotlight-clock';
 
   interface BannerClock {
     epoch: number;
@@ -169,13 +169,13 @@ const rotating = slides.length > 1;
   const instances: Array<{ stop: () => void; sync: () => void }> = [];
 
   const initBanners = () => {
-    document.querySelectorAll<HTMLElement>('[data-banner][data-interval]').forEach((el) => {
-      if (el.dataset.bannerReady === 'true') return;
-      const slides = Array.from(el.querySelectorAll<HTMLElement>('.ad-banner__slide'));
+    document.querySelectorAll<HTMLElement>('[data-rotator][data-interval]').forEach((el) => {
+      if (el.dataset.started === 'true') return;
+      const slides = Array.from(el.querySelectorAll<HTMLElement>('.tslot__frame'));
       if (slides.length < 2) return;
-      el.dataset.bannerReady = 'true';
+      el.dataset.started = 'true';
 
-      const dots = Array.from(el.querySelectorAll<HTMLButtonElement>('.ad-banner__dot'));
+      const dots = Array.from(el.querySelectorAll<HTMLButtonElement>('.tslot__dot'));
       const interval = Number(el.dataset.interval) || 7000;
       const count = slides.length;
       const clock = readClock(count, interval);
@@ -231,9 +231,9 @@ const rotating = slides.length > 1;
       };
 
       // 落位这一下不能带 450ms 淡入，否则换页时会看到「先退回去再淡过来」
-      el.classList.add('ad-banner--instant');
+      el.classList.add('tslot--instant');
       go(current);
-      window.requestAnimationFrame(() => window.requestAnimationFrame(() => el.classList.remove('ad-banner--instant')));
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => el.classList.remove('tslot--instant')));
       start();
 
       // 两张图都预解码，切帧时不会出现「先白一下再刷出来」

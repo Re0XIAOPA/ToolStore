@@ -209,21 +209,21 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
 
         {
           !isGone && promos.length > 0 && (
-            <div class="aside-promos" data-promo-list>
+            <div class="aside-deals" data-deal-list>
               {promos.map((promo) => (
                 <div
-                  class="aside-promo"
-                  data-promo-item
+                  class="aside-deal"
+                  data-deal-item
                   data-start={promo.start ?? ''}
                   data-end={isForeverEnd(promo.end ?? promo.until) ? '' : promo.end ?? promo.until ?? ''}
                 >
-                  <div class="aside-promo__top">
-                    <span class="aside-promo__name">{promo.name?.trim() || '优惠码'}</span>
-                    <code class="aside-promo__code">{promo.code}</code>
-                    <span class="aside-promo__state" data-promo-state hidden />
+                  <div class="aside-deal__top">
+                    <span class="aside-deal__name">{promo.name?.trim() || '优惠码'}</span>
+                    <code class="aside-deal__code">{promo.code}</code>
+                    <span class="aside-deal__state" data-deal-state hidden />
                   </div>
                   {(promo.note || promoWindow(promo)) && (
-                    <p class="aside-promo__meta">
+                    <p class="aside-deal__meta">
                       {promo.note}
                       {promo.note && promoWindow(promo) && ' · '}
                       {promoWindow(promo)}
@@ -717,12 +717,12 @@ const metaDescription = `${airport.name}${airport.tagline ? `：${airport.taglin
   /** 按访问者本地时间判断优惠码状态：过期整条加删除线并标注，未生效标注「未开始」 */
   const syncPromoState = () => {
     const now = Date.now();
-    document.querySelectorAll<HTMLElement>('[data-promo-item]').forEach((item) => {
+    document.querySelectorAll<HTMLElement>('[data-deal-item]').forEach((item) => {
       const start = parseMoment(item.dataset.start, 'start');
       const end = parseMoment(item.dataset.end, 'end');
       const expired = end !== null && now > end;
       const pending = start !== null && now < start;
-      const state = item.querySelector<HTMLElement>('[data-promo-state]');
+      const state = item.querySelector<HTMLElement>('[data-deal-state]');
       item.classList.toggle('is-expired', expired);
       item.classList.toggle('is-pending', pending);
       if (state) {

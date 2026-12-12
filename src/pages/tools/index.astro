@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Icon from '../../components/Icon.astro';
-import AdSlot from '../../components/AdSlot.astro';
+import Spotlight from '../../components/Spotlight.astro';
 import { tools, platformOrder } from '../../data/tools';
-import { adBanners } from '../../data/sponsors';
+import { showcases } from '../../data/showcase';
 
 /** 归档的客户端不进列表，只在 /archive 出现 */
 const activeTools = tools.filter((tool) => !tool.archivedAt);
@@ -73,7 +73,7 @@ const platformAliases: Record<string, string> = {
       当前显示 <strong id="tool-count" style="color: var(--ink);">{activeTools.length}</strong> 个条目。版本信息同步自官方 Release 与 App Store。
     </p>
 
-    <AdSlot id="tool-primary" banners={adBanners} />
+    <Spotlight id="tool-primary" banners={showcases} />
 
     <div class="grid grid--3" id="tool-grid">
       {
@@ -138,7 +138,6 @@ const platformAliases: Record<string, string> = {
     const input = document.querySelector<HTMLInputElement>('#tool-search');
     const countEl = document.getElementById('tool-count');
     const empty = document.getElementById('tool-empty');
-    const sponsor = document.querySelector<HTMLElement>('[data-ad-slot="tool-primary"]');
 
     const params = new URLSearchParams(location.search);
     const cats = new Set(catButtons.map((button) => button.dataset.cat ?? ''));
@@ -234,7 +233,6 @@ const platformAliases: Record<string, string> = {
 
       if (countEl) countEl.textContent = String(visible);
       if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
-      if (sponsor) sponsor.hidden = visible === 0;
     };
 
     catButtons.forEach((button) => {

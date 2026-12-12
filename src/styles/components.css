@@ -362,7 +362,7 @@
 }
 
 /* 优惠码：紫色，与特惠年付的琥珀色分开 */
-.chip--promo {
+.chip--coupon {
   background: rgba(122, 82, 220, 0.12);
   color: #6040b8;
   font-weight: 500;
@@ -1337,33 +1337,33 @@
 
 /* ---------- 优惠码（右上角「最近校对」下方，无卡片、两行一条） ---------- */
 
-.aside-promos {
+.aside-deals {
   margin-top: 16px;
   text-align: left;
 }
 
-.aside-promo {
+.aside-deal {
   margin-top: 12px;
 }
 
-.aside-promo:first-child {
+.aside-deal:first-child {
   margin-top: 0;
 }
 
-.aside-promo__top {
+.aside-deal__top {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 6px;
 }
 
-.aside-promo__name {
+.aside-deal__name {
   color: var(--blue);
   font-size: 12.5px;
   font-weight: 600;
 }
 
-.aside-promo__code {
+.aside-deal__code {
   display: inline;
   padding: 2px 7px;
   border-radius: 6px;
@@ -1377,7 +1377,7 @@
   box-decoration-break: clone;
 }
 
-.aside-promo__meta {
+.aside-deal__meta {
   margin: 2px 0 0;
   color: var(--muted);
   font-size: 11.5px;
@@ -1385,7 +1385,7 @@
 }
 
 /* 状态只用 11px 文字，不加底色，简单一点 */
-.aside-promo__state {
+.aside-deal__state {
   margin-left: auto;
   flex: none;
   color: var(--muted);
@@ -1394,22 +1394,22 @@
 }
 
 /* 过期：名称、优惠码、说明整条划掉，状态字不划 */
-.aside-promo.is-expired .aside-promo__name,
-.aside-promo.is-expired .aside-promo__code,
-.aside-promo.is-expired .aside-promo__meta {
+.aside-deal.is-expired .aside-deal__name,
+.aside-deal.is-expired .aside-deal__code,
+.aside-deal.is-expired .aside-deal__meta {
   opacity: 0.6;
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
   text-decoration-color: rgba(17, 24, 39, 0.35);
 }
 
-.aside-promo.is-expired .aside-promo__state {
+.aside-deal.is-expired .aside-deal__state {
   text-decoration: none;
 }
 
 /* 未开始 */
-.aside-promo.is-pending .aside-promo__state,
-.aside-promo.is-pending .aside-promo__meta {
+.aside-deal.is-pending .aside-deal__state,
+.aside-deal.is-pending .aside-deal__meta {
   color: #a35c00;
 }
 
@@ -1852,7 +1852,7 @@
 }
 
 /* ---------- 人工维护的推广展示位 ---------- */
-.ad-slot {
+.tslot {
   position: relative;
   display: flex;
   align-items: center;
@@ -1869,7 +1869,7 @@
   color: var(--muted);
 }
 
-.ad-slot::after {
+.tslot::after {
   position: absolute;
   right: -30px;
   bottom: -78px;
@@ -1881,7 +1881,7 @@
   pointer-events: none;
 }
 
-.ad-slot__label {
+.tslot__tag {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -1897,34 +1897,34 @@
   letter-spacing: .04em;
 }
 
-.ad-slot__content {
+.tslot__body {
   display: grid;
   gap: 4px;
   min-width: 0;
 }
 
-.ad-slot__title {
+.tslot__name {
   color: var(--ink-2);
   font-size: 15px;
   font-weight: 600;
 }
 
-.ad-slot__meta {
+.tslot__note {
   font-size: 13px;
 }
 
-.ad-slot__code {
+.tslot__code {
   color: var(--blue);
   font-size: 13px;
 }
 
-.ad-slot__code b {
+.tslot__code b {
   margin-left: 3px;
   font-family: var(--mono);
   letter-spacing: .06em;
 }
 
-.ad-slot__link {
+.tslot__link {
   position: relative;
   z-index: 1;
   flex: none;
@@ -1934,19 +1934,19 @@
   font-weight: 600;
 }
 
-.ad-slot__link:hover {
+.tslot__link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.ad-slot--compact {
+.tslot--tight {
   min-height: 92px;
   margin: 16px 0 24px;
   padding-block: 18px;
 }
 
 /* 图片版横条位：整块就是图，比例跟素材走（约 8:1），文字版的所有装饰与内边距都让位 */
-.ad-slot--image {
+.tslot--strip {
   display: block;
   min-height: 0;
   margin: 22px 0;
@@ -1957,12 +1957,12 @@
   background: var(--bg-soft);
 }
 
-.ad-slot--image::after {
+.tslot--strip::after {
   display: none;
 }
 
 /* 横幅抬起：位移只作用在整块（连图带标识一起动），图是 2 倍素材，2px 的重采样看不出来 */
-.ad-slot--image {
+.tslot--strip {
   transition:
     transform .24s var(--ease),
     box-shadow .24s var(--ease),
@@ -1970,7 +1970,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ad-slot--image:hover {
+  .tslot--strip:hover {
     transform: translateY(-3px);
     border-color: color-mix(in srgb, var(--blue) 32%, var(--line));
     box-shadow: 0 16px 34px -18px rgba(15, 23, 42, .35);
@@ -1979,23 +1979,23 @@
 
 /* 轮播：第一帧留在文档流里定高度（按素材比例），其余叠上去只做透明度切换，切换时不会跳高。
    后面的帧 proportion 不一致时按 cover 裁切，不会被撑成「放大的局部」 */
-.ad-banner__track {
+.tslot__stage {
   position: relative;
   display: block;
 }
 
-.ad-banner__slide {
+.tslot__frame {
   display: block;
   width: 100%;
 }
 
-.ad-banner__slide img {
+.tslot__frame img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.ad-banner[data-banner] .ad-banner__slide {
+.tslot--rotate[data-rotator] .tslot__frame {
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -2003,27 +2003,27 @@
   transition: opacity .45s var(--ease);
 }
 
-.ad-banner[data-banner] .ad-banner__slide:first-child {
+.tslot--rotate[data-rotator] .tslot__frame:first-child {
   position: relative;
 }
 
-.ad-banner[data-banner] .ad-banner__slide img {
+.tslot--rotate[data-rotator] .tslot__frame img {
   height: 100%;
   object-fit: cover;
 }
 
-.ad-banner[data-banner] .ad-banner__slide.is-active {
+.tslot--rotate[data-rotator] .tslot__frame.is-active {
   opacity: 1;
   pointer-events: auto;
 }
 
 /* 落位那一帧不要过渡：换页时直接站在该显示的那一条上 */
-.ad-banner.ad-banner--instant .ad-banner__slide {
+.tslot--rotate.tslot--instant .tslot__frame {
   transition: none;
 }
 
 /* 圆点装进白药丸里：素材底色普遍很浅，纯白点压上去会看不见 */
-.ad-banner__dots {
+.tslot__pager {
   position: absolute;
   right: 12px;
   bottom: 10px;
@@ -2038,7 +2038,7 @@
   background: rgba(255, 255, 255, .94);
 }
 
-.ad-banner__dot {
+.tslot__dot {
   width: 14px;
   height: 3px;
   padding: 0;
@@ -2049,28 +2049,27 @@
   transition: background-color .2s var(--ease), width .2s var(--ease);
 }
 
-.ad-banner__dot:hover {
+.tslot__dot:hover {
   background: rgba(15, 23, 42, .38);
 }
 
-.ad-banner__dot.is-active {
+.tslot__dot.is-active {
   width: 20px;
   background: rgba(15, 23, 42, .62);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ad-slot--image,
-  .ad-banner[data-banner] .ad-banner__slide,
-  .ad-banner__dot {
+  .tslot--strip,
+  .tslot--rotate[data-rotator] .tslot__frame,
+  .tslot__dot {
     transition: none;
   }
 }
 
-/* 图上的推广标识压左上角，保持「这是广告」的可辨识度。
+/* 图上的推广标识压左上角，保持「这是推广」的可辨识度。
    卡片圆角是 28px，8px 内缩会落到圆弧外被裁掉一角，所以统一内缩 12px。
    底色用接近不透明的白 + 深灰字：素材底色都很浅，半透明会让字糊在图上 */
-.ad-slot--image .ad-slot__label,
-.sponsor-card--image .sponsor-card__mark {
+.tslot--strip .tslot__tag {
   position: absolute;
   top: 12px;
   left: 12px;
@@ -2091,7 +2090,7 @@
 }
 
 /* 信息流推广位：和目录卡片同一网格，不另占一整行。 */
-.ad-slot--card {
+.tslot--tile {
   display: grid;
   align-content: center;
   gap: 12px;
@@ -2102,108 +2101,28 @@
   border-radius: var(--radius-md);
 }
 
-.ad-slot--card::after {
+.tslot--tile::after {
   right: -74px;
   bottom: -96px;
   width: 210px;
   height: 210px;
 }
 
-.ad-slot--card .ad-slot__content {
+.tslot--tile .tslot__body {
   gap: 6px;
 }
 
-.ad-slot--card .ad-slot__meta {
+.tslot--tile .tslot__note {
   max-width: 22ch;
   line-height: 1.55;
 }
 
-.ad-slot--card .ad-slot__link {
+.tslot--tile .tslot__link {
   margin: 2px 0 0;
 }
 
-/* 目录首位推广卡：复用机场 / 工具卡的骨架，只替换内容。 */
-.sponsor-card {
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--blue) 36%, var(--line));
-  background: linear-gradient(145deg, color-mix(in srgb, var(--blue) 6%, #fff), #fff 66%);
-}
-
-/* 图片版推广卡：高度跟着同一行的内容卡走（自带高度塌成 0，靠网格 stretch 撑满），
-   图按 cover 居中裁切；min-height 兜住单列时没邻居的情况 */
-.sponsor-card--image {
-  position: relative;
-  display: block;
-  padding: 0;
-  min-height: 220px;
-  overflow: hidden;
-  border-style: solid;
-  border-color: color-mix(in srgb, var(--blue) 28%, var(--line));
-  background: #f7f9fc;
-}
-
-/* cover 铺满固定尺寸的格子，比例对不上时只裁左右两边的空白，不裁顶部 logo 和底部按钮 */
-.sponsor-card--image .sponsor-card__image {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.sponsor-card__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  flex: none;
-  border-radius: 16px;
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: .04em;
-}
-
-.sponsor-card__badge {
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: var(--blue-soft);
-  color: var(--blue);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .04em;
-}
-
-.sponsor-card__note {
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.sponsor-card__code {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 7px;
-  border-radius: 6px;
-  background: rgba(59, 130, 246, .08);
-  color: var(--blue);
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .04em;
-}
-
-.sponsor-card__meta {
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
 @media (max-width: 640px) {
-  .ad-slot {
+  .tslot {
     min-height: 104px;
     align-items: flex-start;
     flex-wrap: wrap;
@@ -2212,24 +2131,24 @@
     padding: 18px;
   }
 
-  .ad-slot__content {
+  .tslot__body {
     flex: 1 1 calc(100% - 72px);
   }
 
-  .ad-slot__meta {
+  .tslot__note {
     line-height: 1.5;
   }
 
-  .ad-slot__link {
+  .tslot__link {
     width: 100%;
     margin-left: 0;
   }
 
-  .ad-slot--card {
+  .tslot--tile {
     min-height: 180px;
   }
 
-  .ad-slot--card .ad-slot__link {
+  .tslot--tile .tslot__link {
     width: auto;
   }
 }

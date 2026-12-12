@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
-import AdSlot from '../../components/AdSlot.astro';
+import Spotlight from '../../components/Spotlight.astro';
 import { paidAirports, freeAirports, goneAirports, lineLabels, lineOrder } from '../../data/airports';
 import { badgeWeight, compareName } from '../../lib/sort';
 import type { Airport } from '../../data/types';
 import { withBase } from '../../lib/url';
-import { adBanners } from '../../data/sponsors';
+import { showcases } from '../../data/showcase';
 
 /**
  * 列表默认按「更新时间」倒序，常规 / 热门仍然霸在最前面（组内按时间）。
@@ -113,7 +113,7 @@ const weakText = (airport: Airport) =>
       </div>
     </div>
 
-    <AdSlot id="airport-primary" banners={adBanners} />
+    <Spotlight id="airport-primary" banners={showcases} />
 
     <div class="grid grid--3 airport-grid" id="airport-grid">
       {

@@ -476,7 +476,7 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
        * 只隐藏、不删除，时间没到或者标签本来就没有有效期时保持原样；
        * 页面停留超过一分钟会重新判定，部署后不用重新构建也能自动消失。
        */
-      type PromoChipWindow = Window & { __toolstorePromoChipBound?: boolean };
+      type CouponChipWindow = Window & { __toolstoreCouponChipBound?: boolean };
       type PromoWindowData = { start?: string; end?: string };
 
       /** 解析 YYYY-MM-DD 或 YYYY-MM-DD HH:mm / :ss；只写日期时，start 取当天 00:00、end 取当天 23:59:59 */
@@ -497,12 +497,12 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
         return new Date(year, month - 1, safeDay, hours, minutes, seconds, 0).getTime();
       };
 
-      const syncPromoChips = () => {
+      const syncCouponChips = () => {
         const now = Date.now();
-        document.querySelectorAll<HTMLElement>('[data-promo-chip]').forEach((chip) => {
+        document.querySelectorAll<HTMLElement>('[data-coupon-chip]').forEach((chip) => {
           let windows: PromoWindowData[] = [];
           try {
-            windows = JSON.parse(chip.dataset.promos ?? '[]');
+            windows = JSON.parse(chip.dataset.coupons ?? '[]');
           } catch {
             windows = [];
           }
@@ -519,17 +519,17 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
         });
       };
 
-      const promoChipWindow = window as PromoChipWindow;
-      if (!promoChipWindow.__toolstorePromoChipBound) {
-        promoChipWindow.__toolstorePromoChipBound = true;
-        document.addEventListener('astro:page-load', syncPromoChips);
+      const couponChipWindow = window as CouponChipWindow;
+      if (!couponChipWindow.__toolstoreCouponChipBound) {
+        couponChipWindow.__toolstoreCouponChipBound = true;
+        document.addEventListener('astro:page-load', syncCouponChips);
         // 不再 60s 轮询：页面长期开着时不该一直占主线程，回到前台再判定一次就够
         document.addEventListener('visibilitychange', () => {
-          if (!document.hidden) syncPromoChips();
+          if (!document.hidden) syncCouponChips();
         });
-        window.addEventListener('focus', syncPromoChips);
+        window.addEventListener('focus', syncCouponChips);
       }
-      syncPromoChips();
+      syncCouponChips();
     </script>
   </body>
 </html>

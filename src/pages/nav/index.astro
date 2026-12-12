@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AppIcon from '../../components/AppIcon.astro';
 import Icon from '../../components/Icon.astro';
-import AdSlot from '../../components/AdSlot.astro';
+import Spotlight from '../../components/Spotlight.astro';
 import { navCategories, navItemCount } from '../../data/nav';
-import { adBanners } from '../../data/sponsors';
+import { showcases } from '../../data/showcase';
 
 const summary = navCategories.map((category) => {
   const counts: Record<string, number> = {};
@@ -52,7 +52,7 @@ const subCount = (categoryId: string, subId: string) =>
       共 <strong id="nav-count" style="color: var(--ink);">{navItemCount}</strong> 个站点。外部链接会在新窗口打开。
     </p>
 
-    <AdSlot id="nav-list" compact banners={adBanners} />
+    <Spotlight id="nav-list" compact banners={showcases} />
 
     <div id="nav-sections">
       {
