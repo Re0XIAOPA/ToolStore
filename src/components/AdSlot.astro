@@ -43,7 +43,7 @@ const rotating = slides.length > 1;
       class:list={['ad-slot', 'ad-slot--image', rotating && 'ad-banner']}
       data-ad-slot={id}
       data-banner={rotating ? '' : undefined}
-      data-interval="6000"
+      data-interval="7000"
       aria-label="广告位"
     >
       <div class="ad-banner__track">
@@ -61,7 +61,8 @@ const rotating = slides.length > 1;
               alt={slide.alt}
               width="2304"
               height="288"
-              loading={i === 0 ? 'eager' : 'lazy'}
+              loading="eager"
+              fetchpriority={i === 0 ? 'high' : 'low'}
               decoding="async"
             />
           </a>
@@ -106,7 +107,7 @@ const rotating = slides.length > 1;
           var slides = el.querySelectorAll('.ad-banner__slide');
           var count = slides.length;
           if (count < 2) continue;
-          var interval = Number(el.dataset.interval) || 6000;
+          var interval = Number(el.dataset.interval) || 7000;
           var frame = 0;
           try {
             var clock = JSON.parse(sessionStorage.getItem(KEY) || 'null');
@@ -164,6 +165,9 @@ const rotating = slides.length > 1;
     }
   };
 
+  /** 活着的轮播实例，换页 / 切后台时要用 */
+  const instances: Array<{ stop: () => void; sync: () => void }> = [];
+
   const initBanners = () => {
     document.querySelectorAll<HTMLElement>('[data-banner][data-interval]').forEach((el) => {
       if (el.dataset.bannerReady === 'true') return;
@@ -172,7 +176,7 @@ const rotating = slides.length > 1;
       el.dataset.bannerReady = 'true';
 
       const dots = Array.from(el.querySelectorAll<HTMLButtonElement>('.ad-banner__dot'));
-      const interval = Number(el.dataset.interval) || 6000;
+      const interval = Number(el.dataset.interval) || 7000;
       const count = slides.length;
       const clock = readClock(count, interval);
       const frameAt = (now: number) => Math.floor((now - clock.epoch) / interval);
@@ -232,6 +236,14 @@ const rotating = slides.length > 1;
       window.requestAnimationFrame(() => window.requestAnimationFrame(() => el.classList.remove('ad-banner--instant')));
       start();
 
+      // 两张图都预解码，切帧时不会出现「先白一下再刷出来」
+      slides.forEach((slide) => {
+        const img = slide.querySelector('img');
+        if (img && typeof img.decode === 'function') img.decode().catch(() => {});
+      });
+
+      instances.push({ stop, sync: () => !pausedAt && start() });
+
       // 悬停、聚焦都停，移开继续；切到后台的时间由时间轴自己吸收，不单独监听
       el.addEventListener('mouseenter', pause);
       el.addEventListener('mouseleave', resume);
@@ -254,4 +266,18 @@ const rotating = slides.length > 1;
 
   initBanners();
   document.addEventListener('astro:page-load', initBanners);
+
+  // 换页（ClientRouter 会整块换掉 DOM）之前先把旧实例的计时器停掉：
+  // 不停的话每翻一页就多一个还在跑的定时器，翻十几页就是十几个空转，久了就是卡顿和内存涨
+  document.addEventListener('astro:before-swap', () => {
+    instances.forEach((item) => item.stop());
+    instances.length = 0;
+  });
+
+  window.addEventListener('pagehide', () => instances.forEach((item) => item.stop()));
+
+  // 从后台标签页回来：后台的定时器被浏览器节流了，回来立刻按时间轴对齐一次，不用等它自然醒
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) instances.forEach((item) => item.sync());
+  });
 </script>

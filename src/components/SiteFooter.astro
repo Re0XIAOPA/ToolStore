@@ -57,7 +57,7 @@ const year = new Date().getFullYear();
           <a href="https://ygpy.net/" target="_blank" rel="noopener noreferrer">友链 · 一个朋友</a>
         </li>
         <li>
-          <a href="https://t.me/ToolStore" target="_blank" rel="noopener noreferrer">友链 · AutoScrapeFreeNodes「免费节点」</a>
+          <a href="https://asfn.awafuns.cn" target="_blank" rel="noopener noreferrer">友链 · ASFN「免费节点」</a>
         </li>
         <li>
           <a href="https://guatizi.com" target="_blank" rel="noopener noreferrer">友链 · 挂梯子</a>
@@ -71,6 +71,7 @@ const year = new Date().getFullYear();
     <div class="footer-col">
       <h4>条款</h4>
       <ul>
+        <li><a href={withBase('/legal')}>条款与政策</a></li>
         <li><a href={withBase('/legal/terms')}>用户协议</a></li>
         <li><a href={withBase('/legal/privacy')}>隐私政策</a></li>
         <li><a href={withBase('/legal/content')}>内容规范</a></li>
@@ -83,7 +84,7 @@ const year = new Date().getFullYear();
   <div class="footer-bottom">
     <div class="footer-bottom__inner">
       <span class="footer-meta">
-        <span>Copyright © 2023–{year} ToolStore. All rights reserved.</span>
+        <span>Copyright © 2023–{year} <a href={withBase('/')} rel="noopener noreferrer" style="text-decoration: underline;">ToolStore</a>. All rights reserved.</span>
         <span class="footer-views" aria-label="访问统计">
           <span>累计访问 <strong id="finicount_views" data-views="total" class="is-loading">—</strong></span>
           <span class="footer-views__sep">·</span>
@@ -91,7 +92,9 @@ const year = new Date().getFullYear();
         </span>
       </span>
       <span class="footer-stack">
-        Astro · TypeScript · Cloudflare Pages
+        <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> ·   
+        <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer">TypeScript</a> · 
+        <a href="https://cloudflare.com/pages" target="_blank" rel="noopener noreferrer">Cloudflare Pages</a>
         <span class="footer-stack__sep">/</span>
         <a href="https://useanimations.com/" target="_blank" rel="noopener noreferrer">useAnimations</a> ·
         <a href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener noreferrer">lottie-web</a> ·
