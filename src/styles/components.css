@@ -2017,6 +2017,11 @@
   pointer-events: auto;
 }
 
+/* 落位那一帧不要过渡：换页时直接站在该显示的那一条上 */
+.ad-banner.ad-banner--instant .ad-banner__slide {
+  transition: none;
+}
+
 /* 圆点装进白药丸里：素材底色普遍很浅，纯白点压上去会看不见 */
 .ad-banner__dots {
   position: absolute;

@@ -94,22 +94,95 @@ const rotating = slides.length > 1;
   )
 }
 
+{
+  // 同步脚本：在首次绘制前就把「按共同时间轴该显示的那一帧」放上去，
+  // 换页时不会先闪一下第一条再淡入，看着就是连续播放。非轮播时这段直接跳过
+  <script is:inline>
+      (function () {
+        var KEY = 'tsb:ad-banner-clock';
+        var nodes = document.querySelectorAll('[data-banner][data-interval]');
+        for (var n = 0; n < nodes.length; n++) {
+          var el = nodes[n];
+          var slides = el.querySelectorAll('.ad-banner__slide');
+          var count = slides.length;
+          if (count < 2) continue;
+          var interval = Number(el.dataset.interval) || 6000;
+          var frame = 0;
+          try {
+            var clock = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+            if (clock && clock.count === count && clock.interval === interval) {
+              var passed = Math.floor((Date.now() - clock.epoch) / interval);
+              if (passed > 0) frame = passed % count;
+            }
+          } catch (err) {}
+          if (!(frame >= 0 && frame < count)) frame = 0;
+          for (var i = 0; i < count; i++) {
+            slides[i].classList.toggle('is-active', i === frame);
+            slides[i].setAttribute('aria-hidden', i === frame ? 'false' : 'true');
+            slides[i].tabIndex = i === frame ? 0 : -1;
+          }
+          var dots = el.querySelectorAll('.ad-banner__dot');
+          for (var d = 0; d < dots.length; d++) dots[d].classList.toggle('is-active', d === frame);
+          el.dataset.frame = String(frame);
+        }
+      })();
+    </script>
+}
+
 <script>
+  /** 全站共用一条时间轴：epoch 是第 0 帧的起点，换页、刷新都接着它算，不从头播 */
+  const CLOCK_KEY = 'tsb:ad-banner-clock';
+
+  interface BannerClock {
+    epoch: number;
+    count: number;
+    interval: number;
+  }
+
+  const readClock = (count: number, interval: number): BannerClock => {
+    try {
+      const raw = sessionStorage.getItem(CLOCK_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as BannerClock;
+        if (saved && saved.count === count && saved.interval === interval && Number.isFinite(saved.epoch)) {
+          return saved;
+        }
+      }
+    } catch {
+      /* 隐私模式读不到 sessionStorage，退化成单页时间轴 */
+    }
+    const fresh: BannerClock = { epoch: Date.now(), count, interval };
+    writeClock(fresh);
+    return fresh;
+  };
+
+  const writeClock = (clock: BannerClock) => {
+    try {
+      sessionStorage.setItem(CLOCK_KEY, JSON.stringify(clock));
+    } catch {
+      /* 存不了就算了，本次页面照样轮播 */
+    }
+  };
+
   const initBanners = () => {
-    document.querySelectorAll<HTMLElement>('[data-banner]').forEach((el) => {
+    document.querySelectorAll<HTMLElement>('[data-banner][data-interval]').forEach((el) => {
       if (el.dataset.bannerReady === 'true') return;
       const slides = Array.from(el.querySelectorAll<HTMLElement>('.ad-banner__slide'));
       if (slides.length < 2) return;
       el.dataset.bannerReady = 'true';
 
       const dots = Array.from(el.querySelectorAll<HTMLButtonElement>('.ad-banner__dot'));
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
       const interval = Number(el.dataset.interval) || 6000;
-      let current = 0;
+      const count = slides.length;
+      const clock = readClock(count, interval);
+      const frameAt = (now: number) => Math.floor((now - clock.epoch) / interval);
+      /** 换页（ClientRouter 会换掉整块 DOM）后按共同时间轴直接落到该显示的那一帧 */
+      let current = ((frameAt(Date.now()) % count) + count) % count;
       let timer = 0;
+      let pausedAt = 0;
 
       const go = (next: number) => {
-        current = (next + slides.length) % slides.length;
+        current = ((next % count) + count) % count;
         slides.forEach((slide, i) => {
           const active = i === current;
           slide.classList.toggle('is-active', active);
@@ -119,35 +192,63 @@ const rotating = slides.length > 1;
         dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
       };
 
+      /** 对齐到时间轴上的下一个整点再唤醒，不做固定 setInterval，长时间挂着也不会漂 */
+      const step = () => {
+        timer = 0;
+        const tick = frameAt(Date.now());
+        if ((((tick % count) + count) % count) !== current) go(tick);
+        const nextAt = clock.epoch + (tick + 1) * interval;
+        timer = window.setTimeout(step, Math.max(200, nextAt - Date.now()));
+      };
+
       const stop = () => {
-        window.clearInterval(timer);
+        window.clearTimeout(timer);
         timer = 0;
       };
 
       const start = () => {
         stop();
-        if (reduce.matches) return;
-        timer = window.setInterval(() => go(current + 1), interval);
+        step();
       };
 
-      go(0);
+      /** 暂停 = 把时间轴整体往后推，暂停时长不算进播放进度，换页后也一致 */
+      const pause = () => {
+        if (pausedAt) return;
+        pausedAt = Date.now();
+        stop();
+      };
+
+      const resume = () => {
+        if (!pausedAt) return start();
+        clock.epoch += Date.now() - pausedAt;
+        pausedAt = 0;
+        writeClock(clock);
+        start();
+      };
+
+      // 落位这一下不能带 450ms 淡入，否则换页时会看到「先退回去再淡过来」
+      el.classList.add('ad-banner--instant');
+      go(current);
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => el.classList.remove('ad-banner--instant')));
       start();
 
-      // 悬停、聚焦、切到后台都暂停，别在用户看的时候翻页
-      el.addEventListener('mouseenter', stop);
-      el.addEventListener('mouseleave', start);
-      el.addEventListener('focusin', stop);
-      el.addEventListener('focusout', start);
-      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+      // 悬停、聚焦都停，移开继续；切到后台的时间由时间轴自己吸收，不单独监听
+      el.addEventListener('mouseenter', pause);
+      el.addEventListener('mouseleave', resume);
+      el.addEventListener('focusin', pause);
+      el.addEventListener('focusout', resume);
 
       dots.forEach((dot, i) =>
         dot.addEventListener('click', () => {
+          const now = Date.now();
+          // 手动跳到某一帧：把那帧的开头设成新的时间轴起点
+          clock.epoch = now - i * interval;
+          writeClock(clock);
+          pausedAt = 0;
           go(i);
           start();
         })
       );
-
-      reduce.addEventListener('change', () => (reduce.matches ? stop() : start()));
     });
   };
 
