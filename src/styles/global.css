@@ -418,7 +418,7 @@ button {
   letter-spacing: -0.015em;
 }
 
-.brand svg {
+.brand :is(svg, .brand-mark) {
   display: block;
   flex: none;
 }
@@ -841,7 +841,7 @@ button {
   font-weight: 600;
 }
 
-.footer-brand svg {
+.footer-brand :is(svg, .brand-mark) {
   display: block;
   flex: none;
 }
