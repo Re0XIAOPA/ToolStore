@@ -13,6 +13,8 @@ interface Props {
   href?: string;
   cta?: string;
   code?: string;
+  /** 配了图就整块显示图片（约 8:1），文字版自动回退 */
+  image?: string;
 }
 
 const {
@@ -24,15 +26,27 @@ const {
   href = withBase('/legal/advertise'),
   cta = '申请合作',
   code,
+  image,
 } = Astro.props;
 ---
 
-<aside class:list={['ad-slot', compact && 'ad-slot--compact', variant === 'card' && 'ad-slot--card']} data-ad-slot={id} aria-label="广告位">
-  <span class="ad-slot__label">{code ? '推广' : '广告位'}</span>
-  <div class="ad-slot__content">
-    <span class="ad-slot__title">{title}</span>
-    <span class="ad-slot__meta">{meta}</span>
-    {code && <span class="ad-slot__code">优惠码：<b>{code}</b></span>}
-  </div>
-  <a class="ad-slot__link" href={href} target="_blank" rel="noopener noreferrer">{cta}</a>
-</aside>
+{
+  image ? (
+    <aside class="ad-slot ad-slot--image" data-ad-slot={id} aria-label="广告位">
+      <a class="ad-slot__media" href={href} target="_blank" rel="noopener noreferrer">
+        <img src={withBase(image)} alt={title} width="2304" height="288" loading="lazy" decoding="async" />
+      </a>
+      <span class="ad-slot__label">推广</span>
+    </aside>
+  ) : (
+    <aside class:list={['ad-slot', compact && 'ad-slot--compact', variant === 'card' && 'ad-slot--card']} data-ad-slot={id} aria-label="广告位">
+      <span class="ad-slot__label">{code ? '推广' : '广告位'}</span>
+      <div class="ad-slot__content">
+        <span class="ad-slot__title">{title}</span>
+        <span class="ad-slot__meta">{meta}</span>
+        {code && <span class="ad-slot__code">优惠码：<b>{code}</b></span>}
+      </div>
+      <a class="ad-slot__link" href={href} target="_blank" rel="noopener noreferrer">{cta}</a>
+    </aside>
+  )
+}
