@@ -257,26 +257,31 @@
   list-style: none;
 }
 
-/* 文档卡片悬停轻抬：位移用 top，且过渡走 steps(N)。
-   dpr=1 时，连续位移会让文字每帧落在不同的亚像素位置，ClearType 反复重栅格化，
-   看起来字在「跳」、边缘颜色发闪；steps 让位移只取整数像素，文字始终落在同一
-   像素相位上，渲染结果逐帧一致。N 等于位移的像素数。 */
+/* 文档卡片悬停轻抬：位移走 transform，并且让卡片常驻一个合成层。
+   站点全局是 -webkit-font-smoothing: antialiased（本来就是灰度抗锯齿），所以层化不会
+   带来 ClearType → 灰度的切换闪。常驻层之后，过渡期间只是整层平移，文字不再逐帧按
+   设备像素重新栅格化 —— 125% / 150% 缩放下也不会抖。之前用 top + steps(N) 是为了
+   避开重栅格化，代价是位移一格一格跳，反而像没有过渡。 */
 .legal-list a {
   position: relative;
-  top: 0;
   display: grid;
   gap: 6px;
   padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel);
-  transition: top 0.22s steps(2, end), border-color 0.2s var(--ease),
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.22s var(--ease), border-color 0.2s var(--ease),
     box-shadow 0.22s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .legal-list a {
+    will-change: transform;
+  }
+
   .legal-list a:hover {
-    top: -2px;
+    transform: translate3d(0, -2px, 0);
     border-color: var(--line-strong);
     box-shadow: var(--shadow-md);
   }
@@ -432,7 +437,7 @@
 
 .doc-nav__item {
   position: relative;
-  top: 0;
+  transform: translate3d(0, 0, 0);
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -440,14 +445,18 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
-  transition: border-color 0.2s var(--ease), top 0.2s steps(2, end);
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-/* 上下篇卡片同样走 top + steps，别让提示语在过渡里抖 */
+/* 上下篇卡片同样常驻合成层，位移只做整层平移 */
 @media (hover: hover) and (pointer: fine) {
+  .doc-nav__item {
+    will-change: transform;
+  }
+
   .doc-nav__item:hover {
     border-color: rgba(0, 113, 227, 0.35);
-    top: -2px;
+    transform: translate3d(0, -2px, 0);
   }
 }
 

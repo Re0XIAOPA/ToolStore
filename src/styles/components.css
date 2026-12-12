@@ -85,24 +85,28 @@
   /* 只跳过外部重排传播，不跳过绘制：content-visibility: auto 在 iOS 上会让卡片先画成空白块再补内容 */
   contain: layout style;
   position: relative;
-  top: 0;
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
   border-radius: var(--radius-xl);
   background: var(--panel);
   padding: 28px;
-  transition: top 0.35s steps(4, end), box-shadow 0.35s var(--ease),
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
     border-color 0.35s var(--ease);
 }
 
 /* 触屏上 :hover 会「粘住」，卡片点开后一直保持抬起和阴影，所以只在有鼠标的设备启用。
-   位移用 top 而不是 transform：transform 会把卡片提到合成层，层内文字的抗锯齿
-   从 ClearType 切换成灰度，100% 缩放下小字会「闪一下」且边缘发虚；过渡再用 steps(N)
-   把位移量化成整数像素，文字不会逐帧落在亚像素位置上重新栅格化。 */
+   位移走 transform 并让卡片常驻合成层：全站是 -webkit-font-smoothing: antialiased，
+   本来就是灰度抗锯齿，层化不会有 ClearType → 灰度的切换闪；常驻层之后过渡只是整层
+   平移，文字不再逐帧按设备像素重新栅格化，125% / 150% 缩放也不抖。 */
 @media (hover: hover) and (pointer: fine) {
+  .card {
+    will-change: transform;
+  }
+
   .card:hover {
-    top: -4px;
+    transform: translate3d(0, -4px, 0);
     border-color: transparent;
     box-shadow: var(--shadow-md);
   }
@@ -1595,7 +1599,6 @@
 
 .gallery-card {
   position: relative;
-  top: 0;
   /* 固定宽度的缩略卡，比例跟素材走：16:9、16:10、9:16 都各自成一张 */
   flex: 0 0 auto;
   width: clamp(180px, 19vw, 268px);
@@ -1608,7 +1611,8 @@
   background: #fff;
   cursor: zoom-in;
   scroll-snap-align: start;
-  transition: top 0.18s steps(2, end), border-color 0.18s ease, box-shadow 0.18s ease;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.18s var(--ease), border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .gallery-card img {
@@ -1619,8 +1623,12 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .gallery-card {
+    will-change: transform;
+  }
+
   .gallery-card:hover {
-    top: -2px;
+    transform: translate3d(0, -2px, 0);
     border-color: rgba(0, 122, 255, 0.5);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   }

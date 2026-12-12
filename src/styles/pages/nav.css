@@ -110,7 +110,6 @@
 
 .nav-card {
   position: relative;
-  top: 0;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -118,17 +117,21 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: #fff;
-  transition: top 0.3s steps(3, end), box-shadow 0.3s var(--ease),
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
     border-color 0.3s var(--ease);
 }
 
-/* 抬卡片用 top 位移而不是 transform：transform（含 translate3d）会把卡片提到
-   合成层，层内文字的抗锯齿从 ClearType 切成灰度，100% 缩放下 11px 的标签会
-   「闪一下」；过渡用 steps(3) 把位移量化成整数像素，标题与标签不会逐帧落在
-   亚像素位置上重新栅格化，看起来才是「整块抬起来」而不是字在跳 */
+/* 抬卡片走 transform，并让卡片常驻合成层：站点全局 -webkit-font-smoothing:
+   antialiased，本来就是灰度抗锯齿，层化不会出现 ClearType → 灰度的切换闪；
+   常驻层之后过渡只是整层平移，11px 标签也不逐帧重新栅格化。 */
 @media (hover: hover) and (pointer: fine) {
+  .nav-card {
+    will-change: transform;
+  }
+
   .nav-card:hover {
-    top: -3px;
+    transform: translate3d(0, -3px, 0);
     border-color: transparent;
     box-shadow: var(--shadow-md);
   }
