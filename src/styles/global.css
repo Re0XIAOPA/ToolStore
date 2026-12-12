@@ -3272,8 +3272,10 @@ button {
     border-color 0.3s var(--ease);
 }
 
+/* 抬卡片用 3D 位移：直接落到合成层上做位移，而不是每帧重新栅格化，
+   卡片里 11px 的标签文字才不会在过渡期间闪来闪去 */
 .nav-card:hover {
-  transform: translateY(-3px);
+  transform: translate3d(0, -3px, 0);
   border-color: transparent;
   box-shadow: var(--shadow-md);
 }
@@ -3313,7 +3315,9 @@ button {
   color: var(--ink-2);
   font-size: 11px;
   font-weight: 500;
-  line-height: 1;
+  /* 行高撑满胶囊高度：文字盒正好 18px，垂直居中落在整数像素上，
+     小字不会半像素对齐导致发虚、hover 时看着像在抖 */
+  line-height: 18px;
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
@@ -4767,6 +4771,9 @@ button {
   list-style: none;
 }
 
+/* 文档卡片悬停只换边框和阴影，不做位移：
+   卡片里有 11px 的小标签，translateY 会让整块在合成层里重新栅格化，
+   文字在小胶囊里看起来会「抖一下」，所以这里刻意不抬。 */
 .legal-list a {
   display: grid;
   gap: 6px;
@@ -4774,14 +4781,12 @@ button {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel);
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease),
-    transform 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .legal-list a:hover {
   border-color: var(--line-strong);
   box-shadow: var(--shadow-md);
-  transform: translateY(-1px);
 }
 
 .legal-list__head {
