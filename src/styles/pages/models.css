@@ -1,0 +1,209 @@
+/* ---------- 模型榜 ---------- */
+
+.model-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin: 0 0 16px;
+}
+
+.model-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.model-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+}
+
+.model-table {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.model-row {
+  display: grid;
+  grid-template-columns: 44px minmax(176px, 1.6fr) 62px 58px 78px 74px 88px 88px 62px 152px;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.model-row[hidden] {
+  display: none;
+}
+
+.model-row--head {
+  border-top: 0;
+  background: rgba(251, 251, 253, 0.92);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  backdrop-filter: saturate(160%) blur(10px);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.model-cell--date {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.model-cell--rank {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.model-cell--name {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+/* 表头「模型」跟着内容缩进：和图标同宽 + 间距，让列标题压住模型名，而不是压住图标 */
+.model-row--head .model-cell--name {
+  padding-left: 51px;
+}
+
+/* 厂商标：有官方矢量标的放图标，没有的用首字母块，尺寸与灰阶统一 */
+.model-brand {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.model-brand img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+
+.model-brand__mono {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  background: #f1f1f4;
+  color: #54545c;
+  font-size: 17px;
+  font-weight: 660;
+  letter-spacing: 0;
+}
+
+.model-text {
+  min-width: 0;
+}
+
+.model-name {
+  display: block;
+  color: var(--ink);
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.model-vendor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.model-vendor__flag {
+  width: 17px;
+  height: 12px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.model-cell--num {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.model-cell__k {
+  display: none;
+}
+
+/* 有 Arena 分的行，数字稍微加重，扫一眼就能挑出来 */
+.model-cell--score.is-scored {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.model-tag {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.045);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.model-tag--open {
+  background: rgba(18, 165, 148, 0.1);
+  color: #0f8a7c;
+}
+
+@media (max-width: 900px) {
+  .model-row {
+    grid-template-columns: 28px 1fr;
+    row-gap: 3px;
+    padding: 13px 14px;
+  }
+
+  .model-row--head {
+    display: none;
+  }
+
+  .model-cell--date {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+
+  .model-cell--rank {
+    grid-row: span 4;
+    align-self: start;
+    padding-top: 2px;
+  }
+
+  .model-cell--num,
+  .model-cell--tags {
+    grid-column: 2;
+    text-align: left;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .model-cell__k {
+    display: inline-block;
+    width: 46px;
+    color: rgba(0, 0, 0, 0.35);
+  }
+}
+

@@ -1,0 +1,134 @@
+/* ---------- 归档 ---------- */
+
+/* 已归档徽章：比普通 chip 更沉，一眼能看出不是现行内容 */
+.chip--archive {
+  background: #f2efea;
+  color: #7a6f62;
+}
+
+/* 归档横幅：文档 / 工具详情页共用 */
+.archive-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 12px;
+  margin-bottom: 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #c9bda9;
+  border-radius: 12px;
+  background: #faf8f4;
+}
+
+.archive-banner p {
+  flex: 1 1 320px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.archive-banner strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.archive-banner a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 归档正文：链接灰掉且点不动（脚本还会拦 click，双保险） */
+.doc-body--locked a {
+  color: var(--muted-2);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line-strong);
+  pointer-events: none;
+  cursor: default;
+}
+
+.doc-body--locked img {
+  opacity: 0.92;
+}
+
+/* 已关闭的评论区：保留标题，不留空白 iframe，也不要留一大段空档 */
+.comments--closed {
+  margin-top: 32px;
+  padding-bottom: 40px;
+}
+
+.comments--closed .comments__head {
+  margin-bottom: 0;
+  padding-top: 22px;
+}
+
+/* 归档总页 */
+.archive-index .docs-group__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.archive-group__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.archive-group__hint {
+  margin: -6px 0 0;
+  color: var(--muted-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.legal-list .archive-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.archive-item__main {
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.archive-item__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  text-align: right;
+}
+
+.archive-item__meta {
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+.archive-empty {
+  margin: 32px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .archive-item__side {
+    align-items: flex-start;
+    text-align: left;
+  }
+}

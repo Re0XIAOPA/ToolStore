@@ -1,0 +1,160 @@
+/* ---------- 更新日志 ---------- */
+
+.log {
+  margin-top: 12px;
+}
+
+.log-item {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 44px;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+
+.log-item:first-child {
+  border-top: 0;
+  padding-top: 28px;
+}
+
+.log-date {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.log-date strong {
+  display: block;
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.log-date span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+}
+
+.log-content h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.log-content ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log-content li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.log-content li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.log-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+@media (max-width: 720px) {
+  .log-item {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .log-date strong {
+    display: inline;
+    font-size: 16px;
+    margin-right: 6px;
+  }
+
+  .log-date span {
+    display: inline;
+  }
+}
+
+/* ---------- 更新日志（首页） ---------- */
+
+.log-mini {
+  display: grid;
+  gap: 0;
+}
+
+.log-mini__row {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  transition: color 0.2s var(--ease);
+}
+
+.log-mini__row:first-child {
+  border-top: 0;
+}
+
+.log-mini__row:hover .log-mini__title {
+  color: var(--blue);
+}
+
+.log-mini__date {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.log-mini__title {
+  font-size: 15.5px;
+  font-weight: 500;
+  transition: color 0.2s var(--ease);
+}
+
+.log-mini__arrow {
+  width: 13px;
+  height: 13px;
+  color: var(--muted-2);
+}
+
+@media (max-width: 560px) {
+  .log-mini__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 14px 0;
+  }
+
+  .log-mini__arrow {
+    display: none;
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .facts--two {
+    grid-template-columns: 1fr;
+  }
+}
+
