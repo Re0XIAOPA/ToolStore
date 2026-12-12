@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-12T05:45:58.933Z",
+  "generatedAt": "2026-12-12T23:57:58.768Z",
   "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"4123519733db879aa4b2c101ba66681e9e44f86baade1ccd6b34546b7c61cea8\"",
+      "etag": "W/\"8660ca12b47c0c742ad5ce9fa1fbed7ab7df3064866471b65d1630875069c187\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -654,45 +654,45 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"fb57b74efc90a75b0df722ec91caaefaa30afffc7dfc28541ea92167f9e85417\"",
-      "tag": "v2.11.37",
-      "publishedAt": "2026-11-11T06:52:15Z",
+      "etag": "W/\"31458cb914883efc9df8cef1c491504851af1086337e2d26b6d8689108b10471\"",
+      "tag": "v2.11.38",
+      "publishedAt": "2026-12-12T09:38:44Z",
       "assets": [
         {
-          "name": "cmfa-2.11.37-meta-arm64-v8a-release.apk",
-          "size": 47672833,
-          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/cmfa-2.11.37-meta-arm64-v8a-release.apk"
+          "name": "cmfa-2.11.38-meta-arm64-v8a-release.apk",
+          "size": 47842472,
+          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-arm64-v8a-release.apk"
         },
         {
-          "name": "cmfa-2.11.37-meta-armeabi-v7a-release.apk",
-          "size": 47637444,
-          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/cmfa-2.11.37-meta-armeabi-v7a-release.apk"
+          "name": "cmfa-2.11.38-meta-armeabi-v7a-release.apk",
+          "size": 47807725,
+          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-armeabi-v7a-release.apk"
         },
         {
-          "name": "cmfa-2.11.37-meta-universal-release.apk",
-          "size": 122896343,
-          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/cmfa-2.11.37-meta-universal-release.apk"
+          "name": "cmfa-2.11.38-meta-universal-release.apk",
+          "size": 123124556,
+          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-universal-release.apk"
         },
         {
-          "name": "cmfa-2.11.37-meta-x86-release.apk",
-          "size": 49835831,
-          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/cmfa-2.11.37-meta-x86-release.apk"
+          "name": "cmfa-2.11.38-meta-x86-release.apk",
+          "size": 50008817,
+          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-x86-release.apk"
         },
         {
-          "name": "cmfa-2.11.37-meta-x86_64-release.apk",
-          "size": 49595628,
-          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/cmfa-2.11.37-meta-x86_64-release.apk"
+          "name": "cmfa-2.11.38-meta-x86_64-release.apk",
+          "size": 49768600,
+          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/cmfa-2.11.38-meta-x86_64-release.apk"
         },
         {
           "name": "output-metadata.json",
           "size": 2552,
-          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.37/output-metadata.json"
+          "browser_download_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/download/v2.11.38/output-metadata.json"
         }
       ],
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"bdaf8c5ab5a775babd728212d5b40c9d511ad3779509c3c2f03f9b62a417b253\"",
+      "etag": "W/\"92e75f09a1aa46a4cd0521d1085e084880af86e298b0bc7286d61b431ab4d0e0\"",
       "tag": "v0.9.5",
       "publishedAt": "2026-11-26T08:31:49Z",
       "assets": [
@@ -815,7 +815,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"21d1d0b75407c3de30f360d116e839e3c5a6cb3c17fd09194c2c734e712ba172\"",
+      "etag": "W/\"70fdf49c7e258473200ace17cc1e5b5b9b84d20a739b79bf412562d1842a4df1\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -918,7 +918,7 @@
       "license": ""
     },
     "karingx/karing": {
-      "etag": "W/\"c1309a4ba399b17ed885263e7c580e9789d2daeb5a117463989be85a0f29f6f5\"",
+      "etag": "W/\"0534672ae200cda2a7591e212dc7c0239ee1f7c39962941f1aaa7dbff64725f1\"",
       "tag": "v1.2.27.3013",
       "publishedAt": "2026-12-12T03:26:50Z",
       "assets": [
@@ -976,7 +976,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"4bb9bc615bf556ef1c38ff8730c5a05382cd40fd0f949be9ef3bb5b3a2e06ffb\"",
+      "etag": "W/\"817a822ba5445e5dc3f6365c49772a5fb7d32841351442193ea878150ced3013\"",
       "tag": "v1.0.34.2003",
       "publishedAt": "2026-12-07T05:34:48Z",
       "assets": [
@@ -1034,7 +1034,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"bd92a311855b3862dc2d8ceecc87b858da1f49ca28acc6857c9323b14d195b1b\"",
+      "etag": "W/\"d916d5bb6e432736aac643df0b6ad3880d45d0f2c6abda338b71fc6e08983ab4\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1247,7 +1247,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"58a64103ec5fbdad3b0052b419b5e3cb1ac7886193c951842afd15cb00f7b295\"",
+      "etag": "W/\"6fa99506c4178fd40ff38f0b508fec26a241add3e59bda2e4ec1762688d75a7f\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1360,7 +1360,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"22f2916119c5ccb17eaf5599d24b0904506cbfd97b7e342c61e7c9fbf10ace8c\"",
+      "etag": "W/\"3840179dbb125dadb1ffaf9d851d0f54f94a645d6c8c4a61e06b78767efb939f\"",
       "tag": "v1.14.9",
       "publishedAt": "2026-12-11T00:53:01Z",
       "assets": [
@@ -2208,7 +2208,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"1089dfd766428ddd01eb1f208dda9255e0880335196e430fce5b8cf057836560\"",
+      "etag": "W/\"86b9fe685a1597a7b4c930fd88f333f6e35ce0762b1d9d19e3e51e460d4355c1\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2256,7 +2256,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"697b755d6663e2c0f80d54fb89ad8b864c8caaac2187b1e3354414e02b21ecc5\"",
+      "etag": "W/\"207a3980d02fd5dd34f77564a9fa1ab3610d8d3a1910b000227a2b81e1237c01\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2299,7 +2299,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"60a5e8fee3376871f563d27b9ae8841f09c737678cabbdf9dcad9abb737cdce5\"",
+      "etag": "W/\"28eb780269af168d1685b66110ae6b48dd96bee858a8c8918899639cc0a2ef8d\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2327,7 +2327,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"b1cdd78554133d1ecb807a5869de137c74a8967e8e80265e11d426ebe4d38017\"",
+      "etag": "W/\"d1ea9c67b6f7cc51992f3bf45f7ee12c8b6e378fea8ef4c417870a6d9f43a320\"",
       "tag": "mobile-2.37.0",
       "publishedAt": "2026-12-09T02:19:43Z",
       "assets": [
@@ -2360,7 +2360,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"7bbafa65c7328b011d296ef0418289d6150f9de3650d0d783d88123ec3c86dd7\"",
+      "etag": "W/\"52bdee746776febb633f30821f84158bc4668a8f107549dec500ff61ec40bdf6\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2383,7 +2383,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"a0aec980305d7399ed657f7c9bddb4a21985bf714e2ae92226b5c1c98693665e\"",
+      "etag": "W/\"19de18b5e88a050c8181f59b284fb945c98f7924090fac62e4f1ad1d49bca0e0\"",
       "tag": "v2.5.10",
       "publishedAt": "2026-11-03T10:04:21Z",
       "assets": [
@@ -2506,7 +2506,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"3f2c3371ced592b7001f38e21626f3fe855d744d778401005fbdbc1e70efc6c8\"",
+      "etag": "W/\"241f04a4669697ea0bdcf9b9f1ff878877522f91c37e211bc0b5edabfeb1a483\"",
       "tag": "v1.20.4",
       "publishedAt": "2026-12-09T12:14:59Z",
       "assets": [
@@ -2689,7 +2689,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"29ce6b4897fb7739f673d967ff321b1e6ae109c5a1968a854707abfe32f2477e\"",
+      "etag": "W/\"921dd52be49430b48175f5938f134ad3dc26c2d2d390d10dbe0b248fd3d70635\"",
       "tag": "v2.0.5",
       "publishedAt": "2026-11-20T04:09:45Z",
       "assets": [
@@ -3142,7 +3142,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"3a7beb1581d9b900ea7ffc46cc74990ff6ca20fd862e41a0b3033e8cde2979e1\"",
+      "etag": "W/\"b5d8faf242b97eab673bcea05dc1deea886934c47d33958d2c73b4d48fa9cd1a\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3160,7 +3160,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"3fb39b3d35d763a97053a26654c6f3ed028bd74862c2f838cfb716d4a24d3c6b\"",
+      "etag": "W/\"a4af1d1e626c6bc5d1d313aaeefb53af652896f2f6d6d4e9b28a7e212e779452\"",
       "tag": "1.4.6",
       "publishedAt": "2026-12-02T01:21:40Z",
       "assets": [
@@ -3258,7 +3258,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"e811c682feeffa4b8326fe1dc5ce241cccc26fe8e385954a9d9773b090cf87b8\"",
+      "etag": "W/\"763e4f55c993858e6c5dd11bb67691cf769d9346a64fd348e6d9ea630870624a\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3271,7 +3271,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"c716ec59af967d684cdf38c8163e0de4e28e4e3fe81c71ded1b438f4b6ba6807\"",
+      "etag": "W/\"f1dcf2fb737d02173ca6a5587dcf2c331df169fb73a7f87f45c4077aac21a5d8\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3284,7 +3284,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"d9a1389f870c3c7cbc1f374f14e6fd4e92659a0cb987138a5af59ff2e305032a\"",
+      "etag": "W/\"63d1a7ac1315c37fea3e450f862318af98c1358f72ef279a35e28ad75d5ad8a9\"",
       "tag": "v0.9.9.4",
       "publishedAt": "2026-12-09T04:25:50Z",
       "assets": [
@@ -3297,7 +3297,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"e5f454f9167e76ad274ff55b54c6e6342ac78521c476ce6c628a4217fa6fe95e\"",
+      "etag": "W/\"351477337bee4b8d299175f0c9c86862664d3a2bbcde446369bece7e1d19ca7f\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3320,7 +3320,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"1558fb138588211b13b48a5833d2658e83d25f69c3fc85f36b4831cc23eeae4b\"",
+      "etag": "W/\"96f91b1ae22620d0e4cfaf18cd3700604eb9c4ced5f5870216f8d092e46befe9\"",
       "tag": "v0.7.2",
       "publishedAt": "2026-12-11T01:52:00Z",
       "assets": [
@@ -3343,32 +3343,32 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"884c7035b65f6143356e29506ff3a4bf7f000ce10461efcd88292d3821ad2d3c\"",
+      "etag": "W/\"b07475227e9b2e103d3e4ce490577fcd438c0079973e40fb7897f5d4d85eb6d4\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"282812b005e0d7716d6e43f9232be9e17773b9b7010a90d68373dcfe4da673c1\"",
-      "tag": "v0.8.99+2026112001",
-      "publishedAt": "2026-11-20T11:12:04Z",
+      "etag": "W/\"f6aedc5dd9d5c76ce23bbc7e683a3c3f35006cdb453f93867bc2d8611c660ebc\"",
+      "tag": "v0.8.99+2026121201",
+      "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
         {
-          "name": "FlClash-0.8.99+2026112001-ohos.hap",
-          "size": 93054494,
-          "browser_download_url": "https://github.com/tljk/FlClash-ohos/releases/download/v0.8.99%2B2026112001/FlClash-0.8.99%2B2026112001-ohos.hap"
+          "name": "FlClash-0.8.99+2026121201-ohos.hap",
+          "size": 93055503,
+          "browser_download_url": "https://github.com/tljk/FlClash-ohos/releases/download/v0.8.99%2B2026121201/FlClash-0.8.99%2B2026121201-ohos.hap"
         },
         {
           "name": "SHA256SUMS",
           "size": 103,
-          "browser_download_url": "https://github.com/tljk/FlClash-ohos/releases/download/v0.8.99%2B2026112001/SHA256SUMS"
+          "browser_download_url": "https://github.com/tljk/FlClash-ohos/releases/download/v0.8.99%2B2026121201/SHA256SUMS"
         }
       ],
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"ab4d7cbe9b9c2444c61c2423c2ed9ec37302e00385781b119a6619b18f2350f3\"",
+      "etag": "W/\"cea76701cd46a19a64937ac7febec55d0eb4ccf6c6d26623fc392531b71b0ea7\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3386,7 +3386,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"0080d2119226048fcf36785ec7cf0cc02c13104b614f5a69b7745e464af76ca4\"",
+      "etag": "W/\"d091c03e9977a183afddc21eff61f29dd528dfa6f2f33a98c04d1d35f8ef3770\"",
       "tag": "26.12.1-1",
       "publishedAt": "2026-12-01T15:12:33Z",
       "assets": [
@@ -3554,7 +3554,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"bf7d011d7b567e5b9afb74d0a2159856b382821332a66aedaf0d415d7080a63c\"",
+      "etag": "W/\"3a64390f44092b65f6bd52fb74fcf18e5653bc3a5e5a01f6633d9804060c6944\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3567,345 +3567,350 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"fc7c7e969e898b4ec858754086ecaff0393b200cc7032d7a47b8083b8814eedf\"",
-      "tag": "v1.26.2",
-      "publishedAt": "2026-10-10T09:29:47Z",
+      "etag": "W/\"375682a03445e5585115c3d1fd32dbdcb435fd77297f149fb861da835397b041\"",
+      "tag": "v1.27.0",
+      "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
         {
           "name": "nikki_aarch64_cortex-a53-openwrt-24.10.tar.gz",
-          "size": 37994600,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a53-openwrt-24.10.tar.gz"
+          "size": 41623793,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a53-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_aarch64_cortex-a53-openwrt-25.12.tar.gz",
-          "size": 37320919,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a53-openwrt-25.12.tar.gz"
+          "size": 40924627,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a53-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_aarch64_cortex-a53-SNAPSHOT.tar.gz",
-          "size": 37291235,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a53-SNAPSHOT.tar.gz"
+          "size": 40885499,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a53-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_aarch64_cortex-a72-openwrt-24.10.tar.gz",
-          "size": 37994670,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a72-openwrt-24.10.tar.gz"
+          "size": 41631076,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a72-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_aarch64_cortex-a72-openwrt-25.12.tar.gz",
-          "size": 37321235,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a72-openwrt-25.12.tar.gz"
+          "size": 40924567,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a72-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_aarch64_cortex-a72-SNAPSHOT.tar.gz",
-          "size": 37291394,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a72-SNAPSHOT.tar.gz"
+          "size": 40885789,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a72-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_aarch64_cortex-a76-openwrt-24.10.tar.gz",
-          "size": 37990534,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a76-openwrt-24.10.tar.gz"
+          "size": 41630842,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a76-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_aarch64_cortex-a76-openwrt-25.12.tar.gz",
-          "size": 37118996,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a76-openwrt-25.12.tar.gz"
+          "size": 40715846,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a76-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_aarch64_cortex-a76-SNAPSHOT.tar.gz",
-          "size": 37093969,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_cortex-a76-SNAPSHOT.tar.gz"
+          "size": 40685066,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_cortex-a76-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_aarch64_generic-openwrt-24.10.tar.gz",
-          "size": 37994595,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_generic-openwrt-24.10.tar.gz"
+          "size": 41630654,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_generic-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_aarch64_generic-openwrt-25.12.tar.gz",
-          "size": 37321228,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_generic-openwrt-25.12.tar.gz"
+          "size": 40923638,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_generic-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_aarch64_generic-SNAPSHOT.tar.gz",
-          "size": 37291239,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_aarch64_generic-SNAPSHOT.tar.gz"
+          "size": 40885663,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_aarch64_generic-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a15_neon-vfpv4-openwrt-24.10.tar.gz",
-          "size": 38061913,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a15_neon-vfpv4-openwrt-24.10.tar.gz"
+          "size": 41369973,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a15_neon-vfpv4-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a15_neon-vfpv4-openwrt-25.12.tar.gz",
-          "size": 38263962,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a15_neon-vfpv4-openwrt-25.12.tar.gz"
+          "size": 41579078,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a15_neon-vfpv4-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a15_neon-vfpv4-SNAPSHOT.tar.gz",
-          "size": 38375343,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a15_neon-vfpv4-SNAPSHOT.tar.gz"
+          "size": 41679646,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a15_neon-vfpv4-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a5_vfpv4-openwrt-24.10.tar.gz",
-          "size": 38066297,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a5_vfpv4-openwrt-24.10.tar.gz"
+          "size": 41366502,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a5_vfpv4-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a5_vfpv4-openwrt-25.12.tar.gz",
-          "size": 38262898,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a5_vfpv4-openwrt-25.12.tar.gz"
+          "size": 41581147,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a5_vfpv4-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a5_vfpv4-SNAPSHOT.tar.gz",
-          "size": 38375397,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a5_vfpv4-SNAPSHOT.tar.gz"
+          "size": 41680734,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a5_vfpv4-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a7_neon-vfpv4-openwrt-24.10.tar.gz",
-          "size": 38064919,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a7_neon-vfpv4-openwrt-24.10.tar.gz"
+          "size": 41375147,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a7_neon-vfpv4-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a7_neon-vfpv4-openwrt-25.12.tar.gz",
-          "size": 38263080,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a7_neon-vfpv4-openwrt-25.12.tar.gz"
+          "size": 41579792,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a7_neon-vfpv4-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a7_neon-vfpv4-SNAPSHOT.tar.gz",
-          "size": 38375539,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a7_neon-vfpv4-SNAPSHOT.tar.gz"
+          "size": 41679005,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a7_neon-vfpv4-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a8_vfpv3-openwrt-24.10.tar.gz",
-          "size": 38066319,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a8_vfpv3-openwrt-24.10.tar.gz"
+          "size": 41365094,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a8_vfpv3-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a8_vfpv3-openwrt-25.12.tar.gz",
-          "size": 38262864,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a8_vfpv3-openwrt-25.12.tar.gz"
+          "size": 41580827,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a8_vfpv3-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a8_vfpv3-SNAPSHOT.tar.gz",
-          "size": 38375407,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a8_vfpv3-SNAPSHOT.tar.gz"
+          "size": 41680653,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a8_vfpv3-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9-openwrt-24.10.tar.gz",
-          "size": 38130989,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9-openwrt-24.10.tar.gz"
+          "size": 41421080,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9-openwrt-25.12.tar.gz",
-          "size": 38322546,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9-openwrt-25.12.tar.gz"
+          "size": 41626530,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9-SNAPSHOT.tar.gz",
-          "size": 38445804,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9-SNAPSHOT.tar.gz"
+          "size": 41732081,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9_neon-openwrt-24.10.tar.gz",
-          "size": 38067603,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_neon-openwrt-24.10.tar.gz"
+          "size": 41368570,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9_neon-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9_neon-openwrt-25.12.tar.gz",
-          "size": 38263141,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_neon-openwrt-25.12.tar.gz"
+          "size": 41581736,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9_neon-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9_neon-SNAPSHOT.tar.gz",
-          "size": 38376928,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_neon-SNAPSHOT.tar.gz"
+          "size": 41680237,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9_neon-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9_vfpv3-d16-openwrt-24.10.tar.gz",
-          "size": 38066455,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_vfpv3-d16-openwrt-24.10.tar.gz"
+          "size": 41374156,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9_vfpv3-d16-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9_vfpv3-d16-openwrt-25.12.tar.gz",
-          "size": 38262669,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_vfpv3-d16-openwrt-25.12.tar.gz"
+          "size": 41581412,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9_vfpv3-d16-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_arm_cortex-a9_vfpv3-d16-SNAPSHOT.tar.gz",
-          "size": 38375768,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_arm_cortex-a9_vfpv3-d16-SNAPSHOT.tar.gz"
+          "size": 41680877,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_arm_cortex-a9_vfpv3-d16-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_i386_pentium4-openwrt-24.10.tar.gz",
-          "size": 38482607,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_i386_pentium4-openwrt-24.10.tar.gz"
+          "size": 41798490,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_i386_pentium4-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_i386_pentium4-openwrt-25.12.tar.gz",
-          "size": 38726219,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_i386_pentium4-openwrt-25.12.tar.gz"
+          "size": 42048973,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_i386_pentium4-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_i386_pentium4-SNAPSHOT.tar.gz",
-          "size": 38821480,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_i386_pentium4-SNAPSHOT.tar.gz"
+          "size": 42123133,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_i386_pentium4-SNAPSHOT.tar.gz"
+        },
+        {
+          "name": "nikki_loongarch64_generic-openwrt-24.10.tar.gz",
+          "size": 41406019,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_loongarch64_generic-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_loongarch64_generic-openwrt-25.12.tar.gz",
-          "size": 38631724,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_loongarch64_generic-openwrt-25.12.tar.gz"
+          "size": 41908072,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_loongarch64_generic-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_loongarch64_generic-SNAPSHOT.tar.gz",
-          "size": 38482739,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_loongarch64_generic-SNAPSHOT.tar.gz"
+          "size": 41765084,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_loongarch64_generic-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_mips64_octeonplus-openwrt-24.10.tar.gz",
-          "size": 36364795,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips64_octeonplus-openwrt-24.10.tar.gz"
+          "size": 39564804,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips64_octeonplus-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_mips64_octeonplus-openwrt-25.12.tar.gz",
-          "size": 35796505,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips64_octeonplus-openwrt-25.12.tar.gz"
+          "size": 38984400,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips64_octeonplus-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_mips64_octeonplus-SNAPSHOT.tar.gz",
-          "size": 35870327,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips64_octeonplus-SNAPSHOT.tar.gz"
+          "size": 39035977,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips64_octeonplus-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_mipsel_24kc-openwrt-24.10.tar.gz",
-          "size": 36495487,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc-openwrt-24.10.tar.gz"
+          "size": 39705130,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_24kc-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_mipsel_24kc-openwrt-25.12.tar.gz",
-          "size": 36686418,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc-openwrt-25.12.tar.gz"
+          "size": 39906355,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_24kc-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_mipsel_24kc-SNAPSHOT.tar.gz",
-          "size": 36811571,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc-SNAPSHOT.tar.gz"
+          "size": 40029022,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_24kc-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_mipsel_24kc_24kf-openwrt-24.10.tar.gz",
-          "size": 36497423,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc_24kf-openwrt-24.10.tar.gz"
+          "size": 39721436,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_24kc_24kf-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_mipsel_24kc_24kf-openwrt-25.12.tar.gz",
-          "size": 36687497,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc_24kf-openwrt-25.12.tar.gz"
+          "size": 39920681,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_24kc_24kf-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_mipsel_24kc_24kf-SNAPSHOT.tar.gz",
-          "size": 36820069,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_24kc_24kf-SNAPSHOT.tar.gz"
+          "size": 40042776,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_24kc_24kf-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_mipsel_74kc-openwrt-24.10.tar.gz",
-          "size": 36493690,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_74kc-openwrt-24.10.tar.gz"
+          "size": 39700938,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_74kc-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_mipsel_74kc-openwrt-25.12.tar.gz",
-          "size": 36685941,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_74kc-openwrt-25.12.tar.gz"
+          "size": 39904339,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_74kc-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_mipsel_74kc-SNAPSHOT.tar.gz",
-          "size": 36812299,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_74kc-SNAPSHOT.tar.gz"
+          "size": 40029280,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_74kc-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_mipsel_mips32-openwrt-24.10.tar.gz",
-          "size": 36495418,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_mips32-openwrt-24.10.tar.gz"
+          "size": 39704807,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_mips32-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_mipsel_mips32-openwrt-25.12.tar.gz",
-          "size": 36685879,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_mips32-openwrt-25.12.tar.gz"
+          "size": 39906184,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_mips32-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_mipsel_mips32-SNAPSHOT.tar.gz",
-          "size": 36811531,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mipsel_mips32-SNAPSHOT.tar.gz"
+          "size": 40029205,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mipsel_mips32-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_mips_24kc-openwrt-24.10.tar.gz",
-          "size": 37147955,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_24kc-openwrt-24.10.tar.gz"
+          "size": 40382547,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips_24kc-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_mips_24kc-openwrt-25.12.tar.gz",
-          "size": 36974173,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_24kc-openwrt-25.12.tar.gz"
+          "size": 40203204,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips_24kc-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_mips_24kc-SNAPSHOT.tar.gz",
-          "size": 37082130,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_24kc-SNAPSHOT.tar.gz"
+          "size": 40310708,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips_24kc-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_mips_4kec-openwrt-24.10.tar.gz",
-          "size": 37148058,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_4kec-openwrt-24.10.tar.gz"
+          "size": 40382558,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips_4kec-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_mips_mips32-openwrt-24.10.tar.gz",
-          "size": 37147840,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_mips32-openwrt-24.10.tar.gz"
+          "size": 40382411,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips_mips32-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_mips_mips32-openwrt-25.12.tar.gz",
-          "size": 36973479,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_mips32-openwrt-25.12.tar.gz"
+          "size": 40203217,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips_mips32-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_mips_mips32-SNAPSHOT.tar.gz",
-          "size": 37082985,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_mips_mips32-SNAPSHOT.tar.gz"
+          "size": 40310374,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_mips_mips32-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_riscv64_generic-openwrt-25.12.tar.gz",
-          "size": 38134611,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_riscv64_generic-openwrt-25.12.tar.gz"
+          "size": 41416454,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_riscv64_generic-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_riscv64_generic-SNAPSHOT.tar.gz",
-          "size": 38470146,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_riscv64_generic-SNAPSHOT.tar.gz"
+          "size": 41762053,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_riscv64_generic-SNAPSHOT.tar.gz"
         },
         {
           "name": "nikki_riscv64_riscv64-openwrt-24.10.tar.gz",
-          "size": 38168751,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_riscv64_riscv64-openwrt-24.10.tar.gz"
+          "size": 41470524,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_riscv64_riscv64-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_x86_64-openwrt-24.10.tar.gz",
-          "size": 41241642,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_x86_64-openwrt-24.10.tar.gz"
+          "size": 45006212,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_x86_64-openwrt-24.10.tar.gz"
         },
         {
           "name": "nikki_x86_64-openwrt-25.12.tar.gz",
-          "size": 41199887,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_x86_64-openwrt-25.12.tar.gz"
+          "size": 44962189,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_x86_64-openwrt-25.12.tar.gz"
         },
         {
           "name": "nikki_x86_64-SNAPSHOT.tar.gz",
-          "size": 41286610,
-          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.26.2/nikki_x86_64-SNAPSHOT.tar.gz"
+          "size": 45035988,
+          "browser_download_url": "https://github.com/nikkinikki-org/OpenWrt-nikki/releases/download/v1.27.0/nikki_x86_64-SNAPSHOT.tar.gz"
         }
       ],
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"962762372ce88a2b13781b97ea481758a1af21985f0d2b5ae08cf2367c4d388f\"",
+      "etag": "W/\"df8fa2bcee288b68d9ac41cefe774ea82a7b7217eb605cfbf84bdba28519712b\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4663,7 +4668,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"654a356cf1f566e1c95b048e19db205025a75b81cc9273aa26a33b761cfa9288\"",
+      "etag": "W/\"30ced0211c0d4f156436810df560e8c4bac2efcc1904827be01860c73b9add32\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4721,7 +4726,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"718a25587fde13234859edff7cd4e4f77cf1a6910143850c8d6145baa38605ed\"",
+      "etag": "W/\"d8e34844a30d1349f79f4bc7912e9495aae5641e6b3c3ca311d846d152342603\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -4946,7 +4951,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"7e5cd83dc437b5769773ac62ee50a0c67a190bb6f2445499a1aa485ab2f69607\"",
+      "etag": "W/\"14afd29b301de39d244282d304e3a13a8c1c27dd5062c0aa869f280dc78cf963\"",
       "tag": "v1.280.1",
       "publishedAt": "2026-12-11T12:29:31Z",
       "assets": [
@@ -5051,65 +5056,65 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"764afa886f4635893df7f50c8c1894bb193b90123f3eb81e787642bad48987c0\"",
-      "tag": "v1.6.10",
-      "publishedAt": "2026-12-03T23:51:52Z",
+      "etag": "W/\"37167300ee3a749fe00f83baac3824124baa3c001d0ee1260cc496666f3d72b3\"",
+      "tag": "v1.6.11",
+      "publishedAt": "2026-12-12T23:38:56Z",
       "assets": [
         {
           "name": "s-ui-linux-386.tar.gz",
-          "size": 39207049,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-386.tar.gz"
+          "size": 39345686,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-linux-386.tar.gz"
         },
         {
           "name": "s-ui-linux-amd64.tar.gz",
-          "size": 40818990,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-amd64.tar.gz"
+          "size": 40969649,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-linux-amd64.tar.gz"
         },
         {
           "name": "s-ui-linux-arm64.tar.gz",
-          "size": 37420376,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-arm64.tar.gz"
+          "size": 37557095,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-linux-arm64.tar.gz"
         },
         {
           "name": "s-ui-linux-armv5.tar.gz",
-          "size": 33269362,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-armv5.tar.gz"
+          "size": 33390587,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-linux-armv5.tar.gz"
         },
         {
           "name": "s-ui-linux-armv6.tar.gz",
-          "size": 33255103,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-armv6.tar.gz"
+          "size": 33381446,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-linux-armv6.tar.gz"
         },
         {
           "name": "s-ui-linux-armv7.tar.gz",
-          "size": 37965240,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-armv7.tar.gz"
+          "size": 38083941,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-linux-armv7.tar.gz"
         },
         {
           "name": "s-ui-linux-s390x.tar.gz",
-          "size": 34869350,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-linux-s390x.tar.gz"
+          "size": 35014033,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-linux-s390x.tar.gz"
         },
         {
           "name": "s-ui-windows-amd64.zip",
-          "size": 39854316,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-windows-amd64.zip"
+          "size": 40013856,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-windows-amd64.zip"
         },
         {
           "name": "s-ui-windows-arm64.zip",
-          "size": 35041137,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/s-ui-windows-arm64.zip"
+          "size": 35167570,
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/s-ui-windows-arm64.zip"
         },
         {
           "name": "SHA256SUMS",
           "size": 806,
-          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.10/SHA256SUMS"
+          "browser_download_url": "https://github.com/alireza0/s-ui/releases/download/v1.6.11/SHA256SUMS"
         }
       ],
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"400e37bfd85b8dea4f90025a1a4d7509bf6357e85c7e81d24a69a4069ff787c1\"",
+      "etag": "W/\"72dc9970cb5a9ed2b2ce229aebab6ec3c5cf2ede39542760081c9c8c2673c985\"",
       "tag": "v2.5.17",
       "publishedAt": "2026-12-03T12:57:45Z",
       "assets": [

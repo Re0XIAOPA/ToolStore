@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:37:00.789Z",
+  "generatedAt": "2026-12-12T23:57:59.188Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -51,18 +51,18 @@
     },
     "1596063349": {
       "id": "1596063349",
-      "version": "5.0.0",
+      "version": "5.1.0",
       "price": "$5.99",
       "currency": "USD",
-      "releasedAt": "2026-11-14",
+      "releasedAt": "2026-12-11",
       "url": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349"
     },
     "1616105820": {
       "id": "1616105820",
-      "version": "2.21.0",
+      "version": "2.22.0",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-11-04",
+      "releasedAt": "2026-12-11",
       "url": "https://apps.apple.com/us/app/egern/id1616105820"
     },
     "1629465476": {
