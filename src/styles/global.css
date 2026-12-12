@@ -816,7 +816,7 @@ button {
 /* ---------- 底栏 ---------- */
 
 .site-footer {
-  margin-top: 40px;
+  margin-top: 72px;
   border-top: 1px solid var(--line);
   background: var(--bg-soft);
   color: var(--muted);
@@ -923,6 +923,10 @@ button {
 }
 
 @media (max-width: 760px) {
+  .site-footer {
+    margin-top: 48px;
+  }
+
   .footer-inner {
     grid-template-columns: 1fr;
     gap: 28px;

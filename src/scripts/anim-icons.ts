@@ -29,6 +29,20 @@ function loadPlayer() {
   return player;
 }
 
+/** 拉一份动画数据；部署刚发布时文件名可能还没铺开，失败就隔 1.2s 再试一次 */
+async function fetchAnimData(src: string): Promise<any> {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(src, { cache: 'force-cache' });
+      if (res.ok) return await res.json();
+    } catch {
+      // 网络抖动，交给下一轮重试
+    }
+    if (attempt === 0) await new Promise((resolve) => window.setTimeout(resolve, 1200));
+  }
+  return null;
+}
+
 /** 把静态 SVG 换成同款 Lottie 动画，同一个元素只换一次 */
 async function mount(el: HTMLElement): Promise<any> {
   if (anims.has(el)) return anims.get(el);
@@ -40,7 +54,7 @@ async function mount(el: HTMLElement): Promise<any> {
     (dataCache.get(src) ??
       (dataCache.set(
         src,
-        fetch(src).then((res) => (res.ok ? res.json() : null))
+        fetchAnimData(src)
       ),
       dataCache.get(src)!)),
   ]);
