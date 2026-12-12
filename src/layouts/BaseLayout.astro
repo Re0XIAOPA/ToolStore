@@ -110,9 +110,9 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     <script>
       /**
        * 横向滚动的分类条（一级胶囊 / 二级下划线 tab）：
-       * - 鼠标按住拖拽平移，拖过 4px 就吞掉这次 click，避免误触发筛选
+       * - 鼠标按住拖拽平移，真拖过 4px 才吞掉这一次 click，避免误触发筛选
        * - shift + 滚轮 = 横向滚动
-       * 只在真的溢出时接管，不溢出的条子保持原样。
+       * 只监听不捕获指针：一旦 setPointerCapture，click 会被重定向到条子本身，按钮就点不动了。
        */
       const PAN_SELECTOR = '.segmented, .subtabs';
 
@@ -122,68 +122,77 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
         return scrollable;
       };
 
-      const bindPan = (bar: HTMLElement) => {
-        if (bar.dataset.panBound === '1') return;
-        bar.dataset.panBound = '1';
-        syncScrollableFlag(bar);
+      type PanWindow = Window & {
+        __toolstorePanBound?: boolean;
+        __toolstorePanBar?: HTMLElement | null;
+        __toolstorePanX?: number;
+        __toolstorePanLeft?: number;
+        __toolstorePanMoved?: boolean;
+      };
+      const panWindow = window as PanWindow;
 
-        let dragging = false;
-        let moved = false;
-        let startX = 0;
-        let startLeft = 0;
-        let pointerId = -1;
+      if (!panWindow.__toolstorePanBound) {
+        panWindow.__toolstorePanBound = true;
+        panWindow.__toolstorePanBar = null;
+        panWindow.__toolstorePanMoved = false;
 
-        const finish = () => {
-          if (!dragging) return;
-          dragging = false;
+        document.addEventListener(
+          'pointerdown',
+          (event) => {
+            if (event.pointerType !== 'mouse' || event.button !== 0) return;
+            const target = event.target as Element | null;
+            const bar = target?.closest?.(PAN_SELECTOR) as HTMLElement | null;
+            if (!bar) return;
+            if (!syncScrollableFlag(bar)) return;
+            panWindow.__toolstorePanBar = bar;
+            panWindow.__toolstorePanX = event.clientX;
+            panWindow.__toolstorePanLeft = bar.scrollLeft;
+            panWindow.__toolstorePanMoved = false;
+          },
+          true,
+        );
+
+        window.addEventListener(
+          'pointermove',
+          (event) => {
+            const bar = panWindow.__toolstorePanBar;
+            if (!bar) return;
+            const dx = event.clientX - (panWindow.__toolstorePanX ?? 0);
+            if (!panWindow.__toolstorePanMoved && Math.abs(dx) < 4) return;
+            panWindow.__toolstorePanMoved = true;
+            bar.classList.add('is-panning');
+            bar.scrollLeft = (panWindow.__toolstorePanLeft ?? 0) - dx;
+            event.preventDefault();
+          },
+          { passive: false },
+        );
+
+        const endPan = () => {
+          const bar = panWindow.__toolstorePanBar;
+          if (!bar) return;
+          const moved = panWindow.__toolstorePanMoved;
+          panWindow.__toolstorePanBar = null;
+          panWindow.__toolstorePanMoved = false;
           bar.classList.remove('is-panning');
-          if (pointerId !== -1) {
-            try {
-              if (bar.hasPointerCapture?.(pointerId)) bar.releasePointerCapture(pointerId);
-            } catch {
-              // 忽略：指针已经不在
-            }
-          }
-          pointerId = -1;
           if (moved) {
             const swallow = (event: Event) => {
               event.preventDefault();
               event.stopPropagation();
+              document.removeEventListener('click', swallow, true);
             };
-            bar.addEventListener('click', swallow, { capture: true, once: true });
-            window.setTimeout(() => bar.removeEventListener('click', swallow, true), 320);
+            document.addEventListener('click', swallow, true);
+            window.setTimeout(() => document.removeEventListener('click', swallow, true), 400);
           }
-          moved = false;
         };
 
-        bar.addEventListener('pointerdown', (event) => {
-          if (event.pointerType !== 'mouse' || event.button !== 0) return;
-          if (!syncScrollableFlag(bar)) return;
-          dragging = true;
-          moved = false;
-          startX = event.clientX;
-          startLeft = bar.scrollLeft;
-          pointerId = event.pointerId;
-          try {
-            bar.setPointerCapture?.(event.pointerId);
-          } catch {
-            // 合成事件或个别浏览器不支持捕获时忽略，拖拽照常
-          }
-          bar.classList.add('is-panning');
-        });
+        window.addEventListener('pointerup', endPan, true);
+        window.addEventListener('pointercancel', endPan, true);
+      }
 
-        bar.addEventListener('pointermove', (event) => {
-          if (!dragging) return;
-          const dx = event.clientX - startX;
-          if (!moved && Math.abs(dx) < 4) return;
-          moved = true;
-          bar.scrollLeft = startLeft - dx;
-          event.preventDefault();
-        });
-
-        bar.addEventListener('pointerup', finish);
-        bar.addEventListener('pointercancel', finish);
-
+      const bindWheel = (bar: HTMLElement) => {
+        if (bar.dataset.wheelBound === '1') return;
+        bar.dataset.wheelBound = '1';
+        syncScrollableFlag(bar);
         bar.addEventListener(
           'wheel',
           (event) => {
@@ -199,13 +208,67 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
       };
 
       const bindPanBars = () => {
-        document.querySelectorAll<HTMLElement>(PAN_SELECTOR).forEach(bindPan);
+        document.querySelectorAll<HTMLElement>(PAN_SELECTOR).forEach(bindWheel);
       };
 
       bindPanBars();
       window.addEventListener('load', bindPanBars);
       window.addEventListener('resize', bindPanBars);
       document.addEventListener('astro:page-load', bindPanBars);
+    </script>
+    <script>
+      /**
+       * 一级分类（以及所有 .segmented）的选中态改成一块滑动的白药丸：
+       * 宽度先到位（右边缘抢先），左边缘用更长的回弹曲线追过去，带一点果冻感。
+       * 只动一个元素的 transform + width，不碰布局和大面积重绘。
+       */
+      const initSegPills = () => {
+        document.querySelectorAll<HTMLElement>('.segmented').forEach((bar) => {
+          let pill = bar.querySelector<HTMLElement>(':scope > .seg-pill');
+          if (!pill) {
+            pill = document.createElement('span');
+            pill.className = 'seg-pill';
+            pill.setAttribute('aria-hidden', 'true');
+            bar.insertBefore(pill, bar.firstChild);
+          }
+          bar.classList.add('is-pill');
+
+          const place = (animate: boolean) => {
+            const active = bar.querySelector<HTMLButtonElement>('button.is-active');
+            if (!active) {
+              pill.style.opacity = '0';
+              return;
+            }
+            if (!animate) pill.classList.add('is-static');
+            pill.style.opacity = '1';
+            pill.style.width = `${active.offsetWidth}px`;
+            pill.style.height = `${active.offsetHeight}px`;
+            pill.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+            if (!animate) {
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => pill.classList.remove('is-static')),
+              );
+            }
+          };
+
+          place(false);
+
+          if (bar.dataset.pillBound === '1') return;
+          bar.dataset.pillBound = '1';
+
+          // 页面脚本切 is-active 之后再挪；只认按钮的 class 变化，避免自己被自己触发放大
+          new MutationObserver((records) => {
+            if (!records.some((record) => (record.target as HTMLElement)?.tagName === 'BUTTON')) return;
+            place(true);
+          }).observe(bar, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+          new ResizeObserver(() => place(false)).observe(bar);
+        });
+      };
+
+      initSegPills();
+      window.addEventListener('load', initSegPills);
+      document.addEventListener('astro:page-load', initSegPills);
     </script>
     <script>
       /**
