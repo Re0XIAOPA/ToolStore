@@ -1949,7 +1949,7 @@
 .ad-slot--image {
   display: block;
   min-height: 0;
-  margin: 22px 0 10px;
+  margin: 22px 0;
   padding: 0;
   overflow: hidden;
   border-style: solid;
