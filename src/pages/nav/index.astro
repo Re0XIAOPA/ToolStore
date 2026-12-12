@@ -4,7 +4,7 @@ import AppIcon from '../../components/AppIcon.astro';
 import Icon from '../../components/Icon.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import { navCategories, navItemCount } from '../../data/nav';
-import { adBanners, yhlxjSponsor } from '../../data/sponsors';
+import { adBanners } from '../../data/sponsors';
 
 const summary = navCategories.map((category) => {
   const counts: Record<string, number> = {};
@@ -52,16 +52,7 @@ const subCount = (categoryId: string, subId: string) =>
       共 <strong id="nav-count" style="color: var(--ink);">{navItemCount}</strong> 个站点。外部链接会在新窗口打开。
     </p>
 
-    <AdSlot
-      id="nav-list"
-      compact
-      title={`${yhlxjSponsor.name} · 新用户 ${yhlxjSponsor.discount}`}
-      meta={yhlxjSponsor.description}
-      href={yhlxjSponsor.href}
-      cta="立即领取"
-      code={yhlxjSponsor.code}
-      banners={adBanners}
-    />
+    <AdSlot id="nav-list" compact banners={adBanners} />
 
     <div id="nav-sections">
       {

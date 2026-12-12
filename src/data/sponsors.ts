@@ -1,28 +1,28 @@
 /**
- * 人工投放内容集中在这里；替换 / 暂停一条推广时，不需要改页面结构。
- * 图片放 public/images/ads/ 下，路径写 /images/ads/xxx.jpg。
+ * 人工投放内容集中在这里。加一条广告 = 往 adBanners 里再塞一个对象，页面不用动。
+ * 图放 public/images/ads/ 下，路径写 /images/ads/xxx.jpg，建议出 2304×288（8:1，2 倍屏）。
  */
 
-/** 横幅位的一条素材 */
 export interface AdBanner {
-  /** 图放 public/images/ads/ 下，写 /images/ads/xxx.jpg。建议出 2304×288（8:1，2 倍屏） */
+  /** 横幅图，8:1 出图最贴位；比例不一致会被 cover 裁切 */
   image: string;
-  /** 点击后的落地页，记得带上推广参数 */
+  /** 点击落地页，带上推广参数 */
   href: string;
-  /** 读屏用的一行话；图片挂了时也显示这句 */
+  /** 读屏用的一句话，也当图片加载失败的说明 */
   alt: string;
 }
 
 /**
- * 横幅轮播：数组里有几条就轮播几条，6 秒一换，鼠标悬停暂停，底部小圆点可直接跳。
- * 只放一条时就是一张静态图，不轮播。
+ * 横幅位：首页、网址导航、机场推荐、代理工具共用这一份。
+ * 数组里有几条就轮播几条 —— 6 秒一换、悬停暂停、右下短条可直接跳；
+ * 只留一条就是静态图（不出圆点），清空则整块广告位不渲染。
  *
- * 加第二条照这个写：
- *   {
- *     image: '/images/ads/example-banner.jpg',
- *     href: 'https://example.com/?code=XXX',
- *     alt: '示例平台 · 新用户立减 20',
- *   },
+ * 再加一条，照抄这段改三个字段：
+ * {
+ *   image: '/images/ads/example-banner.jpg',
+ *   href: 'https://example.com/?code=XXX',
+ *   alt: '平台名 · 一句话说明优惠',
+ * },
  */
 export const adBanners: AdBanner[] = [
   {
@@ -30,17 +30,9 @@ export const adBanners: AdBanner[] = [
     href: 'https://yhlxj.com/C21Ca',
     alt: '银河录像局 · 流媒体与 AI 工具一站式订阅，新人优惠码 XIAOPA 立享 95 折',
   },
+  {
+    image: '/images/ads/apexkey-banner.jpg',
+    href: 'https://apexkey.top/register?ref=9R68HUQS',
+    alt: 'Apex Network · 美日韩港新英六国直连，Nano 套餐低至 ¥6/年起，AI 家宽专线 ¥30/月',
+  },
 ];
-
-/** 文字版兜底 + 目录卡片位用 */
-export const yhlxjSponsor = {
-  name: '银河录像局',
-  tagline: '新用户专享推广优惠',
-  description: '用推广优惠码 XIAOPA 享 95 折。仅限新注册且未下过单的用户使用。',
-  code: 'XIAOPA',
-  href: 'https://yhlxj.com/C21Ca',
-  discount: '95 折',
-  /** 卡片位（约 1.2:1）：目录首位。留空则回退文字卡 */
-  cardImage: '/images/ads/yhlxj-card.jpg',
-  qrImage: '',
-} as const;

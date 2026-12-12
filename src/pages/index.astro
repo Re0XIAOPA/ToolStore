@@ -12,7 +12,7 @@ import modelBoard from '../data/models.json';
 import { formatCnDateShort } from '../lib/date';
 import { sortByBadgeThenRank } from '../lib/sort';
 import { withBase } from '../lib/url';
-import { adBanners, yhlxjSponsor } from '../data/sponsors';
+import { adBanners } from '../data/sponsors';
 
 // 「本期值得看」：常规 / 热门 / 本期精选（showcase）都算候选，组内按 showcase → rank → 名称
 const featuredAirports = sortByBadgeThenRank(
@@ -85,15 +85,7 @@ const recentLogs = changelog.slice(0, 6);
   </section>
 
   <div class="container">
-    <AdSlot
-      id="home-primary"
-      title={`${yhlxjSponsor.name} · 新用户 ${yhlxjSponsor.discount}`}
-      meta={yhlxjSponsor.description}
-      href={yhlxjSponsor.href}
-      cta="立即领取"
-      code={yhlxjSponsor.code}
-      banners={adBanners}
-    />
+    <AdSlot id="home-primary" banners={adBanners} />
   </div>
 
   <div class="container">
