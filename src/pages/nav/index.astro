@@ -167,14 +167,8 @@ const subCount = (categoryId: string, subId: string) =>
     catButtons.forEach((button) => {
       button.addEventListener('click', () => {
         activeCategory = button.dataset.cat ?? 'all';
+        // 只筛选、不跳转：所选分类就在当前视野里，自动滚动反而打乱操作
         apply();
-        if (activeCategory !== 'all') {
-          const target = document.querySelector<HTMLElement>(`[data-section="${activeCategory}"]`);
-          if (target) {
-            const top = target.getBoundingClientRect().top + window.scrollY - 60;
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
-        }
       });
     });
 

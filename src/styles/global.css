@@ -1847,6 +1847,34 @@ button {
   display: none;
 }
 
+/* 横向可滚动时给个抓手光标，拖拽中禁止选中 */
+.segmented.is-scrollable,
+.subtabs.is-scrollable {
+  cursor: grab;
+}
+
+.segmented.is-panning,
+.subtabs.is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* 溢出时两端渐隐，提示还能往两边滑 */
+.segmented[data-fade='end'] {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+
+.segmented[data-fade='start'] {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px);
+  mask-image: linear-gradient(90deg, transparent, #000 28px);
+}
+
+.segmented[data-fade='both'] {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
 /* 平台与类目共用一行：放不下就横向滚动 */
 @media (max-width: 600px) {
   #tool-os {
@@ -1934,20 +1962,20 @@ button {
 
 /* ---------- 搜索框 ---------- */
 
+/* 搜索框定宽：不随分类多少被挤扁或撑满 */
 .toolbar > .search {
-  /* 固定宽度：不让分段多少反过来挤扁或撑满搜索框 */
-  flex: 0 1 380px;
-  min-width: 240px;
+  flex: 0 0 auto;
+  width: 380px;
   max-width: 380px;
 }
 
-@media (max-width: 720px) {
-  .toolbar > .search {
-    flex: 1 1 100%;
-    min-width: 0;
-    max-width: none;
-  }
+/* 一级分类：和搜索框同一行，超出自己的可用宽度就横向滚动（可拖拽 / shift+滚轮） */
+.toolbar > .segmented {
+  flex: 0 1 auto;
+  min-width: 260px;
+  overscroll-behavior-x: contain;
 }
+
 
 .search {
   position: relative;
@@ -1991,13 +2019,31 @@ button {
 
 .toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 16px;
   margin: 32px 0 28px;
   /* 从分类速览点过来时，别被无障碍锚点贴到视口最顶上 */
   scroll-margin-top: 24px;
+}
+
+/* 窄屏：一级分类和搜索框各占一行，各自横向滚动 */
+@media (max-width: 900px) {
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .toolbar > .segmented {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .toolbar > .search {
+    flex: 1 1 100%;
+    width: auto;
+    max-width: none;
+  }
 }
 
 /* ---------- 列表排序 ---------- */
@@ -2997,10 +3043,15 @@ button {
 /* 二级分类：细长的下划线 tab，和上面一级分类的白底胶囊明显区分 */
 .subtabs {
   display: flex;
+  flex-wrap: nowrap;
   align-items: flex-end;
   gap: 0;
+  width: 100%;
+  max-width: 100%;
   margin: -4px 0 26px;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
   border-bottom: 1px solid var(--line);
 }
