@@ -114,24 +114,28 @@
   align-items: center;
   gap: 16px;
   padding: 20px 22px;
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
+  background: transparent;
+  isolation: isolate;
+}
+
+.nav-card::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--line);
+  border-radius: inherit;
   background: #fff;
-  transform: translate3d(0, 0, 0);
+  content: "";
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
     border-color 0.3s var(--ease);
 }
 
-/* 抬卡片走 transform，并让卡片常驻合成层：站点全局 -webkit-font-smoothing:
-   antialiased，本来就是灰度抗锯齿，层化不会出现 ClearType → 灰度的切换闪；
-   常驻层之后过渡只是整层平移，11px 标签也不逐帧重新栅格化。 */
+/* 只抬底板，标题与 11px 标签原地不动：Windows 上文字是 ClearType，
+   卡片一旦被 transform 层化就退化成灰度，字会变虚；top 的小数位移又会逐帧重栅格化 */
 @media (hover: hover) and (pointer: fine) {
-  .nav-card {
-    will-change: transform;
-  }
-
-  .nav-card:hover {
-    transform: translate3d(0, -3px, 0);
+  .nav-card:hover::before {
+    transform: translateY(-3px);
     border-color: transparent;
     box-shadow: var(--shadow-md);
   }

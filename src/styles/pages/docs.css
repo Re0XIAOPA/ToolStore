@@ -257,31 +257,37 @@
   list-style: none;
 }
 
-/* 文档卡片悬停轻抬：位移走 transform，并且让卡片常驻一个合成层。
-   站点全局是 -webkit-font-smoothing: antialiased（本来就是灰度抗锯齿），所以层化不会
-   带来 ClearType → 灰度的切换闪。常驻层之后，过渡期间只是整层平移，文字不再逐帧按
-   设备像素重新栅格化 —— 125% / 150% 缩放下也不会抖。之前用 top + steps(N) 是为了
-   避开重栅格化，代价是位移一格一格跳，反而像没有过渡。 */
+/* 文档卡片悬停轻抬：只让「底板」平移，文字所在的这一层完全不动。
+   Windows 上的 Chrome 不看 -webkit-font-smoothing，文字是 ClearType 次像素渲染；
+   卡片一旦被 transform 提升成合成层，层内文字立刻退化成灰度抗锯齿（实测彩色边缘
+   像素从 967 掉到 0），字会变虚；而用 top 做小数位移又会让文字逐帧重新栅格化，
+   看起来在抖。所以位移交给伪元素这块纯色底板：它有位移、有阴影，没有文字，
+   层化不心疼，文字则始终留在原地、保持 ClearType。 */
 .legal-list a {
   position: relative;
   display: grid;
   gap: 6px;
   padding: 18px 20px;
-  border: 1px solid var(--line);
   border-radius: var(--radius-md);
+  background: transparent;
+  isolation: isolate;
+}
+
+.legal-list a::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--line);
+  border-radius: inherit;
   background: var(--panel);
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.22s var(--ease), border-color 0.2s var(--ease),
-    box-shadow 0.22s var(--ease);
+  content: "";
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
+    border-color 0.2s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .legal-list a {
-    will-change: transform;
-  }
-
-  .legal-list a:hover {
-    transform: translate3d(0, -2px, 0);
+  .legal-list a:hover::before {
+    transform: translateY(-2px);
     border-color: var(--line-strong);
     box-shadow: var(--shadow-md);
   }
@@ -435,28 +441,33 @@
   border-top: 1px solid var(--line);
 }
 
+/* 上下篇卡片同样只抬底板，文字保持 ClearType */
 .doc-nav__item {
   position: relative;
-  transform: translate3d(0, 0, 0);
   display: flex;
   flex-direction: column;
   gap: 5px;
   padding: 14px 16px;
-  border: 1px solid var(--line);
   border-radius: 14px;
-  background: var(--panel);
-  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  background: transparent;
+  isolation: isolate;
 }
 
-/* 上下篇卡片同样常驻合成层，位移只做整层平移 */
-@media (hover: hover) and (pointer: fine) {
-  .doc-nav__item {
-    will-change: transform;
-  }
+.doc-nav__item::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  background: var(--panel);
+  content: "";
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+}
 
-  .doc-nav__item:hover {
+@media (hover: hover) and (pointer: fine) {
+  .doc-nav__item:hover::before {
+    transform: translateY(-2px);
     border-color: rgba(0, 113, 227, 0.35);
-    transform: translate3d(0, -2px, 0);
   }
 }
 
