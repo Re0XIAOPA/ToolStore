@@ -24,7 +24,8 @@ jobs:
       - name: 准备 Node 环境
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # 版本唯一来源是 .nvmrc，Astro 7 要求 >= 22.23.4，改版本只改那一个文件
+          node-version-file: .nvmrc
           cache: npm
       - name: 安装依赖
         run: npm ci
