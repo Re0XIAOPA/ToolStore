@@ -257,36 +257,25 @@
   list-style: none;
 }
 
-/* 文档卡片悬停轻抬：只让「底板」平移，文字所在的这一层完全不动。
-   Windows 上的 Chrome 不看 -webkit-font-smoothing，文字是 ClearType 次像素渲染；
-   卡片一旦被 transform 提升成合成层，层内文字立刻退化成灰度抗锯齿（实测彩色边缘
-   像素从 967 掉到 0），字会变虚；而用 top 做小数位移又会让文字逐帧重新栅格化，
-   看起来在抖。所以位移交给伪元素这块纯色底板：它有位移、有阴影，没有文字，
-   层化不心疼，文字则始终留在原地、保持 ClearType。 */
+/* 文档卡片悬停轻抬：整卡连内容一起平移。
+   不要加 will-change: transform —— 它会让卡片常驻合成层，Windows 上的 Chrome 不认
+   -webkit-font-smoothing，层内文字会一直退化成灰度抗锯齿（实测彩色边缘像素 967 → 0）。
+   只写 transition: transform 时，层化只发生在过渡的那 200ms 里，到位后 Chrome 立刻降级，
+   文字重新回到 ClearType；运动中那点灰度人眼看不出来，静止态则是锐的。 */
 .legal-list a {
   position: relative;
   display: grid;
   gap: 6px;
   padding: 18px 20px;
-  border-radius: var(--radius-md);
-  background: transparent;
-  isolation: isolate;
-}
-
-.legal-list a::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   border: 1px solid var(--line);
-  border-radius: inherit;
+  border-radius: var(--radius-md);
   background: var(--panel);
-  content: "";
-  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease),
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
     border-color 0.2s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .legal-list a:hover::before {
+  .legal-list a:hover {
     transform: translateY(-3px);
     border-color: var(--line-strong);
     box-shadow: 0 16px 36px rgba(15, 23, 42, 0.13), 0 3px 8px rgba(15, 23, 42, 0.06);
@@ -441,31 +430,22 @@
   border-top: 1px solid var(--line);
 }
 
-/* 上下篇卡片同样只抬底板，文字保持 ClearType */
+/* 上下篇卡片整卡平移，做法同文档列表卡：不加 will-change，层化只在过渡那 200ms */
 .doc-nav__item {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 5px;
   padding: 14px 16px;
-  border-radius: 14px;
-  background: transparent;
-  isolation: isolate;
-}
-
-.doc-nav__item::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   border: 1px solid var(--line);
-  border-radius: inherit;
+  border-radius: 14px;
   background: var(--panel);
-  content: "";
-  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .doc-nav__item:hover::before {
+  .doc-nav__item:hover {
     transform: translateY(-3px);
     border-color: rgba(0, 113, 227, 0.35);
     box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);

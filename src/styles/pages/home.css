@@ -199,7 +199,8 @@
   border-radius: var(--radius-xl);
   background: var(--panel);
   overflow: hidden;
-  transition: box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+  transition: box-shadow 0.35s var(--ease), border-color 0.35s var(--ease),
+    transform 0.3s var(--ease);
 }
 
 .portal::after {
@@ -213,10 +214,10 @@
   pointer-events: none;
 }
 
-/* 这块裁了圆角（里面的装饰圆要裁），底板位移会把阴影一起裁掉，所以不位移：
-   靠阴影厚度和描边提亮做「浮起来」，文字与插图全程不动 */
+/* overflow: hidden 只裁子元素（装饰圆），自身的 box-shadow 不会被裁，所以整卡可以照常平移 */
 @media (hover: hover) and (pointer: fine) {
   .portal:hover {
+    transform: translateY(-5px);
     border-color: transparent;
     box-shadow: 0 22px 48px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
   }
@@ -301,25 +302,15 @@
   gap: 10px;
   min-width: 0;
   padding: 10px 12px;
-  border-radius: 14px;
-  background: transparent;
-  isolation: isolate;
-}
-
-.tool-tile::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   border: 1px solid var(--line);
-  border-radius: inherit;
+  border-radius: 14px;
   background: #fff;
-  content: "";
   transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease),
     border-color 0.2s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .tool-tile:hover::before {
+  .tool-tile:hover {
     transform: translateY(-3px);
     border-color: rgba(0, 113, 227, 0.4);
     box-shadow: 0 12px 24px rgba(15, 23, 42, 0.11);

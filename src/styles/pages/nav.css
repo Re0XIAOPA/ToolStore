@@ -114,27 +114,17 @@
   align-items: center;
   gap: 16px;
   padding: 20px 22px;
-  border-radius: var(--radius-lg);
-  background: transparent;
-  isolation: isolate;
-}
-
-.nav-card::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   border: 1px solid var(--line);
-  border-radius: inherit;
+  border-radius: var(--radius-lg);
   background: #fff;
-  content: "";
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
-    border-color 0.3s var(--ease);
+  transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease),
+    border-color 0.28s var(--ease);
 }
 
-/* 只抬底板，标题与 11px 标签原地不动：Windows 上文字是 ClearType，
-   卡片一旦被 transform 层化就退化成灰度，字会变虚；top 的小数位移又会逐帧重栅格化 */
+/* 整卡平移，标题和 11px 标签跟着一起动。不写 will-change：那会常驻合成层，
+   Windows 上文字会一直是灰度；只挂 transition 时层化只存在于过渡的那 280ms */
 @media (hover: hover) and (pointer: fine) {
-  .nav-card:hover::before {
+  .nav-card:hover {
     transform: translateY(-4px);
     border-color: transparent;
     box-shadow: 0 18px 40px rgba(15, 23, 42, 0.13), 0 3px 8px rgba(15, 23, 42, 0.05);
