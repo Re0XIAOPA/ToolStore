@@ -1,0 +1,31 @@
+name: patch-20261212k
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/patch-20261212k.yml
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download patch
+        run: |
+          for i in 1 2 3 4 5; do
+            curl -fsSL -o /tmp/p.tgz https://aka.doubaocdn.com/s/73oCwlCMJn && break
+            sleep 6
+          done
+          tar -xzf /tmp/p.tgz -C .
+          rm -f public/favicon.svg
+      - run: npm ci
+      - run: BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: commit
+        run: |
+          git config user.name "toolstore-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A src public scripts
+          git commit -m "feat(brand): 站点图标换成购物袋新图，旧 App Store 图标移入归档目录" || echo "no changes"
+          git pull --rebase --autostash origin master
+          git push
