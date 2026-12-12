@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/url';
+import type { AdBanner } from '../data/sponsors';
 
 interface Props {
   /** 用于后续接入内容、统计或按页面配置投放的稳定标识 */
@@ -13,8 +14,10 @@ interface Props {
   href?: string;
   cta?: string;
   code?: string;
-  /** 配了图就整块显示图片（约 8:1），文字版自动回退 */
+  /** 单张图（约 8:1）；和 banners 同时给时以 banners 为准 */
   image?: string;
+  /** 多条横幅自动轮播，传几条轮播几条 */
+  banners?: AdBanner[];
 }
 
 const {
@@ -27,16 +30,56 @@ const {
   cta = '申请合作',
   code,
   image,
+  banners = [],
 } = Astro.props;
+
+const slides: AdBanner[] = banners.length > 0 ? banners : image ? [{ image, href, alt: title }] : [];
+const rotating = slides.length > 1;
 ---
 
 {
-  image ? (
-    <aside class="ad-slot ad-slot--image" data-ad-slot={id} aria-label="广告位">
-      <a class="ad-slot__media" href={href} target="_blank" rel="noopener noreferrer">
-        <img src={withBase(image)} alt={title} width="2304" height="288" loading="lazy" decoding="async" />
-      </a>
+  slides.length > 0 ? (
+    <aside
+      class:list={['ad-slot', 'ad-slot--image', rotating && 'ad-banner']}
+      data-ad-slot={id}
+      data-banner={rotating ? '' : undefined}
+      data-interval="6000"
+      aria-label="广告位"
+    >
+      <div class="ad-banner__track">
+        {slides.map((slide, i) => (
+          <a
+            class:list={['ad-banner__slide', i === 0 && 'is-active']}
+            href={slide.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-hidden={i === 0 ? 'false' : 'true'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            <img
+              src={withBase(slide.image)}
+              alt={slide.alt}
+              width="2304"
+              height="288"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </a>
+        ))}
+      </div>
       <span class="ad-slot__label">推广</span>
+      {rotating && (
+        <div class="ad-banner__dots">
+          {slides.map((_, i) => (
+            <button
+              type="button"
+              class:list={['ad-banner__dot', i === 0 && 'is-active']}
+              data-dot={i}
+              aria-label={`第 ${i + 1} 条广告`}
+            />
+          ))}
+        </div>
+      )}
     </aside>
   ) : (
     <aside class:list={['ad-slot', compact && 'ad-slot--compact', variant === 'card' && 'ad-slot--card']} data-ad-slot={id} aria-label="广告位">
@@ -50,3 +93,64 @@ const {
     </aside>
   )
 }
+
+<script>
+  const initBanners = () => {
+    document.querySelectorAll<HTMLElement>('[data-banner]').forEach((el) => {
+      if (el.dataset.bannerReady === 'true') return;
+      const slides = Array.from(el.querySelectorAll<HTMLElement>('.ad-banner__slide'));
+      if (slides.length < 2) return;
+      el.dataset.bannerReady = 'true';
+
+      const dots = Array.from(el.querySelectorAll<HTMLButtonElement>('.ad-banner__dot'));
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const interval = Number(el.dataset.interval) || 6000;
+      let current = 0;
+      let timer = 0;
+
+      const go = (next: number) => {
+        current = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === current;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+          slide.tabIndex = active ? 0 : -1;
+        });
+        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === current));
+      };
+
+      const stop = () => {
+        window.clearInterval(timer);
+        timer = 0;
+      };
+
+      const start = () => {
+        stop();
+        if (reduce.matches) return;
+        timer = window.setInterval(() => go(current + 1), interval);
+      };
+
+      go(0);
+      start();
+
+      // 悬停、聚焦、切到后台都暂停，别在用户看的时候翻页
+      el.addEventListener('mouseenter', stop);
+      el.addEventListener('mouseleave', start);
+      el.addEventListener('focusin', stop);
+      el.addEventListener('focusout', start);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+      dots.forEach((dot, i) =>
+        dot.addEventListener('click', () => {
+          go(i);
+          start();
+        })
+      );
+
+      reduce.addEventListener('change', () => (reduce.matches ? stop() : start()));
+    });
+  };
+
+  initBanners();
+  document.addEventListener('astro:page-load', initBanners);
+</script>

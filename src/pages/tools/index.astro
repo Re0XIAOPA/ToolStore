@@ -2,9 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Icon from '../../components/Icon.astro';
-import SponsorCard from '../../components/SponsorCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
 import { tools, platformOrder } from '../../data/tools';
-import { yhlxjSponsor } from '../../data/sponsors';
+import { adBanners } from '../../data/sponsors';
 
 /** 归档的客户端不进列表，只在 /archive 出现 */
 const activeTools = tools.filter((tool) => !tool.archivedAt);
@@ -73,20 +73,9 @@ const platformAliases: Record<string, string> = {
       当前显示 <strong id="tool-count" style="color: var(--ink);">{activeTools.length}</strong> 个条目。版本信息同步自官方 Release 与 App Store。
     </p>
 
+    <AdSlot id="tool-primary" banners={adBanners} />
+
     <div class="grid grid--3" id="tool-grid">
-      <SponsorCard
-        kind="tool"
-        title={yhlxjSponsor.name}
-        tagline={yhlxjSponsor.tagline}
-        description={yhlxjSponsor.description}
-        href={yhlxjSponsor.href}
-        badge="推广"
-        meta="仅限新注册用户"
-        cta="立即领取"
-        promoCode={yhlxjSponsor.code}
-        discount={yhlxjSponsor.discount}
-        image={yhlxjSponsor.cardImage}
-      />
       {
         activeTools.map((tool) => {
           const platforms = [...new Set(tool.downloads.map((item) => item.platform))];

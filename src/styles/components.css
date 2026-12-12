@@ -1961,15 +1961,104 @@
   display: none;
 }
 
-.ad-slot__media {
+/* 横幅抬起：位移只作用在整块（连图带标识一起动），图是 2 倍素材，2px 的重采样看不出来 */
+.ad-slot--image {
+  transition:
+    transform .24s var(--ease),
+    box-shadow .24s var(--ease),
+    border-color .24s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ad-slot--image:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--blue) 32%, var(--line));
+    box-shadow: 0 16px 34px -18px rgba(15, 23, 42, .35);
+  }
+}
+
+/* 轮播：第一帧留在文档流里定高度（按素材比例），其余叠上去只做透明度切换，切换时不会跳高。
+   后面的帧 proportion 不一致时按 cover 裁切，不会被撑成「放大的局部」 */
+.ad-banner__track {
+  position: relative;
+  display: block;
+}
+
+.ad-banner__slide {
   display: block;
   width: 100%;
 }
 
-.ad-slot__media img {
+.ad-banner__slide img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.ad-banner[data-banner] .ad-banner__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s var(--ease);
+}
+
+.ad-banner[data-banner] .ad-banner__slide:first-child {
+  position: relative;
+}
+
+.ad-banner[data-banner] .ad-banner__slide img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.ad-banner[data-banner] .ad-banner__slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 圆点装进白药丸里：素材底色普遍很浅，纯白点压上去会看不见 */
+.ad-banner__dots {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 18px;
+  padding: 0 8px;
+  border: 1px solid rgba(15, 23, 42, .08);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+}
+
+.ad-banner__dot {
+  width: 14px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, .2);
+  cursor: pointer;
+  transition: background-color .2s var(--ease), width .2s var(--ease);
+}
+
+.ad-banner__dot:hover {
+  background: rgba(15, 23, 42, .38);
+}
+
+.ad-banner__dot.is-active {
+  width: 20px;
+  background: rgba(15, 23, 42, .62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-slot--image,
+  .ad-banner[data-banner] .ad-banner__slide,
+  .ad-banner__dot {
+    transition: none;
+  }
 }
 
 /* 图上的推广标识压左上角，保持「这是广告」的可辨识度。
