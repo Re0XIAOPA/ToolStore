@@ -2,7 +2,6 @@
 title: 专线、中转、直连、特惠差在哪
 description: 四种线路的分工和价格逻辑，以及为什么特惠套餐便宜但不适合所有人。
 updated: 2026-12-07
-group: 机场
 order: 3
 minutes: 5
 ---

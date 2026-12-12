@@ -2,7 +2,6 @@
 title: v2rayN 安装与使用教程
 description: Windows 上最省事的开源客户端，解压即用；安卓对应的是 v2rayNG。
 updated: 2026-12-07
-group: 工具
 order: 3
 minutes: 6
 ---

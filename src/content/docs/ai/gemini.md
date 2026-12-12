@@ -3,7 +3,6 @@ badge: 新手
 title: Gemini 注册、下载与使用教程
 description: 需要一个能正常登录的 Google 账号，网页、iOS、安卓三种入口和付费方式都在这里。
 updated: 2026-12-07
-group: AI
 order: 4
 minutes: 7
 ---

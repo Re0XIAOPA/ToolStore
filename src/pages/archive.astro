@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { goneAirports } from '../data/airports';
 import { tools } from '../data/tools';
 import { formatCnDate } from '../lib/date';
+import { docGroup } from '../lib/docs';
 import { withBase } from '../lib/url';
 
 /**
@@ -30,7 +31,7 @@ const archivedDocs = (await getCollection('docs'))
     href: withBase(`/docs/${doc.id}`),
     date: doc.data.archivedAt!,
     note: doc.data.archiveNote ?? doc.data.description,
-    meta: `原「${doc.data.group ?? '机场'}」分组`,
+    meta: `原「${docGroup(doc)}」分组`,
   }));
 
 const archivedAirports = goneAirports.map<Entry>((airport) => ({

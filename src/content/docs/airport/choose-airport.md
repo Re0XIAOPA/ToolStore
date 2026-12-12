@@ -3,7 +3,6 @@ badge: 必读
 title: 怎么挑机场、怎么看测速
 description: 线路类型决定体验上限，计费决定花多少钱，测速数字要在晚高峰看才作数。
 updated: 2026-12-07
-group: 机场
 order: 1
 minutes: 8
 ---

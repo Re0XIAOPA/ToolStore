@@ -3,7 +3,6 @@ badge: 必读
 title: 机场打不开了怎么办
 description: 先分清是被墙、换域名还是停运，再决定是等一等、找新地址还是换一家。
 updated: 2026-12-07
-group: 机场
 order: 2
 minutes: 5
 ---

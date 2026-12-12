@@ -3,7 +3,6 @@ badge: 新手
 title: Claude 注册、订阅与封号风险说明
 description: 官方不支持中国大陆地区，这篇把注册流程、支付方式、封号原因和申诉办法讲清楚。
 updated: 2026-12-07
-group: AI
 order: 3
 minutes: 8
 ---

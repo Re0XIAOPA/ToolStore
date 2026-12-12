@@ -4,6 +4,7 @@ import Comments from '../../components/Comments.astro';
 import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatCnDate } from '../../lib/date';
+import { docGroup } from '../../lib/docs';
 import { withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -34,13 +35,15 @@ export async function getStaticPaths() {
 }
 
 const { doc } = Astro.props;
-const { title, description, updated, minutes, group, archivedAt, archiveNote } = doc.data;
+const { title, description, updated, minutes, archivedAt, archiveNote } = doc.data;
 const { Content } = await render(doc);
 const isArchived = Boolean(archivedAt);
+/** 归属的组：frontmatter 的 group 优先，否则看文件所在目录 */
+const group = docGroup(doc);
 
 // 上下篇只在同一组、且归档状态一致的文章之间串，避免从归档文跳到还在更新的文章
 const all = (await getCollection('docs'))
-  .filter((item) => (item.data.group ?? '机场') === (group ?? '机场'))
+  .filter((item) => docGroup(item) === group)
   .filter((item) => Boolean(item.data.archivedAt) === isArchived)
   .sort((a, b) =>
     isArchived

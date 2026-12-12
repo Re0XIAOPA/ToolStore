@@ -3,7 +3,6 @@ badge: 公告
 title: 文档更新与维护说明
 description: 现有文章都是初版，后续会逐篇重写；更新不定期，这里说明节奏和反馈方式。
 updated: 2026-12-07
-group: 说明
 order: 1
 minutes: 3
 ---

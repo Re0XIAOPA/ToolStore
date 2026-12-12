@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { DOC_GROUP_KEYS } from './data/docs-groups';
 
 /**
  * 条款类文档：一个主题一个 Markdown 文件，路由统一在 /legal/<文件名>。
@@ -21,14 +22,24 @@ const legal = defineCollection({
 
 /**
  * 文档 / 教程：一个主题一个 Markdown 文件，路由在 /docs/<文件名>。
- * 新增文章只要往 src/content/docs 丢一个 .md，列表页和详情页自动出现。
+ * 分组看目录：src/content/docs/<组目录>/<文章>.md，组目录名与中文组名的对应关系在
+ * src/data/docs-groups.ts 里配置；frontmatter 里写 group 可以覆盖目录分组。
  */
 const docs = defineCollection({
   loader: glob({
     pattern: '**/*.md',
     base: './src/content/docs',
-    // 归档文章放在 ./docs/_archive/ 下，URL 仍然是 /docs/<文件名>，旧链接不会断
-    generateId: ({ entry }) => entry.replace(/^_archive\//, '').replace(/\.md$/, ''),
+    /**
+     * 路由只取文件名，组目录和 _archive 都不进 URL：
+     *   airport/choose-airport.md -> choose-airport
+     *   _archive/airport/x.md     -> x
+     */
+    generateId: ({ entry }) => {
+      const parts = entry.replace(/\.md$/, '').split('/').filter(Boolean);
+      if (parts[0] === '_archive') parts.shift();
+      if (parts.length > 1 && DOC_GROUP_KEYS.has(parts[0])) parts.shift();
+      return parts.join('/');
+    },
   }),
   schema: z.object({
     title: z.string(),
@@ -37,8 +48,11 @@ const docs = defineCollection({
     updated: z
       .union([z.string(), z.date()])
       .transform((value) => (typeof value === 'string' ? value.slice(0, 10) : value.toISOString().slice(0, 10))),
-    /** 分组：机场 / 工具 / AI */
-    group: z.string().default('机场'),
+    /**
+     * 分组，可不写：默认取文件所在组文件夹（src/data/docs-groups.ts 里的 key）。
+     * 写了就以这里为准，用来临时改归属而不用挪文件。
+     */
+    group: z.string().optional(),
     order: z.number().default(99),
     /** 阅读时长（分钟），手写比算字数更诚实 */
     minutes: z.number().default(5),

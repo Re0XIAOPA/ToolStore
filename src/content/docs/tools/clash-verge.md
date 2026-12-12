@@ -2,7 +2,6 @@
 title: Clash Verge Rev 安装与使用教程
 description: 从 GitHub 下载、装好、导入订阅到开启 TUN，Windows 和 macOS 都适用。
 updated: 2026-12-07
-group: 工具
 order: 1
 minutes: 7
 ---

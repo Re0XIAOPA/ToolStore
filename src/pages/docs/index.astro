@@ -3,6 +3,8 @@ import { tagByLabel } from '../../data/tags';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatCnDate } from '../../lib/date';
+import { docGroup } from '../../lib/docs';
+import { docGroupOrder } from '../../data/docs-groups';
 import { withBase } from '../../lib/url';
 
 /** 归档文章不进列表，只在 /archive 出现 */
@@ -10,18 +12,13 @@ const docs = (await getCollection('docs'))
   .filter((doc) => !doc.data.archivedAt)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
-/** 分组固定顺序：机场 → 工具 → AI，组内按 order */
-const GROUP_ORDER = ['说明', '机场', '工具', 'AI'];
+/** 分组看文件所在目录，frontmatter 写了 group 则以 group 为准；组顺序见 docs-groups.ts */
 const groups = docs.reduce<Record<string, typeof docs>>((acc, doc) => {
-  const key = doc.data.group ?? '机场';
+  const key = docGroup(doc);
   (acc[key] ??= []).push(doc);
   return acc;
 }, {});
-const orderedGroups = Object.entries(groups).sort(
-  (a, b) =>
-    (GROUP_ORDER.indexOf(a[0]) === -1 ? 99 : GROUP_ORDER.indexOf(a[0])) -
-    (GROUP_ORDER.indexOf(b[0]) === -1 ? 99 : GROUP_ORDER.indexOf(b[0])),
-);
+const orderedGroups = Object.entries(groups).sort((a, b) => docGroupOrder(a[0]) - docGroupOrder(b[0]));
 ---
 
 <BaseLayout title="文档与教程" description="机场、代理工具、AI 工具三类实操教程，外加文档维护说明：线路怎么选、客户端怎么装、账号怎么注册和避坑。">

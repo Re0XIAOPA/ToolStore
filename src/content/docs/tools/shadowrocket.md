@@ -2,7 +2,6 @@
 title: Shadowrocket 安装、购买与使用教程
 description: 小火箭只上架 iOS，下载需要外区 Apple ID，这里讲清购买、导入订阅和容易踩的坑。
 updated: 2026-12-07
-group: 工具
 order: 2
 minutes: 6
 ---

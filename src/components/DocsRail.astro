@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { docGroup } from '../lib/docs';
+import { docGroupOrder } from '../data/docs-groups';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -14,17 +16,13 @@ const docs = (await getCollection('docs'))
   .filter((doc) => !doc.data.archivedAt)
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 
-const GROUP_ORDER = ['说明', '机场', '工具', 'AI'];
+/** 分组看文件所在目录，frontmatter 写了 group 则以 group 为准 */
 const groups = docs.reduce<Record<string, typeof docs>>((acc, doc) => {
-  const key = doc.data.group ?? '机场';
+  const key = docGroup(doc);
   (acc[key] ??= []).push(doc);
   return acc;
 }, {});
-const ordered = Object.entries(groups).sort(
-  (a, b) =>
-    (GROUP_ORDER.indexOf(a[0]) === -1 ? 99 : GROUP_ORDER.indexOf(a[0])) -
-    (GROUP_ORDER.indexOf(b[0]) === -1 ? 99 : GROUP_ORDER.indexOf(b[0])),
-);
+const ordered = Object.entries(groups).sort((a, b) => docGroupOrder(a[0]) - docGroupOrder(b[0]));
 ---
 
 <aside class="docs-rail" aria-label="文档目录">
