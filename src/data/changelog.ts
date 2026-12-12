@@ -3,6 +3,18 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-12',
+    title: '筛选条的白药丸重新滑起来了',
+    tags: ['站点'],
+    items: [
+      '现象是点筛选按钮，列表筛对了，但白色药丸不滑、直接跳到目标位置，像没有过渡一样。',
+      '原因一：选中态的 font-weight 是 600，比常规字重宽 1~2px，切一次按钮条子整体宽度就变了。ResizeObserver 把这 1~2px 当成「布局变了」，立刻 place(false) 把药丸按到终点，刚起步的 520ms 过渡被打断。改成只有宽度或高度变化超过 4px（真正缩放窗口）才瞬间对齐，小抖动交给过渡。',
+      '原因二：place(false) 加的 is-static（transition: none）如果和新的 transform 落在同一帧，浏览器认为「本来就不该有过渡」，同样瞬移。现在先摘掉 is-static 并强制一次样式计算，再写新位置。',
+      '原因三：reduce 分支原来写 transition: none，而 layout.css 里还有一条全局规则把 transition-duration 压到 0.001ms（!important），所以就算写了 140ms 也被压掉。现在用 !important 抢回来，reduce 下也给 200ms 的短滑动，只去掉过冲回弹。',
+      '九个按钮（全部 / Windows / macOS / Linux / Android / iOS / 路由器 / 控制面板 / 鸿蒙）在 no-preference 下逐帧采样都是 520ms 过冲曲线，reduce 下是 200ms ease-out，不再有瞬移。',
+    ],
+  },
+  {
+    date: '2026-12-12',
     title: '样式表拆成分层文件，卡片悬停不再抖字',
     tags: ['站点'],
     items: [

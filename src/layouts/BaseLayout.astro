@@ -318,8 +318,15 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
               pill.style.opacity = '0';
               return;
             }
-            if (animate) revealActive(bar, active);
-            if (!animate) pill.classList.add('is-static');
+            if (animate) {
+              revealActive(bar, active);
+              // 关键：is-static 与新的 transform 如果落在同一帧，浏览器会认为「上一个值本来就不该有过渡」，
+              // 直接瞬移。先摘掉 is-static 并强制一次样式计算，过渡才会按 520ms 走。
+              pill.classList.remove('is-static');
+              void pill.offsetWidth;
+            } else {
+              pill.classList.add('is-static');
+            }
             pill.style.opacity = '1';
             pill.style.width = `${active.offsetWidth}px`;
             pill.style.height = `${active.offsetHeight}px`;
@@ -349,7 +356,20 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
             place(true);
           }).observe(bar, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
-          new ResizeObserver(() => place(false)).observe(bar);
+          // 条子宽度会被选中态带走：.is-active 的 font-weight 600 比常规字重宽 1~2px，
+          // 切一次按钮条子就跟着变宽，ResizeObserver 当成「布局变了」去 place(false)，
+          // 把刚起步的滑动直接按到终点 —— 这就是「点了没粘滞、像默认直接跳」的原因。
+          // 只有真正的尺寸跳变（窗口缩放）才需要瞬间对齐，1~3px 的抖动交给过渡。
+          let lastW = 0;
+          let lastH = 0;
+          new ResizeObserver((entries) => {
+            const box = entries[0]?.contentRect;
+            if (!box) return;
+            const jumped = Math.abs(box.width - lastW) > 4 || Math.abs(box.height - lastH) > 4;
+            lastW = box.width;
+            lastH = box.height;
+            place(!jumped);
+          }).observe(bar);
         });
       };
 

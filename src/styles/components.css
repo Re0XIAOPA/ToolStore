@@ -802,9 +802,15 @@
   transition: none;
 }
 
+/* 站点在 reduce 下有一条全局规则把 transition-duration 压到 0.001ms（layout.css），
+   药丸就变成瞬移，看起来像「默认的直接切换」。这里用 !important 抢回来，给一段短促
+   的位移，只去掉 520ms 的过冲回弹。 */
 @media (prefers-reduced-motion: reduce) {
   .seg-pill {
-    transition: none;
+    transition:
+      transform 200ms ease-out,
+      width 160ms ease-out,
+      height 160ms ease-out !important;
   }
 }
 
