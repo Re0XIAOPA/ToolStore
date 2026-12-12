@@ -214,10 +214,12 @@
   pointer-events: none;
 }
 
-.portal:hover {
-  transform: translateY(-5px);
-  border-color: transparent;
-  box-shadow: var(--shadow-md);
+@media (hover: hover) and (pointer: fine) {
+  .portal:hover {
+    transform: translate3d(0, -5px, 0);
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+  }
 }
 
 .portal__tag {
@@ -304,10 +306,12 @@
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
 }
 
-.tool-tile:hover {
-  border-color: rgba(0, 113, 227, 0.35);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-  transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+  .tool-tile:hover {
+    border-color: rgba(0, 113, 227, 0.35);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    transform: translate3d(0, -2px, 0);
+  }
 }
 
 .tool-tile .app-icon {

@@ -97,7 +97,7 @@
 /* 触屏上 :hover 会「粘住」，卡片点开后一直保持抬起和阴影，所以只在有鼠标的设备启用 */
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    transform: translateY(-4px);
+    transform: translate3d(0, -4px, 0);
     border-color: transparent;
     box-shadow: var(--shadow-md);
   }
@@ -1606,10 +1606,12 @@
   -webkit-user-drag: none;
 }
 
-.gallery-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(0, 122, 255, 0.5);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+@media (hover: hover) and (pointer: fine) {
+  .gallery-card:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: rgba(0, 122, 255, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
 }
 
 .gallery-card:focus-visible {
