@@ -56,15 +56,20 @@ const rotating = slides.length > 1;
             aria-hidden={i === 0 ? 'false' : 'true'}
             tabindex={i === 0 ? 0 : -1}
           >
-            <img
-              src={withBase(slide.image)}
-              alt={slide.alt}
-              width="2304"
-              height="288"
-              loading="eager"
-              fetchpriority={i === 0 ? 'high' : 'low'}
-              decoding="async"
-            />
+            <picture>
+              {slide.mobileImage && (
+                <source media="(max-width: 640px)" srcset={withBase(slide.mobileImage)} />
+              )}
+              <img
+                src={withBase(slide.image)}
+                alt={slide.alt}
+                width="2304"
+                height="288"
+                loading="eager"
+                fetchpriority={i === 0 ? 'high' : 'low'}
+                decoding="async"
+              />
+            </picture>
           </a>
         ))}
       </div>

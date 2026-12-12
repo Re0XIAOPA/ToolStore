@@ -1989,6 +1989,10 @@
   width: 100%;
 }
 
+.tslot__frame picture {
+  display: block;
+}
+
 .tslot__frame img {
   display: block;
   width: 100%;
@@ -2150,6 +2154,47 @@
 
   .tslot--tile .tslot__link {
     width: auto;
+  }
+
+  /* 图片横条位：素材是 8:1，上面那套移动端内边距 + 最小高度会让图在框里缩成窄窄一条、
+     四周空出一圈，看着就是「图没铺满」。这里改成贴边铺满整块宽度，
+     高度照素材原比例走 —— 只缩放不裁切，图上的字和边一个都不会少。
+     底部留 24px 放「推广」和圆点：手机上横幅本来就矮，压在图上就等于把图挡了。 */
+  .tslot--strip {
+    min-height: 0;
+    padding: 0 0 24px;
+    border-radius: 14px;
+  }
+
+  .tslot--strip .tslot__tag {
+    top: auto;
+    bottom: 3px;
+    left: 0;
+    height: 16px;
+    padding: 0 2px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--muted-2);
+    font-size: 11px;
+  }
+
+  .tslot--strip .tslot__pager {
+    right: 0;
+    bottom: 3px;
+    height: 16px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    gap: 4px;
+  }
+
+  .tslot--strip .tslot__dot {
+    width: 12px;
+    height: 3px;
+  }
+
+  .tslot--strip .tslot__dot.is-active {
+    width: 18px;
   }
 }
 
