@@ -84,9 +84,9 @@ const year = new Date().getFullYear();
       <span class="footer-meta">
         <span>Copyright © 2023–{year} ToolStore. All rights reserved.</span>
         <span class="footer-views" aria-label="访问统计">
-          <span>累计访问 <strong id="finicount_views" data-views="total">—</strong></span>
+          <span>累计访问 <strong id="finicount_views" data-views="total" class="is-loading">—</strong></span>
           <span class="footer-views__sep">·</span>
-          <span>今日 <strong id="site-views-today" data-views="today">—</strong></span>
+          <span>今日 <strong id="site-views-today" data-views="today" class="is-loading">—</strong></span>
         </span>
       </span>
       <span class="footer-stack">
@@ -158,7 +158,9 @@ const year = new Date().getFullYear();
 
     var paint = function (name, value) {
       var el = document.querySelector('[data-views="' + name + '"]');
-      if (el) el.textContent = Number(value).toLocaleString('en-US');
+      if (!el) return;
+      el.textContent = Number(value).toLocaleString('en-US');
+      el.classList.remove('is-loading');
     };
 
     var load = function () {
@@ -196,8 +198,14 @@ const year = new Date().getFullYear();
         var t = values[0];
         var d = values[1];
         if (t === null && d === null) {
-          if (totalEl) totalEl.textContent = '—';
-          if (todayEl) todayEl.textContent = '—';
+          if (totalEl) {
+            totalEl.textContent = '—';
+            totalEl.classList.remove('is-loading');
+          }
+          if (todayEl) {
+            todayEl.textContent = '—';
+            todayEl.classList.remove('is-loading');
+          }
           return;
         }
         var shown = t === null ? d : d === null ? t : Math.max(t, d);

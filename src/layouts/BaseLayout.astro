@@ -109,6 +109,52 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     </script>
     <script>
       /**
+       * 图标骨架：只有当图标快进视野、图片却还没解码完时，才给它挂 is-pending 铺一层微光。
+       * 用 transform 动画（合成层便宜），图片一到位立刻撤掉，离开视野的不参与动画。
+       */
+      type SkeletonWindow = Window & {
+        __toolstoreIconSkeleton?: boolean;
+        __toolstoreIconObserver?: IntersectionObserver | null;
+      };
+      const skeletonWindow = window as SkeletonWindow;
+
+      if (!skeletonWindow.__toolstoreIconSkeleton) {
+        skeletonWindow.__toolstoreIconSkeleton = true;
+        const clear = (event: Event) => {
+          const target = event.target as HTMLElement | null;
+          if (target?.tagName !== 'IMG') return;
+          target.closest('.app-icon')?.classList.remove('is-pending');
+        };
+        document.addEventListener('load', clear, true);
+        document.addEventListener('error', clear, true);
+      }
+
+      const watchIcons = () => {
+        skeletonWindow.__toolstoreIconObserver?.disconnect();
+        const boxes = Array.from(document.querySelectorAll<HTMLElement>('.app-icon')).filter(
+          (box) => box.querySelector('img'),
+        );
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const box = entry.target as HTMLElement;
+              observer.unobserve(box);
+              const img = box.querySelector('img');
+              if (img && !(img.complete && img.naturalWidth > 0)) box.classList.add('is-pending');
+            });
+          },
+          { rootMargin: '200px 0px' },
+        );
+        boxes.forEach((box) => observer.observe(box));
+        skeletonWindow.__toolstoreIconObserver = observer;
+      };
+
+      watchIcons();
+      document.addEventListener('astro:page-load', watchIcons);
+    </script>
+    <script>
+      /**
        * 横向滚动的分类条（一级胶囊 / 二级下划线 tab）：
        * - 鼠标按住拖拽平移，真拖过 4px 才吞掉这一次 click，避免误触发筛选
        * - shift + 滚轮 = 横向滚动

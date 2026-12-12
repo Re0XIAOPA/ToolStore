@@ -284,7 +284,8 @@ export interface NavItem {
   url: string;
   logo?: string;
   mark?: Mark;
-  tags?: string[];
+  /** 卡片角标，来自 nav-tags.ts 的字典（已解析成 label + tone） */
+  tags?: import('./nav-tags').NavTag[];
   /** 所属子类 id，对应 NavCategory.subs 里的某一项；筛选行按它切分 */
   sub?: string;
 }

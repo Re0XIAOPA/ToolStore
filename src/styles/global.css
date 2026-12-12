@@ -900,6 +900,39 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+/* 访问数还在请求时先占位，避免「—」跳成数字时跳格 */
+.footer-views strong.is-loading {
+  display: inline-block;
+  width: 3.2em;
+  height: 0.95em;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.07);
+  overflow: hidden;
+  color: transparent;
+  vertical-align: -0.1em;
+  position: relative;
+}
+
+.footer-views strong.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(15, 23, 42, 0) 35%,
+    rgba(15, 23, 42, 0.12) 50%,
+    rgba(15, 23, 42, 0) 65%
+  );
+  transform: translateX(-100%);
+  animation: ts-shimmer 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-views strong.is-loading::after {
+    animation: none;
+  }
+}
+
 .footer-views strong {
   color: var(--ink-2);
   font-weight: 600;
@@ -1298,6 +1331,37 @@ button {
   object-fit: contain;
   padding: 0;
   background: #fff;
+}
+
+/* 图标占位：JS 给还没解码完的图标挂 is-pending，铺一层微光，图片到了自动撤掉 */
+.app-icon.is-pending::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    100deg,
+    rgba(15, 23, 42, 0.05) 35%,
+    rgba(15, 23, 42, 0.1) 50%,
+    rgba(15, 23, 42, 0.05) 65%
+  );
+  transform: translateX(-100%);
+  animation: ts-shimmer 1.15s ease-in-out infinite;
+}
+
+@keyframes ts-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-icon.is-pending::after {
+    animation: none;
+  }
 }
 
 /* 站点 / 品牌图标：不加边框与底板，但保留圆角裁切框，
@@ -3223,11 +3287,68 @@ button {
   flex: 1;
 }
 
+.nav-card__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nav-card__tags {
+  display: inline-flex;
+  flex: none;
+  gap: 4px;
+}
+
+/* 角标：数据里写 tags: ['free']，配色由 nav-tags.ts 的 tone 决定 */
+.nav-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.nav-tag--free {
+  border-color: transparent;
+  background: rgba(16, 185, 129, 0.12);
+  color: #0f9d74;
+}
+
+.nav-tag--open {
+  border-color: transparent;
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563eb;
+}
+
+.nav-tag--zh {
+  border-color: transparent;
+  background: rgba(244, 114, 182, 0.14);
+  color: #db2777;
+}
+
+.nav-tag--warn {
+  border-color: transparent;
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
 .nav-card__name {
   display: flex;
   align-items: center;
   gap: 6px;
   margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: var(--ink);
   font-size: 16px;
   font-weight: 600;

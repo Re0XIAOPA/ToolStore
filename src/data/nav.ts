@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { NavCategory, NavItem } from './types';
 import { autoMark } from './mark-palette';
+import { resolveTags } from './nav-tags';
 
 /**
  * 导航数据源：只写「分类 / 子类 / 名称 / 一句话用途 / 网址 / 图标文件名」。
@@ -14,6 +15,8 @@ interface RawItem {
   url: string;
   slug: string;
   sub: string;
+  /** 角标 id，对应 nav-tags.ts 里的字典；不写就不显示 */
+  tags?: string[];
 }
 
 interface RawCategory {
@@ -387,11 +390,11 @@ const raw: RawCategory[] = [
     items: [
       { name: '哔哩哔哩番剧', desc: '正版新番与老番，弹幕最全', url: 'https://www.bilibili.com/anime/', slug: 'bilibiliani', sub: 'anime' },
       { name: '巴哈姆特动画疯', desc: '台港正版同步新番，免登录可看', url: 'https://ani.gamer.com.tw/', slug: 'bahamut', sub: 'anime' },
-      { name: 'AGE 动漫', desc: '免费聚合新番与老番', url: 'https://www.agedm.io/', slug: 'agedm', sub: 'anime' },
+      { name: 'AGE 动漫', desc: '免费聚合新番与老番', url: 'https://www.agedm.io/', slug: 'agedm', sub: 'anime', tags: ['free'] },
       { name: 'Anime1', desc: '台湾的免费新番聚合，更新快', url: 'https://anime1.me/', slug: 'anime1', sub: 'anime' },
-      { name: '动漫共和国', desc: '日漫、国创与剧场版免费在线看，更新快', url: 'https://www.oneghg.com/', slug: 'oneghg', sub: 'anime' },
-      { name: '次元城动漫', desc: '免费追番聚合站，域名变了来这里找最新地址', url: 'https://www.cycity.pro/', slug: 'cycity', sub: 'anime' },
-      { name: 'Lanerc 动漫', desc: '免费追番，另有官方客户端下载', url: 'https://lanerc.app/', slug: 'lanerc', sub: 'anime' },
+      { name: '动漫共和国', desc: '日漫、国创与剧场版免费在线看，更新快', url: 'https://www.oneghg.com/', slug: 'oneghg', sub: 'anime', tags: ['free'] },
+      { name: '次元城动漫', desc: '免费追番聚合站，域名变了来这里找最新地址', url: 'https://www.cycity.pro/', slug: 'cycity', sub: 'anime', tags: ['free'] },
+      { name: 'Lanerc 动漫', desc: '免费追番，另有官方客户端下载', url: 'https://lanerc.app/', slug: 'lanerc', sub: 'anime', tags: ['free'] },
       { name: 'AcFun 番剧', desc: 'A 站正版番剧区，部分新番免费跟播', url: 'https://www.acfun.cn/', slug: 'acfun', sub: 'anime' },
       { name: '哔哩哔哩漫画', desc: '正版日漫与国漫', url: 'https://manga.bilibili.com/', slug: 'bilibilicomic', sub: 'manga' },
       { name: '腾讯动漫', desc: '正版国漫为主', url: 'https://ac.qq.com/', slug: 'qqcomic', sub: 'manga' },
@@ -574,9 +577,17 @@ export const navCategories: NavCategory[] = raw.map((category) => ({
   title: category.title,
   subtitle: category.subtitle,
   subs: category.subs,
-  items: category.items.map(({ name, desc, url, slug, sub }): NavItem => {
+  items: category.items.map(({ name, desc, url, slug, sub, tags }): NavItem => {
     const logo = iconFor(slug);
-    return { name, desc, url, sub, logo, mark: logo ? undefined : autoMark(name) };
+    return {
+      name,
+      desc,
+      url,
+      sub,
+      logo,
+      mark: logo ? undefined : autoMark(name),
+      tags: tags?.length ? resolveTags(tags) : undefined,
+    };
   }),
 }));
 

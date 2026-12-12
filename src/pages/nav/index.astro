@@ -85,13 +85,22 @@ const subCount = (categoryId: string, subId: string) =>
                   rel="noopener noreferrer"
                   data-cat={category.id}
                   data-sub={item.sub ?? ''}
-                  data-search={[item.name, item.desc, (item.tags ?? []).join(' '), category.title]
+                  data-search={[item.name, item.desc, (item.tags ?? []).map((tag) => tag.label).join(' '), category.title]
                     .join(' ')
                     .toLocaleLowerCase('zh-CN')}
                 >
                   <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="nav-card__icon" bare />
                   <div class="nav-card__text">
-                    <h3 class="nav-card__name">{item.name}</h3>
+                    <div class="nav-card__head">
+                      <h3 class="nav-card__name">{item.name}</h3>
+                      {item.tags && item.tags.length > 0 && (
+                        <span class="nav-card__tags">
+                          {item.tags.map((tag) => (
+                            <span class:list={['nav-tag', `nav-tag--${tag.tone}`]}>{tag.label}</span>
+                          ))}
+                        </span>
+                      )}
+                    </div>
                     {item.desc && <p class="nav-card__desc">{item.desc}</p>}
                   </div>
                   <Icon name="external" class="nav-card__arrow" />
