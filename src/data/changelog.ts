@@ -2,6 +2,41 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-12',
+    title: '样式表拆成分层文件，卡片悬停不再抖字',
+    tags: ['站点'],
+    items: [
+      'global.css 那 5355 行拆开了：variables / base / layout / components 四个基础层，pages 下按页面分成 home、detail、nav、docs、models、changelog、archive、misc，index.css 只留 @import，顺序就是层叠顺序。旧文件整份留档在 src/styles/_archive/global-2026-12-12.css，不参与构建。',
+      '拆分是照原章节行号切的，拼回去跟原文逐字符一致，样式规则一条没丢。',
+      '文档卡片的悬停抬起恢复了。之前为了修 11px 小标签在过渡里「抖一下」，把抬起直接删掉，卡片就没动静、显得僵。',
+      '中间试过 translate3d：抖是不抖了，但位移把卡片提到合成层，层内文字的抗锯齿从彩色次像素切成灰度，小字看着「闪一下」，边缘也发虚。最终换成 position: relative + top，位移走普通重绘，文字始终停在整数像素上，颜色和清晰度都不变。',
+      '六处悬停位移统一到这套做法：文档列表卡与上下篇、首页工具磁贴与三大入口、机场与工具卡、图库缩略卡、网址导航卡。抬起高度都保持原样（2 / 5 / 4 / 3px）。',
+      '原本没加 @media (hover: hover) and (pointer: fine) 守卫的几处补上了，触屏上点一下不会再让卡片一直保持抬起状态。',
+    ],
+  },
+  {
+    date: '2026-12-12',
+    title: '升到 Astro 7.5.1，Node 门槛提到 22.23.4',
+    tags: ['站点'],
+    items: [
+      'Astro 从 5.18 跳到 7.5.1，@astrojs/check 从 0.9.4 到 0.9.12。跨了两个大版本，v6 的 Vite 7、Zod 4，v7 的 Vite 8、Rust 编译器、Markdown 处理器换成 Sätteri、compressHTML 默认改成 jsx，逐条对过：项目已经在用 Content Layer，没有 ViewTransitions、Astro.glob()、entry.slug 和 remark 插件，所以代码零改动就通过了。',
+      'Astro 7 要求 Node ≥ 22.23.4，package.json 加了 engines，根目录放 .nvmrc 写 26.15.0。',
+      'deploy.yml 里的 node-version 改成 node-version-file: .nvmrc，本地和 CI 只认一处版本号，不再两边各写一个。',
+      '踩了个坑记一下：在这个项目里别用 npx astro，npm 会顺手把 astro 解析成 latest 并改写 package.json 和 lockfile；构建统一用 node node_modules/astro/bin/astro.mjs build。',
+      '升级后 check 0 error、build 129 页，首页、文档列表与详情、机场详情、隐私政策里的表格、模型榜、导航页都过了一遍，中文行内空格没被 jsx 压缩吃掉。',
+    ],
+  },
+  {
+    date: '2026-12-12',
+    title: '文档改成按组目录，图标重名问题清掉',
+    tags: ['站点'],
+    items: [
+      '文档不再是「扁平 md + 在 frontmatter 里写 group」，改成按目录归组：guide / airport / tools / ai，frontmatter 里写了 group 仍以手写为准，没写就看目录，都不沾就落到「说明」。',
+      '新增 src/data/docs-groups.ts 放组名与顺序，src/lib/docs.ts 负责从路径推组；docs 集合的 id 会剥掉 _archive 和组目录，旧地址不受影响。12 篇文档已按组分好。',
+      'public/images/software/nav/ 下 23 组只有大小写不同的图标（Windows 不区分大小写，导致「放弃更改」永远失败）合并掉了，磁盘上不再留两份同名文件。',
+    ],
+  },
+  {
     date: '2026-12-11',
     title: '筛选收成一行，类目补上图标，商店截图默认只看一台',
     tags: ['工具', '站点'],

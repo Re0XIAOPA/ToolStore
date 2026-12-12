@@ -257,23 +257,26 @@
   list-style: none;
 }
 
-/* 文档卡片悬停轻抬：位移一律走 translate3d，卡片在过渡开始前就被提到合成层，
-   文字只栅格化一次再整体平移，卡片里 11px 的小标签不会逐帧重排、半像素抖动。
-   触屏上 :hover 会「粘住」，所以只在有鼠标的设备启用。 */
+/* 文档卡片悬停轻抬：用 position + top 位移，不进合成层。
+   transform（含 translate3d）会把这层提到 GPU 合成层，层内文字的抗锯齿会从
+   ClearType 次像素切到灰度，100% 缩放下小字看着会「闪一下」、边缘发虚；
+   top 位移走普通重绘，文字始终在整数像素上，颜色与清晰度都不变。 */
 .legal-list a {
+  position: relative;
+  top: 0;
   display: grid;
   gap: 6px;
   padding: 18px 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel);
-  transition: transform 0.22s var(--ease), border-color 0.2s var(--ease),
+  transition: top 0.22s var(--ease), border-color 0.2s var(--ease),
     box-shadow 0.22s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .legal-list a:hover {
-    transform: translate3d(0, -2px, 0);
+    top: -2px;
     border-color: var(--line-strong);
     box-shadow: var(--shadow-md);
   }
@@ -428,6 +431,8 @@
 }
 
 .doc-nav__item {
+  position: relative;
+  top: 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -435,14 +440,14 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
-  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), top 0.2s var(--ease);
 }
 
-/* 上下篇卡片同样用 3D 位移，别让 11.5px 的提示语在过渡里抖 */
+/* 上下篇卡片同样用 top 位移，避免合成层把 11.5px 提示语换成灰度抗锯齿 */
 @media (hover: hover) and (pointer: fine) {
   .doc-nav__item:hover {
     border-color: rgba(0, 113, 227, 0.35);
-    transform: translate3d(0, -2px, 0);
+    top: -2px;
   }
 }
 

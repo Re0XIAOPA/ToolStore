@@ -191,6 +191,7 @@
 
 .portal {
   position: relative;
+  top: 0;
   display: flex;
   flex-direction: column;
   min-height: 260px;
@@ -199,7 +200,7 @@
   border-radius: var(--radius-xl);
   background: var(--panel);
   overflow: hidden;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
+  transition: top 0.35s var(--ease), box-shadow 0.35s var(--ease),
     border-color 0.35s var(--ease);
 }
 
@@ -216,7 +217,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .portal:hover {
-    transform: translate3d(0, -5px, 0);
+    top: -5px;
     border-color: transparent;
     box-shadow: var(--shadow-md);
   }
@@ -295,6 +296,8 @@
 }
 
 .tool-tile {
+  position: relative;
+  top: 0;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -303,14 +306,14 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #fff;
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), top 0.2s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tool-tile:hover {
     border-color: rgba(0, 113, 227, 0.35);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
-    transform: translate3d(0, -2px, 0);
+    top: -2px;
   }
 }
 
