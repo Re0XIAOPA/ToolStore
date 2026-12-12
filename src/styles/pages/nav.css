@@ -158,17 +158,15 @@
   display: inline-flex;
   align-items: center;
   flex: none;
-  height: 18px;
+  height: 24px;
   padding: 0 8px;
   border: 1px solid transparent;
   border-radius: 999px;
   background: rgba(127, 127, 127, 0.12);
   color: var(--ink-2);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  /* 行高撑满胶囊高度：文字盒正好 18px，垂直居中落在整数像素上，
-     小字不会半像素对齐导致发虚、hover 时看着像在抖 */
-  line-height: 18px;
+  line-height: 24px;
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
