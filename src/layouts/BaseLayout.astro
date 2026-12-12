@@ -222,6 +222,24 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
        * 宽度先到位（右边缘抢先），左边缘用更长的回弹曲线追过去，带一点果冻感。
        * 只动一个元素的 transform + width，不碰布局和大面积重绘。
        */
+      /**
+       * 选中的按钮如果被条子边缘切掉，就把它滚进可视区（只滚这条，不动整页）。
+       * 选中胶囊是条内容的一部分，跟着滚就露出来了。
+       */
+      const revealActive = (bar: HTMLElement, active: HTMLElement) => {
+        if (bar.scrollWidth - bar.clientWidth <= 4) return;
+        const pad = 14;
+        const left = active.offsetLeft;
+        const right = left + active.offsetWidth;
+        const viewLeft = bar.scrollLeft;
+        const viewRight = viewLeft + bar.clientWidth;
+        if (left - pad < viewLeft) {
+          bar.scrollTo({ left: Math.max(0, left - pad), behavior: 'smooth' });
+        } else if (right + pad > viewRight) {
+          bar.scrollTo({ left: right + pad - bar.clientWidth, behavior: 'smooth' });
+        }
+      };
+
       const initSegPills = () => {
         document.querySelectorAll<HTMLElement>('.segmented').forEach((bar) => {
           let pill = bar.querySelector<HTMLElement>(':scope > .seg-pill');
@@ -239,6 +257,7 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
               pill.style.opacity = '0';
               return;
             }
+            if (animate) revealActive(bar, active);
             if (!animate) pill.classList.add('is-static');
             pill.style.opacity = '1';
             pill.style.width = `${active.offsetWidth}px`;
