@@ -3300,15 +3300,17 @@ button {
   gap: 4px;
 }
 
-/* 角标：数据里写 tags: ['free']，配色由 nav-tags.ts 的 tone 决定 */
-.nav-tag {
+/* 全站统一的标签：尺寸/圆角/字重都一样，只换色相（见 src/data/tags.ts） */
+.tag {
   display: inline-flex;
   align-items: center;
+  flex: none;
   height: 18px;
-  padding: 0 7px;
-  border: 1px solid var(--line-strong);
+  padding: 0 8px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  color: var(--muted);
+  background: rgba(127, 127, 127, 0.12);
+  color: var(--ink-2);
   font-size: 11px;
   font-weight: 500;
   line-height: 1;
@@ -3316,28 +3318,39 @@ button {
   white-space: nowrap;
 }
 
-.nav-tag--free {
-  border-color: transparent;
-  background: rgba(16, 185, 129, 0.12);
+.tag--green {
+  background: rgba(16, 185, 129, 0.13);
   color: #0f9d74;
 }
 
-.nav-tag--open {
-  border-color: transparent;
-  background: rgba(59, 130, 246, 0.12);
-  color: #2563eb;
+.tag--violet {
+  background: rgba(124, 58, 237, 0.12);
+  color: #6d28d9;
 }
 
-.nav-tag--zh {
-  border-color: transparent;
-  background: rgba(244, 114, 182, 0.14);
+.tag--pink {
+  background: rgba(219, 39, 119, 0.12);
   color: #db2777;
 }
 
-.nav-tag--warn {
-  border-color: transparent;
-  background: rgba(245, 158, 11, 0.14);
+.tag--red {
+  background: rgba(220, 38, 38, 0.11);
+  color: #dc2626;
+}
+
+.tag--blue {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
+
+.tag--amber {
+  background: rgba(217, 119, 6, 0.13);
   color: #b45309;
+}
+
+.tag--neutral {
+  background: rgba(127, 127, 127, 0.12);
+  color: var(--ink-2);
 }
 
 .nav-card__name {
@@ -4779,27 +4792,6 @@ button {
 }
 
 /* 文档卡片标题右侧的小标签：必读用实心，其余用淡底 */
-.doc-badge {
-  flex: none;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.doc-badge[data-tone='must'] {
-  background: var(--ink);
-  color: var(--panel);
-}
-
-.doc-badge[data-tone='soft'] {
-  background: rgba(127, 127, 127, 0.12);
-  color: var(--ink-2);
-}
-
 .legal-list__desc {
   color: var(--muted);
   font-size: 13.5px;

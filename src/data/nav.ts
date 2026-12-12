@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { NavCategory, NavItem } from './types';
 import { autoMark } from './mark-palette';
-import { resolveTags } from './nav-tags';
+import { resolveTags } from './tags';
 
 /**
  * 导航数据源：只写「分类 / 子类 / 名称 / 一句话用途 / 网址 / 图标文件名」。

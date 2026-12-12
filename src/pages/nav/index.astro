@@ -96,7 +96,7 @@ const subCount = (categoryId: string, subId: string) =>
                       {item.tags && item.tags.length > 0 && (
                         <span class="nav-card__tags">
                           {item.tags.map((tag) => (
-                            <span class:list={['nav-tag', `nav-tag--${tag.tone}`]}>{tag.label}</span>
+                            <span class:list={['tag', `tag--${tag.tone}`]}>{tag.label}</span>
                           ))}
                         </span>
                       )}

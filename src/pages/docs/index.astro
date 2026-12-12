@@ -1,4 +1,5 @@
 ---
+import { tagByLabel } from '../../data/tags';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { formatCnDate } from '../../lib/date';
@@ -44,8 +45,8 @@ const orderedGroups = Object.entries(groups).sort(
                   <span class="legal-list__head">
                     <span class="legal-list__title">{doc.data.title}</span>
                     {doc.data.badge && (
-                      <span class="doc-badge" data-tone={doc.data.badge === '必读' ? 'must' : 'soft'}>
-                        {doc.data.badge}
+                      <span class:list={['tag', `tag--${tagByLabel(doc.data.badge).tone}`]}>
+                        {tagByLabel(doc.data.badge).label}
                       </span>
                     )}
                   </span>
