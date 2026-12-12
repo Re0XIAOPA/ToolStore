@@ -200,7 +200,7 @@
   border-radius: var(--radius-xl);
   background: var(--panel);
   overflow: hidden;
-  transition: top 0.35s var(--ease), box-shadow 0.35s var(--ease),
+  transition: top 0.35s steps(5, end), box-shadow 0.35s var(--ease),
     border-color 0.35s var(--ease);
 }
 
@@ -306,7 +306,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: #fff;
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), top 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease), top 0.2s steps(2, end);
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -257,10 +257,10 @@
   list-style: none;
 }
 
-/* 文档卡片悬停轻抬：用 position + top 位移，不进合成层。
-   transform（含 translate3d）会把这层提到 GPU 合成层，层内文字的抗锯齿会从
-   ClearType 次像素切到灰度，100% 缩放下小字看着会「闪一下」、边缘发虚；
-   top 位移走普通重绘，文字始终在整数像素上，颜色与清晰度都不变。 */
+/* 文档卡片悬停轻抬：位移用 top，且过渡走 steps(N)。
+   dpr=1 时，连续位移会让文字每帧落在不同的亚像素位置，ClearType 反复重栅格化，
+   看起来字在「跳」、边缘颜色发闪；steps 让位移只取整数像素，文字始终落在同一
+   像素相位上，渲染结果逐帧一致。N 等于位移的像素数。 */
 .legal-list a {
   position: relative;
   top: 0;
@@ -270,7 +270,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--panel);
-  transition: top 0.22s var(--ease), border-color 0.2s var(--ease),
+  transition: top 0.22s steps(2, end), border-color 0.2s var(--ease),
     box-shadow 0.22s var(--ease);
 }
 
@@ -440,10 +440,10 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--panel);
-  transition: border-color 0.2s var(--ease), top 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), top 0.2s steps(2, end);
 }
 
-/* 上下篇卡片同样用 top 位移，避免合成层把 11.5px 提示语换成灰度抗锯齿 */
+/* 上下篇卡片同样走 top + steps，别让提示语在过渡里抖 */
 @media (hover: hover) and (pointer: fine) {
   .doc-nav__item:hover {
     border-color: rgba(0, 113, 227, 0.35);

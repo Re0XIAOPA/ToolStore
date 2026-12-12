@@ -92,13 +92,14 @@
   border-radius: var(--radius-xl);
   background: var(--panel);
   padding: 28px;
-  transition: top 0.35s var(--ease), box-shadow 0.35s var(--ease),
+  transition: top 0.35s steps(4, end), box-shadow 0.35s var(--ease),
     border-color 0.35s var(--ease);
 }
 
 /* 触屏上 :hover 会「粘住」，卡片点开后一直保持抬起和阴影，所以只在有鼠标的设备启用。
    位移用 top 而不是 transform：transform 会把卡片提到合成层，层内文字的抗锯齿
-   从 ClearType 切换成灰度，100% 缩放下小字会「闪一下」且边缘发虚。 */
+   从 ClearType 切换成灰度，100% 缩放下小字会「闪一下」且边缘发虚；过渡再用 steps(N)
+   把位移量化成整数像素，文字不会逐帧落在亚像素位置上重新栅格化。 */
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     top: -4px;
@@ -1601,7 +1602,7 @@
   background: #fff;
   cursor: zoom-in;
   scroll-snap-align: start;
-  transition: top 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: top 0.18s steps(2, end), border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .gallery-card img {
