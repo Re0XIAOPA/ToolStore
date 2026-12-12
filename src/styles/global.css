@@ -3353,6 +3353,12 @@ button {
   color: var(--ink-2);
 }
 
+/* 文档卡片专用：不管标签叫什么，统一黑底白字，只靠文字区分 */
+.tag--solid {
+  background: var(--ink);
+  color: var(--panel);
+}
+
 .nav-card__name {
   display: flex;
   align-items: center;

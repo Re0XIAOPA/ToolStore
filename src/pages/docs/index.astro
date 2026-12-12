@@ -45,9 +45,7 @@ const orderedGroups = Object.entries(groups).sort(
                   <span class="legal-list__head">
                     <span class="legal-list__title">{doc.data.title}</span>
                     {doc.data.badge && (
-                      <span class:list={['tag', `tag--${tagByLabel(doc.data.badge).tone}`]}>
-                        {tagByLabel(doc.data.badge).label}
-                      </span>
+                      <span class="tag tag--solid">{tagByLabel(doc.data.badge).label}</span>
                     )}
                   </span>
                   <span class="legal-list__desc">{doc.data.description}</span>
