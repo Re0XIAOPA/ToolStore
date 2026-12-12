@@ -287,9 +287,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   .legal-list a:hover::before {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     border-color: var(--line-strong);
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.13), 0 3px 8px rgba(15, 23, 42, 0.06);
   }
 }
 
@@ -461,13 +461,14 @@
   border-radius: inherit;
   background: var(--panel);
   content: "";
-  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .doc-nav__item:hover::before {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
     border-color: rgba(0, 113, 227, 0.35);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
   }
 }
 

@@ -111,9 +111,9 @@
 /* 触屏上 :hover 会「粘住」，卡片点开后一直保持抬起和阴影，所以只在有鼠标的设备启用 */
 @media (hover: hover) and (pointer: fine) {
   .card:hover::before {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     border-color: transparent;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 20px 44px rgba(15, 23, 42, 0.13), 0 4px 10px rgba(15, 23, 42, 0.06);
   }
 }
 

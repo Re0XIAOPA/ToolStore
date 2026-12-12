@@ -320,9 +320,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   .tool-tile:hover::before {
-    transform: translateY(-2px);
-    border-color: rgba(0, 113, 227, 0.35);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+    transform: translateY(-3px);
+    border-color: rgba(0, 113, 227, 0.4);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.11);
   }
 }
 
