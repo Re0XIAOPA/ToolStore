@@ -2,7 +2,9 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolCard from '../../components/ToolCard.astro';
 import Icon from '../../components/Icon.astro';
+import SponsorCard from '../../components/SponsorCard.astro';
 import { tools, platformOrder } from '../../data/tools';
+import { yhlxjSponsor } from '../../data/sponsors';
 
 /** 归档的客户端不进列表，只在 /archive 出现 */
 const activeTools = tools.filter((tool) => !tool.archivedAt);
@@ -72,6 +74,18 @@ const platformAliases: Record<string, string> = {
     </p>
 
     <div class="grid grid--3" id="tool-grid">
+      <SponsorCard
+        kind="tool"
+        title={yhlxjSponsor.name}
+        tagline={yhlxjSponsor.tagline}
+        description={yhlxjSponsor.description}
+        href={yhlxjSponsor.href}
+        badge="推广"
+        meta="仅限新注册用户"
+        cta="立即领取"
+        promoCode={yhlxjSponsor.code}
+        discount={yhlxjSponsor.discount}
+      />
       {
         activeTools.map((tool) => {
           const platforms = [...new Set(tool.downloads.map((item) => item.platform))];
@@ -134,6 +148,7 @@ const platformAliases: Record<string, string> = {
     const input = document.querySelector<HTMLInputElement>('#tool-search');
     const countEl = document.getElementById('tool-count');
     const empty = document.getElementById('tool-empty');
+    const sponsor = document.querySelector<HTMLElement>('[data-ad-slot="tool-primary"]');
 
     const params = new URLSearchParams(location.search);
     const cats = new Set(catButtons.map((button) => button.dataset.cat ?? ''));
@@ -229,6 +244,7 @@ const platformAliases: Record<string, string> = {
 
       if (countEl) countEl.textContent = String(visible);
       if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+      if (sponsor) sponsor.hidden = visible === 0;
     };
 
     catButtons.forEach((button) => {

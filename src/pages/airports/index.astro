@@ -2,10 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AirportCard from '../../components/AirportCard.astro';
 import Icon from '../../components/Icon.astro';
+import SponsorCard from '../../components/SponsorCard.astro';
 import { paidAirports, freeAirports, goneAirports, lineLabels, lineOrder } from '../../data/airports';
 import { badgeWeight, compareName } from '../../lib/sort';
 import type { Airport } from '../../data/types';
 import { withBase } from '../../lib/url';
+import { yhlxjSponsor } from '../../data/sponsors';
 
 /**
  * 列表默认按「更新时间」倒序，常规 / 热门仍然霸在最前面（组内按时间）。
@@ -112,6 +114,18 @@ const weakText = (airport: Airport) =>
     </div>
 
     <div class="grid grid--3 airport-grid" id="airport-grid">
+      <SponsorCard
+        kind="airport"
+        title={yhlxjSponsor.name}
+        tagline={yhlxjSponsor.tagline}
+        description={yhlxjSponsor.description}
+        href={yhlxjSponsor.href}
+        badge="推广"
+        meta="仅限新注册用户"
+        cta="立即领取"
+        promoCode={yhlxjSponsor.code}
+        discount={yhlxjSponsor.discount}
+      />
       {
         byTime.map((airport) => (
           <AirportCard
@@ -147,6 +161,7 @@ const weakText = (airport: Airport) =>
     const input = document.querySelector<HTMLInputElement>('#airport-search');
     const countEl = document.getElementById('airport-count');
     const empty = document.getElementById('airport-empty');
+    const sponsor = document.querySelector<HTMLElement>('[data-ad-slot="airport-primary"]');
 
     let activeLine = 'all';
     let activeSort: 'time' | 'name' = 'time';
@@ -252,6 +267,7 @@ const weakText = (airport: Airport) =>
             : '没有匹配的机场，试试其他线路分类或关键词。';
         empty.style.display = shown.length === 0 ? 'block' : 'none';
       }
+      if (sponsor) sponsor.hidden = shown.length === 0;
     };
 
     lineButtons.forEach((button) => {

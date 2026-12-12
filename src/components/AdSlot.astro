@@ -1,0 +1,38 @@
+---
+import { withBase } from '../lib/url';
+
+interface Props {
+  /** 用于后续接入内容、统计或按页面配置投放的稳定标识 */
+  id: string;
+  /** 首页首屏后的位留得更舒展；目录页位更紧凑 */
+  compact?: boolean;
+  /** 目录列表内使用与内容卡同尺度的信息流样式 */
+  variant?: 'banner' | 'card';
+  title?: string;
+  meta?: string;
+  href?: string;
+  cta?: string;
+  code?: string;
+}
+
+const {
+  id,
+  compact = false,
+  variant = 'banner',
+  title = '合作推广展示区',
+  meta = '此位置可展示经审核的品牌、产品或活动',
+  href = withBase('/legal/advertise'),
+  cta = '申请合作',
+  code,
+} = Astro.props;
+---
+
+<aside class:list={['ad-slot', compact && 'ad-slot--compact', variant === 'card' && 'ad-slot--card']} data-ad-slot={id} aria-label="广告位">
+  <span class="ad-slot__label">{code ? '推广' : '广告位'}</span>
+  <div class="ad-slot__content">
+    <span class="ad-slot__title">{title}</span>
+    <span class="ad-slot__meta">{meta}</span>
+    {code && <span class="ad-slot__code">优惠码：<b>{code}</b></span>}
+  </div>
+  <a class="ad-slot__link" href={href} target="_blank" rel="noopener noreferrer">{cta}</a>
+</aside>

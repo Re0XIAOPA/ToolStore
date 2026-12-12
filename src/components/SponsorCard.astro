@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/url';
+
+interface Props {
+  kind: 'airport' | 'tool';
+  /** 后续真实合作只需传入这些字段，不用改列表结构 */
+  title?: string;
+  tagline?: string;
+  description?: string;
+  href?: string;
+  badge?: string;
+  meta?: string;
+  cta?: string;
+  promoCode?: string;
+  discount?: string;
+}
+
+const {
+  kind,
+  title = '广告位',
+  tagline = kind === 'airport' ? '合作品牌 / 服务展示' : '合作产品 / 服务展示',
+  description = '此位置将展示经人工审核的合作内容，包括品牌简介、核心信息与官方落地页。',
+  href = withBase('/legal/advertise'),
+  badge = '推广',
+  meta = '人工审核展示',
+  cta = '了解合作',
+  promoCode,
+  discount,
+} = Astro.props;
+---
+
+<a class:list={['card', 'sponsor-card', `sponsor-card--${kind}`]} href={href} data-ad-slot={`${kind}-primary`} aria-label={`${title}，${badge}`}>
+  <div class:list={[kind === 'airport' ? 'airport-card__top' : 'tool-card__top']}>
+    <span class="sponsor-card__mark" aria-hidden="true">AD</span>
+    <div class:list={[kind === 'airport' ? 'airport-card__heading' : 'tool-card__heading']}>
+      <h3 class:list={[kind === 'airport' ? 'airport-card__name' : 'tool-card__name']}>
+        {title}
+        <span class="sponsor-card__badge">{badge}</span>
+      </h3>
+      <p class:list={[kind === 'airport' ? 'airport-card__tagline' : 'tool-card__tagline']}>{tagline}</p>
+    </div>
+  </div>
+
+  <p class:list={[kind === 'airport' ? 'airport-card__desc' : 'tool-card__desc']}>{description}</p>
+
+  {
+    kind === 'airport' ? (
+      <div class="chip-row">
+        <span class="chip chip--blue">{discount ?? '推广展示'}</span>
+        {promoCode ? <span class="chip sponsor-card__code">优惠码 {promoCode}</span> : <span class="chip">官方落地页</span>}
+      </div>
+    ) : (
+      <div class="os-row">
+        <span class="sponsor-card__note">{discount ?? '推广展示'}</span>
+        {promoCode ? <span class="sponsor-card__code">优惠码 {promoCode}</span> : <span class="os-icon muted" style="margin-left: auto;">官方信息</span>}
+      </div>
+    )
+  }
+
+  <div class:list={[kind === 'airport' ? 'airport-card__foot' : 'tool-card__foot']}>
+    <span class:list={[kind === 'airport' ? 'meta' : 'tool-card__meta', 'sponsor-card__meta']}>{meta}</span>
+    <span class="more">{cta} <Icon name="chevron-right" class="icon-arrow" /></span>
+  </div>
+</a>
