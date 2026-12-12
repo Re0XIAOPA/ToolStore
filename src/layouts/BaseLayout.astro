@@ -203,6 +203,12 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
           (event) => {
             const bar = panWindow.__toolstorePanBar;
             if (!bar) return;
+            // 兜底：pointerup 丢在窗口外、iframe 里或系统弹窗上时收不到，按键其实早松了。
+            // 不在这里收尾的话，之后每次移动鼠标都会继续把条子拖着走，按钮就点不准了。
+            if (event.buttons === 0) {
+              endPan();
+              return;
+            }
             const dx = event.clientX - (panWindow.__toolstorePanX ?? 0);
             if (!panWindow.__toolstorePanMoved && Math.abs(dx) < 4) return;
             panWindow.__toolstorePanMoved = true;
@@ -221,18 +227,27 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
           panWindow.__toolstorePanMoved = false;
           bar.classList.remove('is-panning');
           if (moved) {
+            // 只吞掉「拖完这一下」在条子内部的点击，别把紧接着点别处的操作也吃掉；
+            // 换成 pointerup 之外的收尾（窗口失焦）就只清状态、不吞点击
             const swallow = (event: Event) => {
+              document.removeEventListener('click', swallow, true);
+              window.clearTimeout(swallowTimer);
+              const target = event.target as Element | null;
+              if (!target || !bar.contains(target)) return;
               event.preventDefault();
               event.stopPropagation();
-              document.removeEventListener('click', swallow, true);
             };
+            const swallowTimer = window.setTimeout(
+              () => document.removeEventListener('click', swallow, true),
+              300,
+            );
             document.addEventListener('click', swallow, true);
-            window.setTimeout(() => document.removeEventListener('click', swallow, true), 400);
           }
         };
 
         window.addEventListener('pointerup', endPan, true);
         window.addEventListener('pointercancel', endPan, true);
+        window.addEventListener('blur', endPan);
       }
 
       const bindWheel = (bar: HTMLElement) => {
@@ -320,6 +335,13 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
 
           if (bar.dataset.pillBound === '1') return;
           bar.dataset.pillBound = '1';
+
+          // 兜底：页面脚本可能在同一个 click 里改 is-active，也可能改了别的状态但 class
+          // 没落到按钮上（比如只有 URL 变）。点完这一轮再对齐一次，药丸就不会停在原地。
+          bar.addEventListener('click', (event) => {
+            if (!(event.target as Element | null)?.closest('button')) return;
+            requestAnimationFrame(() => place(true));
+          });
 
           // 页面脚本切 is-active 之后再挪；只认按钮的 class 变化，避免自己被自己触发放大
           new MutationObserver((records) => {
