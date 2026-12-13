@@ -1851,6 +1851,12 @@
   max-width: none;
 }
 
+/* 关掉反馈区的页面：只留评论区那块的下边距，正文别贴着页脚 */
+.comments--none {
+  margin: 0 auto;
+  padding: 0 0 56px;
+}
+
 .comments .giscus,
 .comments .giscus iframe {
   width: 100% !important;

@@ -50,6 +50,9 @@ const config = {
 };
 ---
 
+{/* 关掉反馈区后页面底部会直接贴着页脚，留一块和评论区同样的下边距兜住 */}
+{mode === 'none' && <div class="comments comments--none" aria-hidden="true" />}
+
 {
   mode !== 'none' && (
     <section
