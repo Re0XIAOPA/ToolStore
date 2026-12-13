@@ -1,0 +1,39 @@
+name: patch-20261213f
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-20261213f.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Download patch
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -fsSL -o /tmp/patch.tgz 'https://aka.doubaocdn.com/s/vnfCEwAriW'; then break; fi
+            sleep 5
+          done
+          ls -lh /tmp/patch.tgz
+      - name: Extract
+        run: tar -xzf /tmp/patch.tgz -C .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Build
+        run: BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          rm -rf dist .astro
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add -A src public
+          git commit -m 'docs(promo): 补推广横幅素材规格说明（尺寸表/元素预算/换图流程）'
+          git pull --rebase --autostash origin master
+          git push origin HEAD:master
