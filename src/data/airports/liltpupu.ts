@@ -1,0 +1,102 @@
+import type { Airport } from '../types';
+
+const liltpupu: Airport = {
+  slug: 'liltpupu',
+  name: 'Liltpupu',
+  tagline: '五档月付 + 两档不限时包，¥16.80 起 256G/月',
+  description: [
+    'Liltpupu 月付系列走隧道转发，标称 5Gbps 带宽，宣称解锁 Netflix / YouTube / X 等流媒体；256G 小杯限 2 个 IP、888G 大流量限 3 个 IP，同一 IP 下不限设备数。账单日即购买日，按月重置；切换不同流量档会覆盖已有套餐。新疆与校园宽带无法使用。',
+    '另有一条 100G 的金融专线档：1Gbps 带宽，走腾讯等大厂 BGP 线路，价格比隧道转发档高，官方定位是「优于其他系列」。',
+    '两档一次性流量包 200G / 512G 不限时间、用完为止，可重复购买叠加，限 5 个 IP。海外系列（256G 月付、512G 一次性）价格更低，但明确不面向中国大陆用户、也不支持回访大陆，买错不退。',
+  ],
+  logo: '/images/airports/liltpupu.png',
+  mark: { text: 'LP', from: '#334155', to: '#0f172a' },
+  category: 'paid',
+  lines: ['relay'],
+  tags: ['隧道转发', '5Gbps', '金融专线', '不限时流量包', '流媒体解锁', '海外套餐'],
+  site: 'https://liltpupu.top/#/register?code=yjdmha5a',
+  plans: [
+    {
+      name: '小杯 256G',
+      traffic: '256 GB / 月',
+      price: '月付 ¥16.80 · 季付 ¥48.80 · 年付 ¥172.80',
+      billing: ['月付', '季付', '年付'],
+      prices: [
+        { cycle: '月付', price: '¥16.80' },
+        { cycle: '季付', price: '¥48.80' },
+        { cycle: '年付', price: '¥172.80' },
+      ],
+      speed: '5Gbps',
+      devices: '2 个 IP',
+    },
+    {
+      name: '100G 金融专线',
+      traffic: '100 GB / 月',
+      price: '月付 ¥32.80 · 季付 ¥93.80 · 年付 ¥333.80',
+      billing: ['月付', '季付', '年付'],
+      prices: [
+        { cycle: '月付', price: '¥32.80' },
+        { cycle: '季付', price: '¥93.80' },
+        { cycle: '年付', price: '¥333.80' },
+      ],
+      speed: '1Gbps',
+      nodes: '腾讯等大厂 BGP · 金融专线',
+    },
+    {
+      name: '大流量 888G',
+      traffic: '888 GB / 月',
+      price: '月付 ¥31.80 · 季付 ¥91.80 · 年付 ¥324.80',
+      billing: ['月付', '季付', '年付'],
+      prices: [
+        { cycle: '月付', price: '¥31.80' },
+        { cycle: '季付', price: '¥91.80' },
+        { cycle: '年付', price: '¥324.80' },
+      ],
+      speed: '5Gbps',
+      devices: '3 个 IP',
+      recommended: true,
+    },
+    {
+      name: '一次性 200G',
+      traffic: '200 GB（不限时，用完为止）',
+      price: '¥108 / 一次性',
+      billing: ['一次性'],
+      speed: '5Gbps',
+      devices: '5 个 IP',
+    },
+    {
+      name: '一次性 512G',
+      traffic: '512 GB（不限时，用完为止）',
+      price: '¥208 / 一次性',
+      billing: ['一次性'],
+      speed: '5Gbps',
+      devices: '5 个 IP',
+    },
+    {
+      name: '海外 256G',
+      traffic: '256 GB / 月',
+      price: '月付 ¥13.80 · 季付 ¥26.00 · 年付 ¥138.00',
+      billing: ['月付', '季付', '年付'],
+      prices: [
+        { cycle: '月付', price: '¥13.80' },
+        { cycle: '季付', price: '¥26.00' },
+        { cycle: '年付', price: '¥138.00' },
+      ],
+      speed: '5Gbps',
+      devices: '4 个 IP',
+      nodes: '仅限海外用户 · 不回访大陆',
+    },
+    {
+      name: '海外一次性 512G',
+      traffic: '512 GB（不限时，用完为止）',
+      price: '¥88.80 / 一次性',
+      billing: ['一次性'],
+      speed: '5Gbps',
+      devices: '4 个 IP',
+      nodes: '仅限海外用户 · 不回访大陆',
+    },
+  ],
+  updated: '2026-12-13',
+};
+
+export default liltpupu;

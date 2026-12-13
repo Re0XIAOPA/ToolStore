@@ -47,6 +47,7 @@ import apex from './apex';
 import bbxy from './bbxy';
 import yifen from './yifen';
 import getcloud from './getcloud';
+import liltpupu from './liltpupu';
 
 /** 线路分类的中文名称 */
 export const lineLabels: Record<LineType, string> = {
@@ -129,6 +130,7 @@ const airportList: Airport[] = [
   bbxy,
   yifen,
   getcloud,
+  liltpupu,
 ];
 
 /**

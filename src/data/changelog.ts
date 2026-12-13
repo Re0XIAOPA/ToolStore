@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-13',
+    title: '新增 Liltpupu 机场',
+    tags: ['机场'],
+    items: [
+      '新增 Liltpupu：小杯 256G 月付 ¥16.80、大流量 888G 月付 ¥31.80、100G 金融专线 ¥32.80。',
+      '另有 200G / 512G 两档不限时包（¥108 / ¥208）；海外系列 256G ¥13.80、512G 一次性 ¥88.80，标注仅限海外用户。',
+      '线路归「中转」（隧道转发），100G 档标注金融专线 + 腾讯 BGP；图标取官网 icon.svg，补 512 / 320 / 192 三份。',
+    ],
+  },
+  {
+    date: '2026-12-13',
     title: '推广位支持三档素材',
     tags: ['站点'],
     items: [
