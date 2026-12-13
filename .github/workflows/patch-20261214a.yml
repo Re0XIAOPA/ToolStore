@@ -1,0 +1,37 @@
+name: patch-20261214a
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/patch-20261214a.yml'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - name: Download patch
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -fsSL -o /tmp/patch.tgz 'https://aka.doubaocdn.com/s/9kmFz29ScG'; then break; fi
+            sleep 5
+          done
+          tar -xzf /tmp/patch.tgz -C .
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Build
+        run: BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          rm -rf dist .astro
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add -A src public/giscus
+          git commit -m 'feat(feedback): 评论/表情支持按页开关，四种形态可配，站务文档默认全关'
+          git pull --rebase --autostash origin master
+          git push origin HEAD:master
