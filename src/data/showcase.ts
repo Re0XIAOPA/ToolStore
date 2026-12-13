@@ -5,8 +5,9 @@
  * 三档素材（都按 2 倍屏出，浏览器自己按断点挑，缺哪档就退回上一档）：
  *   桌面 >1024px  → image       2304×288  8:1   版心约 1152px 宽，实际显示 144px 高
  *   iPad 641–1024 → tabletImage 1440×360  4:1   实际显示约 176px 高
- *   手机 ≤640px   → mobileImage  750×250  3:1   实际显示约 110px 高
- * 只做桌面图也能跑，但 8:1 的图在 390px 手机上只有 41px 高，字必然糊，所以手机那张尽量补。
+ *   手机 ≤640px   → mobileImage  750×250  3:1   实际显示约 108px 高
+ * 完整规格（元素预算、安全边、换图流程）见 public/images/showcase/README.md，
+ * 出图前先照那张表来，别到上线才发现手机上的字糊。
  */
 
 export interface ShowcaseItem {
