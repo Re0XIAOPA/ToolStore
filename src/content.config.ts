@@ -69,6 +69,14 @@ const docs = defineCollection({
       .optional(),
     /** 归档原因，一句话，例如「内容已并入《怎么挑机场》」 */
     archiveNote: z.string().optional(),
+    /**
+     * 反馈区（评论 + 表情）形态，不写 = both（都开）。
+     * 可写 both / comments-only / reactions-only / none，也可以写 false 简写成 none。
+     * 像《文档更新与维护说明》这种站务说明不需要讨论，写 none 即可。
+     */
+    feedback: z
+      .union([z.boolean(), z.enum(['both', 'comments-only', 'reactions-only', 'none', 'on', 'off'])])
+      .optional(),
   }),
 });
 

@@ -86,6 +86,7 @@ npm run sync
 | `gallery` | 可选 | 软件截图（App Store 式），可综合展示或按 Windows/macOS/Linux/Android/iOS 分组，支持视频。见 [gallery.README.md](./gallery.README.md) |
 | `recommended` | 可选 | `true` 进首页推荐位（不影响排序） |
 | `rank` | 可选 | 常用权重，数字越小越靠前（如 `rank: 1`）。不写就走 A-Z 自动排序 |
+| `feedback` | 可选 | 详情页反馈区形态：`both`（默认）/ `comments-only` / `reactions-only` / `none`，不写 = 评论 + 表情都开。见 [feedback.ts](./feedback.ts) |
 
 ---
 

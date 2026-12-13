@@ -407,7 +407,7 @@ const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
           </div>
         </section>
       ) : (
-        <Comments class="comments--column" title="使用讨论" note="安装、配置卡住可以在下面提问，用 GitHub 账号登录即可发言。" />
+        <Comments class="comments--column" title="使用讨论" mode={tool.feedback} />
       )
     }
   </div>

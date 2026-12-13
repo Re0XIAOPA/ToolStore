@@ -136,6 +136,7 @@ public/images/
 | `reports` | Shot[] | — | 不显示「测试报告」 | 测试报告折叠面板，默认收起，图进入视口自动懒加载 |
 | `gallery` | Gallery | — | 不显示「页面截图」 | 官网 / 后台预览行 |
 | `updated` | string | 建议写 | `SITE_UPDATED`（`src/data/site.ts`） | 详情页「最近校对」 |
+| `feedback` | `'both' \| 'comments-only' \| 'reactions-only' \| 'none'` | — | `both`（评论 + 表情都开） | 详情页底部反馈区；形态定义见 `src/data/feedback.ts` |
 
 > 代码层面 `slug`、`name` 是唯一两个硬必填；`category`、`updated`、`lines` 由 `withDefaults()` 补齐。实际写作时把 `site` 和 `updated` 也一起写上，页面才完整。
 

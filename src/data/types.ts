@@ -1,3 +1,5 @@
+import type { FeedbackMode } from './feedback';
+
 /** 机场线路类型：专线 / 中转 / 直连（每个机场只取一种主线路） */
 export type LineType = 'dedicated' | 'relay' | 'direct';
 
@@ -205,6 +207,11 @@ export interface Airport {
    * 不写则用全站默认日期。
    */
   updated?: string;
+  /**
+   * 反馈区形态：不写 = 评论 + 表情都开。
+   * 可写 both / comments-only / reactions-only / none（列表见 src/data/feedback.ts）。
+   */
+  feedback?: FeedbackMode;
 }
 
 export interface ToolDownload {
@@ -276,6 +283,11 @@ export interface Tool {
    * 排序模型是「常用(rank) > 自动(英文优先，再按拼音)」，见 src/lib/sort.ts。
    */
   rank?: number;
+  /**
+   * 反馈区形态：不写 = 评论 + 表情都开。
+   * 可写 both / comments-only / reactions-only / none（列表见 src/data/feedback.ts）。
+   */
+  feedback?: FeedbackMode;
 }
 
 export interface NavItem {

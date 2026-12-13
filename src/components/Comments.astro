@@ -1,17 +1,39 @@
 ---
 /**
- * giscus 评论区：数据存在仓库的 GitHub Discussions 里，按 pathname 绑定页面。
+ * giscus 反馈区：数据存在仓库的 GitHub Discussions 里，按 pathname 绑定页面。
  * 改配置只需要改下面 config 里的字段（repo / repoId / category / categoryId）。
- * 表情反应由 reactionsEnabled="1" 开启。
+ *
+ * 三个开关形态（见 src/data/feedback.ts 的 FeedbackMode）：
+ *   both           评论 + 表情（默认）
+ *   comments-only  只留评论，giscus 侧 reactionsEnabled=0 原生关掉表情
+ *   reactions-only 只留表情，靠自定义主题 CSS 把 iframe 里的评论列表藏掉
+ *   none           整个反馈区不渲染（连标题都不出，页面直接结束）
  *
  * 站点用了 Astro ClientRouter（客户端导航）：点进详情页不会整页刷新，
  * 所以这里在 astro:page-load 里重复初始化，避免换页后评论区空白、要刷新一次才出来。
  */
+import {
+  FEEDBACK_NOTE,
+  FEEDBACK_TITLE,
+  GISCUS_THEME,
+  GISCUS_THEME_REACTIONS_ONLY,
+  feedbackFlags,
+  resolveFeedback,
+} from '../data/feedback';
+
 const {
-  title = '评论',
-  note = '用 GitHub 账号参与，可以回复、点赞，也可以加表情反应。',
+  title,
+  note,
+  mode: rawMode,
   class: className = '',
 } = Astro.props;
+
+const mode = resolveFeedback(rawMode);
+const flags = feedbackFlags(mode);
+// 只留表情时标题用「表情反应」，页面传的「使用讨论」这种标题就不合适了
+const heading = (mode === 'reactions-only' ? undefined : title) ?? FEEDBACK_TITLE[mode];
+const text = note ?? FEEDBACK_NOTE[mode];
+const theme = flags.comments ? GISCUS_THEME : GISCUS_THEME_REACTIONS_ONLY;
 
 const config = {
   repo: 'Re0XIAOPA/ToolStore',
@@ -20,43 +42,58 @@ const config = {
   categoryId: 'DIC_kwDOMjhhxc4DM5OR',
   mapping: 'pathname',
   strict: '0',
-  reactionsEnabled: '1',
+  reactionsEnabled: flags.reactions ? '1' : '0',
   emitMetadata: '0',
   inputPosition: 'bottom',
-  theme: 'light',
+  theme,
   lang: 'zh-CN',
 };
 ---
 
-<section class:list={['comments', className]} aria-labelledby="comments-title">
-  <div class="comments__head">
-    <h2 id="comments-title">{title}</h2>
-    <p>{note}</p>
-  </div>
-  <div class="giscus"></div>
-  <div class="giscus-fallback" hidden>
-    <p>
-      评论区没加载出来，可能是网络访问不了 GitHub。可以到
-      <a href="https://github.com/Re0XIAOPA/ToolStore/discussions" target="_blank" rel="noopener">GitHub Discussions</a>
-      参与讨论。
-    </p>
-  </div>
-</section>
+{
+  mode !== 'none' && (
+    <section
+      class:list={['comments', mode === 'reactions-only' && 'comments--reactions', className]}
+      aria-labelledby="comments-title"
+    >
+      <div class="comments__head">
+        <h2 id="comments-title">{heading}</h2>
+        <p>{text}</p>
+      </div>
+      <div class="giscus" data-mode={mode} data-theme={theme} />
+      <div class="giscus-fallback" hidden>
+        <p>
+          评论区没加载出来，可能是网络访问不了 GitHub。可以到
+          <a href="https://github.com/Re0XIAOPA/ToolStore/discussions" target="_blank" rel="noopener">GitHub Discussions</a>
+          参与讨论。
+        </p>
+      </div>
+    </section>
+  )
+}
 
 <script is:inline>
   (() => {
-    const CONFIG = {
+    const BASE = {
       repo: 'Re0XIAOPA/ToolStore',
       repoId: 'R_kgDOMjhhxQ',
       category: 'Comments',
       categoryId: 'DIC_kwDOMjhhxc4DM5OR',
       mapping: 'pathname',
       strict: '0',
-      reactionsEnabled: '1',
       emitMetadata: '0',
       inputPosition: 'bottom',
-      theme: 'light',
       lang: 'zh-CN',
+    };
+
+    /** 每个容器自己的形态写在 data-mode 上，换页后不会串味 */
+    const configFor = (box) => {
+      const mode = box.dataset.mode || 'both';
+      return {
+        ...BASE,
+        reactionsEnabled: mode === 'both' || mode === 'reactions-only' ? '1' : '0',
+        theme: box.dataset.theme || 'light',
+      };
     };
 
     const mountOne = (box) => {
@@ -64,12 +101,13 @@ const config = {
       // 已经有 iframe 或脚本挂过，不重复插
       if (box.querySelector('iframe') || box.querySelector('script[data-giscus]')) return;
 
+      const config = configFor(box);
       const script = document.createElement('script');
       script.src = 'https://giscus.app/client.js';
       script.async = true;
       script.crossOrigin = 'anonymous';
       script.dataset.giscus = '';
-      Object.entries(CONFIG).forEach(([key, value]) => {
+      Object.entries(config).forEach(([key, value]) => {
         script.dataset[key] = value;
       });
       box.appendChild(script);
@@ -77,7 +115,7 @@ const config = {
       // 兜底：12 秒还没出 iframe 才提示；提示放独立容器，不覆盖评论区，避免晚到的 iframe 被挤掉
       window.setTimeout(() => {
         if (box.querySelector('iframe')) return;
-        const fallback = document.querySelector('.giscus-fallback');
+        const fallback = box.parentElement?.querySelector('.giscus-fallback');
         if (fallback) fallback.hidden = false;
       }, 12000);
     };
@@ -86,8 +124,8 @@ const config = {
       document.querySelectorAll('.giscus').forEach(mountOne);
     };
 
+    // 换页时上一页的容器已经不在文档里，重新查询即可；旧脚本节点随之回收
     init();
-    // 客户端导航换页后，新页面的评论容器需要重新挂一遍
     document.addEventListener('astro:page-load', init);
   })();
 </script>

@@ -48,6 +48,24 @@ minutes: 8
 ---
 ```
 
+## 反馈区：评论 / 表情怎么关
+
+页面底部的评论区默认是开的（评论 + 表情都有）。个别文章不需要讨论，在 frontmatter 里写 `feedback`：
+
+```yaml
+feedback: none            # 评论和表情都关掉，页面底部直接没有这块
+feedback: comments-only   # 只留评论
+feedback: reactions-only  # 只留表情
+feedback: both            # 都留（默认，等于不写）
+feedback: false           # 等于 none
+```
+
+- 值定义在 `src/data/feedback.ts`，四种形态之外不要自己造。
+- 只留表情时，giscus 的评论列表是被自定义主题 `public/giscus/reactions-only.css` 在 iframe 内部藏掉的——跨域改不了 iframe，这是唯一可行做法。那个 iframe 里如果这一页还没有讨论串，表情区会先空着，等第一条留言把 discussion 建出来才有内容。
+- 归档文章不用写 `feedback`：归档页本来就会显示「评论区已关闭」。
+
+典型用法：《文档更新与维护说明》《模型榜的数据来源与读法》这种站务/说明类文章写 `feedback: none`。
+
 ## 归档
 
 归档文章照旧放 `_archive/`，同时必须在 frontmatter 写 `archivedAt`：
