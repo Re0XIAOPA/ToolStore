@@ -2160,13 +2160,14 @@
     width: auto;
   }
 
-  /* 图片横条位：素材是 8:1，上面那套移动端内边距 + 最小高度会让图在框里缩成窄窄一条、
+  /* 图片横条位：上面那套移动端内边距 + 最小高度会让图在框里缩成窄窄一条、
      四周空出一圈，看着就是「图没铺满」。这里改成贴边铺满整块宽度，
      高度照素材原比例走 —— 只缩放不裁切，图上的字和边一个都不会少。
-     底部留 24px 放「推广」和圆点：手机上横幅本来就矮，压在图上就等于把图挡了。 */
+     「推广」和圆点跟桌面一致压在图上（左上 / 右下），不再单独占一条底带：
+     手机上多一条空白带只会让横幅看着散架。 */
   .tslot--strip {
     min-height: 0;
-    padding: 0 0 22px;
+    padding: 0;
     border-radius: 14px;
   }
 
@@ -2176,7 +2177,7 @@
     display: flex;
     align-items: baseline;
     gap: 6px;
-    padding: 6px 2px 0;
+    padding: 7px 10px 9px;
     font-size: 12px;
     line-height: 1.45;
     color: var(--muted);
@@ -2195,9 +2196,8 @@
   }
 
   .tslot--strip .tslot__tag {
-    top: auto;
-    bottom: 2px;
-    left: 0;
+    top: 8px;
+    left: 8px;
     height: 16px;
     padding: 0 6px;
     font-size: 10px;
@@ -2205,12 +2205,10 @@
   }
 
   .tslot--strip .tslot__pager {
-    right: 0;
-    bottom: 3px;
+    right: 8px;
+    bottom: 8px;
     height: 16px;
-    padding: 0;
-    border-color: transparent;
-    background: transparent;
+    padding: 0 6px;
     gap: 4px;
   }
 
