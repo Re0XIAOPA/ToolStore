@@ -1,13 +1,29 @@
 # ToolStore
 
-机场推荐、代理客户端与网址导航的静态目录站，视觉采用 Apple / App Store 式的克制排版。
+把出海工具收进一个干净目录：机场套餐、代理客户端、网址导航、AI 模型榜与中文文档，按 Apple / App Store 式的克制排版整理。
+
+线上：<https://toolstore.awafuns.cn>
+
+![ToolStore 首页](assets/home.webp)
+
+## 站里有什么
+
+| 板块 | 路径 | 内容 |
+| --- | --- | --- |
+| 机场推荐 | `/airports` | 按专线 / 中转 / 直连 / 特惠年付 / 已跑路分档，含套餐、节点协议、官网入口与停运公告 |
+| 软件工具 | `/tools` | 代理客户端，版本号与下载链接从 GitHub Releases / App Store 自动同步 |
+| 网址导航 | `/nav` | 按分类整理的常用站点，带标签（免费、必备、教程等） |
+| 模型榜 | `/models` | OpenRouter 目录 + LMArena 评分 + Epoch AI 指数，每天同步 |
+| 文档 | `/docs` | 客户端配置、机场选购与使用教程 |
+| 更新日志 | `/changelog` | 每次改动的记录，按日志体例写 |
 
 ## 技术栈
 
 - Astro 5（static 输出，零运行时框架）
 - TypeScript（strict）
-- 原生 CSS 设计系统（`src/styles/global.css`）
+- 原生 CSS 设计系统（`src/styles/`）
 - simple-icons（客户端与平台图标）
+- Cloudflare Pages / GitHub Pages 双部署，无后端
 
 ## 本地开发
 
@@ -22,20 +38,21 @@ npm run preview  # 预览构建产物
 
 ```
 src/
-├─ components/       页头、页脚、图标、机场卡片、工具卡片
+├─ components/       页头、页脚、图标、机场卡片、工具卡片、推广位
 ├─ data/
 │  ├─ airports.ts          barrel：页面统一从这里导入
 │  ├─ airports/            一个机场一个文件 + index.ts（airportList 决定顺序）
 │  ├─ tools.ts             客户端人工基线（defineTools）
 │  ├─ releases.json        GitHub Releases 快照（脚本生成，勿手改）
 │  ├─ stores.json          App Store 快照（脚本生成，勿手改）
+│  ├─ showcase.ts          横幅推广位（三档素材规格见 public/images/showcase/README.md）
 │  ├─ site.ts              全站默认校对日期
 │  ├─ nav.ts               网址导航分类与站点
 │  └─ changelog.ts         更新日志
 ├─ layouts/          BaseLayout（SEO / OG / favicon）
 ├─ lib/              auto（合并快照）、releases、appstore、price、date、url
-├─ pages/            首页、机场、工具、导航、更新日志、404
-└─ styles/           global.css
+├─ pages/            首页、机场、工具、导航、模型、文档、更新日志、404
+└─ styles/           global.css 与各页面样式
 scripts/
 ├─ sync-releases.mjs Releases + App Store 同步
 └─ release-sync.json 上限 / 间隔 / 重试配置
@@ -43,12 +60,13 @@ public/
 ├─ images/airports       机场 logo
 ├─ images/airports-imgs  套餐截图与测试报告
 ├─ images/tools          客户端 logo
-└─ images/software       导航站图标
+├─ images/software       导航站图标
+└─ images/showcase       推广横幅素材
 ```
 
 ## 内容维护
 
-三块内容各有完整教学文档，新增/改配置前先读对应那份：
+各模块都有完整的教学文档，新增 / 改配置前先读对应那份：
 
 | 模块 | 文档 | 数据入口 |
 | --- | --- | --- |
@@ -57,16 +75,20 @@ public/
 | 网址导航 | [`src/data/nav.README.md`](src/data/nav.README.md) | `src/data/nav.ts` |
 | 更新日志 | [`src/data/changelog.README.md`](src/data/changelog.README.md) | `src/data/changelog.ts` |
 | 国旗素材 | [`src/data/flags.README.md`](src/data/flags.README.md) | `src/data/flags.ts` + `public/images/flags/` |
+| 推广横幅 | [`public/images/showcase/README.md`](public/images/showcase/README.md) | `src/data/showcase.ts` |
 
 最短路径：
 
 - **机场**：新建 `src/data/airports/<slug>.ts` → 在 `airports/index.ts` 里 import 并插进 `airportList`。`lines` 只写一种主线路（专线 / 中转 / 直连），`nodes[].route` 要和它同档；展示顺序只由 `airportList` 决定。
 - **客户端**：在 `src/data/tools.ts` 的 `defineTools([...])` 里追加一条，`repo` 填完整仓库地址，`downloads` 里每个平台写成完整对象（`file: '{file}'`、`url: '{url}'`），iOS 商店版写成 `store: 'us'` + 真实商店地址 + `price: '{price}'`，然后跑 `npm run sync`。**版本号、文件名、链接、价格都由占位符在上游快照里取值，不要写死**，写了就会过期。
 - **导航站**：往 `nav.ts` 对应分类的 `items` 里追加一条，`url` 必须 https。
+- **推广位**：按 `public/images/showcase/README.md` 的尺寸表出图（桌面 2304×288、iPad 1440×360、手机 750×250），同名覆盖即可，代码不用改。
+
+图标约定：`public/images/**` 里的图会去找同名的 `-sm.webp`（卡片用，192px）和 `-lg.webp`（详情页用，320px）；没有就退回原图，不会产生 404。
 
 ### 版本与下载链接的自动同步
 
-`tools.ts` 只维护文案、图标、仓库/商店地址与平台清单，其余由两份快照在构建时注入：
+`tools.ts` 只维护文案、图标、仓库 / 商店地址与平台清单，其余由两份快照在构建时注入：
 
 - `scripts/sync-releases.mjs`：从 `tools.ts` 抽 `repo` 和所有 `apps.apple.com/…/id…`，串行请求 GitHub `releases/latest`（ETag 条件请求），再批量查 iTunes `lookup` 拿商店版本与美区价格。
 - `src/data/releases.json`（GitHub 快照）与 `src/data/stores.json`（App Store 快照）由脚本生成，**不要手改**。
@@ -96,7 +118,6 @@ $env:DRY_RUN="1"; npm run sync    # 只看挑了哪些包，不写文件
 
 某个工具的包名太乱、关键词匹配不准时，在对应下载对象里加挑包正则：`assetMatch: 'x64-setup\\.exe$'`。
 
-
 ## 部署
 
 默认按根路径构建：
@@ -113,9 +134,15 @@ BASE_PATH=/ToolStore npm run build
 
 `astro.config.ts` 会读取 `BASE_PATH` 作为 `base`，站内链接统一通过 `src/lib/url.ts` 的 `withBase()` 拼接。自定义域名部署则保持默认 `/`。
 
-仓库内置 `.github/workflows/deploy.yml`：推送到 `master` 即构建并发布到 GitHub Pages。默认按根路径部署；如果使用 GitHub Pages 项目页，在仓库 Settings → Secrets and variables → Actions → Variables 中添加 `BASE_PATH=/ToolStore`。
+仓库内置三个常驻工作流：
 
-另有 `.github/workflows/sync-releases.yml` 每 2 小时轮询一次版本快照。注意 `GITHUB_TOKEN` 的 push 不会再触发 `push` 事件，所以该工作流提交后会显式 `gh workflow run deploy.yml` 叫醒部署；若要避免这一步，可以换成 PAT 推送。
+| 工作流 | 触发 | 作用 |
+| --- | --- | --- |
+| `deploy.yml` | push 到 `master` | 构建并发布到 Cloudflare Pages / GitHub Pages |
+| `sync-releases.yml` | 每 2 小时 | 同步 Releases + App Store 快照，提交后显式叫醒部署 |
+| `sync-models.yml` | 每天 | 同步模型榜数据 |
+
+注意 `GITHUB_TOKEN` 的 push 不会再触发 `push` 事件，所以同步工作流提交后会显式 `gh workflow run deploy.yml` 叫醒部署；若要避免这一步，可以换成 PAT 推送。
 
 ## 说明
 
