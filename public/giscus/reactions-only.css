@@ -18,20 +18,54 @@
   /*! Extensions from @primer/css/alerts/flash.scss */--color-social-reaction-bg-hover:var(--color-scale-gray-1);--color-social-reaction-bg-reacted-hover:var(--color-scale-blue-1)}main .pagination-loader-container{background-image:url(https://github.com/images/modules/pulls/progressive-disclosure-line.svg)}main .gsc-loading-image{background-image:url(https://github.githubassets.com/images/mona-loading-default.gif)}
 
 /* ===== 本站追加：只留表情 ===== */
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
 main {
+  min-height: 0 !important;
+  padding: 0 !important;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC',
     'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
 }
 
-/* 评论列表、留言框、顶部「N 条评论」全部藏掉，只留表情条 */
+/* 评论列表、留言框、顶部「0 comments」全部藏掉，只留表情条 */
 main .gsc-comments {
   display: none !important;
 }
 
-/* 表情条原本是评论区上方的一条带分割线的横条，只剩它时去掉杂边 */
+/* 表情条本来是评论区上方一条带分割线的横排，
+   只剩它时改成「0 个表情 · 加表情按钮」同一行、左对齐，去掉原来的分割线和大留白 */
 main .gsc-reactions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
   width: 100% !important;
   padding: 0 !important;
-  border-bottom: 0 !important;
+  border: 0 !important;
   text-align: left !important;
+}
+
+main .gsc-reactions-count,
+main .gsc-reactions-count a {
+  margin: 0 !important;
+  color: #86868b !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  text-align: left !important;
+}
+
+/* 那一排「添加回应」按钮 */
+main .gsc-reactions > div {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
 }

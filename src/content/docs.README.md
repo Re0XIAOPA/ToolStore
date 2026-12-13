@@ -61,7 +61,9 @@ feedback: false           # 等于 none
 ```
 
 - 值定义在 `src/data/feedback.ts`，四种形态之外不要自己造。
-- 只留表情时，giscus 的评论列表是被自定义主题 `public/giscus/reactions-only.css` 在 iframe 内部藏掉的——跨域改不了 iframe，这是唯一可行做法。那个 iframe 里如果这一页还没有讨论串，表情区会先空着，等第一条留言把 discussion 建出来才有内容。
+- 只留表情时，giscus 的评论列表是被自定义主题 `public/giscus/reactions-only.css` 在 iframe 内部藏掉的——跨域改不了 iframe 的 DOM，这是唯一可行做法。
+- 表情一样要挂在讨论串上：`scripts/seed-giscus-discussions.mjs` 已经给每个详情页预建了 discussion，所以表情条（「0 个表情」+ 加表情按钮）能直接出来；连 discussion 都没建的页面这里会是空的（新页面记得让部署流程跑一次 seed）。
+- `reactions-only` 时标题默认变成「表情反应」，页面传的「使用讨论」这类标题不显示。
 - 归档文章不用写 `feedback`：归档页本来就会显示「评论区已关闭」。
 
 典型用法：《文档更新与维护说明》《模型榜的数据来源与读法》这种站务/说明类文章写 `feedback: none`。

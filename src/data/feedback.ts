@@ -56,7 +56,7 @@ export function feedbackFlags(mode: FeedbackMode) {
 export const FEEDBACK_NOTE: Record<FeedbackMode, string> = {
   both: '用 GitHub 账号参与，可以留言、回复，也可以加表情反应。',
   'comments-only': '用 GitHub 账号参与，可以留言和回复。',
-  'reactions-only': '用 GitHub 账号登录后可以加表情反应；这一页还没有讨论串时，表情区会先空着。',
+  'reactions-only': '用 GitHub 账号登录后可以加表情，不用写字。',
   none: '',
 };
 
