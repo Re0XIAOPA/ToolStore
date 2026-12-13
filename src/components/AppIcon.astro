@@ -24,8 +24,12 @@ const swapExt = (src: string, suffix: string) =>
   /\.(png|jpe?g|webp)$/i.test(src) ? src.replace(/\.(png|jpe?g|webp)$/i, `${suffix}.webp`) : src;
 const smallLogo = logo ? swapExt(logo, '-sm') : logo;
 const lgLogo = logo ? swapExt(logo, '-lg') : logo;
-const hasLgLogo = Boolean(lgLogo && fs.existsSync(path.join(process.cwd(), 'public', lgLogo)));
-const iconSrc = size === 'lg' ? (hasLgLogo ? lgLogo : logo) : (smallLogo ?? logo);
+// 构建时就确认缩略图在不在：缺了就直接用原图，别让浏览器先打一串 404 再 onerror 回退
+const exists = (src: string | undefined) =>
+  Boolean(src && src !== logo && fs.existsSync(path.join(process.cwd(), 'public', src)));
+const hasSmLogo = exists(smallLogo);
+const hasLgLogo = exists(lgLogo);
+const iconSrc = size === 'lg' ? (hasLgLogo ? lgLogo : logo) : (hasSmLogo ? smallLogo : logo);
 ---
 
 <div
