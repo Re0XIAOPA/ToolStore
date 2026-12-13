@@ -34,6 +34,12 @@ const {
 } = Astro.props;
 
 const slides: ShowcaseItem[] = banners.length > 0 ? banners : image ? [{ image, href, alt: title }] : [];
+
+/** alt 的约定写法是「平台名 · 一句话说明」，手机端没有竖版素材时拆出来当可读文案 */
+const splitAlt = (alt: string) => {
+  const [head, ...rest] = alt.split('·');
+  return { name: (head || '').trim(), note: rest.join('·').trim() };
+};
 const rotating = slides.length > 1;
 ---
 
@@ -60,6 +66,9 @@ const rotating = slides.length > 1;
               {slide.mobileImage && (
                 <source media="(max-width: 640px)" srcset={withBase(slide.mobileImage)} />
               )}
+              {slide.tabletImage && (
+                <source media="(max-width: 1024px)" srcset={withBase(slide.tabletImage)} />
+              )}
               <img
                 src={withBase(slide.image)}
                 alt={slide.alt}
@@ -70,6 +79,12 @@ const rotating = slides.length > 1;
                 decoding="async"
               />
             </picture>
+            {!slide.mobileImage && splitAlt(slide.alt).name && (
+              <span class="tslot__caption" aria-hidden="true">
+                <b>{splitAlt(slide.alt).name}</b>
+                <span>{splitAlt(slide.alt).note}</span>
+              </span>
+            )}
           </a>
         ))}
       </div>

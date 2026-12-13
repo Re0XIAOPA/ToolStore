@@ -2027,6 +2027,10 @@
 }
 
 /* 圆点装进白药丸里：素材底色普遍很浅，纯白点压上去会看不见 */
+.tslot__caption {
+  display: none;
+}
+
 .tslot__pager {
   position: absolute;
   right: 12px;
@@ -2162,20 +2166,42 @@
      底部留 24px 放「推广」和圆点：手机上横幅本来就矮，压在图上就等于把图挡了。 */
   .tslot--strip {
     min-height: 0;
-    padding: 0 0 24px;
+    padding: 0 0 22px;
     border-radius: 14px;
+  }
+
+  /* 没有竖版素材时，横图在手机上只有 41px 高，字根本看不清。
+     图照样整张留着不裁，下面补一行可读的「平台名 · 优惠」兜底。 */
+  .tslot--strip .tslot__caption {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 2px 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .tslot--strip .tslot__caption b {
+    flex: none;
+    color: var(--ink-2);
+    font-weight: 600;
+  }
+
+  .tslot--strip .tslot__caption span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 
   .tslot--strip .tslot__tag {
     top: auto;
-    bottom: 3px;
+    bottom: 2px;
     left: 0;
     height: 16px;
-    padding: 0 2px;
-    border-color: transparent;
-    background: transparent;
-    color: var(--muted-2);
-    font-size: 11px;
+    padding: 0 6px;
+    font-size: 10px;
+    line-height: 14px;
   }
 
   .tslot--strip .tslot__pager {

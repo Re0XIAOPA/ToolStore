@@ -1,16 +1,20 @@
 /**
  * 站内人工维护的推广展示内容。加一条 = 往 showcases 里再塞一个对象，页面不用动。
- * 图放 public/images/showcase/ 下，路径写 /images/showcase/xxx.jpg，建议出 2304×288（8:1，2 倍屏）。
+ * 图放 public/images/showcase/ 下，路径写 /images/showcase/xxx.jpg。
+ *
+ * 三档素材（都按 2 倍屏出，浏览器自己按断点挑，缺哪档就退回上一档）：
+ *   桌面 >1024px  → image       2304×288  8:1   版心约 1152px 宽，实际显示 144px 高
+ *   iPad 641–1024 → tabletImage 1440×360  4:1   实际显示约 176px 高
+ *   手机 ≤640px   → mobileImage  750×250  3:1   实际显示约 110px 高
+ * 只做桌面图也能跑，但 8:1 的图在 390px 手机上只有 41px 高，字必然糊，所以手机那张尽量补。
  */
 
 export interface ShowcaseItem {
-  /** 横幅图，8:1 出图最贴位；比例不一致会被 cover 裁切 */
+  /** 桌面横幅图，8:1 出图最贴位（2304×288）；比例不一致会被 cover 裁切 */
   image: string;
-  /**
-   * 移动端专用素材（建议 4:5 竖版或 3:1），≤640px 时代替 image。
-   * 不给也能用：手机上就把横图整宽显示，只缩放不裁切 —— 8:1 的图在 390px 宽屏幕上只有 41px 高，
-   * 字会小到看不清，所以有条件时最好补一张移动端图。
-   */
+  /** iPad 用图，4:1（1440×360）；不填就沿用 image */
+  tabletImage?: string;
+  /** 手机用图，3:1（750×250）；不填就沿用 image */
   mobileImage?: string;
   /** 点击落地页，带上推广参数 */
   href: string;
