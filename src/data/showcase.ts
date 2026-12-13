@@ -37,11 +37,15 @@ export interface ShowcaseItem {
 export const showcases: ShowcaseItem[] = [
   {
     image: '/images/showcase/yhlxj-strip.jpg',
+    tabletImage: '/images/showcase/yhlxj-tablet.jpg',
+    mobileImage: '/images/showcase/yhlxj-mobile.jpg',
     href: 'https://yhlxj.com/C21Ca',
     alt: '银河录像局 · 流媒体与 AI 工具一站式订阅，新人优惠码 XIAOPA 立享 95 折',
   },
   {
     image: '/images/showcase/apexkey-strip.jpg',
+    tabletImage: '/images/showcase/apexkey-tablet.jpg',
+    mobileImage: '/images/showcase/apexkey-mobile.jpg',
     href: 'https://apexkey.top/register?ref=9R68HUQS',
     alt: 'Apex Network · 美日韩港新英六国直连，Nano 套餐低至 ¥6/年起，AI 家宽专线 ¥30/月',
   },
