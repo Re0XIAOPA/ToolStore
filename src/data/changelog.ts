@@ -2,6 +2,44 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-14',
+    title: '评论与表情可以按页开关',
+    tags: ['站点', '文档'],
+    items: [
+      '详情页底部的反馈区改成四种形态：评论 + 表情（默认）、只留评论、只留表情、都关，一个 feedback 字段搞定，不写就是默认。',
+      '只留表情时用一份自定义 giscus 主题在 iframe 内部藏掉评论列表和留言框，表情条改成一行左对齐的灰字 + 加表情按钮。',
+      '《文档更新与维护说明》《模型榜的数据来源与读法》这类站务说明不再需要讨论，已设为都关；关掉的页面补了与评论区等高的底部留白，不再贴着页脚。',
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: '网址导航补齐 JetBrains 全家桶',
+    tags: ['网址导航'],
+    items: [
+      '编程工具 · 原生编辑器在 IntelliJ IDEA 后面补上 WebStorm、PyCharm、PhpStorm、GoLand、CLion、Rider、DataGrip、RubyMine、RustRover、DataSpell、Aqua。',
+      '条目统一指向各自的下载页，不再只给产品介绍页；图标取 JetBrains 官方 brand 图标，每款补 256 png 与 128 缩略图。',
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: '页脚致谢补上 Abacus',
+    tags: ['站点', '条款'],
+    items: [
+      '页脚技术栈补 Abacus——页脚的累计访问、今日访问就是这个免费计数服务在记；Cloudflare Pages 简写成 Cloudflare 并指向官网。',
+      '「许可与致谢」的技术栈表同步：Cloudflare 的用途改成托管、CDN 与 Pages 静态分发，另加 Abacus 一行。',
+    ],
+  },
+  {
+    date: '2026-12-13',
+    title: '加载骨架重做',
+    tags: ['站点', '设计'],
+    items: [
+      '图标骨架不再把灰带盖在已经画出来的缩略图上，改成浅灰圆角块 + 一道白光扫过，图片到位后淡入。',
+      '每个图标各自绑定加载完成与失败回调，另有 1.2 秒兜底自查，换页时断开旧的观察器，不会再卡在骨架状态。',
+      '页脚访问量请求加了 5 秒超时，服务没响应时显示「—」，灰条不会一直挂着。',
+    ],
+  },
+  {
     date: '2026-12-13',
     title: '搜索框换成自绘清除按钮',
     tags: ['站点', '设计'],
@@ -931,3 +969,17 @@ export const changelog: ChangelogEntry[] = [
     ],
   },
 ];
+
+/* 构建期自检：更新日志的日期与顺序是硬约束，写错就让它构建失败。
+ * 约束说明见 src/data/changelog.README.md。 */
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+changelog.forEach((entry, index) => {
+  if (!DATE_PATTERN.test(entry.date)) {
+    throw new Error(`更新日志第 ${index + 1} 条日期不是 YYYY-MM-DD：${entry.date}`);
+  }
+  if (index > 0 && entry.date > changelog[index - 1].date) {
+    throw new Error(
+      `更新日志没按日期倒序：第 ${index} 条 ${changelog[index - 1].date} 排在第 ${index + 1} 条 ${entry.date} 前面`,
+    );
+  }
+});
