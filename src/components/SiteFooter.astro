@@ -124,6 +124,7 @@ const year = new Date().getFullYear();
     var BEIJING_OFFSET = 8 * 60 * 60 * 1000;
     var REFRESH_MS = 60 * 1000;
     var HIT_RETRY_MS = 800;
+    var FETCH_TIMEOUT_MS = 5000;
 
     var pad = function (n) { return String(n).padStart(2, '0'); };
 
@@ -139,10 +140,25 @@ const year = new Date().getFullYear();
       return (Date.now() + BEIJING_OFFSET) % DAY_MS;
     };
 
+    /**
+     * 单次请求封顶 5 秒：请求挂着不返回时，页脚就一直是那两块灰骨架，
+     * 看着像加载坏了。超时当失败处理，直接换成「—」。
+     */
     var read = function (key, mode) {
-      return fetch(BASE + mode + '/' + NAMESPACE + '/' + key, { cache: 'no-store' })
+      var controller = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = controller ? window.setTimeout(function () { controller.abort(); }, FETCH_TIMEOUT_MS) : 0;
+      var finish = function () { if (timer) window.clearTimeout(timer); };
+
+      return fetch(BASE + mode + '/' + NAMESPACE + '/' + key, {
+        cache: 'no-store',
+        signal: controller ? controller.signal : undefined,
+      })
         .then(function (res) {
+          finish();
           return res.ok ? res.json() : Promise.reject(res.status);
+        }, function (error) {
+          finish();
+          return Promise.reject(error);
         })
         .then(function (data) {
           var value = Number(data && data.value);

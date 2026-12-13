@@ -109,8 +109,9 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     </script>
     <script>
       /**
-       * 图标骨架：只有当图标快进视野、图片却还没解码完时，才给它挂 is-pending 铺一层微光。
-       * 用 transform 动画（合成层便宜），图片一到位立刻撤掉，离开视野的不参与动画。
+       * 图标骨架：图标快进视野、图片却还没解码完时，挂 is-pending 给一块浅灰占位。
+       * 只在真的还没图的时候挂，图一到位（load / error / 已在缓存）立刻撤掉；
+       * 每个图标单独绑事件 + 1.2s 自查兜底，避免事件错过导致占位一直挂着。
        */
       type SkeletonWindow = Window & {
         __toolstoreIconSkeleton?: boolean;
@@ -118,15 +119,14 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
       };
       const skeletonWindow = window as SkeletonWindow;
 
+      const settleIcon = (box: Element) => box.classList.remove('is-pending');
+
       if (!skeletonWindow.__toolstoreIconSkeleton) {
         skeletonWindow.__toolstoreIconSkeleton = true;
-        const clear = (event: Event) => {
-          const target = event.target as HTMLElement | null;
-          if (target?.tagName !== 'IMG') return;
-          target.closest('.app-icon')?.classList.remove('is-pending');
-        };
-        document.addEventListener('load', clear, true);
-        document.addEventListener('error', clear, true);
+        // 换页时旧观察器要断开，不然会一直盯着已经不在文档里的节点
+        document.addEventListener('astro:before-swap', () => {
+          skeletonWindow.__toolstoreIconObserver?.disconnect();
+        });
       }
 
       const watchIcons = () => {
@@ -134,14 +134,29 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
         const boxes = Array.from(document.querySelectorAll<HTMLElement>('.app-icon')).filter(
           (box) => box.querySelector('img'),
         );
+
+        const decorate = (box: HTMLElement) => {
+          const img = box.querySelector('img')!;
+          const done = () => settleIcon(box);
+          if (img.complete) {
+            done();
+            return;
+          }
+          box.classList.add('is-pending');
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+          // 缓存命中时 load 可能早于这里绑定，1.2s 后自查一次收尾
+          window.setTimeout(() => {
+            if (img.complete) done();
+          }, 1200);
+        };
+
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
-              const box = entry.target as HTMLElement;
-              observer.unobserve(box);
-              const img = box.querySelector('img');
-              if (img && !(img.complete && img.naturalWidth > 0)) box.classList.add('is-pending');
+              observer.unobserve(entry.target);
+              decorate(entry.target as HTMLElement);
             });
           },
           { rootMargin: '200px 0px' },
