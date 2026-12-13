@@ -531,5 +531,56 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
       }
       syncCouponChips();
     </script>
+    <script>
+      /**
+       * 搜索框的清除按钮：有内容就常驻（不再依赖悬停/聚焦），点一下清空并立刻重跑筛选。
+       * 按钮本身写在 HTML 里，这里只负责显隐与事件；换页后由 astro:page-load 重新绑定。
+       */
+      type SearchClearWindow = Window & { __toolstoreSearchClearBound?: boolean };
+
+      const bindSearchClear = () => {
+        document.querySelectorAll<HTMLButtonElement>('[data-search-clear]').forEach((button) => {
+          const field = button.parentElement?.querySelector<HTMLInputElement>('input');
+          if (!field) return;
+
+          const sync = () => {
+            button.hidden = field.value.length === 0;
+          };
+
+          if (button.dataset.bound !== '1') {
+            button.dataset.bound = '1';
+            // preventDefault 顺手挡掉 <label> 把这次点击转发给 input 的默认行为
+            button.addEventListener('click', (event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              if (!field.value) return;
+              field.value = '';
+              field.dispatchEvent(new Event('input', { bubbles: true }));
+              field.dispatchEvent(new Event('change', { bubbles: true }));
+              sync();
+              field.focus();
+            });
+            field.addEventListener('input', sync);
+            field.addEventListener('search', sync);
+            field.addEventListener('keydown', (event) => {
+              if (event.key === 'Escape' && field.value) {
+                event.preventDefault();
+                field.value = '';
+                field.dispatchEvent(new Event('input', { bubbles: true }));
+                sync();
+              }
+            });
+          }
+          sync();
+        });
+      };
+
+      const searchClearWindow = window as SearchClearWindow;
+      if (!searchClearWindow.__toolstoreSearchClearBound) {
+        searchClearWindow.__toolstoreSearchClearBound = true;
+        document.addEventListener('astro:page-load', bindSearchClear);
+      }
+      bindSearchClear();
+    </script>
   </body>
 </html>

@@ -100,6 +100,9 @@ const weakText = (airport: Airport) =>
       <label class="search">
         <Icon name="search" />
         <input id="airport-search" type="search" placeholder="搜机场名、别名、标签或地区" autocomplete="off" />
+        <button type="button" class="search__clear" data-search-clear aria-label="清除搜索" hidden>
+          <Icon name="close" />
+        </button>
       </label>
     </div>
 

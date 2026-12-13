@@ -111,6 +111,12 @@ const generatedTime = `${String(bjTime.getUTCHours()).padStart(2, '0')}:${String
           <path d="m15.2 15.2 4.3 4.3" />
         </svg>
         <input id="model-search" type="search" placeholder="搜索模型或厂商" autocomplete="off" />
+        <button type="button" class="search__clear" data-search-clear aria-label="清除搜索" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M7 7l10 10" />
+            <path d="M17 7 7 17" />
+          </svg>
+        </button>
       </label>
     </div>
 

@@ -71,7 +71,8 @@ interface Props {
     | 'users'
     | 'chevron-up'
     | 'menu-morph'
-    | 'check-circle';
+    | 'check-circle'
+    | 'close';
   class?: string;
   /** 进入视口就自己播（热门角标这类提示性图标用） */
   eager?: boolean;
@@ -149,6 +150,12 @@ const anim = ANIM[name];
         <>
           <circle cx="10.8" cy="10.8" r="5.8" />
           <path d="m15.2 15.2 4.3 4.3" />
+        </>
+      )}
+      {name === 'close' && (
+        <>
+          <path d="M7 7l10 10" />
+          <path d="M17 7 7 17" />
         </>
       )}
       {name === 'compass' && (

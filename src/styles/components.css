@@ -963,6 +963,56 @@
   background: transparent;
   font: inherit;
   font-size: 15px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 干掉浏览器自带的搜索清除按钮（Chrome 画的是灰底 ✕，只在悬停/聚焦时冒出来，
+   和站内图标风格也不一致），下面用自己那颗 .search__clear 顶替 */
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.search__clear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.search__clear[hidden] {
+  display: none;
+}
+
+.search__clear:hover {
+  background: rgba(0, 0, 0, 0.12);
+  color: var(--fg);
+}
+
+.search__clear:focus-visible {
+  outline: 2px solid rgba(0, 113, 227, 0.5);
+  outline-offset: 2px;
+}
+
+/* 叉号本身 11px，比放大镜小一号，避免在 22px 圆里发闷 */
+.search__clear svg {
+  width: 11px;
+  height: 11px;
+  color: inherit;
+  stroke-width: 2;
 }
 
 .search input::placeholder {

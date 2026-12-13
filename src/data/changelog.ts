@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-13',
+    title: '搜索框换成自绘清除按钮',
+    tags: ['站点', '设计'],
+    items: [
+      '去掉浏览器自带的搜索清除 ✕（只在悬停或聚焦时冒出、样式也不统一），改用站内 22px 圆形按钮。',
+      '有内容就常驻显示，点一下清空并立刻重跑筛选，焦点留在输入框；按 Esc 同样清空。',
+      '机场推荐、代理工具、网址导航、模型榜四处搜索统一，换页后自动重新绑定。',
+    ],
+  },
+  {
+    date: '2026-12-13',
     title: '新增 Liltpupu 机场',
     tags: ['机场'],
     items: [
