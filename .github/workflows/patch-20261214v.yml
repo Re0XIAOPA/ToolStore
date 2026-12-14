@@ -22,7 +22,7 @@ jobs:
           cache: npm
       - name: Apply patch
         run: |
-          curl -fsSL "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/e7f817245d8843f69705d98af6d0a377.tgz?lk3s=8e244e95&rcl=2026121423221117CF770F1227330AAAC9&rrcfp=cb23d0ed&x-expires=1797866575&x-signature=7DSQ894Qyc7PJ6bKS%2Fadwth5PUI%3D" -o /tmp/p.tgz
+          curl -fsSL "https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/10200456b0094a45b91cedcd482452f5.tgz?lk3s=8e244e95&rcl=2026121423221117CF770F1227330AAAC9&rrcfp=cb23d0ed&x-expires=1797866744&x-signature=h0iFCPojrBjN81hUZYvyoyYEgx0%3D" -o /tmp/p.tgz
           tar xzf /tmp/p.tgz
       - name: Build check
         run: |
@@ -34,6 +34,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A src README.md
           git diff --cached --stat
-          git commit -m "docs: 域名公告与条款里的 301 跳转改成「打开会自动转到新站」" || echo "nothing to commit"
+          git commit -m "feat: 公告横幅只在首页出现、文案去掉技术黑话，页脚内容列撤掉公告与归档" || echo "nothing to commit"
           git pull --rebase --autostash origin master
           git push origin HEAD:master
