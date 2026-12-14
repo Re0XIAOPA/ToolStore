@@ -1,0 +1,34 @@
+name: patch-20261214q
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/patch-20261214q.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply
+        run: |
+          set -eux
+          URL='https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/ba49dd782a4245daaa007882910f51a3.tgz?lk3s=8e244e95&rcl=202612142047085BBD3CD92D4961A300AF&rrcfp=cb23d0ed&x-expires=1797859235&x-signature=VCPmmDRadhMB414q%2FrRGIpvukgY%3D'
+          curl -fsSL "$URL" -o /tmp/p.tgz
+          tar xzf /tmp/p.tgz
+          npm ci --no-audit --no-fund
+          BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@toolstore.local'
+          git add -A public
+          git commit -m 'fix: ckey.run 图标裁到满格'
+          git pull --rebase --autostash origin master
+          git push origin master
