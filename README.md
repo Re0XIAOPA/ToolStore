@@ -73,6 +73,7 @@ public/
 | 机场 | [`src/data/airports.README.md`](src/data/airports.README.md) | `src/data/airports/<slug>.ts` + `airports/index.ts` 的 `airportList` |
 | 代理客户端 | [`src/data/tools.README.md`](src/data/tools.README.md) | `src/data/tools.ts`（`defineTools`） |
 | 网址导航 | [`src/data/nav.README.md`](src/data/nav.README.md) | `src/data/nav.ts` |
+| 资源库 | [`src/data/resources.README.md`](src/data/resources.README.md) | `src/data/resources.ts` |
 | 更新日志 | [`src/data/changelog.README.md`](src/data/changelog.README.md) | `src/data/changelog.ts` |
 | 国旗素材 | [`src/data/flags.README.md`](src/data/flags.README.md) | `src/data/flags.ts` + `public/images/flags/` |
 | 推广横幅 | [`public/images/showcase/README.md`](public/images/showcase/README.md) | `src/data/showcase.ts` |
@@ -82,6 +83,7 @@ public/
 - **机场**：新建 `src/data/airports/<slug>.ts` → 在 `airports/index.ts` 里 import 并插进 `airportList`。`lines` 只写一种主线路（专线 / 中转 / 直连），`nodes[].route` 要和它同档；展示顺序只由 `airportList` 决定。
 - **客户端**：在 `src/data/tools.ts` 的 `defineTools([...])` 里追加一条，`repo` 填完整仓库地址，`downloads` 里每个平台写成完整对象（`file: '{file}'`、`url: '{url}'`），iOS 商店版写成 `store: 'us'` + 真实商店地址 + `price: '{price}'`，然后跑 `npm run sync`。**版本号、文件名、链接、价格都由占位符在上游快照里取值，不要写死**，写了就会过期。
 - **导航站**：往 `nav.ts` 对应分类的 `items` 里追加一条，`url` 必须 https。
+- **资源站**：往 `resources.ts` 对应分组的 `sections` 里追加，四个组各成一页，别为一两个站点新开一组。
 - **推广位**：按 `public/images/showcase/README.md` 的尺寸表出图（桌面 2304×288、iPad 1440×360、手机 750×250），同名覆盖即可，代码不用改。
 
 图标约定：`public/images/**` 里的图会去找同名的 `-sm.webp`（卡片用，192px）和 `-lg.webp`（详情页用，320px）；没有就退回原图，不会产生 404。
@@ -141,6 +143,10 @@ BASE_PATH=/ToolStore npm run build
 | `deploy.yml` | push 到 `master` | 构建并发布到 Cloudflare Pages / GitHub Pages |
 | `sync-releases.yml` | 每 2 小时 | 同步 Releases + App Store 快照，提交后显式叫醒部署 |
 | `sync-models.yml` | 每天 | 同步模型榜数据 |
+
+一次性改动（本地改一批文件 → 上线）走「临时补丁工作流」：把改动的 `src` 与新增图片打成 tar.gz 传到可直连的地址，再提交一个 `patch-YYYYMMDDx.yml`，工作流里 curl 下来解包、`npm ci`、`BASE_PATH=/ FLAT_URLS=1 npm run build`，然后以 `toolstore-bot` 身份提交，最后把这个工作流文件删掉。
+
+两个坑：`FileBatchUpload` 返回的 `aka.doubaocdn.com/s/xxx` 短链对 `HEAD` 是 404、对 `GET` 是 302，必须 `curl -L` 跟到签名的真实地址才拿得到文件，直接把短链写进工作流经常在前面就挂掉；补丁包里只打 `src` 和本次新增的图片，别把整个 `public` 打进去（20MB 级别的包会拖慢甚至失败）。
 
 注意 `GITHUB_TOKEN` 的 push 不会再触发 `push` 事件，所以同步工作流提交后会显式 `gh workflow run deploy.yml` 叫醒部署；若要避免这一步，可以换成 PAT 推送。
 
