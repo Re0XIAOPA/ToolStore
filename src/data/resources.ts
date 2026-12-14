@@ -158,7 +158,7 @@ const raw: RawGroup[] = [
     id: 'crack',
     title: '破解资源',
     kicker: 'Cracked & Portable',
-    subtitle: '只收破解与绿色精简软件相关的站：一类给激活码与补丁，一类是老站点里翻现成的绿色版。',
+    subtitle: '只收破解与绿色精简软件相关的站：一类给激活码与补丁，一类是博主和论坛里翻现成的绿色版。',
     note: {
       tone: 'warn',
       text: '文件都在第三方站上，本站不托管、不转存、不担保。下载前自己核对来源，装之前过一遍杀毒；涉及账号、支付、公司电脑的一律别用。',
@@ -176,7 +176,7 @@ const raw: RawGroup[] = [
       },
       {
         id: 'sites',
-        label: '绿色软件站',
+        label: '博客与论坛',
         items: [
           { name: '果核剥壳', desc: '绿色精简软件与版本整理', url: 'https://www.ghxi.com/', slug: 'ghxi', tags: ['zh'] },
           { name: '423Down', desc: '国内老牌精简软件站，更新快', url: 'https://www.423down.com/', slug: 'down423', tags: ['zh'] },
