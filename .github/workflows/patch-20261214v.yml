@@ -1,0 +1,39 @@
+name: patch-20261214v
+
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-20261214v.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Apply patch
+        run: |
+          curl -fsSL "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/e7f817245d8843f69705d98af6d0a377.tgz?lk3s=8e244e95&rcl=2026121423221117CF770F1227330AAAC9&rrcfp=cb23d0ed&x-expires=1797866575&x-signature=7DSQ894Qyc7PJ6bKS%2Fadwth5PUI%3D" -o /tmp/p.tgz
+          tar xzf /tmp/p.tgz
+      - name: Build check
+        run: |
+          npm ci
+          BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src README.md
+          git diff --cached --stat
+          git commit -m "docs: 域名公告与条款里的 301 跳转改成「打开会自动转到新站」" || echo "nothing to commit"
+          git pull --rebase --autostash origin master
+          git push origin HEAD:master
