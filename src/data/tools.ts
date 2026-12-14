@@ -399,7 +399,7 @@ export const tools: Tool[] = sortByRankThenName(
     tagline: '通用代理平台与官方客户端',
     core: 'sing-box',
     description:
-      '通用代理核心 sing-box 的官方客户端家族，覆盖桌面、Android 与 iOS。配置以 JSON 为核心，协议支持最全。',
+      '通用代理核心 sing-box 的官方客户端家族，覆盖桌面、Android 与 iOS。iOS 版在 App Store 上架名为 sing-box MT，开发者 Metamerism LLC，免费，需非大陆区 Apple 账号下载。配置以 JSON 为核心，协议支持最全。',
     logo: '/images/tools/SingBox.png',
     mark: { text: 'SB', from: '#654ea3', to: '#eaafc8' },
     repo: 'https://github.com/SagerNet/sing-box',
@@ -438,7 +438,7 @@ export const tools: Tool[] = sortByRankThenName(
         platform: 'iOS',
         format: 'App Store',
         store: 'us',
-        url: 'https://apps.apple.com/us/app/sing-box-vt/id6673731168',
+        url: 'https://apps.apple.com/us/app/sing-box-mt/id6785326793',
         price: '{price}',
       },
     ],
@@ -630,7 +630,7 @@ export const tools: Tool[] = sortByRankThenName(
     tagline: 'iOS / macOS 网络调试与代理',
     core: '自有内核',
     description:
-      '老牌网络调试工具，支持规则代理、抓包与模块化配置。App Store 免费下载、功能走内购：Feature Subscription US$14.99、Surge Pro US$49.99。当前商店版本为 Surge 6，iOS / iPadOS 与 macOS 分别授权，官网 nssurge.com 可查价格与文档。',
+      '老牌网络调试工具，支持规则代理、抓包与模块化配置。iOS 版 App Store 免费下载，授权是 US$49.99 一次性买断、含一年功能订阅；一年后想继续拿新功能可按 US$14.99/年续订，不续订已买的功能照旧可用。新功能在订阅过期后可免费试 7 天，该试用不是订阅、每份授权仅一次。当前商店版本为 Surge 6，iOS / iPadOS 与 macOS 分别授权，官网 nssurge.com 可查价格与文档。',
     logo: '/images/tools/Surge5.png',
     mark: { text: 'SG', from: '#8e2de2', to: '#4a00e0' },
     homepage: 'https://nssurge.com/',
@@ -638,14 +638,14 @@ export const tools: Tool[] = sortByRankThenName(
     license: 'closed',
     status: 'active',
     version: '{version}',
-    highlights: ['规则代理', '抓包与调试', '内购订阅解锁', '支持 tvOS 旁路网关'],
+    highlights: ['规则代理', '抓包与调试', 'US$49.99 一次性授权', '支持 tvOS 旁路网关'],
     downloads: [
       {
         platform: 'iOS',
         format: 'App Store',
         store: 'us',
         url: 'https://apps.apple.com/us/app/surge-6/id1442620678',
-        price: '{price}',
+        price: 'US$49.99 授权',
       },
     ],
   },

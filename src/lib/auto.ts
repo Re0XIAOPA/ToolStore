@@ -85,7 +85,8 @@ export function defineTool(spec: ToolSpec): Tool {
         format: download.format || 'App Store',
         url: download.url,
         store: download.store,
-        price: storeItem?.price ?? (isPlaceholder(download.price) ? undefined : download.price),
+        // 显式写死的价格优先：App Store 只标「免费 + 内购」，说不清真实门槛（如 Surge）
+        price: isPlaceholder(download.price) ? storeItem?.price : download.price,
       });
       if (!tag && storeItem?.version) storeVersion ??= storeItem.version;
       storeUpdated = dateOf(storeItem?.releasedAt) ?? storeUpdated;

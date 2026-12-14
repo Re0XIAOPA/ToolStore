@@ -18,8 +18,8 @@ const subCount = (categoryId: string, subId: string) =>
 ---
 
 <BaseLayout
-  title="网址导航 — AI、编程工具、ACG、邮箱、开发、游戏与硬件"
-  description="按 AI、编程工具、电子邮件、网络监控、代码与开发、游戏平台、ACG、社交媒体、硬件与驱动、流媒体分类整理常用网站，支持分类与子类筛选、关键词搜索。"
+  title="网址导航 — AI、编程工具、服务器、系统镜像、免费资源与硬件"
+  description="按 AI、编程工具、电子邮件、网络监控、代码与开发、服务器与 VPS、系统镜像、免费资源、游戏平台、ACG、社交媒体、硬件与驱动、流媒体分类整理常用网站，支持分类与子类筛选、关键词搜索。"
 >
   <div class="container">
     <header class="page-head">
@@ -31,7 +31,7 @@ const subCount = (categoryId: string, subId: string) =>
     </header>
 
     <div class="toolbar">
-      <div class="segmented" role="group" aria-label="按分类筛选">
+      <div class="segmented segmented--wrap" role="group" aria-label="按分类筛选">
         <button type="button" class="is-active" data-cat="all">全部</button>
         {
           navCategories.map((category) => (

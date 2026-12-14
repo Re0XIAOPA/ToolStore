@@ -4,50 +4,69 @@
 
 **原则：不写的字段不显示，不写占位。**
 
+当前 13 个分类：`ai`、`coding`、`email`、`monitor`、`dev`、`vps`、`iso`、`free`、`game`、`acg`、`social`、`hardware`、`streaming`。分类顺序即页面顺序，新增分类插在数组里想要的位置即可。
+
 ## NavCategory
 
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
-| `id` | ✅ | 分类锚点，同时用于卡片筛选，如 `official` |
+| `id` | ✅ | 分类锚点，同时用于卡片筛选，如 `vps` |
 | `title` | ✅ | 分类标题 |
 | `items` | ✅ | 站点数组 |
 | `subtitle` | 可选 | 分类副标题，不写只剩标题 |
+| `subs` | 可选 | 二级细分，`{ id, label }`；写了才会出现子筛选行 |
 
 ## NavItem
 
 | 字段 | 必填 | 说明 |
 | --- | --- | --- |
 | `name` | ✅ | 站点名 |
-| `url` | ✅ | 跳转地址，新窗口打开 |
+| `url` | ✅ | 跳转地址，新窗口打开，统一 `https://` |
+| `slug` | ✅ | 图标文件名，图标不用写路径：`public/images/software/nav/<slug>.png` 存在就自动挂上 |
+| `sub` | 可选 | 归属的二级细分 id，必须是本分类 `subs` 里有的 |
 | `desc` | 可选 | 一句话说明，不写卡片只剩名称 |
-| `logo` | 可选 | 图标路径，`public/images/software/nav/xxx.png`，也可复用 `public/images/software/` 下的图标 |
-| `mark` | 条件必填 | 字母色块兜底，有 `logo` 可省，无 `logo` 建议写 |
-| `tags` | 可选 | 标签，参与站内搜索匹配（页面不显示） |
+| `tags` | 可选 | 角标 id，取 `nav-tags.ts` 里登记的 `free` / `open-source` / `zh` / `login`，卡片上会显示成小 chip |
+
+## 图标尺寸标准（新增站点照着做）
+
+| 文件 | 尺寸 | 格式 | 用途 |
+| --- | --- | --- | --- |
+| `<slug>.png` | 256×256，正方形，透明底 | PNG | 原图 / 高分屏兜底 |
+| `<slug>-sm.webp` | 128×128 | WebP（质量 92） | 导航卡片实际显示的那张，卡片图标 40px 左右，128 够 3x 屏 |
+
+- 两个文件都放 `public/images/software/nav/`，文件名与条目里的 `slug` 完全一致，缺哪个都不影响构建，但会退回下一档。
+- 解析顺序是 `png → svg → webp`，两个都没有才用 `autoMark(name)` 的渐变字母块；不想让卡片出现字母块就必须给图。
+- 只认这些真实文件，`iconFor()` 用 `fs.existsSync` 在构建期判断，不会出 404。
+- 图标风格尽量取官方品牌图标（官网 favicon、brand assets），别自己画近似的；找不到官方的就留着字母块，不要用示意图凑。
 
 ## 新增一个导航站（完整流程）
 
-1. **准备图标**：正方形 PNG 放 `public/images/software/nav/`（也可复用 `public/images/software/` 下的现有图标），最长边 512，文件名英文；没有图就用 `mark` 色块。
-2. **选分类**：找到已有分类的 `items` 数组，把新条目追加到你想展示的位置（顺序即页面顺序）。没有合适的分类就新建一个分类对象，放到 `navCategories` 里想要的位置。
+1. **准备图标**：按上面的尺寸标准做 `<slug>.png`（256）与 `<slug>-sm.webp`（128），放进 `public/images/software/nav/`。官方图标优先，找不到就空着用字母块。
+2. **选分类**：在已有分类的 `items` 里找位置追加（数组顺序即展示顺序）；同一站点不要在两个分类里重复收录。
+3. **写条目**：
 
 ```ts
 {
   name: '新站点',
-  url: 'https://example.com/',          // 必须 https，外链新窗口打开
   desc: '一句话说明这个站点是干什么的',
-  logo: '/images/software/nav/example.png',
-  tags: ['订阅', '工具'],                 // 只参与站内搜索，不显示在卡片上
+  url: 'https://example.com/',   // 必须 https，外链新窗口打开
+  slug: 'example',               // 对应 nav/example.png 与 nav/example-sm.webp
+  sub: 'windows',                // 本分类 subs 里的 id，分类没细分就省略
+  tags: ['free', 'zh'],          // 分别对应 nav-tags.ts 里登记过的角标
 }
 ```
 
-3. **验证**：`npm run dev` 打开 `/nav`（或首页导航区块），确认分类、排序、图标、搜索关键词都能命中。
-4. **提交**：`nav.ts` + 图片一起 commit，推送后自动部署。
+4. **验证**：`npm run build` 后打开 `/nav`，确认分类、子筛选计数、图标、搜索都能命中，宽屏分类药丸两行内放得下。
+5. **提交**：`nav.ts` + 两个图标文件一起 commit，推送后自动部署。
 
 **新建分类**：`id` 会同时作为卡片筛选的锚点，必须唯一且是英文短词；`subtitle` 不写就不显示副标题。**删除站点**：从 `items` 里删掉即可，图片可留着复用。
 
 ## 常见坑
 
 - `url` 写成 `http://` 会被浏览器判为不安全链接，统一用 `https://`。
-- `tags` 是给搜索用的关键词，不要当作展示标注（页面不渲染）。
+- `slug` 重名会导致两个卡片共用一张图，插入前先搜一遍这个 `slug`。
+- 分类一多，宽屏那一行药丸会自动换行（`.segmented--wrap`），别再加宽度或缩小字号硬塞。
+- `tags` 只认 `nav-tags.ts` 里登记过的 id；写了未登记的也会显示，但会用默认灰色，等于破例，别这么干。
 - 同一分类里条目顺序等于展示顺序，往前提就要挪位置，不会按字母自动排。
 
 ## 示例

@@ -121,6 +121,8 @@ npm run sync
 | `'{url}'` | `https://github.com/.../releases/download/v2.5.10/...` | 同一个产物的下载地址 |
 | `'{price}'` | `US$2.99` / `免费` | stores.json（美区 iTunes Lookup） |
 
+`price` 允许直接写死：商店只标「免费 + 内购」、但实际有买断门槛的（如 Surge 的 US$49.99 一次性授权），写死文案会覆盖 Lookup 查到的「免费」，同时决定卡片上的价格角标。
+
 写死的只有两处：**GitHub 仓库地址**（`repo`）和 **App Store 商店页地址**（`url`）。前者不写就找不到发行版和产物，后者不写就查不到版本与价格。
 
 补充规则：

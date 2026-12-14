@@ -3,6 +3,27 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '网址导航新增服务器、系统镜像与免费资源',
+    tags: ['网址导航'],
+    items: [
+      '新开三个分类：服务器与 VPS（国内云 / 海外云 / 性价比小厂 / 面板与工具）、系统镜像（Windows / macOS / Linux / 写盘工具）、免费资源（软件整合 / 虚拟服务），导航从 10 个分类涨到 13 个。',
+      '免费资源只做入口整理，分类说明里写明内容由第三方维护、下载前自行核对来源与授权，页面上不出现任何违规字眼。',
+      'AI 分类补了「评测与聚合」子类（OpenRouter、LMArena、Artificial Analysis），想比价、看榜不用再翻模型榜单页。',
+      '分类多到一行放不下，宽屏改成两行换行，不再需要横向拖动才能看到后半截分类。',
+      '微PE 与 Ventoy 原来在「硬件与驱动 · 烤机与工具箱」里，现在归到系统镜像，不再重复收录。',
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: '修正 sing-box iOS 与 Surge 的价格说明',
+    tags: ['工具'],
+    items: [
+      'sing-box 的 iOS 客户端已改名 sing-box MT（id6785326793，开发者 Metamerism LLC），旧的 sing-box VT 下载地址已失效，条目换到新地址并注明需非大陆区 Apple 账号。',
+      'Surge 的价格口径纠回官方说法：App Store 免费下载，US$49.99 一次性买断并含一年功能订阅；之后想继续拿新功能按 US$14.99/年续订，不续订已买的功能照旧能用；过期后的新功能可免费试 7 天。',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '撤下已停更的 Fleet',
     tags: ['网址导航'],
     items: [
