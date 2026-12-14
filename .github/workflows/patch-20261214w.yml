@@ -1,0 +1,39 @@
+name: patch-20261214w
+
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-20261214w.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Apply patch
+        run: |
+          curl -fsSL "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/408d9bf6b7f340c5997fc449a3c6e89c.tgz?lk3s=8e244e95&rcl=20261214233957A962FCE58761A410CDDF&rrcfp=cb23d0ed&x-expires=1797867660&x-signature=5xe0hp7zlJ9ym11m%2FYnlYMEk7bI%3D" -o /tmp/p.tgz
+          tar xzf /tmp/p.tgz
+      - name: Build check
+        run: |
+          npm ci
+          BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src README.md
+          git diff --cached --stat
+          git commit -m "style: 导航下拉去掉说明文字（注释保留），撤掉导航里的公告入口" || echo "nothing to commit"
+          git pull --rebase --autostash origin master
+          git push origin HEAD:master
