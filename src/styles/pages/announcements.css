@@ -1,15 +1,13 @@
 /* ---------- 公告 ---------- */
 
-/* 横幅公告：顶栏下方一条通栏，挂一条，能关。
-   放这里是它在文档流里，滚动时会跟着走掉，不占着首屏；顶栏是 sticky，压在它上面。 */
+/* 横幅公告：顶栏下方一行字，挂一条，能关。
+   刻意不上底色、不画分割线：顶栏是透明的，页面顶部的渐变（.page-aurora）要一路连下来，
+   中间一旦压一条色带，渐变就断成两截，看着像页头被切开。
+   也不进 .site-header：它有自己的高度，滚动时该跟着页面走掉，而不是常驻吃掉首屏。
+   高度就一条字的厚度，只把正文顶下来三十来像素。 */
 .notice {
   position: relative;
   z-index: 50;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  background: linear-gradient(90deg,
-      rgba(0, 113, 227, 0.055),
-      rgba(150, 96, 255, 0.05) 55%,
-      rgba(90, 200, 250, 0.055));
   transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
 }
 
@@ -24,7 +22,7 @@
   gap: 10px;
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 9px 24px;
+  padding: 5px 24px 7px;
 }
 
 .notice__tag {
@@ -125,7 +123,7 @@
   .notice__inner {
     align-items: flex-start;
     gap: 8px;
-    padding: 9px 18px;
+    padding: 5px 18px 7px;
   }
 
   .notice__body {
@@ -202,6 +200,33 @@
 
 .notice-card--muted {
   background: #faf9f7;
+}
+
+/* 普通公告只有一段话：徽章、正文、日期挤在同一行，别让徽章单独占一行把正文压下去 */
+.notice-card__line {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.notice-card__line .notice-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.notice-card__line .notice-card__date {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .notice-card__line {
+    flex-wrap: wrap;
+  }
+
+  .notice-card__line .notice-card__date {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 .notice-card__head {

@@ -70,15 +70,15 @@ for (const item of all) {
                   </a>
                 ) : (
                   <div class="notice-card">
-                    <span class="notice-card__head">
+                    <div class="notice-card__line">
                       <span class="notice-card__tag">公告</span>
+                      {Body && (
+                        <div class="notice-card__body">
+                          <Body />
+                        </div>
+                      )}
                       <span class="notice-card__date">{formatCnDate(item.data.date)}</span>
-                    </span>
-                    {Body && (
-                      <div class="notice-card__body">
-                        <Body />
-                      </div>
-                    )}
+                    </div>
                   </div>
                 )}
               </li>

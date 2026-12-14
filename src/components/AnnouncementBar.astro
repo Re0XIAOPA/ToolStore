@@ -10,8 +10,8 @@ import { bannerAnnouncement, dismissKey } from '../lib/announcements';
  *   simple   普通公告：一行正文，纯展示，不链到详情页
  *   advanced 高级公告：标题 + 摘要 + 「详情」，点进 /announcements/<文件名>
  *
- * 关掉之后按 `id@updated` 记在 localStorage：正文一改就重新露出，
- * 不写 expires 的公告会一直挂着，所以长期公告记得写 expires 或归档。
+ * 关掉只在本次浏览里生效（sessionStorage）：关掉浏览器再打开，公告还会出现一次。
+ * 不做永久关闭——公告是「这次进来需要知道的事」，不是一个可以永久忽略的弹窗。
  */
 const item = bannerAnnouncement(await getCollection('announcements'));
 
@@ -80,7 +80,8 @@ const externalHost = (() => {
 
 <script is:inline>
   /**
-   * 关闭记忆：key = 公告 id + 发布时间/更新时间，正文改过就自动重新出现。
+   * 关闭记忆只记到「关掉浏览器」为止：用 sessionStorage，不用 localStorage。
+   * key = 公告 id + 发布时间/更新时间，正文改过就自动重新出现。
    * 这段在 ClientRouter 换页时不会自动重跑，所以绑 astro:page-load；用 dataset.bound 幂等。
    * 每条公告的 key 必须闭包在自己那一层（不要用共享变量），否则多条时全记到最后一条上。
    */
@@ -93,7 +94,7 @@ const externalHost = (() => {
 
         var key = 'ts-notice-' + bar.dataset.noticeKey;
         try {
-          if (window.localStorage.getItem(key) === '1') {
+          if (window.sessionStorage.getItem(key) === '1') {
             bar.remove();
             return;
           }
@@ -105,7 +106,7 @@ const externalHost = (() => {
         if (!close) return;
         close.addEventListener('click', function () {
           try {
-            window.localStorage.setItem(key, '1');
+            window.sessionStorage.setItem(key, '1');
           } catch (error) {
             /* 忽略 */
           }

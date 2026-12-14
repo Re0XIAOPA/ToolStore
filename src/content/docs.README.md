@@ -70,6 +70,8 @@ feedback: false           # 等于 none
 
 ## 归档
 
+`_archive/` 里放了一个 `.gitkeep` 占位——Git 不跟踪空文件夹，删了它这个目录会在克隆后消失。
+
 归档文章照旧放 `_archive/`，同时必须在 frontmatter 写 `archivedAt`：
 
 - 两处只满足一半（挪了目录没写日期，或写了日期没挪），构建会直接报错。
