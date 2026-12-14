@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import Icon from '../../components/Icon.astro';
+import { resourceGroups, resourceCount } from '../../data/resources';
+
+const groupIds = resourceGroups.map((group) => group.id);
+---
+
+<BaseLayout
+  title="资源 — 服务器与 VPS、系统镜像、破解资源、虚拟服务"
+  description="按性质单独整理的资源目录：云主机与面板、官方系统镜像与写盘工具、破解与绿色精简软件站点、礼品卡接码与虚拟卡。不混进网址导航，一页找齐。"
+>
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Resources</span>
+      <h1 class="page-title">资源</h1>
+      <p class="page-sub">
+        这几类跟「每天要打开的网站」不是一回事：买机器、下镜像、找绿色版、买卡接码，都是临时来找一次。
+        所以单独放在这里，{resourceGroups.length} 组、{resourceCount} 个站点，一列一列摆开，不套分类筛选。
+      </p>
+    </header>
+
+    <nav class="res-index" aria-label="资源分组">
+      {
+        resourceGroups.map((group) => (
+          <a href={`#${group.id}`} data-jump={group.id}>
+            {group.title}
+            <em>{group.count}</em>
+          </a>
+        ))
+      }
+    </nav>
+
+    {
+      resourceGroups.map((group) => (
+        <section class="res-group" id={group.id} data-group={group.id}>
+          <div class="res-group__intro">
+            <p class="res-group__kicker">{group.kicker}</p>
+            <h2>{group.title}</h2>
+            <p>{group.subtitle}</p>
+            <span class="res-group__count">{group.count} 个站点</span>
+          </div>
+
+          <div class="res-group__body">
+            {group.note && (
+              <div class:list={['res-note', `res-note--${group.note.tone}`]}>
+                <Icon name={group.note.tone === 'warn' ? 'alert' : 'info'} />
+                <span>{group.note.text}</span>
+              </div>
+            )}
+
+            {group.sections.map((section) => (
+              <div class="res-block">
+                <h3 class="res-block__label">{section.label}</h3>
+                <ul class="res-list">
+                  {section.items.map((item) => (
+                    <li>
+                      <a class="res-row" href={item.url} target="_blank" rel="noopener noreferrer">
+                        <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="res-row__icon" bare />
+                        <span class="res-row__text">
+                          <span class="res-row__top">
+                            <span class="res-row__name">{item.name}</span>
+                            {item.tags && item.tags.length > 0 && (
+                              <span class="nav-card__tags">
+                                {item.tags.map((tag) => (
+                                  <span class:list={['tag', `tag--${tag.tone}`]}>{tag.label}</span>
+                                ))}
+                              </span>
+                            )}
+                          </span>
+                          <span class="res-row__desc">{item.desc}</span>
+                        </span>
+                        <Icon name="external" class="res-row__arrow" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {group.footnote && <p class="res-footnote">{group.footnote}</p>}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<script>
+  const init = () => {
+    const index = document.querySelector<HTMLElement>('.res-index');
+    if (!index || index.dataset.ready === 'true') return;
+    index.dataset.ready = 'true';
+
+    const links = Array.from(index.querySelectorAll<HTMLAnchorElement>('[data-jump]'));
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-group]'));
+
+    // 索引条：滚到哪一组就点亮哪一条，不做点击接管，锚点原生跳转更稳
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = (entry.target as HTMLElement).dataset.group;
+          links.forEach((link) => link.classList.toggle('is-active', link.dataset.jump === id));
+        });
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  };
+
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

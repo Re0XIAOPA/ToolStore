@@ -184,8 +184,8 @@
 
 .portal-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
+  gap: 24px;
   margin-top: 52px;
 }
 
@@ -274,6 +274,10 @@
 
 .portal--teal {
   --tint: rgba(48, 176, 199, 0.14);
+}
+
+.portal--amber {
+  --tint: rgba(217, 119, 6, 0.14);
 }
 
 @media (max-width: 900px) {

@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import Spotlight from '../../components/Spotlight.astro';
 import { navCategories, navItemCount } from '../../data/nav';
 import { showcases } from '../../data/showcase';
+import { withBase } from '../../lib/url';
 
 const summary = navCategories.map((category) => {
   const counts: Record<string, number> = {};
@@ -18,15 +19,15 @@ const subCount = (categoryId: string, subId: string) =>
 ---
 
 <BaseLayout
-  title="网址导航 — AI、编程工具、服务器、系统镜像、破解资源与硬件"
-  description="按 AI、编程工具、电子邮件、网络监控、代码与开发、服务器与 VPS、系统镜像、破解资源、虚拟服务、游戏平台、ACG、社交媒体、硬件与驱动、流媒体分类整理常用网站，支持分类与子类筛选、关键词搜索。"
+  title="网址导航 — AI、编程工具、代码开发与硬件"
+  description="按 AI、编程工具、电子邮件、网络监控、代码与开发、游戏平台、ACG、社交媒体、硬件与驱动、流媒体分类整理常用网站，支持分类与子类筛选、关键词搜索。服务器、系统镜像、破解资源与虚拟服务单独放在「资源」。"
 >
   <div class="container">
     <header class="page-head">
       <span class="eyebrow">Directory</span>
       <h1 class="page-title">网址导航</h1>
       <p class="page-sub">
-        把每天都要打开的站点收在一页。{navCategories.length} 个分类、{navItemCount} 个站点，大部分分类下面还按用途细分。
+        把每天都要打开的站点收在一页。{navCategories.length} 个分类、{navItemCount} 个站点，大部分分类下面还按用途细分；买机器、下镜像、找绿色版见<a href={withBase('/resources')} style="color: var(--ink); text-decoration: underline; text-underline-offset: 2px;">资源</a>。
       </p>
     </header>
 

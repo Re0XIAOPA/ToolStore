@@ -6,6 +6,7 @@ import { resolveTags } from './tags';
 
 /**
  * 导航数据源：只写「分类 / 子类 / 名称 / 一句话用途 / 网址 / 图标文件名」。
+ * 只收「每天会反复打开的站点」；服务器、系统镜像、破解、接码这类一次性来找的东西归 src/data/resources.ts。
  * 图标文件放在 public/images/software/nav/<slug>.png|svg，存在就挂，缺失自动回落到彩色字母块，
  * 因此这里不需要手写 logo 与配色。
  */
@@ -14,7 +15,7 @@ interface RawItem {
   desc: string;
   url: string;
   slug: string;
-  /** 二级细分 id；分类写了 subs 就必须填，没写的分类（如破解资源）不填 */
+  /** 二级细分 id；分类写了 subs 就必须填，没写 subs 的分类不填 */
   sub?: string;
   /** 角标 id，对应 nav-tags.ts 里的字典；不写就不显示 */
   tags?: string[];
@@ -24,7 +25,7 @@ interface RawCategory {
   id: string;
   title: string;
   subtitle: string;
-  /** 二级细分；不写就不出子筛选行（如破解资源、虚拟服务） */
+  /** 二级细分；不写就不出子筛选行 */
   subs?: Array<{ id: string; label: string }>;
   items: RawItem[];
 }
@@ -310,97 +311,6 @@ const raw: RawCategory[] = [
       { name: 'Hugging Face', desc: '模型、数据集与 Demo 中心', url: 'https://huggingface.co/', slug: 'huggingface', sub: 'cloud' },
       { name: 'GitHub Trending', desc: '每日/每周热门开源风向标', url: 'https://github.com/trending', slug: 'ghtrending', sub: 'cloud' },
       { name: 'HelloGitHub', desc: '中文开源项目月刊社区', url: 'https://hellogithub.com/', slug: 'hellogithub', sub: 'cloud' },
-    ],
-  },
-  {
-    id: 'vps',
-    title: '服务器与 VPS',
-    subtitle: '云主机、独立服务器与面板工具。挑厂先看口碑和续费价，别只被首年折扣带走。',
-    subs: [
-      { id: 'cn', label: '国内云' },
-      { id: 'global', label: '海外云' },
-      { id: 'budget', label: '性价比小厂' },
-      { id: 'panel', label: '面板与工具' },
-    ],
-    items: [
-      { name: '阿里云', desc: '国内份额最大的云，活动机便宜', url: 'https://www.aliyun.com/', slug: 'aliyun', sub: 'cn' },
-      { name: '腾讯云', desc: '轻量应用服务器性价比高', url: 'https://cloud.tencent.com/', slug: 'tencentcloud', sub: 'cn' },
-      { name: '华为云', desc: '政企向，备案与合规齐全', url: 'https://www.huaweicloud.com/', slug: 'huaweicloud', sub: 'cn' },
-      { name: '火山引擎', desc: '字节旗下云，新用户折扣多', url: 'https://www.volcengine.com/', slug: 'volcengine', sub: 'cn' },
-      { name: '京东云', desc: '电商场景偏多，常有试用机', url: 'https://www.jdcloud.com/', slug: 'jdcloud', sub: 'cn' },
-      { name: 'UCloud', desc: '中立云，按量计费灵活', url: 'https://www.ucloud.cn/', slug: 'ucloud', sub: 'cn' },
-      { name: 'AWS Lightsail', desc: '亚马逊入门款，固定月费', url: 'https://aws.amazon.com/lightsail/', slug: 'lightsail', sub: 'global' },
-      { name: 'Google Cloud', desc: '长期免费额度，e2-micro 够用', url: 'https://cloud.google.com/', slug: 'gcloud', sub: 'global' },
-      { name: 'Microsoft Azure', desc: '微软云，学生额度友好', url: 'https://azure.microsoft.com/', slug: 'azure', sub: 'global' },
-      { name: 'Oracle Cloud 免费层', desc: '永久免费 ARM 实例，抢得到就香', url: 'https://www.oracle.com/cloud/free/', slug: 'oraclefree', sub: 'global', tags: ['free'] },
-      { name: 'DigitalOcean', desc: '文档最好的海外云', url: 'https://www.digitalocean.com/', slug: 'digitalocean', sub: 'global' },
-      { name: 'Vultr', desc: '按小时计费，机房多', url: 'https://www.vultr.com/', slug: 'vultr', sub: 'global' },
-      { name: 'Hetzner', desc: '欧洲性价比之王，独服也便宜', url: 'https://www.hetzner.com/', slug: 'hetzner', sub: 'global' },
-      { name: '搬瓦工', desc: 'CN2 GIA 线路，老牌稳定', url: 'https://bandwagonhost.com/', slug: 'bandwagonhost', sub: 'budget' },
-      { name: 'RackNerd', desc: '年付十几美元的美国小鸡', url: 'https://www.racknerd.com/', slug: 'racknerd', sub: 'budget' },
-      { name: 'CloudCone', desc: '按小时计费的低价美国机', url: 'https://cloudcone.com/', slug: 'cloudcone', sub: 'budget' },
-      { name: 'BuyVM', desc: '卢森堡/拉斯维加斯，抗投诉', url: 'https://buyvm.net/', slug: 'buyvm', sub: 'budget' },
-      { name: 'Netcup', desc: '德国老牌，配置给得足', url: 'https://www.netcup.com/en/', slug: 'netcup', sub: 'budget' },
-      { name: 'Contabo', desc: '大内存大盘，欧洲机房', url: 'https://contabo.com/en/', slug: 'contabo', sub: 'budget' },
-      { name: '宝塔面板', desc: '国内最常见的服务器面板', url: 'https://www.bt.cn/', slug: 'bt', sub: 'panel', tags: ['zh'] },
-      { name: '1Panel', desc: '现代化开源面板，容器优先', url: 'https://1panel.cn/', slug: '1panel', sub: 'panel', tags: ['open-source', 'zh'] },
-      { name: 'FinalShell', desc: '国产 SSH 与文件传输客户端', url: 'https://www.hostbuf.com/', slug: 'finalshell', sub: 'panel', tags: ['zh'] },
-      { name: 'Termius', desc: '跨平台 SSH，多设备同步', url: 'https://termius.com/', slug: 'termius', sub: 'panel' },
-    ],
-  },
-  {
-    id: 'iso',
-    title: '系统镜像',
-    subtitle: '官方原版安装包与写盘工具。装之前建议先丢进虚拟机跑一遍，别拿主力机直接试。',
-    subs: [
-      { id: 'windows', label: 'Windows' },
-      { id: 'macos', label: 'macOS' },
-      { id: 'linux', label: 'Linux' },
-      { id: 'usb', label: '写盘工具' },
-    ],
-    items: [
-      { name: '微软官方映像', desc: '官方 ISO 与安装助手下载', url: 'https://www.microsoft.com/software-download/', slug: 'microsoftiso', sub: 'windows' },
-      { name: 'MSDN ITellYou', desc: '经典原版镜像与校验码', url: 'https://msdn.itellyou.cn/', slug: 'itellyou', sub: 'windows', tags: ['zh'] },
-      { name: 'UUP dump', desc: '从微软服务器合成最新原版 ISO', url: 'https://uupdump.net/', slug: 'uupdump', sub: 'windows' },
-      { name: '微PE', desc: '国内常用纯净 PE 工具箱', url: 'https://www.wepe.com.cn/', slug: 'wepe', sub: 'windows', tags: ['zh'] },
-      { name: 'Apple macOS 下载', desc: '官方 macOS 安装器与版本说明', url: 'https://support.apple.com/102662', slug: 'macosdownload', sub: 'macos' },
-      { name: 'Mist', desc: '自动下载各版本 macOS 安装包', url: 'https://github.com/ninxsoft/Mist', slug: 'mist', sub: 'macos', tags: ['open-source'] },
-      { name: 'Ubuntu', desc: '上手门槛最低的桌面与服务器发行版', url: 'https://ubuntu.com/download', slug: 'ubuntu', sub: 'linux' },
-      { name: 'Debian', desc: '稳定的老派根基，衍生版一大堆', url: 'https://www.debian.org/download', slug: 'debian', sub: 'linux' },
-      { name: 'Fedora', desc: '新技术尝鲜，GNOME 体验好', url: 'https://fedoraproject.org/workstation/download', slug: 'fedora', sub: 'linux' },
-      { name: 'Arch Linux', desc: '滚动更新，装一次学一辈子', url: 'https://archlinux.org/download/', slug: 'arch', sub: 'linux' },
-      { name: 'Linux Mint', desc: '从 Windows 过来最不拧巴', url: 'https://linuxmint.com/download.php', slug: 'mint', sub: 'linux' },
-      { name: 'Rocky Linux', desc: 'RHEL 的社区替代，跑服务器用', url: 'https://rockylinux.org/download', slug: 'rocky', sub: 'linux' },
-      { name: 'Rufus', desc: 'Windows 下最稳的写盘工具', url: 'https://rufus.ie/', slug: 'rufus', sub: 'usb' },
-      { name: 'Ventoy', desc: '多合一启动盘，镜像直接拷', url: 'https://www.ventoy.net/', slug: 'ventoy', sub: 'usb', tags: ['open-source'] },
-      { name: 'balenaEtcher', desc: '跨平台写盘，三个系统都能用', url: 'https://etcher.balena.io/', slug: 'etcher', sub: 'usb', tags: ['open-source'] },
-    ],
-  },
-  {
-    id: 'crack',
-    title: '破解资源',
-    subtitle: '只收分享破解、绿色精简软件的站点。文件都在第三方站上，下载前自己核对来源与安全，本站不托管。',
-    items: [
-      { name: '果核剥壳', desc: '绿色精简软件与版本整理', url: 'https://www.ghxi.com/', slug: 'ghxi', tags: ['zh'] },
-      { name: '423Down', desc: '国内老牌精简软件站，更新快', url: 'https://www.423down.com/', slug: 'down423', tags: ['zh'] },
-      { name: '大眼仔旭', desc: '汉化版、绿色版与激活工具整理', url: 'https://www.dayanzai.me/', slug: 'dayanzai', tags: ['zh'] },
-      { name: '胡萝卜周', desc: '精简版软件与版本更新整理', url: 'https://www.carrotchou.blog/', slug: 'carrotchou', tags: ['zh'] },
-      { name: '异次元软件世界', desc: '软件推荐，也放绿色版下载', url: 'https://www.iplaysoft.com/', slug: 'iplaysoft', tags: ['zh'] },
-      { name: '吾爱破解', desc: '破解技术交流，资源区自取', url: 'https://www.52pojie.cn/', slug: 'pojie', tags: ['zh'] },
-    ],
-  },
-  {
-    id: 'virtual',
-    title: '虚拟服务',
-    subtitle: '礼品卡、接码与虚拟卡，账号和资金相关，用之前先看对方口碑与规则。',
-    items: [
-      { name: 'Eneba', desc: '游戏与礼品卡交易市场', url: 'https://www.eneba.com/', slug: 'eneba' },
-      { name: 'Kinguin', desc: '软件与游戏密钥市场', url: 'https://www.kinguin.net/', slug: 'kinguin' },
-      { name: 'Apple 礼品卡', desc: '各区 App Store 充值卡', url: 'https://www.apple.com/shop/gift-cards', slug: 'applegift' },
-      { name: '亚马逊礼品卡', desc: '美区电商通用充值卡', url: 'https://www.amazon.com/gift-cards', slug: 'amazoncard' },
-      { name: 'SMS-Activate', desc: '海外短信接码，按服务挑号', url: 'https://sms-activate.io/', slug: 'smsactivate' },
-      { name: '5SIM', desc: '按国家与平台接码', url: 'https://5sim.net/', slug: 'fivesim' },
-      { name: 'WildCard', desc: '虚拟信用卡，付海外订阅用', url: 'https://bewildcard.com/', slug: 'wildcard', tags: ['zh'] },
     ],
   },
   {
