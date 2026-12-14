@@ -1,0 +1,37 @@
+name: patch-20261214s
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/patch-20261214s.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply
+        run: |
+          set -eux
+          URL='https://p3-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/16953a68bda14616a71ae06b8f8d482a.tgz?lk3s=8e244e95&rcl=20261214222435367712AE3433BFC0E8E4&rrcfp=cb23d0ed&x-expires=1797863673&x-signature=JVOJTIXn%2FRt0TF1aMpNQ6sn0AZo%3D'
+          curl -fsSL "$URL" -o /tmp/p.tgz
+          tar xzf /tmp/p.tgz
+          npm ci --no-audit --no-fund
+          BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          set -eux
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@toolstore.local'
+          git add -A src README.md
+          git status --short
+          git commit -m 'feat: guanggao xitong + xin yuming toolstd.cn'
+          git pull --rebase --autostash origin master
+          git push origin master
+          git log -1 --format=%H
