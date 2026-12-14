@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '破解资源新增「破解激活」分块',
+    tags: ['网址导航'],
+    items: [
+      '新增破解激活 3 个：jetbra.in、软仓、奇迹秀工具箱',
+      '原来的「分享站点」改名「博客与论坛」',
+      '资源子页的返回链接挪到导航下方，和工具、机场详情页对齐',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '破解资源加「破解激活」一组',
     tags: ['网址导航'],
     items: [
