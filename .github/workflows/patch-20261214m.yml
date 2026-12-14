@@ -18,9 +18,12 @@ jobs:
           node-version: 22
       - name: Download and apply patch
         run: |
-          curl -fsSL 'https://aka.doubaocdn.com/s/HPzvZKEZ8L' -o patch.tgz
-          tar xzf patch.tgz
-          rm patch.tgz
+          set -eux
+          URL='https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/d2d1535059f24248baf092f8654f806c.tgz?lk3s=8e244e95&rcl=20261214200733BF8C98EEE68DE59F9C2D&rrcfp=cb23d0ed&x-expires=1797855272&x-signature=spVriAhHMN85phh3z8DUZG9e4eE%3D'
+          curl -fsSL "$URL" -o /tmp/patch.tgz
+          file /tmp/patch.tgz
+          tar xzf /tmp/patch.tgz
+          ls -l src/data/resources.ts
           npm ci --no-audit --no-fund
           BASE_PATH=/ FLAT_URLS=1 npm run build
       - name: Commit
@@ -31,3 +34,12 @@ jobs:
           git commit -m 'feat: 系统镜像页拆成六块清单，补齐镜像站与 PE 图标'
           git pull --rebase --autostash origin master
           git push origin master
+      - name: Report failure
+        if: failure()
+        run: |
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@toolstore.local'
+          { echo "run failed at $(date -u)"; git status; ls -l /tmp | head -20; } > patch-error.txt
+          git add -f patch-error.txt
+          git commit -m 'chore: patch failed, see patch-error.txt' || true
+          git push origin master || true
