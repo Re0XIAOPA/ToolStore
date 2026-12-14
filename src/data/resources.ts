@@ -158,7 +158,7 @@ const raw: RawGroup[] = [
     id: 'crack',
     title: '破解资源',
     kicker: 'Cracked & Portable',
-    subtitle: '只收分享破解、绿色精简软件的站点。这里没有分类，因为破解就是破解，一个组里只放同一种东西。',
+    subtitle: '只收破解与绿色精简软件相关的站：一类给激活码与补丁，一类是老站点里翻现成的绿色版。',
     note: {
       tone: 'warn',
       text: '文件都在第三方站上，本站不托管、不转存、不担保。下载前自己核对来源，装之前过一遍杀毒；涉及账号、支付、公司电脑的一律别用。',
@@ -166,8 +166,17 @@ const raw: RawGroup[] = [
     footnote: '本站仅提供跳转链接，不对第三方站点的内容、可用性与隐私策略负责。',
     sections: [
       {
+        id: 'activate',
+        label: '破解激活',
+        items: [
+          { name: 'jetbra.in', desc: 'JetBrains 系列的测试激活码页', url: 'https://3.jetbra.in/', slug: 'jetbra' },
+          { name: '软仓', desc: '国产软件与设计工具的整合下载', url: 'https://ruancang.net/', slug: 'ruancang', tags: ['zh'] },
+          { name: '奇迹秀工具箱', desc: '设计师工具、插件与特效合集', url: 'https://www.qijishow.com/down/index', slug: 'qijishow', tags: ['zh'] },
+        ],
+      },
+      {
         id: 'sites',
-        label: '分享站点',
+        label: '绿色软件站',
         items: [
           { name: '果核剥壳', desc: '绿色精简软件与版本整理', url: 'https://www.ghxi.com/', slug: 'ghxi', tags: ['zh'] },
           { name: '423Down', desc: '国内老牌精简软件站，更新快', url: 'https://www.423down.com/', slug: 'down423', tags: ['zh'] },

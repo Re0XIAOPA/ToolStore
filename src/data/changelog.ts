@@ -3,6 +3,24 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '破解资源加「破解激活」一组',
+    tags: ['网址导航'],
+    items: [
+      '新增一组「破解激活」：jetbra.in、软仓、奇迹秀工具箱',
+      '原「分享站点」改名「绿色软件站」',
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: '破解资源新增「破解激活」',
+    tags: ['网址导航'],
+    items: [
+      '破解资源分两块：破解激活在前，分享站点在后',
+      '破解激活收录 jetbra.in、软仓、奇迹秀工具箱',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '网址导航与资源合并成「资源库」',
     tags: ['网址导航', '设计'],
     items: [
