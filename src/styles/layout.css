@@ -219,9 +219,11 @@ button {
   background: rgba(0, 0, 0, 0.03);
 }
 
+/* 选中态：黑字 + 一层浅底。只加粗在 13.5px 的中文里几乎看不出来 */
 .nav-link.is-active {
   color: var(--ink);
   font-weight: 600;
+  background: rgba(0, 0, 0, 0.055);
 }
 
 /* 选中态保持纯黑，不被 hover 的蓝色覆盖 */
@@ -230,9 +232,12 @@ button {
   background: rgba(0, 0, 0, 0.03);
 }
 
-.nav-link--parent.is-active {
+/* 父项是 <button>，后面那条 .nav-group .nav-link--parent 会把背景刷回透明，
+   所以这里必须带上 .nav-group 提高权重 */
+.nav-group .nav-link--parent.is-active {
   color: var(--ink);
   font-weight: 600;
+  background: rgba(0, 0, 0, 0.055);
 }
 
 .nav-group {
@@ -339,6 +344,7 @@ button {
 .nav-menu__item.is-active {
   color: var(--ink);
   font-weight: 600;
+  background: rgba(0, 0, 0, 0.04);
 }
 
 .nav-menu__item.is-active:hover {
@@ -481,6 +487,7 @@ button {
   .nav-links .nav-link.is-active,
   .nav-links .nav-group .nav-link--parent.is-active {
     color: var(--blue);
+    background: rgba(0, 113, 227, 0.07);
   }
 
   .nav-label {

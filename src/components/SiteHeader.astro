@@ -58,13 +58,22 @@ const links: NavLink[] = [
   { href: '/changelog', label: '更新日志', icon: 'doc' },
 ];
 
+/** FLAT_URLS 构建时 Astro.url.pathname 带 .html（/resources.html），
+    和导航里的 /resources 对不上，选中态会全灭，所以先归一化再比 */
+const normalize = (value: string) => {
+  const stripped = value.replace(/\.html$/, '');
+  if (stripped === '/index') return '/';
+  return stripped.length > 1 ? stripped.replace(/\/+$/, '') : stripped;
+};
+
 const base = import.meta.env.BASE_URL;
 const prefix = base.endsWith('/') ? base.slice(0, -1) : base;
 const currentPath = Astro.url.pathname;
-const path =
+const path = normalize(
   prefix && currentPath.startsWith(prefix)
     ? currentPath.slice(prefix.length) || '/'
-    : currentPath;
+    : currentPath,
+);
 
 const isInGroup = (link: NavLink) =>
   Boolean(
@@ -98,6 +107,7 @@ const isExact = (href: string) => {
                 class:list={['nav-link', 'nav-link--parent', isInGroup(link) && 'is-active']}
                 aria-haspopup="true"
                 aria-expanded="false"
+                data-href={link.href}
               >
                 {link.icon && (
                   <span class="nav-ic" aria-hidden="true">
@@ -295,7 +305,46 @@ const isExact = (href: string) => {
     setOpen(false);
   };
 
+  /**
+   * 选中态以真实地址为准：静态产物里的 pathname 可能带 .html，
+   * 或者站点挂在子路径下，所以运行时按 location 再标一次。
+   */
+  const markActive = () => {
+    const clean = (value: string) => {
+      const stripped = value.replace(/\.html$/, '');
+      if (stripped === '/index') return '/';
+      return stripped.length > 1 ? stripped.replace(/\/+$/, '') : stripped;
+    };
+    const here = clean(location.pathname);
+    const hit = (href: string) => {
+      const target = clean(href);
+      return Boolean(target) && (here === target || here.startsWith(`${target}/`));
+    };
+
+    document.querySelectorAll<HTMLElement>('.nav-links .nav-group').forEach((group) => {
+      const trigger = group.querySelector<HTMLElement>('.nav-link--parent');
+      const own = trigger?.dataset.href ?? '';
+      const children = Array.from(
+        group.querySelectorAll<HTMLAnchorElement>('.nav-menu__item'),
+      );
+      const active = hit(own) || children.some((item) => hit(item.getAttribute('href') ?? ''));
+      group.classList.toggle('is-active', active);
+      trigger?.classList.toggle('is-active', active);
+      children.forEach((item) => {
+        item.classList.toggle('is-active', clean(item.getAttribute('href') ?? '') === here);
+      });
+    });
+
+    document
+      .querySelectorAll<HTMLAnchorElement>('.nav-links > .nav-link:not(.nav-link--parent)')
+      .forEach((item) => {
+        item.classList.toggle('is-active', hit(item.getAttribute('href') ?? ''));
+      });
+  };
+
   bindNav();
+  markActive();
+  document.addEventListener('astro:page-load', markActive);
   document.addEventListener('astro:page-load', bindNav);
 </script>
 
