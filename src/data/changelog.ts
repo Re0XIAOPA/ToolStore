@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '各页面标题统一到同一条线',
+    tags: ['设计'],
+    items: [
+      '列表页、资源子页、工具与机场详情的标题都落在 top 174，eyebrow 在 142',
+      '返回链接叠进页头内距，不再把标题顶下去，页头外框高度也和列表页一致',
+      '文档、条款页的容器上内距同步补齐，换页时标题不跳',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '破解资源新增「破解激活」分块',
     tags: ['网址导航'],
     items: [

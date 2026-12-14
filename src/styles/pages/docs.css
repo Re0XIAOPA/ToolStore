@@ -9,12 +9,22 @@
   background: #fafafa;
 }
 
-/* ---------- 条款 / 政策页（Markdown 渲染） ---------- */
+/* ---------- 条款 / 政策页（Markdown 渲染） ----------
+   上内距按「标题落在 174」倒推：这几个页面没有 page-head，只能在这里补
+   （legal-page 74、legal-index 85，差值是标题上方元素的高度不同） */
 .legal-page,
 .legal-index {
   max-width: 760px;
   margin: 0 auto;
   padding: 40px 24px 80px;
+}
+
+.legal-page {
+  padding-top: 74px;
+}
+
+.legal-index {
+  padding-top: 85px;
 }
 
 /* ---------- 文档与教程：跟主体同宽，左侧一列目录 ---------- */
@@ -32,7 +42,12 @@
 }
 
 .docs-single {
-  padding-top: 8px;
+  padding-top: 0;
+}
+
+/* 文档详情的标题也对齐到 174：返回 69、面包屑在下，标题上方留 44px 的呼吸 */
+.docs-single .legal-head {
+  padding-top: 44px;
 }
 
 /* 文档正文一列到底：容器跟主体同宽，正文列收在 880px 里，读起来不费眼 */
@@ -339,9 +354,12 @@
 
 @media (max-width: 640px) {
 
-  .legal-page,
+  .legal-page {
+    padding: 60px 20px 64px;
+  }
+
   .legal-index {
-    padding: 26px 20px 64px;
+    padding: 71px 20px 64px;
   }
 
   .legal-head h1 {

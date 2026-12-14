@@ -8,6 +8,11 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* 带返回链接的详情页：标题同样对齐到 174，和列表页、资源子页成一条线 */
+.back-link + .detail-hero {
+  padding-top: 33px;
+}
+
 .detail-hero__main {
   min-width: 0;
   flex: 1;
