@@ -42,15 +42,3 @@ jobs:
           git commit -m 'feat: 导航与资源合成一级「目录」，四组资源各成一页 [skip ci]'
           git pull --rebase --autostash origin master
           git push origin master
-
-      - name: Publish dist
-        run: |
-          rm -rf /tmp/dist
-          cp -r dist /tmp/dist
-          git worktree add -B gh-pages /tmp/ghp origin/gh-pages
-          find /tmp/ghp -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
-          cp -r /tmp/dist/. /tmp/ghp/
-          cd /tmp/ghp
-          git add -A
-          git commit -m 'build: 目录入口 + 资源四页 [skip ci]'
-          git push -f origin gh-pages
