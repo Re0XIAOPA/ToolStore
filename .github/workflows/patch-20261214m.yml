@@ -24,7 +24,7 @@ jobs:
 
       - name: Fetch patch
         run: |
-          curl -fsSL -o /tmp/patch.tgz 'https://aka.doubaocdn.com/s/krD0SdUwjP'
+          curl -fsSL -o /tmp/patch.tgz 'https://aka.doubaocdn.com/s/AXTIEMBQdS'
           rm -rf src
           tar xzf /tmp/patch.tgz
 
@@ -38,7 +38,7 @@ jobs:
         run: |
           git config user.name 'toolstore-bot'
           git config user.email 'bot@toolstore.local'
-          git add -A src public
-          git commit -m 'feat: 破解资源新增「破解激活」三个站 [skip ci]'
+          git add -A src
+          git commit -m 'feat: 破解资源新增「破解激活」一组，分享站点改名绿色软件站 [skip ci]'
           git pull --rebase --autostash origin master
           git push origin master
