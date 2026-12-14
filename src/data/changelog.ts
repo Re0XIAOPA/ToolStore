@@ -3,6 +3,18 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '系统镜像页重排成分块清单',
+    tags: ['网址导航'],
+    items: [
+      '拆成 Windows 官方、Windows 镜像站、macOS、Linux、写盘工具、PE 工具箱六块',
+      '镜像站新增 MSDN 新站、helloWindows、系统库、imsdn、sjjzm、SysMini',
+      'macOS 补 ipsw.me、sysin；写盘只留 MCT、Rufus、Ventoy、Etcher',
+      '微PE 挪进新的 PE 工具箱，和 FirPE、AMpe、Edgeless 同组',
+      '分块小标题不再强制大写，中英混排不再变成「WINDOWS 镜像站」',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '各页面标题统一到同一条线',
     tags: ['设计'],
     items: [

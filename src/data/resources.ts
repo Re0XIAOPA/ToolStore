@@ -107,20 +107,31 @@ const raw: RawGroup[] = [
     id: 'iso',
     title: '系统镜像',
     kicker: 'System Images',
-    subtitle: '官方原版安装包与写盘工具。装之前建议先丢进虚拟机跑一遍，别拿主力机直接试。',
+    subtitle: '官方原版、镜像站、写盘与 PE 工具。装之前先丢进虚拟机跑一遍，别拿主力机直接试。',
     note: {
       tone: 'warn',
       text: '只认官方站点与官方校验码。第三方网盘、修改版镜像、去除组件的「精简系统」一律不建议装到有数据或要登录账号的机器上。',
     },
     sections: [
       {
-        id: 'windows',
-        label: 'Windows',
+        id: 'windows-official',
+        label: 'Windows 官方',
         items: [
           { name: '微软官方映像', desc: '官方 ISO 与安装助手下载', url: 'https://www.microsoft.com/software-download/', slug: 'microsoftiso' },
-          { name: 'MSDN ITellYou', desc: '经典原版镜像与校验码', url: 'https://msdn.itellyou.cn/', slug: 'itellyou', tags: ['zh'] },
           { name: 'UUP dump', desc: '从微软服务器合成最新原版 ISO', url: 'https://uupdump.net/', slug: 'uupdump' },
-          { name: '微PE', desc: '国内常用纯净 PE 工具箱', url: 'https://www.wepe.com.cn/', slug: 'wepe', tags: ['zh'] },
+        ],
+      },
+      {
+        id: 'windows-mirror',
+        label: 'Windows 镜像站',
+        items: [
+          { name: 'MSDN ITellYou', desc: '老站，经典原版镜像与校验码', url: 'https://msdn.itellyou.cn/', slug: 'itellyou', tags: ['zh'] },
+          { name: 'MSDN i tell you', desc: '新站，镜像与工具更全', url: 'https://next.itellyou.cn/', slug: 'nextitellyou', tags: ['zh'] },
+          { name: 'helloWindows', desc: '原版系统与 Office 下载', url: 'https://hellowindows.net/', slug: 'hellowindows', tags: ['zh'] },
+          { name: '系统库', desc: '多版本 Windows 与 Office 镜像', url: 'https://www.xitongku.com/', slug: 'xitongku', tags: ['zh'] },
+          { name: 'imsdn', desc: '原版镜像，带校验与安装说明', url: 'https://www.imsdn.cn/', slug: 'imsdn', tags: ['zh'] },
+          { name: 'MSDN sjjzm', desc: '镜像站，版本齐全更新快', url: 'https://msdn.sjjzm.com/', slug: 'sjjzm', tags: ['zh'] },
+          { name: 'SysMini', desc: '原版系统与 PE 镜像下载', url: 'https://www.sysmini.com/', slug: 'sysmini', tags: ['zh'] },
         ],
       },
       {
@@ -129,6 +140,8 @@ const raw: RawGroup[] = [
         items: [
           { name: 'Apple macOS 下载', desc: '官方 macOS 安装器与版本说明', url: 'https://support.apple.com/102662', slug: 'macosdownload' },
           { name: 'Mist', desc: '自动下载各版本 macOS 安装包', url: 'https://github.com/ninxsoft/Mist', slug: 'mist', tags: ['open-source'] },
+          { name: 'ipsw.me', desc: 'iPhone / iPad 各版本固件查询下载', url: 'https://ipsw.me/', slug: 'ipsw' },
+          { name: 'sysin', desc: 'macOS 各版本原版镜像归档', url: 'https://sysin.org/', slug: 'sysin', tags: ['zh'] },
         ],
       },
       {
@@ -147,9 +160,20 @@ const raw: RawGroup[] = [
         id: 'usb',
         label: '写盘工具',
         items: [
+          { name: '媒体创建工具', desc: '微软官方，只能做最新正式版', url: 'https://www.microsoft.com/software-download/', slug: 'mct' },
           { name: 'Rufus', desc: 'Windows 下最稳的写盘工具', url: 'https://rufus.ie/', slug: 'rufus' },
           { name: 'Ventoy', desc: '多合一启动盘，镜像直接拷', url: 'https://www.ventoy.net/', slug: 'ventoy', tags: ['open-source'] },
           { name: 'balenaEtcher', desc: '跨平台写盘，三个系统都能用', url: 'https://etcher.balena.io/', slug: 'etcher', tags: ['open-source'] },
+        ],
+      },
+      {
+        id: 'pe',
+        label: 'PE 工具箱',
+        items: [
+          { name: '微PE', desc: '无广告无捆绑，装机维护首选', url: 'https://www.wepe.com.cn/', slug: 'wepe', tags: ['zh'] },
+          { name: 'FirPE', desc: '界面好看，老机器兼容性好', url: 'https://www.fir-pe.com/', slug: 'firpe', tags: ['zh'] },
+          { name: 'AMpe', desc: '纯净无广告，可塞进 Ventoy', url: 'https://www.amwin.cn/sort/7', slug: 'ampe', tags: ['zh'] },
+          { name: 'Edgeless', desc: '插件化 PE，能当迷你系统用', url: 'https://home.edgeless.top/', slug: 'edgeless', tags: ['zh'] },
         ],
       },
     ],
