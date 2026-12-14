@@ -41,6 +41,15 @@
 - 只认这些真实文件，`iconFor()` 用 `fs.existsSync` 在构建期判断，不会出 404。
 - 图标风格尽量取官方品牌图标（官网 favicon、brand assets），别自己画近似的；找不到官方的就留着字母块，不要用示意图凑。
 
+### 取图优先级（按这个顺序试）
+
+1. 站点首页 HTML 里的 `<link rel="icon" / "apple-touch-icon">`，按 `sizes` 挑最大的，落到 `/apple-touch-icon.png`、`/favicon.ico` 兜底。
+2. 站点被 WAF 拦（403 / 连不上）时走图片代理拿同一张 favicon：`https://wsrv.nl/?url=<域名>/favicon.ico&w=256&output=png`，或 `https://icon.horse/icon/<域名>`。
+3. 品牌有现成矢量图时用 Iconify 的 logos / simple-icons 包（`https://cdn.jsdelivr.net/npm/@iconify-json/logos@1/icons.json`，`convert` 栅格化），例如 AWS、Google Cloud、Vultr、DigitalOcean、Rocky Linux。
+4. 官网只有这一种形态时就别硬塞：**≤32px 的糊图、长条 wordmark、站点自带的 WordPress「W」占位图、绕一圈像禁止符的图**，一律不用，宁可保留字母块。
+
+判据只有一条：缩到 40px 还能看出是哪个品牌、且不变形。做不到就留字母块，比放错图干净。
+
 ## 新增一个导航站（完整流程）
 
 1. **准备图标**：按上面的尺寸标准做 `<slug>.png`（256）与 `<slug>-sm.webp`（128），放进 `public/images/software/nav/`。官方图标优先，找不到就空着用字母块。
