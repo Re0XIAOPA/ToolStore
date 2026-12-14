@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 import BrandMark from './BrandMark.astro';
 import { isActivePath, withBase } from '../lib/url';
 
-type IconName = 'chart' | 'book' | 'doc' | 'tool' | 'link' | 'users' | 'globe' | 'box';
+type IconName = 'chart' | 'book' | 'doc' | 'tool' | 'link' | 'users' | 'globe' | 'box' | 'grid';
 
 interface NavChild {
   href: string;
@@ -41,10 +41,20 @@ const links: NavLink[] = [
       { href: '/speedtest', label: '测速工具', desc: '节点质量自测' },
     ],
   },
-  { href: '/resources', label: '资源', icon: 'box' },
+  {
+    href: '/resources',
+    label: '目录',
+    icon: 'grid',
+    children: [
+      { href: '/nav', label: '网址导航', desc: '每天要打开的站点' },
+      { href: '/resources/vps', label: '服务器与 VPS', desc: '云主机与面板' },
+      { href: '/resources/iso', label: '系统镜像', desc: '原版安装包与写盘' },
+      { href: '/resources/crack', label: '破解资源', desc: '破解与绿色精简站' },
+      { href: '/resources/virtual', label: '虚拟服务', desc: '礼品卡 / 接码 / 虚拟卡' },
+    ],
+  },
   { href: '/docs', label: '文档', icon: 'book' },
   { href: '/models', label: '模型', icon: 'chart' },
-  { href: '/nav', label: '网址导航', icon: 'link' },
   { href: '/changelog', label: '更新日志', icon: 'doc' },
 ];
 

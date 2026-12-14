@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import Icon from '../../components/Icon.astro';
+import { resourceGroups } from '../../data/resources';
+import { navItemCount } from '../../data/nav';
+import { withBase } from '../../lib/url';
+
+export function getStaticPaths() {
+  return resourceGroups.map((group) => ({
+    params: { id: group.id },
+    props: { group },
+  }));
+}
+
+const { group } = Astro.props;
+const others = resourceGroups.filter((item) => item.id !== group.id);
+---
+
+<BaseLayout
+  title={`${group.title} — 资源`}
+  description={`${group.subtitle} 收录 ${group.count} 个站点：${group.sections
+    .map((section) => `${section.label} ${section.items.length} 个`)
+    .join('、')}。`}
+>
+  <div class="container">
+    <header class="page-head">
+      <a class="back-link" href={withBase('/resources')}>
+        <Icon name="chevron-left" />
+        返回目录
+      </a>
+      <span class="eyebrow">{group.kicker}</span>
+      <h1 class="page-title">{group.title}</h1>
+      <p class="page-sub">{group.subtitle}</p>
+    </header>
+
+    <div class="res-body">
+      {group.note && (
+        <div class:list={['res-note', `res-note--${group.note.tone}`]}>
+          <Icon name={group.note.tone === 'warn' ? 'alert' : 'info'} />
+          <span>{group.note.text}</span>
+        </div>
+      )}
+
+      {group.sections.map((section) => (
+        <div class="res-block">
+          <h3 class="res-block__label">
+            {section.label}
+            <em>{section.items.length}</em>
+          </h3>
+          <ul class="res-list">
+            {section.items.map((item) => (
+              <li>
+                <a class="res-row" href={item.url} target="_blank" rel="noopener noreferrer">
+                  <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="res-row__icon" bare />
+                  <span class="res-row__text">
+                    <span class="res-row__top">
+                      <span class="res-row__name">{item.name}</span>
+                      {item.tags && item.tags.length > 0 && (
+                        <span class="nav-card__tags">
+                          {item.tags.map((tag) => (
+                            <span class:list={['tag', `tag--${tag.tone}`]}>{tag.label}</span>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                    <span class="res-row__desc">{item.desc}</span>
+                  </span>
+                  <Icon name="external" class="res-row__arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      {group.footnote && <p class="res-footnote">{group.footnote}</p>}
+    </div>
+
+    <nav class="res-more" aria-label="其他资源分组">
+      <span class="res-more__label">其他入口</span>
+      <a href={withBase('/nav')}>
+        网址导航
+        <em>{navItemCount}</em>
+      </a>
+      {
+        others.map((item) => (
+          <a href={withBase(`/resources/${item.id}`)}>
+            {item.title}
+            <em>{item.count}</em>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</BaseLayout>
