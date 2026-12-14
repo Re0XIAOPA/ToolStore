@@ -121,7 +121,6 @@ const raw: RawCategory[] = [
       { name: 'Neovim', desc: '终端里的可扩展编辑器', url: 'https://neovim.io/', slug: 'neovim', sub: 'editor' },
       { name: 'Sublime Text', desc: '轻快的老牌编辑器', url: 'https://www.sublimetext.com/', slug: 'sublime', sub: 'editor' },
       { name: 'VSCodium', desc: '去掉遥测的 VS Code 开源构建', url: 'https://vscodium.com/', slug: 'vscodium', sub: 'editor' },
-      { name: 'Fleet', desc: 'JetBrains 的轻量多语言 IDE', url: 'https://www.jetbrains.com/fleet/', slug: 'fleet', sub: 'editor' },
       { name: 'Xcode', desc: '苹果平台的官方开发环境', url: 'https://developer.apple.com/xcode/', slug: 'xcode', sub: 'editor' },
       { name: 'Claude Code', desc: 'Anthropic 的终端编程智能体', url: 'https://claude.com/product/claude-code', slug: 'claudecode', sub: 'cli' },
       { name: 'Codex', desc: 'OpenAI 的 AI 编程智能体', url: 'https://openai.com/codex/', slug: 'codex', sub: 'cli' },

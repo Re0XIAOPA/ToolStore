@@ -3,6 +3,15 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '撤下已停更的 Fleet',
+    tags: ['网址导航'],
+    items: [
+      'JetBrains 自 2025-12-22 起停止 Fleet 的下载与更新，网址导航里的 Fleet 条目已撤掉，图标一并删除。',
+      'JetBrains 全家桶逐条核对过：除 Fleet 外都还在售、还在更新；AppCode 2022-12-14 起停售、2024-06 之后只留兼容修复，同样不收录。',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '评论与表情可以按页开关',
     tags: ['站点', '文档'],
     items: [
