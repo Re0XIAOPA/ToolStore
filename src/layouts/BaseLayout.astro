@@ -15,12 +15,16 @@ interface Props {
   description?: string;
   /** 是否显示次级页顶部的渐变氛围背景 */
   aurora?: boolean;
+  /** 是否在顶栏下面挂公告横幅。只有首页传 true —— 横幅是「进站第一眼」的东西，
+      挂到每个页面会把每页的内容都顶下去一截，也容易让人误以为每页都有新通知。 */
+  notice?: boolean;
 }
 
 const {
   title,
   description = 'ToolStore 收录稳定可用的机场、代理客户端与常用网站，提供套餐信息、节点协议、版本下载与更新日志。',
   aurora = true,
+  notice: showNotice = false,
 } = Astro.props;
 
 const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`;
@@ -32,7 +36,7 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
  *   - CSS 里 --notice-h 立刻归零 → 横幅高度 0，不会闪；
  *   - 首页 hero 的负边距也跟着归零 → 首屏不会先被顶下去再弹回来。
  */
-const notice = bannerAnnouncement(await getCollection('announcements'));
+const notice = showNotice ? bannerAnnouncement(await getCollection('announcements')) : null;
 const noticeKey = notice ? dismissKey(notice) : undefined;
 ---
 
@@ -77,7 +81,7 @@ const noticeKey = notice ? dismissKey(notice) : undefined;
     {aurora && <div class="page-aurora" aria-hidden="true"></div>}
     <LoadingBar />
     <SiteHeader />
-    <AnnouncementBar />
+    {notice && <AnnouncementBar />}
     <main>
       <slot />
     </main>

@@ -20,7 +20,7 @@ src/styles/
 │  ├─ docs.css       文档与教程、条款页、文档配图
 │  ├─ models.css     模型榜
 │  ├─ archive.css    归档页与归档横幅
-│  └─ announcements.css 公告横幅（顶栏下方）、公告列表与详情
+│  └─ announcements.css 公告横幅（只在首页顶栏下方）、公告列表与详情
 └─ _archive/         旧样式归档，不参与构建
    └─ global-2026-12-12.css
 ```
