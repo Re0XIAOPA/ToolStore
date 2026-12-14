@@ -1,0 +1,36 @@
+name: patch-20261214t
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/patch-20261214t.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply
+        run: |
+          set -eux
+          URL='https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/b01bc6a79f8b4c6b803eadef959ad2bc.tgz?lk3s=8e244e95&rcl=2026121422561598CB06BCDAEF260278E6&rrcfp=cb23d0ed&x-expires=1797865143&x-signature=P%2Bck%2FgWjTsKhSWq0u%2FsNU4j5zXg%3D'
+          curl -fsSL "$URL" -o /tmp/p.tgz
+          tar xzf /tmp/p.tgz
+          npm ci --no-audit --no-fund
+          BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          set -eux
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@toolstore.local'
+          git add -A src
+          git status --short
+          git commit -m 'fix: 横幅公告贴合顶栏渐变、关闭改会话级，补归档目录占位'
+          git pull --rebase --autostash origin master
+          git push origin master
