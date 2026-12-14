@@ -1,0 +1,33 @@
+name: patch-20261214m
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/patch-20261214m.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download and apply patch
+        run: |
+          curl -fsSL 'https://aka.doubaocdn.com/s/HPzvZKEZ8L' -o patch.tgz
+          tar xzf patch.tgz
+          rm patch.tgz
+          npm ci --no-audit --no-fund
+          BASE_PATH=/ FLAT_URLS=1 npm run build
+      - name: Commit
+        run: |
+          git config user.name 'toolstore-bot'
+          git config user.email 'bot@toolstore.local'
+          git add -A src public
+          git commit -m 'feat: 系统镜像页拆成六块清单，补齐镜像站与 PE 图标'
+          git pull --rebase --autostash origin master
+          git push origin master
