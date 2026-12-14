@@ -3,6 +3,36 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '资源库新增「浏览器扩展」',
+    tags: ['网址导航'],
+    items: [
+      '新增一页：拦截与阅读、脚本管理器与脚本库、顺手工具三块，共 11 个',
+      '链接按浏览器自动跳：Edge 去微软加载项、Chrome 去应用商店、Firefox 去 AMO',
+      '顶栏下拉、资源库总览、其他入口同步',
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: '服务器与 VPS 补齐「性价比」一组',
+    tags: ['网址导航'],
+    items: [
+      '「性价比小厂」改名「性价比」',
+      '新增天霆网络、糖糕云、简幻欢、Ocent、雨云、浪浪云、AkileCloud、QVPS',
+      '组内按价格档排，国内与海外混排',
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: '破解资源删掉「博客与论坛」',
+    tags: ['网址导航'],
+    items: [
+      '整块删掉，只留「破解激活」一块',
+      '新增 ckey.run',
+      '副标题改成只讲激活码、补丁与整合下载',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '系统镜像页重排成分块清单',
     tags: ['网址导航'],
     items: [

@@ -51,7 +51,7 @@ const others = resourceGroups.filter((item) => item.id !== group.id);
           <ul class="res-list">
             {section.items.map((item) => (
               <li>
-                <a class="res-row" href={item.url} target="_blank" rel="noopener noreferrer">
+                <a class="res-row" href={item.url} data-ext={item.ext} target="_blank" rel="noopener noreferrer">
                   <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="res-row__icon" bare />
                   <span class="res-row__text">
                     <span class="res-row__top">
@@ -93,4 +93,27 @@ const others = resourceGroups.filter((item) => item.id !== group.id);
       }
     </nav>
   </div>
+
+  <script is:inline>
+    /* 浏览器扩展：按 UA 把链接换成对应商店的搜索页，Edge 优先判断（它的 UA 里也带 Chrome） */
+    (() => {
+      const ua = navigator.userAgent;
+      const q = encodeURIComponent;
+      const build = /Edg\//i.test(ua)
+        ? (v) => `https://microsoftedge.microsoft.com/addons/search/${q(v)}`
+        : /Firefox\//i.test(ua)
+          ? (v) => `https://addons.mozilla.org/zh-CN/firefox/search/?q=${q(v)}`
+          : /Chrome\//i.test(ua)
+            ? (v) => `https://chromewebstore.google.com/search/${q(v)}`
+            : (v) => `https://microsoftedge.microsoft.com/addons/search/${q(v)}`;
+      const apply = () => {
+        document.querySelectorAll('a[data-ext]').forEach((a) => {
+          const key = a.getAttribute('data-ext');
+          if (key) a.href = build(key);
+        });
+      };
+      apply();
+      document.addEventListener('astro:page-load', apply);
+    })();
+  </script>
 </BaseLayout>

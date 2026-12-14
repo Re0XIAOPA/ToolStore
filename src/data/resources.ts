@@ -20,6 +20,8 @@ interface RawItem {
   slug: string;
   /** 角标 id，对应 tags.ts 里的字典 */
   tags?: string[];
+  /** 浏览器扩展的商店搜索词：页面按 UA 跳到 Edge / Chrome / Firefox 对应商店 */
+  ext?: string;
 }
 
 /** 组内的小标题，比如 VPS 的「国内云 / 海外云」、系统镜像的「Windows / Linux」 */
@@ -81,7 +83,7 @@ const raw: RawGroup[] = [
       },
       {
         id: 'budget',
-        label: '性价比小厂',
+        label: '性价比',
         items: [
           { name: '搬瓦工', desc: 'CN2 GIA 线路，老牌稳定', url: 'https://bandwagonhost.com/', slug: 'bandwagonhost' },
           { name: 'RackNerd', desc: '年付十几美元的美国小鸡', url: 'https://www.racknerd.com/', slug: 'racknerd' },
@@ -89,6 +91,14 @@ const raw: RawGroup[] = [
           { name: 'BuyVM', desc: '卢森堡 / 拉斯维加斯，抗投诉', url: 'https://buyvm.net/', slug: 'buyvm' },
           { name: 'Netcup', desc: '德国老牌，配置给得足', url: 'https://www.netcup.com/en/', slug: 'netcup' },
           { name: 'Contabo', desc: '大内存大盘，欧洲机房', url: 'https://contabo.com/en/', slug: 'contabo' },
+          { name: '天霆网络', desc: '国内小厂，年付便宜的轻量机', url: 'https://www.ttdns.com/', slug: 'ttdns', tags: ['zh'] },
+          { name: '糖糕云', desc: '国内商家，独立 IP 与轻量套餐', url: 'https://www.tanggaoyun.com/', slug: 'tanggaoyun', tags: ['zh'] },
+          { name: '简幻欢', desc: '免费开 Minecraft 服务器的面板', url: 'https://simpfun.cn/', slug: 'simpfun', tags: ['free', 'zh'] },
+          { name: 'Ocent 云计算', desc: '国内新商家，年付价格压得低', url: 'https://ocent.net/', slug: 'ocent', tags: ['zh'] },
+          { name: '雨云', desc: '游戏云与建站机，面板好上手', url: 'https://www.rainyun.com/', slug: 'rainyun', tags: ['zh'] },
+          { name: '浪浪云', desc: '国内小厂，按量与年付都有', url: 'https://langlangy.cn/', slug: 'langlangy', tags: ['zh'] },
+          { name: 'AkileCloud', desc: '海外节点，按量计费的小鸡', url: 'https://akile.ai/', slug: 'akile' },
+          { name: 'QVPS', desc: '海外低价机，开一台练手够用', url: 'https://console.qvps.top/', slug: 'qvps' },
         ],
       },
       {
@@ -182,7 +192,7 @@ const raw: RawGroup[] = [
     id: 'crack',
     title: '破解资源',
     kicker: 'Cracked & Portable',
-    subtitle: '只收破解与绿色精简软件相关的站：一类给激活码与补丁，一类是博主和论坛里翻现成的绿色版。',
+    subtitle: '只收破解与绿色精简软件相关的站：激活码、补丁与整合下载。',
     note: {
       tone: 'warn',
       text: '文件都在第三方站上，本站不托管、不转存、不担保。下载前自己核对来源，装之前过一遍杀毒；涉及账号、支付、公司电脑的一律别用。',
@@ -195,19 +205,8 @@ const raw: RawGroup[] = [
         items: [
           { name: 'jetbra.in', desc: 'JetBrains 系列的测试激活码页', url: 'https://3.jetbra.in/', slug: 'jetbra' },
           { name: '软仓', desc: '国产软件与设计工具的整合下载', url: 'https://ruancang.net/', slug: 'ruancang', tags: ['zh'] },
+          { name: 'ckey.run', desc: '各类软件的激活码与补丁整理', url: 'https://ckey.run/', slug: 'ckey', tags: ['zh'] },
           { name: '奇迹秀工具箱', desc: '设计师工具、插件与特效合集', url: 'https://www.qijishow.com/down/index', slug: 'qijishow', tags: ['zh'] },
-        ],
-      },
-      {
-        id: 'sites',
-        label: '博客与论坛',
-        items: [
-          { name: '果核剥壳', desc: '绿色精简软件与版本整理', url: 'https://www.ghxi.com/', slug: 'ghxi', tags: ['zh'] },
-          { name: '423Down', desc: '国内老牌精简软件站，更新快', url: 'https://www.423down.com/', slug: 'down423', tags: ['zh'] },
-          { name: '大眼仔旭', desc: '汉化版、绿色版与激活工具整理', url: 'https://www.dayanzai.me/', slug: 'dayanzai', tags: ['zh'] },
-          { name: '胡萝卜周', desc: '精简版软件与版本更新整理', url: 'https://www.carrotchou.blog/', slug: 'carrotchou', tags: ['zh'] },
-          { name: '异次元软件世界', desc: '软件推荐，也放绿色版下载', url: 'https://www.iplaysoft.com/', slug: 'iplaysoft', tags: ['zh'] },
-          { name: '吾爱破解', desc: '破解技术交流，资源区自取', url: 'https://www.52pojie.cn/', slug: 'pojie', tags: ['zh'] },
         ],
       },
     ],
@@ -249,6 +248,47 @@ const raw: RawGroup[] = [
       },
     ],
   },
+  {
+    id: 'ext',
+    title: '浏览器扩展',
+    kicker: 'Extensions',
+    subtitle: '每天都要用的那一批：去广告、翻译、深色、脚本。点名称按你当前浏览器自动跳到对应商店。',
+    note: {
+      tone: 'info',
+      text: '按浏览器跳转：Edge 去微软加载项、Chrome 去应用商店、Firefox 去 AMO。GreasyFork、脚本猫脚本库是网站，直接在站内搜。',
+    },
+    sections: [
+      {
+        id: 'core',
+        label: '拦截与阅读',
+        items: [
+          { name: 'uBlock Origin', desc: '开源去广告，内存占用小', url: 'https://microsoftedge.microsoft.com/addons/search/uBlock%20Origin', slug: 'ublockorigin', ext: 'uBlock Origin', tags: ['open-source'] },
+          { name: '沉浸式翻译', desc: '双语对照，网页、PDF、字幕都能翻', url: 'https://microsoftedge.microsoft.com/addons/search/%E6%B2%89%E6%B5%B8%E5%BC%8F%E7%BF%BB%E8%AF%91', slug: 'immersivetranslate', ext: '沉浸式翻译', tags: ['zh'] },
+          { name: 'Dark Reader', desc: '全站深色，夜里看不刺眼', url: 'https://microsoftedge.microsoft.com/addons/search/Dark%20Reader', slug: 'darkreader', ext: 'Dark Reader', tags: ['open-source'] },
+          { name: '简悦 SimpRead', desc: '网页洗成阅读模式，只留正文', url: 'https://microsoftedge.microsoft.com/addons/search/SimpRead', slug: 'simpread', ext: 'SimpRead', tags: ['zh'] },
+        ],
+      },
+      {
+        id: 'script',
+        label: '脚本管理器与脚本库',
+        items: [
+          { name: 'Tampermonkey', desc: '用户脚本管理器，装脚本的第一步', url: 'https://microsoftedge.microsoft.com/addons/search/Tampermonkey', slug: 'tampermonkey', ext: 'Tampermonkey' },
+          { name: '脚本猫 ScriptCat', desc: '国产脚本管理器，兼容油猴脚本', url: 'https://microsoftedge.microsoft.com/addons/search/ScriptCat', slug: 'scriptcat', ext: 'ScriptCat', tags: ['zh'] },
+          { name: 'GreasyFork', desc: '油猴脚本仓库，按站点找现成的', url: 'https://greasyfork.org/zh-CN', slug: 'greasyfork', tags: ['zh'] },
+          { name: '脚本猫脚本库', desc: '脚本猫自己的脚本商店', url: 'https://scriptcat.org/search', slug: 'scriptcatstore', tags: ['zh'] },
+        ],
+      },
+      {
+        id: 'tools',
+        label: '顺手工具',
+        items: [
+          { name: 'Bitwarden', desc: '开源密码库，多端同步', url: 'https://microsoftedge.microsoft.com/addons/search/Bitwarden', slug: 'bitwarden', ext: 'Bitwarden', tags: ['open-source'] },
+          { name: 'SingleFile', desc: '整页存成一个 HTML，离线也能看', url: 'https://microsoftedge.microsoft.com/addons/search/SingleFile', slug: 'singlefile', ext: 'SingleFile', tags: ['open-source'] },
+          { name: 'SponsorBlock', desc: '自动跳过视频里的赞助片段', url: 'https://microsoftedge.microsoft.com/addons/search/SponsorBlock', slug: 'sponsorblock', ext: 'SponsorBlock', tags: ['open-source'] },
+        ],
+      },
+    ],
+  },
 ];
 
 const ICON_DIR = '/images/software/nav';
@@ -260,6 +300,7 @@ export interface ResourceItem {
   logo?: string;
   mark?: Mark;
   tags?: Tag[];
+  ext?: string;
 }
 
 export interface ResourceSection {
@@ -291,9 +332,9 @@ export const resourceGroups: ResourceGroup[] = raw.map((group) => {
   const sections = group.sections.map((section) => ({
     id: section.id,
     label: section.label,
-    items: section.items.map(({ name, desc, url, slug, tags }): ResourceItem => {
+    items: section.items.map(({ name, desc, url, slug, tags, ext }): ResourceItem => {
       const logo = iconFor(slug);
-      return { name, desc, url, logo, mark: logo ? undefined : autoMark(name), tags: tags?.length ? resolveTags(tags) : undefined };
+      return { name, desc, url, logo, mark: logo ? undefined : autoMark(name), tags: tags?.length ? resolveTags(tags) : undefined, ext };
     }),
   }));
 
