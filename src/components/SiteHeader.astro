@@ -56,7 +56,8 @@ const links: NavLink[] = [
   },
   { href: '/docs', label: '文档', icon: 'book' },
   { href: '/models', label: '模型', icon: 'chart' },
-  { href: '/announcements', label: '公告', icon: 'alert' },
+  // 公告入口先撤掉：横幅只在首页出现，公告页暂时没有导航入口，直接访问 /announcements
+  // { href: '/announcements', label: '公告', icon: 'alert' },
   { href: '/changelog', label: '更新日志', icon: 'doc' },
 ];
 
@@ -133,7 +134,9 @@ const isExact = (href: string) => {
                     href={withBase(child.href)}
                   >
                     <span class="nav-menu__label">{child.label}</span>
-                    {child.desc && <span class="nav-menu__desc">{child.desc}</span>}
+                    {/* 下拉菜单里的说明文字先收起来，只留一行标签。data 里的 desc 没删，
+                        想恢复就把下面这行的注释符去掉。 */}
+                    {/* {child.desc && <span class="nav-menu__desc">{child.desc}</span>} */}
                   </a>
                 ))}
               </div>

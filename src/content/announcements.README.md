@@ -6,7 +6,8 @@
 
 **横幅只在首页出现**。`BaseLayout` 有一个 `notice` 开关，只有 `src/pages/index.astro` 传了 `true`；
 别的页面顶栏下面什么都不挂——通知不是每页都有的新内容，跟着每一页走只会把正文往下顶一截。
-要看历史公告走 `/announcements`（顶栏导航里有「公告」）。
+要看历史公告走 `/announcements`——顶栏导航里那个「公告」入口在 `SiteHeader.astro` 里被注释掉了
+（公告主要靠首页横幅露一次，导航不再单独占一格），页面本身还在，直接访问或从站内链接进。
 
 一个公告 = 一个 Markdown 文件，放在 `src/content/announcements/`。
 
