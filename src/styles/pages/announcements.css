@@ -1,0 +1,281 @@
+/* ---------- 公告 ---------- */
+
+/* 横幅公告：顶栏下方一条通栏，挂一条，能关。
+   放这里是它在文档流里，滚动时会跟着走掉，不占着首屏；顶栏是 sticky，压在它上面。 */
+.notice {
+  position: relative;
+  z-index: 50;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  background: linear-gradient(90deg,
+      rgba(0, 113, 227, 0.055),
+      rgba(150, 96, 255, 0.05) 55%,
+      rgba(90, 200, 250, 0.055));
+  transition: opacity 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.notice.is-closing {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.notice__inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 9px 24px;
+}
+
+.notice__tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.notice__body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.notice__text {
+  min-width: 0;
+}
+
+.notice__text p {
+  margin: 0;
+}
+
+.notice__text a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.notice__title {
+  flex: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.notice__desc {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice__action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  color: var(--blue);
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.notice__action svg {
+  width: 12px;
+  height: 12px;
+}
+
+.notice__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 2px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted-2);
+  cursor: pointer;
+  transition: color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.notice__close:hover {
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.notice__close svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* 手机上标题和摘要挤不进一行：摘要整条收掉，标题允许折两行 */
+@media (max-width: 640px) {
+  .notice__inner {
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 18px;
+  }
+
+  .notice__body {
+    display: block;
+    font-size: 12.5px;
+    line-height: 1.65;
+  }
+
+  .notice__title {
+    display: block;
+  }
+
+  .notice__desc {
+    display: none;
+  }
+
+  .notice__action {
+    margin-top: 1px;
+  }
+}
+
+/* ---------- 公告存档页（/announcements） ---------- */
+
+.notice-group {
+  margin-top: 44px;
+}
+
+.notice-group__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.notice-group__count {
+  color: var(--muted-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.notice-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notice-card {
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--panel);
+}
+
+/* 只有高级公告整卡可点，才有悬停抬升；普通公告是纯文字，别给点击暗示 */
+.notice-card--link {
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notice-card--link:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.13), 0 3px 8px rgba(15, 23, 42, 0.06);
+  }
+}
+
+.notice-card--muted {
+  background: #faf9f7;
+}
+
+.notice-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notice-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.notice-card__tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.notice-card__date {
+  flex: none;
+  color: var(--muted-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.notice-card__desc {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.notice-card__body {
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.notice-card__body p {
+  margin: 0;
+}
+
+.notice-card__body a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.notice-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.notice-card__more svg {
+  width: 12px;
+  height: 12px;
+}
+
+.notice-empty {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}

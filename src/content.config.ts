@@ -80,4 +80,60 @@ const docs = defineCollection({
   }),
 });
 
-export const collections = { legal, docs };
+/**
+ * 公告：一个公告一个 Markdown 文件，统一放 src/content/announcements/。
+ *
+ * 两档，用 level 区分，不靠文件夹：
+ *   simple   普通公告 —— 只有正文，横幅上显示一行，列表里是纯文字，没有详情页
+ *   advanced 高级公告 —— 必须有 title，有 /announcements/<文件名> 详情页，横幅可点进去
+ *
+ * 归档同样两处一致：文件挪进 _archive/ 且 frontmatter 写 archivedAt，缺一半构建报错。
+ */
+const day = z
+  .union([z.string(), z.date()])
+  .transform((value) => (typeof value === 'string' ? value.slice(0, 10) : value.toISOString().slice(0, 10)));
+
+const announcements = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/announcements',
+    /** 路由只取文件名，_archive 不进 URL：_archive/2026-11-old.md -> 2026-11-old */
+    generateId: ({ entry }) => {
+      const parts = entry.replace(/\.md$/, '').split('/').filter(Boolean);
+      if (parts[0] === '_archive') parts.shift();
+      return parts.join('/');
+    },
+  }),
+  schema: z
+    .object({
+      /** simple = 普通公告，advanced = 高级公告 */
+      level: z.enum(['simple', 'advanced']).default('simple'),
+      /** 发布日，列表按它倒序 */
+      date: day,
+      /** 正文改过就更新它：横幅据此重新露出（关闭状态按 id@updated 记） */
+      updated: day.optional(),
+      /** 高级公告必填；普通公告不写，写了就报错 */
+      title: z.string().optional(),
+      /** 列表上的一句话摘要，高级公告用；不写就只显示标题 */
+      description: z.string().optional(),
+      /** 到期日，含当天；过了就不再上横幅、不再算「现行公告」 */
+      expires: day.optional(),
+      /** 多条同时在线时，置顶的那条优先占横幅 */
+      pinned: z.boolean().default(false),
+      /** 横幅右侧的站外按钮，例如新域名地址 */
+      link: z.string().optional(),
+      /** 归档日：写了就是已归档，文件必须同时在 _archive/ 目录 */
+      archivedAt: day.optional(),
+      archiveNote: z.string().optional(),
+    })
+    .superRefine((value, ctx) => {
+      if (value.level === 'advanced' && !value.title) {
+        ctx.addIssue({ code: 'custom', message: '高级公告必须写 title（横幅和详情页都用它）' });
+      }
+      if (value.level === 'simple' && value.title) {
+        ctx.addIssue({ code: 'custom', message: '普通公告不写 title：横幅只显示正文，写了标题横幅没地方放' });
+      }
+    }),
+});
+
+export const collections = { legal, docs, announcements };

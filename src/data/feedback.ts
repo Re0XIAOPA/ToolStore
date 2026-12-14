@@ -22,9 +22,10 @@ export const DEFAULT_FEEDBACK: FeedbackMode = 'both';
 
 /**
  * 站点主域：giscus 的 theme 需要一个绝对地址（跨域加载 CSS 不受限制）。
+ * 2026-12 起到 toolstd.cn（旧域名 toolstore.awafuns.cn 走 301）。
  * 这里写死正式站，GitHub Pages 镜像也用同一份，省得跟 BASE_PATH 纠缠。
  */
-const SITE_ORIGIN = 'https://toolstore.awafuns.cn';
+const SITE_ORIGIN = 'https://toolstd.cn';
 
 /** giscus 自带浅色主题 */
 export const GISCUS_THEME = 'light';

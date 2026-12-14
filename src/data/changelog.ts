@@ -3,6 +3,26 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '站点换到 toolstd.cn',
+    tags: ['站务'],
+    items: [
+      '旧域名 toolstore.awafuns.cn 已 301，收藏夹不用动',
+      '评论主题的绝对地址、条款里的域名同步指向新域',
+      '顶栏下面加了一条通栏公告，挂这次迁移',
+    ],
+  },
+  {
+    date: '2026-12-14',
+    title: '公告系统上线',
+    tags: ['设计'],
+    items: [
+      '普通公告只显示一行；高级公告有标题，可点进详情',
+      '横幅只挂一条：置顶优先，其次最新；能关掉，正文改过会重新出现',
+      '/announcements 存档，过期或归档的沉到下面一组',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '资源库新增「浏览器扩展」',
     tags: ['网址导航'],
     items: [

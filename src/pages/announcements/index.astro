@@ -1,0 +1,124 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { formatCnDate } from '../../lib/date';
+import { withBase } from '../../lib/url';
+import {
+  assertArchiveState,
+  byNewest,
+  isLive,
+  liveAnnouncements,
+} from '../../lib/announcements';
+
+/**
+ * 公告存档页：现行公告在最上，已归档的沉到下面一组。
+ * 普通公告（simple）不生成详情页，列表里就是一段文字，不给链接；
+ * 高级公告（advanced）整卡是链接，点进 /announcements/<文件名>。
+ */
+const all = await getCollection('announcements');
+assertArchiveState(all);
+
+const live = liveAnnouncements(all);
+const archived = all.filter((item) => !isLive(item)).sort(byNewest);
+
+/** 普通公告的正文在列表里直接渲染，先把 Content 取出来 */
+const bodies = new Map<string, Awaited<ReturnType<typeof render>>['Content']>();
+for (const item of all) {
+  if (item.data.level === 'simple') bodies.set(item.id, (await render(item)).Content);
+}
+---
+
+<BaseLayout
+  title="公告 — 站点通知与变更"
+  description="ToolStore 的站点公告：域名迁移、结构改版、资源库调整这类需要提前知会的事，按时间倒序列出，旧的沉到归档。"
+>
+  <div class="container">
+    <header class="page-head">
+      <span class="eyebrow">Announcements</span>
+      <h1 class="page-title">公告</h1>
+      <p class="page-sub">
+        域名迁移、结构改版、资源库调整这类需要提前知会的事都在这里，按时间倒序。现行的在最上面，过期的沉到归档，只作留档。
+      </p>
+    </header>
+
+    <section class="notice-group" aria-labelledby="notice-live">
+      <h2 class="notice-group__title" id="notice-live">
+        现行 <span class="notice-group__count">{live.length}</span>
+      </h2>
+      <ul class="notice-list">
+        {
+          live.map((item) => {
+            const Body = bodies.get(item.id);
+            const advanced = item.data.level === 'advanced';
+            const href = withBase(`/announcements/${item.id}`);
+            return (
+              <li id={item.id}>
+                {advanced ? (
+                  <a class="notice-card notice-card--link" href={href}>
+                    <span class="notice-card__head">
+                      <span class="notice-card__title">{item.data.title}</span>
+                      <span class="notice-card__date">{formatCnDate(item.data.date)}</span>
+                    </span>
+                    {item.data.description && (
+                      <span class="notice-card__desc">{item.data.description}</span>
+                    )}
+                    <span class="notice-card__more">
+                      查看详情
+                      <Icon name="chevron-right" />
+                    </span>
+                  </a>
+                ) : (
+                  <div class="notice-card">
+                    <span class="notice-card__head">
+                      <span class="notice-card__tag">公告</span>
+                      <span class="notice-card__date">{formatCnDate(item.data.date)}</span>
+                    </span>
+                    {Body && (
+                      <div class="notice-card__body">
+                        <Body />
+                      </div>
+                    )}
+                  </div>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+      {
+        live.length === 0 && (
+          <p class="notice-empty">暂时没有在挂的公告。</p>
+        )
+      }
+    </section>
+
+    {
+      archived.length > 0 && (
+        <section class="notice-group" aria-labelledby="notice-archive">
+          <h2 class="notice-group__title" id="notice-archive">
+            已归档 <span class="notice-group__count">{archived.length}</span>
+          </h2>
+          <ul class="notice-list">
+            {archived.map((item) => (
+              <li id={item.id}>
+                <div class="notice-card notice-card--muted">
+                  <span class="notice-card__head">
+                    <span class="notice-card__title">
+                      {item.data.title ?? '公告'}
+                      <span class="chip chip--archive">已归档</span>
+                    </span>
+                    <span class="notice-card__date">{formatCnDate(item.data.date)}</span>
+                  </span>
+                  <span class="notice-card__desc">
+                    {item.data.archiveNote ?? item.data.description ?? '内容已过期，仅作留档。'}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</BaseLayout>

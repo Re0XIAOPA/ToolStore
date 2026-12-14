@@ -2,7 +2,7 @@
 
 把出海工具收进一个干净目录：机场套餐、代理客户端、网址导航、AI 模型榜与中文文档，按 Apple / App Store 式的克制排版整理。
 
-线上：<https://toolstore.awafuns.cn>
+线上：<https://toolstd.cn>（旧域名 toolstore.awafuns.cn 已 301 到这里）
 
 ![ToolStore 首页](assets/home.webp)
 
@@ -15,6 +15,7 @@
 | 网址导航 | `/nav` | 按分类整理的常用站点，带标签（免费、必备、教程等） |
 | 模型榜 | `/models` | OpenRouter 目录 + LMArena 评分 + Epoch AI 指数，每天同步 |
 | 文档 | `/docs` | 客户端配置、机场选购与使用教程 |
+| 公告 | `/announcements` | 顶栏下方通栏横幅 + 存档：普通公告只显示一行，高级公告可点进详情 |
 | 更新日志 | `/changelog` | 每次改动的记录，按日志体例写 |
 
 ## 技术栈
@@ -49,9 +50,10 @@ src/
 │  ├─ site.ts              全站默认校对日期
 │  ├─ nav.ts               网址导航分类与站点
 │  └─ changelog.ts         更新日志
+├─ content/          Markdown 内容：docs（教程）、legal（条款）、announcements（公告）
 ├─ layouts/          BaseLayout（SEO / OG / favicon）
 ├─ lib/              auto（合并快照）、releases、appstore、price、date、url
-├─ pages/            首页、机场、工具、导航、模型、文档、更新日志、404
+├─ pages/            首页、机场、工具、导航、模型、文档、公告、更新日志、404
 └─ styles/           global.css 与各页面样式
 scripts/
 ├─ sync-releases.mjs Releases + App Store 同步

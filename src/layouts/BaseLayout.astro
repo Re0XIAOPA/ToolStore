@@ -2,6 +2,7 @@
 import '../styles/index.css';
 import { ClientRouter } from 'astro:transitions';
 import SiteHeader from '../components/SiteHeader.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ImageZoom from '../components/ImageZoom.astro';
 import LoadingBar from '../components/LoadingBar.astro';
@@ -49,6 +50,7 @@ const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`
     {aurora && <div class="page-aurora" aria-hidden="true"></div>}
     <LoadingBar />
     <SiteHeader />
+    <AnnouncementBar />
     <main>
       <slot />
     </main>
