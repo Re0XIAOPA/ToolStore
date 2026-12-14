@@ -7,10 +7,12 @@
   text-align: center;
 }
 
-/* hero 往上盖住顶栏（顶栏是透明的，渐变才能一路连到屏幕顶边） */
+/* hero 往上盖住顶栏（顶栏是透明的，渐变才能一路连到屏幕顶边）。
+   顶栏下面还有一条横幅时，要把横幅的高度一起减掉，否则 hero 只盖到横幅中间，
+   顶栏那 34px 会留成一块没有渐变的死白，看着像页头断了一刀。 */
 .hero--home {
-  margin-top: calc(var(--nav-h) * -1);
-  padding-top: calc(104px + var(--nav-h));
+  margin-top: calc((var(--nav-h) + var(--notice-h, 0px)) * -1);
+  padding-top: calc(104px + var(--nav-h) + var(--notice-h, 0px));
 }
 
 .hero::before {

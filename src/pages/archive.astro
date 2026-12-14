@@ -13,6 +13,7 @@ import { withBase } from '../lib/url';
  *   - 文档：src/content/docs/_archive/*.md（frontmatter 写 archivedAt）
  *   - 机场：src/data/airports/gone/*.ts（跑路即归档，文件里写 archivedAt）
  *   - 工具：src/data/tools.ts 里写了 archivedAt 的条目
+ *   - 公告：src/content/announcements/_archive/*.md（frontmatter 写 archivedAt）
  * 组内一律按归档时间倒序，最新的排最前。
  */
 
@@ -52,11 +53,23 @@ const archivedTools = tools
     meta: tool.core ? `${tool.core} 内核` : undefined,
   }));
 
+/** 公告：归档的沉在这里，链接回公告页里对应的那条（普通公告没有详情页） */
+const archivedAnnouncements = (await getCollection('announcements'))
+  .filter((item) => item.data.archivedAt)
+  .map<Entry>((item) => ({
+    name: item.data.title ?? '公告',
+    href: withBase(`/announcements#${item.id}`),
+    date: item.data.archivedAt!,
+    note: item.data.archiveNote ?? item.data.description ?? '这条公告没有标题，正文在公告页里。',
+    meta: item.data.level === 'advanced' ? '高级公告' : '普通公告',
+  }));
+
 const byDate = (a: Entry, b: Entry) => (b.date || '').localeCompare(a.date || '');
 const groups = [
   { title: '机场', hint: '已停止运营的机场，仅作存档。', items: archivedAirports.sort(byDate) },
   { title: '工具', hint: '不再维护的客户端，仅作存档。', items: archivedTools.sort(byDate) },
   { title: '文档', hint: '内容已过时或被合并的文章，仅作存档。', items: archivedDocs.sort(byDate) },
+  { title: '公告', hint: '已经撤下横幅的公告，只作留档。', items: archivedAnnouncements.sort(byDate) },
 ].filter((group) => group.items.length > 0);
 
 const total = groups.reduce((sum, group) => sum + group.items.length, 0);
@@ -64,14 +77,14 @@ const total = groups.reduce((sum, group) => sum + group.items.length, 0);
 
 <BaseLayout
   title="归档"
-  description="已停止运营的机场、不再维护的工具、内容过时的文档，统一收在这里。条目按归档时间倒序，只作存档，链接已停用、不再接收评论。"
+  description="已停止运营的机场、不再维护的工具、内容过时的文档、撤下横幅的公告，统一收在这里。条目按归档时间倒序，只作存档，链接已停用、不再接收评论。"
 >
   <div class="legal-index docs-index archive-index">
     <header class="legal-head">
       <span class="eyebrow">Archive</span>
       <h1>归档</h1>
       <p class="legal-desc">
-        停止运营的机场、不再维护的工具、内容过时的文档，统一收在这里。按归档时间倒序排列，最新的在最前。
+        停止运营的机场、不再维护的工具、内容过时的文档、撤下横幅的公告，统一收在这里。按归档时间倒序排列，最新的在最前。
         归档只作存档：页面里的外链已停用，也不再接收新的评论。
       </p>
       <p class="legal-updated">共 {total} 条 · 四类各自归档</p>
