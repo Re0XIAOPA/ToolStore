@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '公告横幅接着顶栏渐变，关掉不再闪',
+    tags: ['站务'],
+    items: [
+      '横幅不压色带，首页渐变从屏幕顶边一路连到正文',
+      '关过之后站内换页不再闪一下，点 × 是整体往上收',
+      '公告详情默认不带评论区，也没有上一篇 / 下一篇；文档那边多一个同样的开关',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '站点换到 toolstd.cn',
     tags: ['站务'],
     items: [

@@ -35,7 +35,7 @@ export async function getStaticPaths() {
 }
 
 const { doc } = Astro.props;
-const { title, description, updated, minutes, archivedAt, archiveNote } = doc.data;
+const { title, description, updated, minutes, archivedAt, archiveNote, prevNext } = doc.data;
 const { Content } = await render(doc);
 const isArchived = Boolean(archivedAt);
 /** 归属的组：frontmatter 的 group 优先，否则看文件所在目录 */
@@ -102,7 +102,7 @@ const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
     </div>
 
     {
-      (prev || next) && (
+      prevNext && (prev || next) && (
         <nav class="doc-nav" aria-label="上一篇 / 下一篇">
           {prev ? (
             <a href={withBase(`/docs/${prev.id}`)} class="doc-nav__item">

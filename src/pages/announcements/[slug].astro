@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatCnDate } from '../../lib/date';
 import { withBase } from '../../lib/url';
 import { assertArchiveState, byNewest, isLive } from '../../lib/announcements';
+import { resolveFeedback } from '../../data/feedback';
 
 /**
  * 只有高级公告有详情页；普通公告是横幅上的一行字，不生成路由。
@@ -21,7 +22,9 @@ export async function getStaticPaths() {
 }
 
 const { item } = Astro.props;
-const { title, description, date, updated, archivedAt, archiveNote } = item.data;
+const { title, description, date, updated, archivedAt, archiveNote, prevNext } = item.data;
+// 公告默认不挂讨论区（schema 里 feedback 不写就是 none），需要时在 frontmatter 里开
+const feedbackMode = resolveFeedback(item.data.feedback ?? 'none');
 const Content = (await render(item)).Content;
 const current = Boolean(archivedAt);
 
@@ -90,7 +93,7 @@ const live = isLive(item);
         </div>
 
         {
-          (newer || older) && (
+          prevNext && (newer || older) && (
             <nav class="doc-nav" aria-label="上一条 / 下一条">
               {newer ? (
                 <a href={withBase(`/announcements/${newer.id}`)} class="doc-nav__item">
@@ -124,8 +127,8 @@ const live = isLive(item);
               <p>这条公告已归档，不再收新的讨论。想知道现在的情况，看<a href={withBase('/announcements')}>现行公告</a>。</p>
             </div>
           </section>
-        ) : (
-          <Comments title="关于这条公告" />
+        ) : feedbackMode === 'none' ? null : (
+          <Comments title="关于这条公告" mode={feedbackMode} />
         )
       }
     </div>

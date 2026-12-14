@@ -110,10 +110,13 @@ const externalHost = (() => {
           } catch (error) {
             /* 忽略 */
           }
+          // 打标记而不是直接删节点：--notice-h 归零后横幅高度收到 0、
+          // 首页 hero 的负边距同步回退，两边一起动，页面不会先塌一块再弹回来
+          document.documentElement.setAttribute('data-notice-off', '1');
           bar.classList.add('is-closing');
           window.setTimeout(function () {
             bar.remove();
-          }, 180);
+          }, 260);
         });
       });
     };

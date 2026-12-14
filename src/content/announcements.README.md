@@ -45,6 +45,8 @@ description: 一句话摘要          # 可选，高级公告用在列表和横�
 expires: 2027-06-30      # 可选：到期日（含当天），过了就不再上横幅
 pinned: true             # 可选：多条同时在线时优先占横幅，默认 false
 link: https://toolstd.cn # 可选：横幅右侧多一个站外按钮，显示域名
+prevNext: false          # 可选：详情页底部的「较新一条 / 较早一条」，默认 false（公告不连读）
+feedback: none           # 可选：详情页的评论 / 表情，默认 none（公告底下不挂讨论区）
 archivedAt: 2027-01-10   # 归档日：写了就是已归档
 archiveNote: 内容已并入《XXX》  # 归档原因，一句话
 ---
@@ -75,8 +77,49 @@ archiveNote: 内容已并入《XXX》  # 归档原因，一句话
   公告是「这次进来需要知道的事」，不做永久忽略；
 - key 里带 `updated`，改了正文就是新 key，同一次浏览里也会重新露出。
 
-代价是刷新页面（F5）也会看到它——`sessionStorage` 按标签页存活，刷新不清、关标签页清。
+刷新（F5）也还是关着的——`sessionStorage` 按标签页存活，刷新不清、关标签页才清。
 如果哪天想改成「关一次就永不出现」，把组件里的 `sessionStorage` 换成 `localStorage` 即可。
+
+### 关掉之后不会闪出来（重要）
+
+`sessionStorage` 是浏览器里才读得到的，可页面是构建时生成的——如果只靠 JS 在页面加载后删横幅，
+访客每次换页都会先看到横幅闪一下再消失，看着像「有的页面有、有的页面没有」。
+
+所以显隐分两步：
+
+1. `BaseLayout` 在构建时把 `有没有公告` 写进 `<body class="has-notice">`，把 `公告 id@updated`
+   写进 `<html data-notice-key>`；
+2. `<head>` 里一段内联脚本（在任何样式生效之前）读 `sessionStorage`，关过就给 `<html>` 打
+   `data-notice-off`；CSS 里 `html[data-notice-off] body.has-notice { --notice-h: 0px }`，
+   横幅高度直接是 0 —— 首屏就不会画出来。
+
+### 横幅高度只有一个来源：`--notice-h`
+
+横幅的高度、首页 hero 的负边距都读同一个 CSS 变量 `--notice-h`（默认 34px，≤640px 是 46px，
+定义在 `src/styles/pages/announcements.css` 的 `body.has-notice` 上）。
+
+首页顶栏是透明的，hero 要往上盖住顶栏，渐变才能从屏幕顶边一路连到正文。多出一条横幅后，
+hero 必须「顶栏高度 + 横幅高度」一起减掉；如果只减顶栏高度，横幅那 34px 会露成一块没有渐变的
+白条，看着像页头被切了一刀。关掉横幅时 `--notice-h` 归零，横幅高度和 hero 负边距一起回退，
+所以点 × 时页面是「整体往上收」，不会先塌一块再弹回来。
+
+**改横幅高度只改这个变量**，别在 `.notice` 上另写 `height`。
+
+## 详情页底部：默认没有讨论区，也没有上下条
+
+高级公告的详情页默认只有正文，底部不给评论 / 表情，也不给「较新一条 / 较早一条」——
+公告是一条一条的通知，不是连着读的教程，硬塞一块讨论区反而让人以为要在这儿留言。
+
+需要时两个开关，都在 frontmatter：
+
+```yaml
+feedback: both      # none（默认）| comments-only | reactions-only | both
+prevNext: true      # false（默认）| true：页尾出现「较新一条 / 较早一条」
+```
+
+- `feedback` 的取值跟文档共用一套（`src/data/feedback.ts`），别自己造词。
+- 归档的公告不管写没写 `feedback`，底部都是「评论区已关闭」那块。
+- 上下条只在同一归档状态的公告之间串（现行接现行、归档接归档），不会从现行的跳到归档的。
 
 ## 归档
 
@@ -120,5 +163,5 @@ archiveNote: 内容已并入《XXX》  # 归档原因，一句话
 | `src/components/AnnouncementBar.astro` | 顶栏下面那条横幅 + 关闭记忆 |
 | `src/pages/announcements/index.astro` | 公告存档页（现行 / 已归档两组） |
 | `src/pages/announcements/[slug].astro` | 高级公告详情页（普通公告不生成） |
-| `src/styles/pages/announcements.css` | 横幅、列表卡片、归档卡的样式 |
+| `src/styles/pages/announcements.css` | 横幅、列表卡片、归档卡的样式，横幅高度变量 `--notice-h` |
 | `src/pages/archive.astro` | 全站归档，含「公告」一组 |

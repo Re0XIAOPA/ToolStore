@@ -70,6 +70,11 @@ const docs = defineCollection({
     /** 归档原因，一句话，例如「内容已并入《怎么挑机场》」 */
     archiveNote: z.string().optional(),
     /**
+     * 详情页底部的「上一篇 / 下一篇」开关，默认 true。
+     * 少数文章（单篇说明书那种）不需要前后跳，写 false 即可。
+     */
+    prevNext: z.boolean().default(true),
+    /**
      * 反馈区（评论 + 表情）形态，不写 = both（都开）。
      * 可写 both / comments-only / reactions-only / none，也可以写 false 简写成 none。
      * 像《文档更新与维护说明》这种站务说明不需要讨论，写 none 即可。
@@ -122,6 +127,19 @@ const announcements = defineCollection({
       pinned: z.boolean().default(false),
       /** 横幅右侧的站外按钮，例如新域名地址 */
       link: z.string().optional(),
+      /**
+       * 详情页底部的「上一篇 / 下一篇」，默认 false：
+       * 公告是「一条一条的通知」，不是连着读的教程，默认不给前后跳。
+       */
+      prevNext: z.boolean().default(false),
+      /**
+       * 反馈区（评论 + 表情）形态，默认 none：
+       * 公告底下不挂讨论区，要讨论去文档页或仓库 Issue。
+       * 需要时写 both / comments-only / reactions-only。
+       */
+      feedback: z
+        .union([z.boolean(), z.enum(['both', 'comments-only', 'reactions-only', 'none', 'on', 'off'])])
+        .optional(),
       /** 归档日：写了就是已归档，文件必须同时在 _archive/ 目录 */
       archivedAt: day.optional(),
       archiveNote: z.string().optional(),
