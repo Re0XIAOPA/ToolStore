@@ -48,7 +48,7 @@ interface RawGroup {
 const raw: RawGroup[] = [
   {
     id: 'vps',
-    title: '服务器与 VPS',
+    title: '云服务器',
     kicker: 'Hosting',
     subtitle: '云主机、独立服务器与面板工具。挑厂先看口碑和续费价，别只被首年折扣带走。',
     note: {

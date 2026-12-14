@@ -2,46 +2,30 @@
 import '../styles/index.css';
 import { ClientRouter } from 'astro:transitions';
 import SiteHeader from '../components/SiteHeader.astro';
-import AnnouncementBar from '../components/AnnouncementBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ImageZoom from '../components/ImageZoom.astro';
 import LoadingBar from '../components/LoadingBar.astro';
 import { withBase } from '../lib/url';
-import { getCollection } from 'astro:content';
-import { bannerAnnouncement, dismissKey } from '../lib/announcements';
 
 interface Props {
   title: string;
   description?: string;
   /** 是否显示次级页顶部的渐变氛围背景 */
   aurora?: boolean;
-  /** 是否在顶栏下面挂公告横幅。只有首页传 true —— 横幅是「进站第一眼」的东西，
-      挂到每个页面会把每页的内容都顶下去一截，也容易让人误以为每页都有新通知。 */
-  notice?: boolean;
 }
 
 const {
   title,
   description = 'ToolStore 收录稳定可用的机场、代理客户端与常用网站，提供套餐信息、节点协议、版本下载与更新日志。',
   aurora = true,
-  notice: showNotice = false,
 } = Astro.props;
 
 const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`;
 
-/**
- * 横幅公告的状态要在首屏绘制前就知道，否则「已关闭」的访客每换一页都会看到它闪一下。
- * 所以这里把「有没有公告」「公告的 id@updated」写进 <html>，head 里那段内联脚本
- * 一旦发现本次浏览已经关过，就直接给 <html> 打上 data-notice-off：
- *   - CSS 里 --notice-h 立刻归零 → 横幅高度 0，不会闪；
- *   - 首页 hero 的负边距也跟着归零 → 首屏不会先被顶下去再弹回来。
- */
-const notice = showNotice ? bannerAnnouncement(await getCollection('announcements')) : null;
-const noticeKey = notice ? dismissKey(notice) : undefined;
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-notice-key={noticeKey}>
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,29 +43,13 @@ const noticeKey = notice ? dismissKey(notice) : undefined;
     <meta property="og:description" content={description} />
     <meta name="twitter:card" content="summary" />
 
-    <script is:inline>
-      // 这行必须在样式之前跑：先把「关过公告」标到 <html> 上，首屏就不会闪出一条横幅。
-      (function () {
-        var key = document.documentElement.getAttribute('data-notice-key');
-        if (!key) return;
-        try {
-          if (window.sessionStorage.getItem('ts-notice-' + key) === '1') {
-            document.documentElement.setAttribute('data-notice-off', '1');
-          }
-        } catch (error) {
-          /* 存储不可用：当作没关过 */
-        }
-      })();
-    </script>
-
     <link rel="icon" type="image/png" sizes="96x96" href={withBase('/favicon.png')} />
     <link rel="apple-touch-icon" sizes="256x256" href={withBase('/apple-touch-icon.png')} />
   </head>
-  <body class:list={[notice && 'has-notice']}>
+  <body>
     {aurora && <div class="page-aurora" aria-hidden="true"></div>}
     <LoadingBar />
     <SiteHeader />
-    {notice && <AnnouncementBar />}
     <main>
       <slot />
     </main>

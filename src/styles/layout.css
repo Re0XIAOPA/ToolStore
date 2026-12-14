@@ -325,21 +325,23 @@ button {
   white-space: nowrap;
 }
 
+/* 下拉菜单的说明文字已经注释掉（SiteHeader 里那一行），样式先留着，恢复时把注释去掉即可
 .nav-menu__desc {
   color: var(--muted-2);
   font-size: 11.5px;
   line-height: 1.2;
   white-space: nowrap;
 }
+*/
 
 .nav-menu__item:hover {
   color: var(--blue);
   background: rgba(0, 113, 227, 0.06);
 }
 
-.nav-menu__item:hover .nav-menu__desc {
+/* .nav-menu__item:hover .nav-menu__desc {
   color: var(--blue);
-}
+} */
 
 .nav-menu__item.is-active {
   color: var(--ink);
@@ -580,10 +582,10 @@ button {
     font-size: 15.5px;
   }
 
-  .nav-menu__desc {
+  /* .nav-menu__desc {
     color: var(--muted-2);
     font-size: 12.5px;
-  }
+  } */
 
   .nav-menu__item.is-active .nav-menu__label {
     color: var(--ink);

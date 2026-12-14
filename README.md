@@ -15,7 +15,6 @@
 | 网址导航 | `/nav` | 按分类整理的常用站点，带标签（免费、必备、教程等） |
 | 模型榜 | `/models` | OpenRouter 目录 + LMArena 评分 + Epoch AI 指数，每天同步 |
 | 文档 | `/docs` | 客户端配置、机场选购与使用教程 |
-| 公告 | `/announcements` | 只在首页顶栏下方挂一条横幅 + 存档：普通公告只显示一行，高级公告可点进详情（导航里不占位，靠横幅和站内链接进） |
 | 更新日志 | `/changelog` | 每次改动的记录，按日志体例写 |
 
 ## 技术栈
@@ -50,10 +49,10 @@ src/
 │  ├─ site.ts              全站默认校对日期
 │  ├─ nav.ts               网址导航分类与站点
 │  └─ changelog.ts         更新日志
-├─ content/          Markdown 内容：docs（教程）、legal（条款）、announcements（公告）
+├─ content/          Markdown 内容：docs（教程）、legal（条款）
 ├─ layouts/          BaseLayout（SEO / OG / favicon）
 ├─ lib/              auto（合并快照）、releases、appstore、price、date、url
-├─ pages/            首页、机场、工具、导航、模型、文档、公告、更新日志、404
+├─ pages/            首页、机场、工具、导航、模型、文档、更新日志、404
 └─ styles/           global.css 与各页面样式
 scripts/
 ├─ sync-releases.mjs Releases + App Store 同步
@@ -79,7 +78,6 @@ public/
 | 更新日志 | [`src/data/changelog.README.md`](src/data/changelog.README.md) | `src/data/changelog.ts` |
 | 国旗素材 | [`src/data/flags.README.md`](src/data/flags.README.md) | `src/data/flags.ts` + `public/images/flags/` |
 | 推广横幅 | [`public/images/showcase/README.md`](public/images/showcase/README.md) | `src/data/showcase.ts` |
-| 公告 | [`src/content/announcements.README.md`](src/content/announcements.README.md) | `src/content/announcements/*.md` |
 | 文档 / 教程 | [`src/content/docs.README.md`](src/content/docs.README.md) | `src/content/docs/*.md` |
 
 最短路径：
@@ -89,8 +87,7 @@ public/
 - **导航站**：往 `nav.ts` 对应分类的 `items` 里追加一条，`url` 必须 https。
 - **资源站**：往 `resources.ts` 对应分组的 `sections` 里追加，四个组各成一页，别为一两个站点新开一组。
 - **推广位**：按 `public/images/showcase/README.md` 的尺寸表出图（桌面 2304×288、iPad 1440×360、手机 750×250），同名覆盖即可，代码不用改。
-- **公告**：往 `src/content/announcements/` 里丢一个 `.md`，普通公告只有正文（横幅一行字），高级公告加 `title` 就能点进详情。横幅只在首页（`BaseLayout` 的 `notice` 开关，只有首页传），别的页面不挂。只挂一条，`pinned` 优先、其次最新；横幅高度只有一个变量 `--notice-h`，别另写 `height`。
-- **文档开关**：详情页底部的评论区用 `feedback`（`none` / `comments-only` / `reactions-only` / `both`），「上一篇 / 下一篇」用 `prevNext: false` 关掉；公告默认两个都没有，要开才写。
+- **文档开关**：详情页底部的评论区用 `feedback`（`none` / `comments-only` / `reactions-only` / `both`），「上一篇 / 下一篇」用 `prevNext: false` 关掉。
 
 图标约定：`public/images/**` 里的图会去找同名的 `-sm.webp`（卡片用，192px）和 `-lg.webp`（详情页用，320px）；没有就退回原图，不会产生 404。
 
