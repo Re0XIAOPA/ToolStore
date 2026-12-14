@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T23:57:59.188Z",
+  "generatedAt": "2026-12-14T06:20:01.648Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -83,10 +83,10 @@
     },
     "6472431552": {
       "id": "6472431552",
-      "version": "1.2.26.2934",
+      "version": "1.2.28.3100",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-11-25",
+      "releasedAt": "2026-12-14",
       "url": "https://apps.apple.com/us/app/karing/id6472431552"
     },
     "6744321968": {
@@ -112,6 +112,14 @@
       "currency": "USD",
       "releasedAt": "2026-11-30",
       "url": "https://apps.apple.com/us/app/v2box-v2ray-client/id6446814690"
+    },
+    "6785326793": {
+      "id": "6785326793",
+      "version": "1.14.12",
+      "price": "免费",
+      "currency": "USD",
+      "releasedAt": "2026-12-10",
+      "url": "https://apps.apple.com/us/app/sing-box-mt/id6785326793"
     }
   }
 }
