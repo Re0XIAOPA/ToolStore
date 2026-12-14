@@ -4,7 +4,9 @@
 
 **原则：不写的字段不显示，不写占位。**
 
-当前 13 个分类：`ai`、`coding`、`email`、`monitor`、`dev`、`vps`、`iso`、`free`、`game`、`acg`、`social`、`hardware`、`streaming`。分类顺序即页面顺序，新增分类插在数组里想要的位置即可。
+当前 14 个分类：`ai`、`coding`、`email`、`monitor`、`dev`、`vps`、`iso`、`crack`、`virtual`、`game`、`acg`、`social`、`hardware`、`streaming`。分类顺序即页面顺序，新增分类插在数组里想要的位置即可。
+
+`crack`（破解资源）与 `virtual`（虚拟服务）故意不设 `subs`：破解资源里只有破解站，不再往下分成「软件 / 破解 / 系统」这类子类，免得一个分类里混进两种东西。
 
 ## NavCategory
 
@@ -14,7 +16,7 @@
 | `title` | ✅ | 分类标题 |
 | `items` | ✅ | 站点数组 |
 | `subtitle` | 可选 | 分类副标题，不写只剩标题 |
-| `subs` | 可选 | 二级细分，`{ id, label }`；写了才会出现子筛选行 |
+| `subs` | 可选 | 二级细分，`{ id, label }`；写了才会出现子筛选行，条目的 `sub` 必须落在里面（构建期会自检） |
 
 ## NavItem
 

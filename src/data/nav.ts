@@ -14,7 +14,8 @@ interface RawItem {
   desc: string;
   url: string;
   slug: string;
-  sub: string;
+  /** 二级细分 id；分类写了 subs 就必须填，没写的分类（如破解资源）不填 */
+  sub?: string;
   /** 角标 id，对应 nav-tags.ts 里的字典；不写就不显示 */
   tags?: string[];
 }
@@ -23,7 +24,8 @@ interface RawCategory {
   id: string;
   title: string;
   subtitle: string;
-  subs: Array<{ id: string; label: string }>;
+  /** 二级细分；不写就不出子筛选行（如破解资源、虚拟服务） */
+  subs?: Array<{ id: string; label: string }>;
   items: RawItem[];
 }
 
@@ -132,7 +134,7 @@ const raw: RawCategory[] = [
       { name: 'DeepSeek Harness', desc: 'DeepSeek 智能体工作台', url: 'https://www.deepseek.com/harness/', slug: 'harness', sub: 'cli' },
       { name: 'iFlow CLI', desc: '心流 AI 的免费终端智能体', url: 'https://iflow.cn/', slug: 'iflowcli', sub: 'cli' },
       { name: 'Kimi Code', desc: 'Kimi 面向开发者的编程工具', url: 'https://www.kimi.com/code', slug: 'kimicode', sub: 'cli' },
-      { name: 'MiMo Code', desc: '小米开源的 AI 编程助手', url: 'https://mimo.xiaomi.com/zh/', slug: 'mimocode', sub: 'cli' },
+      { name: 'MiMo Code', desc: '小米开源的 AI 编程助手', url: 'https://mimo.xiaomi.com/mimocode', slug: 'mimocode', sub: 'cli' },
       { name: 'MiniMax Code', desc: 'MiniMax 的编程与办公助手', url: 'https://www.minimax.io/', slug: 'minimaxcode', sub: 'cli' },
       { name: 'T3 Code', desc: '开源的本地 Coding Agent 工作台', url: 'https://github.com/pingdotgg/t3code', slug: 't3code', sub: 'cli' },
       { name: 'Orca', desc: '开源的多 Agent 协作开发环境', url: 'https://github.com/stablyai/orca', slug: 'orca', sub: 'cli' },
@@ -375,27 +377,30 @@ const raw: RawCategory[] = [
     ],
   },
   {
-    id: 'free',
-    title: '免费资源',
-    subtitle: '软件整合站与礼品卡、接码这类虚拟服务。内容都由第三方维护，下载前先看来源与授权。',
-    subs: [
-      { id: 'software', label: '软件整合' },
-      { id: 'virtual', label: '虚拟服务' },
-    ],
+    id: 'crack',
+    title: '破解资源',
+    subtitle: '只收分享破解、绿色精简软件的站点。文件都在第三方站上，下载前自己核对来源与安全，本站不托管。',
     items: [
-      { name: '果核剥壳', desc: '绿色精简软件与版本整理', url: 'https://www.ghxi.com/', slug: 'ghxi', sub: 'software', tags: ['zh'] },
-      { name: '423Down', desc: '国内老牌软件精简与更新站', url: 'https://www.423down.com/', slug: 'down423', sub: 'software', tags: ['zh'] },
-      { name: '异次元软件世界', desc: '软件推荐与上手教程', url: 'https://www.iplaysoft.com/', slug: 'iplaysoft', sub: 'software', tags: ['zh'] },
-      { name: '小众软件', desc: '每天一款免费小工具', url: 'https://www.appinn.com/', slug: 'appinn', sub: 'software', tags: ['zh'] },
-      { name: 'PortableApps', desc: '装进 U 盘的便携软件合集', url: 'https://portableapps.com/', slug: 'portableapps', sub: 'software', tags: ['free', 'open-source'] },
-      { name: 'Ninite', desc: '勾选完一次装齐常用软件', url: 'https://ninite.com/', slug: 'ninite', sub: 'software', tags: ['free'] },
-      { name: 'Eneba', desc: '游戏与礼品卡交易市场', url: 'https://www.eneba.com/', slug: 'eneba', sub: 'virtual' },
-      { name: 'Kinguin', desc: '软件与游戏密钥市场', url: 'https://www.kinguin.net/', slug: 'kinguin', sub: 'virtual' },
-      { name: 'Apple 礼品卡', desc: '各区 App Store 充值卡', url: 'https://www.apple.com/shop/gift-cards', slug: 'applegift', sub: 'virtual' },
-      { name: '亚马逊礼品卡', desc: '美区电商通用充值卡', url: 'https://www.amazon.com/gift-cards', slug: 'amazoncard', sub: 'virtual' },
-      { name: 'SMS-Activate', desc: '海外短信接码，按服务挑号', url: 'https://sms-activate.io/', slug: 'smsactivate', sub: 'virtual' },
-      { name: '5SIM', desc: '按国家与平台接码', url: 'https://5sim.net/', slug: 'fivesim', sub: 'virtual' },
-      { name: 'WildCard', desc: '虚拟信用卡，付海外订阅用', url: 'https://bewildcard.com/', slug: 'wildcard', sub: 'virtual', tags: ['zh'] },
+      { name: '果核剥壳', desc: '绿色精简软件与版本整理', url: 'https://www.ghxi.com/', slug: 'ghxi', tags: ['zh'] },
+      { name: '423Down', desc: '国内老牌精简软件站，更新快', url: 'https://www.423down.com/', slug: 'down423', tags: ['zh'] },
+      { name: '大眼仔旭', desc: '汉化版、绿色版与激活工具整理', url: 'https://www.dayanzai.me/', slug: 'dayanzai', tags: ['zh'] },
+      { name: '胡萝卜周', desc: '精简版软件与版本更新整理', url: 'https://www.carrotchou.blog/', slug: 'carrotchou', tags: ['zh'] },
+      { name: '异次元软件世界', desc: '软件推荐，也放绿色版下载', url: 'https://www.iplaysoft.com/', slug: 'iplaysoft', tags: ['zh'] },
+      { name: '吾爱破解', desc: '破解技术交流，资源区自取', url: 'https://www.52pojie.cn/', slug: 'pojie', tags: ['zh'] },
+    ],
+  },
+  {
+    id: 'virtual',
+    title: '虚拟服务',
+    subtitle: '礼品卡、接码与虚拟卡，账号和资金相关，用之前先看对方口碑与规则。',
+    items: [
+      { name: 'Eneba', desc: '游戏与礼品卡交易市场', url: 'https://www.eneba.com/', slug: 'eneba' },
+      { name: 'Kinguin', desc: '软件与游戏密钥市场', url: 'https://www.kinguin.net/', slug: 'kinguin' },
+      { name: 'Apple 礼品卡', desc: '各区 App Store 充值卡', url: 'https://www.apple.com/shop/gift-cards', slug: 'applegift' },
+      { name: '亚马逊礼品卡', desc: '美区电商通用充值卡', url: 'https://www.amazon.com/gift-cards', slug: 'amazoncard' },
+      { name: 'SMS-Activate', desc: '海外短信接码，按服务挑号', url: 'https://sms-activate.io/', slug: 'smsactivate' },
+      { name: '5SIM', desc: '按国家与平台接码', url: 'https://5sim.net/', slug: 'fivesim' },
+      { name: 'WildCard', desc: '虚拟信用卡，付海外订阅用', url: 'https://bewildcard.com/', slug: 'wildcard', tags: ['zh'] },
     ],
   },
   {
@@ -671,6 +676,19 @@ const iconFor = (slug: string): string | undefined => {
   }
   return undefined;
 };
+
+// 构建期自检：分类声明了 subs，条目就必须带合法的 sub，避免筛选行计数对不上还不出错
+for (const category of raw) {
+  const subIds = new Set((category.subs ?? []).map((sub) => sub.id));
+  for (const item of category.items) {
+    if (subIds.size > 0 && (!item.sub || !subIds.has(item.sub))) {
+      throw new Error(`导航分类 ${category.id} 的「${item.name}」没写合法的 sub`);
+    }
+    if (subIds.size === 0 && item.sub) {
+      throw new Error(`导航分类 ${category.id} 没有 subs，但「${item.name}」写了 sub`);
+    }
+  }
+}
 
 export const navCategories: NavCategory[] = raw.map((category) => ({
   id: category.id,

@@ -3,6 +3,18 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-14',
+    title: '免费资源拆成破解资源与虚拟服务',
+    tags: ['网址导航'],
+    items: [
+      '「免费资源」这个名字和里面装的东西对不上，改成「破解资源」，只留分享破解与绿色精简软件的站：果核剥壳、423Down、大眼仔旭、胡萝卜周、异次元、吾爱破解。',
+      '破解资源不再往下分「软件整合 / 虚拟服务」两个子类——破解就是破解，一个分类里只放同一种东西。',
+      '礼品卡、接码、虚拟卡这类拆成独立的「虚拟服务」：Eneba、Kinguin、Apple 与亚马逊礼品卡、SMS-Activate、5SIM、WildCard。',
+      '顺手清了三处冗余：小众软件、PortableApps、Ninite 不在资源类收录范围内，连同图标一起撤掉；MiMo Code 原来指到 MiMo 的首页，改成自己的产品页 mimo.xiaomi.com/mimocode。',
+      'nav.ts 加了构建期自检：分类声明了 subs，条目就必须带合法 sub，反之不能写，避免筛选计数对不上还静默通过。',
+    ],
+  },
+  {
+    date: '2026-12-14',
     title: '网址导航新增服务器、系统镜像与免费资源',
     tags: ['网址导航'],
     items: [
