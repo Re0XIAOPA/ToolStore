@@ -43,7 +43,8 @@
 | `item.slug` | ✅ | 图标文件名，规则同导航页 |
 | `item.desc` | ✅ | 一句话用途，行式清单里名称下方那行小字 |
 | `item.tags` | 可选 | 角标 id，取 `tags.ts` 里登记的 `free` / `open-source` / `zh` / `login` |
-| `item.ext` | 可选 | 浏览器扩展的商店搜索词。填了它，`[id].astro` 页面里的脚本会按 UA 把链接换成对应商店：Edge → 微软加载项、Chrome → 应用商店、Firefox → AMO；`url` 仍要写一个 Edge 商店的兜底地址 |
+| `item.stores` | 可选 | 浏览器扩展的三家商店详情页直链，`{ chrome, edge, firefox }`，能填几条填几条。`[id].astro` 的脚本按 UA 选一条：Edge → 微软加载项、Chrome → 应用商店、Firefox → AMO；当前浏览器那条没填就落回 `url`。 |
+| `item.url` | 必填 | 官方站点。对扩展来说它同时是兜底地址，**不要写商店搜索页**——搜索页让用户多一次点击，还可能被商店的推荐位带偏 |
 
 ## 图标
 

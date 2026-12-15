@@ -51,7 +51,16 @@ const others = resourceGroups.filter((item) => item.id !== group.id);
           <ul class="res-list">
             {section.items.map((item) => (
               <li>
-                <a class="res-row" href={item.url} data-ext={item.ext} target="_blank" rel="noopener noreferrer">
+                <a
+                  class="res-row"
+                  href={item.url}
+                  data-store-chrome={item.stores?.chrome}
+                  data-store-edge={item.stores?.edge}
+                  data-store-firefox={item.stores?.firefox}
+                  data-store-fallback={item.stores ? item.url : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <AppIcon name={item.name} logo={item.logo} mark={item.mark} size="sm" class="res-row__icon" bare />
                   <span class="res-row__text">
                     <span class="res-row__top">
@@ -95,21 +104,22 @@ const others = resourceGroups.filter((item) => item.id !== group.id);
   </div>
 
   <script is:inline>
-    /* 浏览器扩展：按 UA 把链接换成对应商店的搜索页，Edge 优先判断（它的 UA 里也带 Chrome） */
+    /* 浏览器扩展：按 UA 直连对应商店的详情页；这家商店没收录就落回官网，绝不进搜索页 */
     (() => {
       const ua = navigator.userAgent;
-      const q = encodeURIComponent;
-      const build = /Edg\//i.test(ua)
-        ? (v) => `https://microsoftedge.microsoft.com/addons/search/${q(v)}`
+      /* Edge 的 UA 里也带 Chrome，必须先判；iOS 上的 Chrome 是 CriOS */
+      const which = /Edg\//
+        .test(ua)
+        ? 'edge'
         : /Firefox\//i.test(ua)
-          ? (v) => `https://addons.mozilla.org/zh-CN/firefox/search/?q=${q(v)}`
-          : /Chrome\//i.test(ua)
-            ? (v) => `https://chromewebstore.google.com/search/${q(v)}`
-            : (v) => `https://microsoftedge.microsoft.com/addons/search/${q(v)}`;
+          ? 'firefox'
+          : /Chrome\/|CriOS\//i.test(ua)
+            ? 'chrome'
+            : '';
       const apply = () => {
-        document.querySelectorAll('a[data-ext]').forEach((a) => {
-          const key = a.getAttribute('data-ext');
-          if (key) a.href = build(key);
+        document.querySelectorAll('a[data-store-fallback]').forEach((a) => {
+          const hit = which && a.getAttribute('data-store-' + which);
+          a.href = hit || a.getAttribute('data-store-fallback');
         });
       };
       apply();

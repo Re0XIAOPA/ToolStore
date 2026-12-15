@@ -20,8 +20,8 @@ interface RawItem {
   slug: string;
   /** 角标 id，对应 tags.ts 里的字典 */
   tags?: string[];
-  /** 浏览器扩展的商店搜索词：页面按 UA 跳到 Edge / Chrome / Firefox 对应商店 */
-  ext?: string;
+  /** 浏览器扩展：三家商店的详情页直链，页面按 UA 选一条；都没命中就用 url（官网） */
+  stores?: StoreLinks;
 }
 
 /** 组内的小标题，比如 VPS 的「国内云 / 海外云」、系统镜像的「Windows / Linux」 */
@@ -252,28 +252,91 @@ const raw: RawGroup[] = [
     id: 'ext',
     title: '浏览器扩展',
     kicker: 'Extensions',
-    subtitle: '每天都要用的那一批：去广告、翻译、深色、脚本。点名称按你当前浏览器自动跳到对应商店。',
+    subtitle: '每天都要用的那一批：去广告、翻译、深色、脚本。点名称直接打开你当前浏览器那家商店的扩展页。',
     note: {
       tone: 'info',
-      text: '按浏览器跳转：Edge 去微软加载项、Chrome 去应用商店、Firefox 去 AMO。GreasyFork、脚本猫脚本库是网站，直接在站内搜。',
+      text: '按浏览器直达商店详情页：Edge 去微软加载项、Chrome 去应用商店、Firefox 去 AMO；这家商店没收录的（比如 uBlock Origin 已从 Chrome 下架）落到官网。GreasyFork、脚本猫脚本库是网站，直接进站搜。',
     },
     sections: [
       {
         id: 'core',
         label: '拦截与阅读',
         items: [
-          { name: 'uBlock Origin', desc: '开源去广告，内存占用小', url: 'https://microsoftedge.microsoft.com/addons/search/uBlock%20Origin', slug: 'ublockorigin', ext: 'uBlock Origin', tags: ['open-source'] },
-          { name: '沉浸式翻译', desc: '双语对照，网页、PDF、字幕都能翻', url: 'https://microsoftedge.microsoft.com/addons/search/%E6%B2%89%E6%B5%B8%E5%BC%8F%E7%BF%BB%E8%AF%91', slug: 'immersivetranslate', ext: '沉浸式翻译', tags: ['zh'] },
-          { name: 'Dark Reader', desc: '全站深色，夜里看不刺眼', url: 'https://microsoftedge.microsoft.com/addons/search/Dark%20Reader', slug: 'darkreader', ext: 'Dark Reader', tags: ['open-source'] },
-          { name: '简悦 SimpRead', desc: '网页洗成阅读模式，只留正文', url: 'https://microsoftedge.microsoft.com/addons/search/SimpRead', slug: 'simpread', ext: 'SimpRead', tags: ['zh'] },
+          {
+            name: 'uBlock Origin',
+            desc: '开源去广告，内存占用小；Chrome 已下架，那边用 Lite',
+            url: 'https://ublockorigin.com/',
+            slug: 'ublockorigin',
+            stores: {
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/ublock-origin/',
+            },
+            tags: ['open-source'],
+          },
+          {
+            name: '沉浸式翻译',
+            desc: '双语对照，网页、PDF、字幕都能翻',
+            url: 'https://immersivetranslate.com/',
+            slug: 'immersivetranslate',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/bpoadfkcbjbfhfodiogcnhhhpibjhbnh',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/amkbmndfnliijdhojkpoglbnaaahippg',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/immersive-translate/',
+            },
+            tags: ['zh'],
+          },
+          {
+            name: 'Dark Reader',
+            desc: '全站深色，夜里看不刺眼',
+            url: 'https://darkreader.org/',
+            slug: 'darkreader',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/eimadpbcbfnmbkopoojfekhnkhdbieeh',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/dark-reader/ifoakfbpdcdoeenechcleahebpibofpc',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/darkreader/',
+            },
+            tags: ['open-source'],
+          },
+          {
+            name: '简悦 SimpRead',
+            desc: '网页洗成阅读模式，只留正文',
+            url: 'https://simpread.ksria.cn/',
+            slug: 'simpread',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/simpread-reader-view/ijllcpnolfcooahcekpamkbidhejabll',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/clgdhlhfiocphghdkdbgdlmfaafccfmc',
+            },
+            tags: ['zh'],
+          },
         ],
       },
       {
         id: 'script',
         label: '脚本管理器与脚本库',
         items: [
-          { name: 'Tampermonkey', desc: '用户脚本管理器，装脚本的第一步', url: 'https://microsoftedge.microsoft.com/addons/search/Tampermonkey', slug: 'tampermonkey', ext: 'Tampermonkey' },
-          { name: '脚本猫 ScriptCat', desc: '国产脚本管理器，兼容油猴脚本', url: 'https://microsoftedge.microsoft.com/addons/search/ScriptCat', slug: 'scriptcat', ext: 'ScriptCat', tags: ['zh'] },
+          {
+            name: 'Tampermonkey',
+            desc: '用户脚本管理器，装脚本的第一步',
+            url: 'https://www.tampermonkey.net/',
+            slug: 'tampermonkey',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/iikmkjmpaadaobahmlepeloendndfphd',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/tampermonkey/',
+            },
+          },
+          {
+            name: '脚本猫 ScriptCat',
+            desc: '国产脚本管理器，兼容油猴脚本',
+            url: 'https://scriptcat.org/',
+            slug: 'scriptcat',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/scriptcat/ndcooeababalnlpkfedmmbbbgkljhpjf',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/scriptcat/liilgpjgabokdklappibcjfablkpcekh',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/scriptcat/',
+            },
+            tags: ['zh'],
+          },
           { name: 'GreasyFork', desc: '油猴脚本仓库，按站点找现成的', url: 'https://greasyfork.org/zh-CN', slug: 'greasyfork', tags: ['zh'] },
           { name: '脚本猫脚本库', desc: '脚本猫自己的脚本商店', url: 'https://scriptcat.org/search', slug: 'scriptcatstore', tags: ['zh'] },
         ],
@@ -282,9 +345,42 @@ const raw: RawGroup[] = [
         id: 'tools',
         label: '顺手工具',
         items: [
-          { name: 'Bitwarden', desc: '开源密码库，多端同步', url: 'https://microsoftedge.microsoft.com/addons/search/Bitwarden', slug: 'bitwarden', ext: 'Bitwarden', tags: ['open-source'] },
-          { name: 'SingleFile', desc: '整页存成一个 HTML，离线也能看', url: 'https://microsoftedge.microsoft.com/addons/search/SingleFile', slug: 'singlefile', ext: 'SingleFile', tags: ['open-source'] },
-          { name: 'SponsorBlock', desc: '自动跳过视频里的赞助片段', url: 'https://microsoftedge.microsoft.com/addons/search/SponsorBlock', slug: 'sponsorblock', ext: 'SponsorBlock', tags: ['open-source'] },
+          {
+            name: 'Bitwarden',
+            desc: '开源密码库，多端同步',
+            url: 'https://bitwarden.com/download/',
+            slug: 'bitwarden',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/bitwarden-free-password-m/nngceckbapebfimnlniiiahkandclblb',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/bitwarden-free-password/jbkfoedolllekgbhcbcoahefnbanhhlh',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/bitwarden-password-manager/',
+            },
+            tags: ['open-source'],
+          },
+          {
+            name: 'SingleFile',
+            desc: '整页存成一个 HTML，离线也能看',
+            url: 'https://www.getsinglefile.com/',
+            slug: 'singlefile',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/mpiodijhokgodhhofbcjdecpffjipkle',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/singlefile/efnbkdcfmcmnhlkaijjjmhjjgladedno',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/single-file/',
+            },
+            tags: ['open-source'],
+          },
+          {
+            name: 'SponsorBlock',
+            desc: '自动跳过视频里的赞助片段',
+            url: 'https://sponsor.ajay.app/',
+            slug: 'sponsorblock',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/mnjggcdmjocbbbhaepdhchncahnbgone',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/sponsorblock-for-youtube-/mbmgnelfcpoecdepckhlhegpcehmpmji',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/sponsorblock/',
+            },
+            tags: ['open-source'],
+          },
         ],
       },
     ],
@@ -293,14 +389,22 @@ const raw: RawGroup[] = [
 
 const ICON_DIR = '/images/software/nav';
 
+/** 商店详情页：三家商店各有一条地址，页面按 UA 选一条，选不到就落回官网 */
+export interface StoreLinks {
+  chrome?: string;
+  edge?: string;
+  firefox?: string;
+}
+
 export interface ResourceItem {
   name: string;
   desc: string;
+  /** 官方站点；也是「当前浏览器那家商店没收录」时的兜底地址 */
   url: string;
   logo?: string;
   mark?: Mark;
   tags?: Tag[];
-  ext?: string;
+  stores?: StoreLinks;
 }
 
 export interface ResourceSection {
@@ -332,9 +436,9 @@ export const resourceGroups: ResourceGroup[] = raw.map((group) => {
   const sections = group.sections.map((section) => ({
     id: section.id,
     label: section.label,
-    items: section.items.map(({ name, desc, url, slug, tags, ext }): ResourceItem => {
+    items: section.items.map(({ name, desc, url, slug, tags, stores }): ResourceItem => {
       const logo = iconFor(slug);
-      return { name, desc, url, logo, mark: logo ? undefined : autoMark(name), tags: tags?.length ? resolveTags(tags) : undefined, ext };
+      return { name, desc, url, logo, mark: logo ? undefined : autoMark(name), tags: tags?.length ? resolveTags(tags) : undefined, stores };
     }),
   }));
 

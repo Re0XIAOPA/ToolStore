@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-15',
+    title: '扩展链接直达商店页面',
+    tags: ['内容'],
+    items: [
+      '浏览器扩展页里的名称，现在点开就是那款扩展的商店详情页，不再先落搜索结果',
+      '每家扩展存了 Chrome、Edge、Firefox 三条地址，按当前浏览器给一条',
+      '哪家没收录就回官网：uBlock Origin 在 Chrome 已下架，简悦没有 Firefox 版',
+    ],
+  },
+  {
+    date: '2026-12-15',
     title: '访问统计换成自建',
     tags: ['站务'],
     items: [
