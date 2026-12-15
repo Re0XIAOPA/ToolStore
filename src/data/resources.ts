@@ -255,7 +255,7 @@ const raw: RawGroup[] = [
     subtitle: '每天都要用的那一批：去广告、翻译、深色、脚本、Steam 辅助。点名称直接打开你当前浏览器那家商店的扩展页。',
     note: {
       tone: 'info',
-      text: '按浏览器直达商店详情页：Edge 去微软加载项、Chrome 去应用商店、Firefox 去 AMO；这家商店没收录的（比如 uBlock Origin 已从 Chrome 下架）落到官网。GreasyFork、脚本猫脚本库、SteamDB 是网站，直接进站。',
+      text: '按浏览器直达商店详情页：Edge 去微软加载项、Chrome 去应用商店、Firefox 去 AMO；这家商店没收录的（比如 uBlock Origin 已从 Chrome 下架）落到官网。GreasyFork、脚本猫脚本库是网站，直接进站搜。',
     },
     sections: [
       {
@@ -419,9 +419,14 @@ const raw: RawGroup[] = [
           },
           {
             name: 'SteamDB',
-            desc: '查游戏史低、在线人数和每次更新记录',
-            url: 'https://steamdb.info/',
+            desc: 'Steam 商店页直接显示史低、在线人数，点一下跳 SteamDB',
+            url: 'https://steamdb.info/extension/',
             slug: 'steamdb',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/steam-database/kdbmhfkmnlmbkgbabkdealhhbfhlmmon',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/steam-database/hjknpdomhlodgaebegjopkmfafjpbblg',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/steam-database/',
+            },
           },
         ],
       },
