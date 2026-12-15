@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-15',
+    title: '扩展页再加四款',
+    tags: ['内容'],
+    items: [
+      '加了 uBlock Origin Lite、AdGuard、Augmented Steam、SteamDB，一共 15 个',
+      'Lite 单独一条，Chrome 上不用再绕去官网',
+      'SteamDB 是网站，站点名直接进站查史低和在线人数',
+    ],
+  },
+  {
+    date: '2026-12-15',
     title: '扩展链接直达商店页面',
     tags: ['内容'],
     items: [

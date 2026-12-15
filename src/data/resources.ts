@@ -252,10 +252,10 @@ const raw: RawGroup[] = [
     id: 'ext',
     title: '浏览器扩展',
     kicker: 'Extensions',
-    subtitle: '每天都要用的那一批：去广告、翻译、深色、脚本。点名称直接打开你当前浏览器那家商店的扩展页。',
+    subtitle: '每天都要用的那一批：去广告、翻译、深色、脚本、Steam 辅助。点名称直接打开你当前浏览器那家商店的扩展页。',
     note: {
       tone: 'info',
-      text: '按浏览器直达商店详情页：Edge 去微软加载项、Chrome 去应用商店、Firefox 去 AMO；这家商店没收录的（比如 uBlock Origin 已从 Chrome 下架）落到官网。GreasyFork、脚本猫脚本库是网站，直接进站搜。',
+      text: '按浏览器直达商店详情页：Edge 去微软加载项、Chrome 去应用商店、Firefox 去 AMO；这家商店没收录的（比如 uBlock Origin 已从 Chrome 下架）落到官网。GreasyFork、脚本猫脚本库、SteamDB 是网站，直接进站。',
     },
     sections: [
       {
@@ -270,6 +270,30 @@ const raw: RawGroup[] = [
             stores: {
               edge: 'https://microsoftedge.microsoft.com/addons/detail/ublock-origin/odfafepnkmbhccpbejgmiehpchacaeak',
               firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/ublock-origin/',
+            },
+            tags: ['open-source'],
+          },
+          {
+            name: 'uBlock Origin Lite',
+            desc: 'MV3 版的 uBO，Chrome 上就装这个',
+            url: 'https://ublockorigin.com/',
+            slug: 'ublockoriginlite',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/ddkjiahejlhfcafbddmgiahcphecmpfh',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/ublock-origin-lite/cimighlppcgcoapaliogpjjdehbnofhn',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/ublock-origin-lite/',
+            },
+            tags: ['open-source'],
+          },
+          {
+            name: 'AdGuard',
+            desc: '拦广告也拦跟踪，不想调规则就它',
+            url: 'https://adguard.com/zh_cn/adguard-browser-extension/overview.html',
+            slug: 'adguard',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/adguard-adblocker/bgnkhhnnamicmpeenaelnjfhikgbkllg',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/adguard-adblocker/pdffkfellgipmhklpdmokmckkkfcopbh',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/adguard-adblocker/',
             },
             tags: ['open-source'],
           },
@@ -380,6 +404,24 @@ const raw: RawGroup[] = [
               firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/sponsorblock/',
             },
             tags: ['open-source'],
+          },
+          {
+            name: 'Augmented Steam',
+            desc: 'Steam 商店页加史低、各区价格，一键跳第三方比价',
+            url: 'https://augmentedsteam.com/',
+            slug: 'augmentedsteam',
+            stores: {
+              chrome: 'https://chromewebstore.google.com/detail/dnhpnfgdlenaccegplpojghhmaamnnfp',
+              edge: 'https://microsoftedge.microsoft.com/addons/detail/augmented-steam/dnpjkgmekpilchdgolfifobohlohlioc',
+              firefox: 'https://addons.mozilla.org/zh-CN/firefox/addon/augmented-steam/',
+            },
+            tags: ['open-source'],
+          },
+          {
+            name: 'SteamDB',
+            desc: '查游戏史低、在线人数和每次更新记录',
+            url: 'https://steamdb.info/',
+            slug: 'steamdb',
           },
         ],
       },
