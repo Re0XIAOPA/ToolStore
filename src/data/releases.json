@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-14T06:20:01.187Z",
+  "generatedAt": "2026-12-15T04:56:44.332Z",
   "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"8c3604beb9cda8e08f0851dd782fde881abc51d961789c193b49d29983111132\"",
+      "etag": "W/\"20900913c5d6d9f2a58558316282ba10d875e77128a089c1d4763b0065d04f2a\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -654,7 +654,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"7fb793079e9ca9996c84e90519cb7a2692b41c799e916a980d9e378e3f1d3773\"",
+      "etag": "W/\"521f76df47cf68e28c48550c5be5f56879da1997c193f96c7b52eac10a985e25\"",
       "tag": "v2.11.38",
       "publishedAt": "2026-12-12T09:38:44Z",
       "assets": [
@@ -692,7 +692,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"95b841f280cd083e27812933b998e97cc115549a45a0759082241d0ffee52a29\"",
+      "etag": "W/\"b353a1010665f64707271da37e90fae176936776480c5fa5472d8ada2572c857\"",
       "tag": "v0.9.5",
       "publishedAt": "2026-11-26T08:31:49Z",
       "assets": [
@@ -815,7 +815,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"2a50624cafdada7c26572095b50ff204f19551ea6429974bc6edf9b4d637a0f6\"",
+      "etag": "W/\"f43cbae4a6405942cb30ba98b2d852470d25666f60ca4786a10e8d9046399822\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -918,7 +918,7 @@
       "license": ""
     },
     "karingx/karing": {
-      "etag": "W/\"673b2687cdd8f97585e5e807aa5684dfd5dc3e01ddf077012747384067e0b80d\"",
+      "etag": "W/\"8e4028439c11cc5305ef0ecd61ae15b6b9ee6dc85a0753a431ffdea3bd8b68a0\"",
       "tag": "v1.2.28.3100",
       "publishedAt": "2026-12-13T10:06:37Z",
       "assets": [
@@ -976,7 +976,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"f3f39c1b291e7337169c15247aaffcf2b659a19d2c66bb736f2d8be702f0a55b\"",
+      "etag": "W/\"c0dfc9ed027d4fc1502df07445b2a249d775715840bce622e5e950f7d0c5bda9\"",
       "tag": "v1.0.34.2003",
       "publishedAt": "2026-12-07T05:34:48Z",
       "assets": [
@@ -1034,7 +1034,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"cec3f546c4cde1db5f88096d5400af3a970d52b27b60efcc6452c502d5276009\"",
+      "etag": "W/\"a24c0cd3d2de39a7e0e144a7e0d8ef3a5e5b091be22162c9e048a30db6aa3c65\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1247,7 +1247,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"3c4a174c5404e51c7c19b7de7921276bbecadddb757e5801efb19d6a73ae1241\"",
+      "etag": "W/\"93a99d31dafac8f1a686a8a862181f97233dc51e48d564df5f99d0e9ec846108\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1360,7 +1360,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"88906995f8c5a0162d475bd639e5eed5583b188bc537c61aefe3bdd5384e4123\"",
+      "etag": "W/\"e438527451e1199602246d7a91235796e147b41db99256c7e9e271b320c522f1\"",
       "tag": "v1.14.9",
       "publishedAt": "2026-12-11T00:53:01Z",
       "assets": [
@@ -2208,7 +2208,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"18f0fd0b6c7835ab1c414a4a23086888719d78448efa2963e555c3c5ebdd1bba\"",
+      "etag": "W/\"ca47d9d915c5453c4c494268b0a147dbb461c29d778ecad151ef89bea7ba3277\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2256,7 +2256,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"976bbca342d1e0db80e7f4b19e4c0d2c3b075dab555efa2adff4a6c68d6d8f9f\"",
+      "etag": "W/\"6aee9080900affa85f1f8d6c2d88622e5ebf851c9f299ee9d98ddc34255c9ac2\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2299,7 +2299,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"c7e18d4c217e20fa9aa1b905cf3cab63ad14eedb511e71090a9b13bce68412f5\"",
+      "etag": "W/\"7a3f57373c242bfc40fa9d946242cd5dee9eb6b2a261b8dd0dc202107f23f667\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2327,7 +2327,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"ad9e0bac1d219c2b684488b76a66fda115554279fdface263eebf63e63f2d17a\"",
+      "etag": "W/\"28b3cf7fcf6fcdf6869a899fb4c3a5351aee18e1c9a618ddbba8f37f1d93529c\"",
       "tag": "mobile-2.37.0",
       "publishedAt": "2026-12-09T02:19:43Z",
       "assets": [
@@ -2360,7 +2360,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"6402fae64394f8a5b09983120a17dc9213bf96070fe40f7a901b3536a49ef9a4\"",
+      "etag": "W/\"4fc30c61525390fbd4368663f2d156a557e62054eb88fe4867035d1939bd2e2c\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2383,7 +2383,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"2afb1fae83052e210c8575c3df214ccd3cb1bdf58fafc189b3df6039e7ec10bd\"",
+      "etag": "W/\"3651048a716ec66c0d777bec0409cccf462f1b8cc9f4585c5b329e789fefe02c\"",
       "tag": "v2.5.10",
       "publishedAt": "2026-11-03T10:04:21Z",
       "assets": [
@@ -2506,7 +2506,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"2f751baf0f692128782b442c02f92bcc0dbc3b57ccb4d2989b8d3d35a5c4b180\"",
+      "etag": "W/\"69571533a5a0543e597374fe66f4db07195e57252146371cf453d99cd8601234\"",
       "tag": "v1.20.4",
       "publishedAt": "2026-12-09T12:14:59Z",
       "assets": [
@@ -2689,7 +2689,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"e537a09532847a01377aad1047692039940411490896d79348405dae92948374\"",
+      "etag": "W/\"2b956447a2bd90eb80f89622ccdd8c2031b744fb2eb33f0b58315c3ff972430f\"",
       "tag": "v2.0.5",
       "publishedAt": "2026-11-20T04:09:45Z",
       "assets": [
@@ -3142,7 +3142,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"6d2c743b5699baaa684c46603f38723721c19f7bf9970f5d0dfec21ac322ed4a\"",
+      "etag": "W/\"3621b5c01fbd761abac4e77fd6b13906a549133a9785fb709644a2cc79c1c7f9\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3160,7 +3160,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"1b571fec60a8566c5dc8f9ef9f01fe3ca5040f6b50787f9f07e4a3c7081ddcca\"",
+      "etag": "W/\"197846d27671a43fbe32523f41bc2bcc9a51c38381665a086d90c31928d5e149\"",
       "tag": "1.4.6",
       "publishedAt": "2026-12-02T01:21:40Z",
       "assets": [
@@ -3258,7 +3258,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"965734b34847e9611f6179651100d1380f847480441e6dafd674fd96859c94f6\"",
+      "etag": "W/\"e9aa8ef442c545c6234273952c57130dcde91e6551094af85e498689b55e48c3\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3271,7 +3271,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"c8237292137906ecd6d3361164b9b24c0fb776ec0d5bf1629fa037162a30e856\"",
+      "etag": "W/\"6c90ac5ff0289a69620e3071d7ad1df1791eaf5f62b0e4b029fa0ec2a067feb6\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3284,7 +3284,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"d4197cd5b771efe33aad086ccb98ac48ebd66b098958f44a89c90b965100183f\"",
+      "etag": "W/\"4ca18c78e5cff49f6e91b81ef761976f850c7f86bc90f94efab910758088e073\"",
       "tag": "v0.9.9.4",
       "publishedAt": "2026-12-09T04:25:50Z",
       "assets": [
@@ -3297,7 +3297,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"dc5385581ef6ed6c2917f840acc413c396d03e0cf5e50f95455bc006ee5b1149\"",
+      "etag": "W/\"0605af70d390387b75224d58c0c98d8766fdb65583d4453cd20f70c29e1a7ba0\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3320,7 +3320,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"dd73da17ffc8bed797445f3c374069661232764cb904a78a0f3ca8daf441b24c\"",
+      "etag": "W/\"f3f341a7fbdcb5f1eff232ede6ccfbd2be8f705b1b885e36e7164b6abc4aa8e9\"",
       "tag": "v0.7.2",
       "publishedAt": "2026-12-11T01:52:00Z",
       "assets": [
@@ -3343,14 +3343,14 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"5b7b882ef8a50cd34ed14d7ed0d0bb71efee7d79e60881b22a49425165ef860a\"",
+      "etag": "W/\"8b3f223537c9bff46cbf3f0a7eb37bab1bdf706617fa582877a865446e14da3e\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"b6bb4c61eb4c59dbde062ced7eed5b8c5f3e61c8fecd40da85b86e5287972e7d\"",
+      "etag": "W/\"13b11a96db992f72973739b070ae937c95bb6cc0556295f7980bc64fd1ee4496\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3368,7 +3368,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"33381dc53fa04aa37553a6ff452a2db3e9557b143513ed18f08db003dcdc12bd\"",
+      "etag": "W/\"7ac1551303d6e9b3c89fbffe8662f49c7d44ac68faffca86269201ec1aa88ff4\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3386,7 +3386,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"39ffb18ed95ab7aabc297eb0a8673d88a16aa23112467d146baac516070ffd99\"",
+      "etag": "W/\"7026bb01d359ec619a2cbeb66f6307c463b728bdbf37fccc0a6cac410a29acd3\"",
       "tag": "26.12.1-1",
       "publishedAt": "2026-12-01T15:12:33Z",
       "assets": [
@@ -3554,7 +3554,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"d433fa1d3fa56cd7d1f0729b679ffc68f354f56fdec591390a2b9dc9774229b4\"",
+      "etag": "W/\"bc43f20cc7fcb27fbe803037855975b40e76018ee184d1a53912d7abdf83cf29\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3567,7 +3567,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"fdd86c21f12628ba9503ab44359822ad245713f1c2ce36fea022696f59f7c6a0\"",
+      "etag": "W/\"02ae5e3b7df397f8bf0099c54cd8d0eccd2b9bab7b738023451f46aa0ff324c6\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -3910,7 +3910,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"bdb298f7a81da5ff9f449cfa7fcb756b9c45d40e66c5f8222c81b8a4328578a0\"",
+      "etag": "W/\"c4f231b573993f32af4f936aba8e79ce19e970d71ee4ef282e4b7f10c0abef1f\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4668,7 +4668,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"d424631de76609beb2b6164277de3a6af8bc2e3347119586facaddf0071fbc93\"",
+      "etag": "W/\"1fb0cc8b4fa62eb4e43813fb80659a22de72bb7c05210160eb8af3c56f496ef0\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4726,7 +4726,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"9f28287f51e7a24fb463717b7144d55e755fd73a731f483f4d2226766bfee77f\"",
+      "etag": "W/\"d2b77143f7bfd1584c7c0da3e52ba5cefb95f8ab13771eb75aa53fb58c70abce\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -4951,99 +4951,99 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"f81ff7d15df788a6017c6a114ae9719c9595b63b36b97bb3cd0d338cf198a862\"",
-      "tag": "v1.280.1",
-      "publishedAt": "2026-12-11T12:29:31Z",
+      "etag": "W/\"65c471427b7f8a31d9d60003710d7fee2c1bbe4a11d83e1efead0d7d8936271f\"",
+      "tag": "v1.280.2",
+      "publishedAt": "2026-12-14T11:13:12Z",
       "assets": [
         {
           "name": "compressed-dist.tgz",
-          "size": 2626697,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/compressed-dist.tgz"
+          "size": 2628246,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/compressed-dist.tgz"
         },
         {
-          "name": "MetaCubeXD-1.280.1-linux-aarch64.pacman",
-          "size": 101665148,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-aarch64.pacman"
+          "name": "MetaCubeXD-1.280.2-linux-aarch64.pacman",
+          "size": 101678128,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-aarch64.pacman"
         },
         {
-          "name": "MetaCubeXD-1.280.1-linux-aarch64.rpm",
-          "size": 98840923,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-aarch64.rpm"
+          "name": "MetaCubeXD-1.280.2-linux-aarch64.rpm",
+          "size": 98848731,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-aarch64.rpm"
         },
         {
-          "name": "MetaCubeXD-1.280.1-linux-amd64.deb",
-          "size": 118850388,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-amd64.deb"
+          "name": "MetaCubeXD-1.280.2-linux-amd64.deb",
+          "size": 118824504,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-amd64.deb"
         },
         {
-          "name": "MetaCubeXD-1.280.1-linux-arm64.AppImage",
-          "size": 136113489,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-arm64.AppImage"
+          "name": "MetaCubeXD-1.280.2-linux-arm64.AppImage",
+          "size": 136117387,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-arm64.AppImage"
         },
         {
-          "name": "MetaCubeXD-1.280.1-linux-arm64.deb",
-          "size": 111459256,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-arm64.deb"
+          "name": "MetaCubeXD-1.280.2-linux-arm64.deb",
+          "size": 111438052,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-arm64.deb"
         },
         {
-          "name": "MetaCubeXD-1.280.1-linux-x64.pacman",
-          "size": 108923024,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-x64.pacman"
+          "name": "MetaCubeXD-1.280.2-linux-x64.pacman",
+          "size": 108944084,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-x64.pacman"
         },
         {
-          "name": "MetaCubeXD-1.280.1-linux-x86_64.AppImage",
-          "size": 137831838,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-x86_64.AppImage"
+          "name": "MetaCubeXD-1.280.2-linux-x86_64.AppImage",
+          "size": 137835795,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-x86_64.AppImage"
         },
         {
-          "name": "MetaCubeXD-1.280.1-linux-x86_64.rpm",
-          "size": 105500087,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-linux-x86_64.rpm"
+          "name": "MetaCubeXD-1.280.2-linux-x86_64.rpm",
+          "size": 105498067,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-x86_64.rpm"
         },
         {
-          "name": "MetaCubeXD-1.280.1-mac-arm64.dmg",
-          "size": 140002457,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-mac-arm64.dmg"
+          "name": "MetaCubeXD-1.280.2-mac-arm64.dmg",
+          "size": 140003562,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-mac-arm64.dmg"
         },
         {
-          "name": "MetaCubeXD-1.280.1-mac-arm64.zip",
-          "size": 135652795,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-mac-arm64.zip"
+          "name": "MetaCubeXD-1.280.2-mac-arm64.zip",
+          "size": 135651958,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-mac-arm64.zip"
         },
         {
-          "name": "MetaCubeXD-1.280.1-mac-x64.dmg",
-          "size": 147452943,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-mac-x64.dmg"
+          "name": "MetaCubeXD-1.280.2-mac-x64.dmg",
+          "size": 147452970,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-mac-x64.dmg"
         },
         {
-          "name": "MetaCubeXD-1.280.1-mac-x64.zip",
-          "size": 143090935,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-mac-x64.zip"
+          "name": "MetaCubeXD-1.280.2-mac-x64.zip",
+          "size": 143090081,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-mac-x64.zip"
         },
         {
-          "name": "MetaCubeXD-1.280.1-win-arm64.exe",
-          "size": 129706497,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-win-arm64.exe"
+          "name": "MetaCubeXD-1.280.2-win-arm64.exe",
+          "size": 129705758,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-win-arm64.exe"
         },
         {
-          "name": "MetaCubeXD-1.280.1-win-x64.exe",
-          "size": 137520867,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-win-x64.exe"
+          "name": "MetaCubeXD-1.280.2-win-x64.exe",
+          "size": 137520164,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-win-x64.exe"
         },
         {
-          "name": "MetaCubeXD-1.280.1-win.exe",
-          "size": 266287533,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-1.280.1-win.exe"
+          "name": "MetaCubeXD-1.280.2-win.exe",
+          "size": 266286107,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-win.exe"
         },
         {
           "name": "MetaCubeXD-mac-arm64.dmg",
-          "size": 140002457,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-mac-arm64.dmg"
+          "size": 140003562,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-mac-arm64.dmg"
         },
         {
           "name": "MetaCubeXD-mac-x64.dmg",
-          "size": 147452943,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.1/MetaCubeXD-mac-x64.dmg"
+          "size": 147452970,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-mac-x64.dmg"
         }
       ],
       "license": "MIT"
@@ -5056,7 +5056,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"001e9aa9cab294da5d3ca0365a4e41456724b2ea5218ded582f3acb21e2693ba\"",
+      "etag": "W/\"ebb4694112929c215ade318cde91024d16e9f83ece4896e948e42adb44ada6ed\"",
       "tag": "v1.6.11",
       "publishedAt": "2026-12-12T23:38:56Z",
       "assets": [
@@ -5114,7 +5114,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"f6770ef58ecd338e6819b09d98e59021397146b7321a32f2e3766584ebec39ed\"",
+      "etag": "W/\"ceb881f51b34613f7a586ea2e7e2dd2c44cc8d51dfcd640831b58e1553ed20bd\"",
       "tag": "v2.5.17",
       "publishedAt": "2026-12-03T12:57:45Z",
       "assets": [
