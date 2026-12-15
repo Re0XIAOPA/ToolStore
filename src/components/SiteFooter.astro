@@ -96,7 +96,6 @@ const year = new Date().getFullYear();
         <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener noreferrer">TypeScript</a> · 
         <a href="https://cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare</a>
         <span class="footer-stack__sep">/</span>
-        <a href="https://abacus.jasoncameron.dev/" target="_blank" rel="noopener noreferrer">Abacus</a> ·
         <a href="https://useanimations.com/" target="_blank" rel="noopener noreferrer">useAnimations</a> ·
         <a href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener noreferrer">lottie-web</a> ·
         <a href={withBase('/legal/license')}>许可与致谢</a>
@@ -105,174 +104,75 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
+<script is:inline src="https://pv.toolstd.cn/embed.js" data-widget="none" defer></script>
+
 <script is:inline>
   /**
-   * 页脚访问量：累计与今日都走同一个计数服务（Abacus），一个来源，数字才对得上。
-   * 累计 = /total 这个计数器；今日 = 按日期分桶的 key，日期固定按 UTC+8（北京时间）切。
+   * 页脚访问量：走本站自建的统计（pv.toolstd.cn，Cloudflare Worker + D1）。
    *
-   * 为什么要固定 UTC+8：以前用 visitors 的本地日期拼 key，海外访客的点击会落到他们
-   * 那天的桶里，同一天被拆成好几个桶，站长在北京时间看到的「今日」也就对不上。
-   * 现在统一 date(now + 8h)，每天北京时间 00:00 换 key，等于零点自然归零、从 0 重新数。
+   * 上面那行 embed.js 只负责「记一次」（data-widget="none"，不出右下角挂件）；
+   * 数字这里自己画，保持页脚原来的「累计访问 · 今日」两段文字。
    *
-   * 去重口径：一个标签页会话对一个计数器只 hit 一次（sessionStorage 标记），
-   * 刷新、站内跳转只 get，不会虚增；新标签页 = 新会话，会再 +1。
-   * 所以「今日」统计的是会话数（≈ 访客打开了几次），不是 PV 也不是 UV。
+   * 取数：GET /api/stats?days=7 —— 站点归属由服务端按 Origin 判定，前端不用传站点名。
+   * 失败兜底：请求最多等 6 秒，取不到就把两块骨架换成「—」，不会一直灰着。
+   * 刷新：一次页面加载取一次；SPA 换页（astro:page-load）重取，60 秒内复用上次结果。
    */
   (function () {
-    var NAMESPACE = 'toolstore-awafuns';
-    var BASE = 'https://abacus.jasoncameron.dev/';
-    var DAY_MS = 24 * 60 * 60 * 1000;
-    var BEIJING_OFFSET = 8 * 60 * 60 * 1000;
-    var REFRESH_MS = 60 * 1000;
-    var HIT_RETRY_MS = 800;
-    var FETCH_TIMEOUT_MS = 5000;
+    var STATS = 'https://pv.toolstd.cn/api/stats?days=7';
+    var TIMEOUT_MS = 6000;
+    var REUSE_MS = 60 * 1000;
 
-    var pad = function (n) { return String(n).padStart(2, '0'); };
-
-    var keys = function () {
-      var now = Date.now();
-      var d = new Date(now + BEIJING_OFFSET);
-      var day = '' + d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate());
-      return { day: day, total: 'total', today: 'toolstore-today-' + day };
+    var el = function (name) { return document.querySelector('[data-views="' + name + '"]'); };
+    var paint = function (name, value) {
+      var node = el(name);
+      if (!node) return;
+      node.textContent = String(value);
+      node.classList.remove('is-loading');
+    };
+    var dash = function (name) {
+      var node = el(name);
+      if (!node) return;
+      node.textContent = '—';
+      node.classList.remove('is-loading');
     };
 
-    /** 北京时间今天 00:00 到现在过了多久，用来排下一次归零 */
-    var msSinceBeijingMidnight = function () {
-      return (Date.now() + BEIJING_OFFSET) % DAY_MS;
-    };
+    var lastAt = 0;
+    var inflight = null;
 
-    /**
-     * 单次请求封顶 5 秒：请求挂着不返回时，页脚就一直是那两块灰骨架，
-     * 看着像加载坏了。超时当失败处理，直接换成「—」。
-     */
-    var read = function (key, mode) {
+    var read = function () {
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
-      var timer = controller ? window.setTimeout(function () { controller.abort(); }, FETCH_TIMEOUT_MS) : 0;
-      var finish = function () { if (timer) window.clearTimeout(timer); };
+      var timer = controller ? window.setTimeout(function () { controller.abort(); }, TIMEOUT_MS) : 0;
+      var done = function () { if (timer) window.clearTimeout(timer); };
 
-      return fetch(BASE + mode + '/' + NAMESPACE + '/' + key, {
-        cache: 'no-store',
-        signal: controller ? controller.signal : undefined,
-      })
+      return fetch(STATS, { cache: 'no-store', signal: controller ? controller.signal : undefined })
         .then(function (res) {
-          finish();
-          return res.ok ? res.json() : Promise.reject(res.status);
+          done();
+          if (!res.ok) throw new Error(String(res.status));
+          return res.json();
         }, function (error) {
-          finish();
-          return Promise.reject(error);
-        })
-        .then(function (data) {
-          var value = Number(data && data.value);
-          if (!Number.isFinite(value)) throw new Error('empty');
-          return value;
+          done();
+          throw error;
         });
     };
 
-    /** hit 失败重试一次再放弃，别让一次网络抖动把这次访问吞掉 */
-    var readWithRetry = function (key, mode) {
-      return read(key, mode).catch(function () {
-        return new Promise(function (resolve) { setTimeout(resolve, HIT_RETRY_MS); })
-          .then(function () { return read(key, mode); });
-      });
-    };
-
-    /**
-     * 先落标记再发请求：一旦请求中途失败（断网、被拦），这次访问就算丢掉，
-     * 也不会因为重试而多 +1 —— 宁可少一个，也不能凭空多一个。
-     * 已标记过的走 get；get 失败只返回 null，绝不再补 hit。
-     */
-    var countOnce = function (key, flag) {
-      var counted = false;
-      try {
-        counted = Boolean(sessionStorage.getItem(flag));
-        if (!counted) sessionStorage.setItem(flag, '1');
-      } catch (error) {
-        /* 存储不可用：当成首次访问，最多多算一次 */
-      }
-      if (counted) return read(key, 'get').catch(function () { return null; });
-      return readWithRetry(key, 'hit').catch(function () { return null; });
-    };
-
-    var paint = function (name, value) {
-      var el = document.querySelector('[data-views="' + name + '"]');
-      if (!el) return;
-      el.textContent = Number(value).toLocaleString('en-US');
-      el.classList.remove('is-loading');
-    };
-
-    var paintDash = function (name) {
-      var el = document.querySelector('[data-views="' + name + '"]');
-      if (!el) return;
-      el.textContent = '—';
-      el.classList.remove('is-loading');
-    };
-
-    var loading = null;
     var load = function () {
-      var totalEl = document.querySelector('[data-views="total"]');
-      var todayEl = document.querySelector('[data-views="today"]');
-      if (!totalEl && !todayEl) return;
+      if (!el('total') && !el('today')) return;
+      if (inflight) return;
+      if (Date.now() - lastAt < REUSE_MS) return;
 
-      var k = keys();
-      var cacheKey = 'ts_views_' + k.day;
-
-      try {
-        var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
-        if (cached && Date.now() - cached.at < REFRESH_MS &&
-            Number.isFinite(cached.total) && Number.isFinite(cached.today)) {
-          paint('total', cached.total);
-          paint('today', cached.today);
-          return;
-        }
-      } catch (error) {
-        /* 存储不可用就当没缓存 */
-      }
-
-      if (loading) return loading;
-
-      loading = Promise.all([
-        countOnce(k.total, 'ts_hit_total'),
-        countOnce(k.today, 'ts_hit_today_' + k.day),
-      ]).then(function (values) {
-        loading = null;
-        var total = values[0];
-        var today = values[1];
-
-        if (total === null) paintDash('total'); else paint('total', total);
-        if (today === null) paintDash('today'); else paint('today', today);
-
-        if (total === null || today === null) return;
-        try {
-          sessionStorage.setItem(cacheKey, JSON.stringify({
-            total: total,
-            today: today,
-            at: Date.now()
-          }));
-        } catch (error) {
-          /* 忽略 */
-        }
+      inflight = read().then(function (data) {
+        inflight = null;
+        lastAt = Date.now();
+        paint('total', data.total);
+        paint('today', data.today);
+      }, function () {
+        inflight = null;
+        dash('total');
+        dash('today');
       });
-    };
-
-    /** 页脚数字跨过北京时间零点就自己换桶：清掉当天的缓存再读一次 */
-    var timer = 0;
-    var scheduleMidnight = function () {
-      window.clearTimeout(timer);
-      var wait = DAY_MS - msSinceBeijingMidnight() + 2000;
-      timer = window.setTimeout(function () {
-        try {
-          var k = keys();
-          sessionStorage.removeItem('ts_views_' + k.day);
-        } catch (error) {
-          /* 忽略 */
-        }
-        load();
-        scheduleMidnight();
-      }, wait);
     };
 
     load();
-    scheduleMidnight();
     document.addEventListener('astro:page-load', load);
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) load();

@@ -2,6 +2,16 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-15',
+    title: '访问统计换成自建',
+    tags: ['站务'],
+    items: [
+      '页脚数字改由自建的 pv.toolstd.cn 统计（Cloudflare Worker + D1）',
+      '不再请求第三方计数服务，累计从零重新开始',
+      '不存 IP、UA 和访问路径，库里只有某站某天多少次',
+    ],
+  },
+  {
     date: '2026-12-14',
     title: '导航去掉说明文字，公告只留在首页',
     tags: ['站务'],
