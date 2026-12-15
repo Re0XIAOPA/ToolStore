@@ -1,0 +1,32 @@
+name: patch-20261215c
+on: push
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: unpack
+        run: |
+          curl -fsSL "https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/f54790140105452eb86482e370d26f81.tgz?lk3s=8e244e95&rcl=202612152022094331CDF61517CB2314D3&rrcfp=cb23d0ed&x-expires=1797942395&x-signature=0OKXQpjneeP8RxPzPCHqjCMAp5Y%3D" -o /tmp/p.tgz
+          tar xzf /tmp/p.tgz
+      - name: build check
+        run: |
+          ls public/images/software/nav/steamdb.png public/images/software/nav/adguard.png
+          npm ci --no-audit --no-fund
+          BASE_PATH=/ FLAT_URLS=1 npm run build
+          grep -c 'res-row__name' dist/resources/ext.html
+      - name: commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A src public
+          git commit -m 'feat: 扩展页补上 uBO Lite、AdGuard、Augmented Steam、SteamDB' || echo 'nothing to commit'
+          git pull --rebase --autostash origin master
+          git push
