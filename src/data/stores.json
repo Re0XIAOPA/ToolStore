@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T04:56:44.785Z",
+  "generatedAt": "2026-12-16T15:17:18.911Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -27,10 +27,10 @@
     },
     "1442620678": {
       "id": "1442620678",
-      "version": "6.0.1",
+      "version": "6.1.0",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-11-19",
+      "releasedAt": "2026-12-15",
       "url": "https://apps.apple.com/us/app/surge-6/id1442620678"
     },
     "1443988620": {

@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-16T03:39:35.815Z",
+  "generatedAt": "2026-12-16T15:17:18.281Z",
   "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"0c9bb35f97d4cf83c246d5230e86682efe33df8a454b6ad1301c72aceed8267d\"",
+      "etag": "W/\"7894e2638ce619743b571d341b47d3408f7e988a85161a1f5973448d09639b23\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -654,7 +654,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"8643c524dd1fdb742179f871983618a78a34841aad748f100cac8110d5116f4b\"",
+      "etag": "W/\"d4166c525c34d52229529704e9df38c56187096b75355467e24d7e40c6c9d338\"",
       "tag": "v2.11.38",
       "publishedAt": "2026-12-12T09:38:44Z",
       "assets": [
@@ -692,7 +692,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"e06ebc715d543022df337ded3980bbd74fb4cd4d6df7d58a98aedb234e1111ab\"",
+      "etag": "W/\"8795630cec512a9e20f364097d934f399bb7840df5b23db253cfb174c018a6bc\"",
       "tag": "v0.9.6",
       "publishedAt": "2026-12-15T10:39:25Z",
       "assets": [
@@ -785,7 +785,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"13a543b6619eb36945a2d052dd5e3661961eb17e3bfef5cd10e290d0859aa5dd\"",
+      "etag": "W/\"8f012412aa8ed2655cff26de8205f51963a45714db4f752f71c22e8941dad023\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -888,7 +888,7 @@
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"15d5ad9b1e0716e5cdf15967d8d94c7c3a965a9d81d9ecba17a67c03bb5c3c56\"",
+      "etag": "W/\"efb788edd7e6e452d073aa8c829d381635a79fb53aafa509181ef78d5901c385\"",
       "tag": "v1.2.28.3100",
       "publishedAt": "2026-12-13T10:06:37Z",
       "assets": [
@@ -946,7 +946,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"38a7fda5867b3188ba6b47399dbccc7ae4af2443f76c91ae5c40101167147992\"",
+      "etag": "W/\"4ff50abe1fafa9b76868a024b92d0b92efa07b317a2fbda840584f766dbfa9fc\"",
       "tag": "v1.0.34.2003",
       "publishedAt": "2026-12-07T05:34:48Z",
       "assets": [
@@ -1004,7 +1004,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"85f0d202e662dced35ef3cdcf0550bff861c9b75b4e01770c5eae29b1faa786a\"",
+      "etag": "W/\"1bc9877e0510878e1eef7b0daa77bf5ea3e32a1a81cb22f3298accaba3556e51\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1217,7 +1217,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"0792bad0777622f35f3fd2f47bb584426915bf072d3b1413ca30085176fa6ec2\"",
+      "etag": "W/\"04461c33611df0a8524bba73f7420bc8baa724c5e48e21ab6e9b31bc5f2eafcf\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1330,7 +1330,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"cc2c05fd1bad6d9f0b9afbe629006da352f2e39f510fb7c7c18e45eb63492ad9\"",
+      "etag": "W/\"9210ff249470a0361447fa3c0261b27c057667d9883ba9faf8919e2954b2f7ee\"",
       "tag": "v1.14.9",
       "publishedAt": "2026-12-11T00:53:01Z",
       "assets": [
@@ -2178,7 +2178,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"d77f8b7418ab8f8dd7de079a75438e5f8cf26986b1d70e6cf02ce68c75d02207\"",
+      "etag": "W/\"460c94098f15a4796455a7c6294d7d37bd52aefc8bce5530a091248865346127\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2226,7 +2226,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"ccf3e733be9ed07e50043182b18d1000c4c867a0115073a6f03170db7abd028a\"",
+      "etag": "W/\"b5b2adc44172877ed36fdcab163107dd65e28b03ed459203c58da35db12c22f3\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2269,7 +2269,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"b4bea87b33f2bca006e287e576d4dbeceb2fe0a56d7a508fd94f19064ae29f4f\"",
+      "etag": "W/\"2b822ad97e7a025ee2869f67b6e6635823c49dae0553d3ff0b96193369a8a7be\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2297,7 +2297,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"b7dc56a3d8c5ed236563f8b694254ed91a7e5ee80d86e9f1345c48aef8cec063\"",
+      "etag": "W/\"22f92f151c40ddf928a93199abd92bfb1a3cee21d63e0e7ec022415aee642e70\"",
       "tag": "mobile-2.37.0",
       "publishedAt": "2026-12-09T02:19:43Z",
       "assets": [
@@ -2330,7 +2330,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"71a7002d1f25a4227d99a52f724dd57a26f7e1ed63cc812d80a87bc2287825a5\"",
+      "etag": "W/\"577c0967758f918f55befa49ec011bcb40119b17eee6f71f6fd4ce3a1666dc0d\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2353,7 +2353,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"7b22ea850a221426e02fdfd95721bcd12621109aadf9f7ee04e9f5577ef22759\"",
+      "etag": "W/\"6e9b0a3b16cf9666ab5968052222f97a1f9f3dfb216bdfb7eba8aea796a4d362\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2476,7 +2476,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"79ac663698a330e8798529133a8b6df0e531026885cce0e0ebd9b90b21456b26\"",
+      "etag": "W/\"f96d57daa9faff9f4297fe81a3529716725164f38809f44e952f3085797f5150\"",
       "tag": "v1.20.4",
       "publishedAt": "2026-12-09T12:14:59Z",
       "assets": [
@@ -2659,7 +2659,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"b3b98a90b079dfc8197d562a2a85a38b972f099dc84c8278f315774806685077\"",
+      "etag": "W/\"525b86971bf5ec2ea067f636812d7660aac20133addae273bdeef191a1c2da78\"",
       "tag": "v2.0.5",
       "publishedAt": "2026-11-20T04:09:45Z",
       "assets": [
@@ -3112,7 +3112,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"f8f60c61b854bf8f0d26e41fdd287edf7401a2d8abe3c40edde1e70258b935ca\"",
+      "etag": "W/\"34e14088bf8d2b33322eb6bc728a4147ff3ed4b8c1dc116ab403e40c9e0a975e\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3130,7 +3130,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"79bff3418b6ce9bf84825a398a1a4bbbd94660e2fad7be5f26f2e52eff0b8aae\"",
+      "etag": "W/\"72953ee2c19f59c2ef4eccdb508e35b7140b7f86b2ad24b41bba7e0762eb89b4\"",
       "tag": "1.4.6",
       "publishedAt": "2026-12-02T01:21:40Z",
       "assets": [
@@ -3228,7 +3228,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"48cf6bb69d3009aef05f72f07dc393c1ad914800cc79ff2c3818e85ec6c54b4b\"",
+      "etag": "W/\"78bbfe6535c5e538a6eb9b19ff9be2157e4c0a54febb78eea4ba88421daa0736\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3241,7 +3241,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"4c8daead4ce09a70bae1b173a68ebca1b11b7c0ed26d077d30df2b98d60edae5\"",
+      "etag": "W/\"365f9ab363f1dd51a32c2ae8e6616126ea31aef1d7b77f1aeffc680df027e576\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3254,7 +3254,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"10f6cd63f95f4e0c96a6ee521859111dfea873b7a72e976c44dfd852e56747c6\"",
+      "etag": "W/\"6e87f1d125096ba838ce1a09186f70c83f64fb94e50396405cda64bcd060aac7\"",
       "tag": "v0.9.9.4",
       "publishedAt": "2026-12-09T04:25:50Z",
       "assets": [
@@ -3267,7 +3267,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"1ddd25f1cd61b1cb0ac52b9c7e7fbce19c640c32e6ec8900e4b0f4617588f3f9\"",
+      "etag": "W/\"547771cb3eb72497cd877813a059751f2688b41d9778090b3311eed40bb64f76\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3290,7 +3290,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"88cc6ba07a6a0ff845e151b5d08aa34be398beab0ef7d4eaec19bde6019e32d8\"",
+      "etag": "W/\"c8cadf3d35b557600dbc7014d6a798ab6a3f3cd0486c2694566619fa099681f3\"",
       "tag": "v0.7.2",
       "publishedAt": "2026-12-11T01:52:00Z",
       "assets": [
@@ -3313,14 +3313,14 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"8ad75e2c49cf4d0125b09534411f5b870cfc591fb2d668073f7d7c516c9b5fcf\"",
+      "etag": "W/\"0c686007c5e01500756cfaa6b7f2a9a591419e5a8b2b532ed91ca604a1831af9\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"8caf7e3105e2def312ce0ece7019c1f7975a41a2715ec484380b8a55062240da\"",
+      "etag": "W/\"342af861382f8081d48cdff8fd3e762b9672e3bbe9145ee9a226deb6750902d2\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3338,7 +3338,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"716a3d7683f1d3c84ad3ed7c8c0fafda5e5162f9cf2bb101052986fcf1d771db\"",
+      "etag": "W/\"45dc06f3e1178f2494c7177d5469b952ee48c51a419de4ea83afb932ddfa7da9\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3356,7 +3356,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"3cfdd65a3996dcffb82c3441c88ab2a098864b6123f4c270d1f92d6bdeff444e\"",
+      "etag": "W/\"df13d88de19cf6fcd769a6a78f9d32c4c7832a40b68009a8be9184a6187ffee7\"",
       "tag": "26.12.1-1",
       "publishedAt": "2026-12-01T15:12:33Z",
       "assets": [
@@ -3524,7 +3524,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"bba2fbf70ee8dbff8db60b4b46fb789a9dbc76f681277b08b2e92bf762bdbb28\"",
+      "etag": "W/\"66151900a8da29d531707f6e256589a70c707f3fae4be3eaa723f7b77671aac8\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3537,7 +3537,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"b95e685bc04abf4ebd967273741966bd74fe7be4f3760e42c965811eb0829cb7\"",
+      "etag": "W/\"119f8521bcc3e73b3f5173f79fed51eb9d984cce6eef53ea927a297fc2bfcc49\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -3880,7 +3880,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"ac15b2f915c3a128142988a35af435a3845b12d68fa32e3420d801b970d96cde\"",
+      "etag": "W/\"666bc2365c37209c3324909713ee98da1cb4a9974a6e3436d496d3f9be51eeb5\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4638,7 +4638,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"fac0243abd203d4f523fb2790b17f56479242e32b7e55c1f85b8c1b06a2e3568\"",
+      "etag": "W/\"96c31c99edb857ed620dae9dbf96a07da82cb4c81848aafc937f3296fb4cdb4b\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4696,7 +4696,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"4cfce3812dcb6d271d6b63922c0dc9b64571d12f750a3a007d358db173205131\"",
+      "etag": "W/\"fa5144f5ef06e3f9f061aa40a33b3998455dad476ba5640749eb643abd5f12aa\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -4921,7 +4921,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"e21153e73a1c1226c09691c9e37cdf3f3b9c1f64855d6b15c0005f336323013f\"",
+      "etag": "W/\"2d089cda9b247969cc410b928c441b7a43fcba8a0b47ddb7aa8a43fc52a3fc91\"",
       "tag": "v1.280.2",
       "publishedAt": "2026-12-14T11:13:12Z",
       "assets": [
@@ -5026,7 +5026,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"78edaeeeae3a3c651236aeb623b41e9d8dd4ad650e983ae19c1b15516d509e6b\"",
+      "etag": "W/\"05ec5760892a9cab196e5e7d9d84990b660f028775e015381e5887e0c26afa3a\"",
       "tag": "v1.6.11",
       "publishedAt": "2026-12-12T23:38:56Z",
       "assets": [
@@ -5084,7 +5084,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"68f1790bb79200176b3f8ec5a50d9848252f4fb58e9a0f80cf903ced5478dda4\"",
+      "etag": "W/\"d1a6080d7ef6aa1143f8de4caf11cbbf7ad3a61d7fd0e506d6787671acd362a7\"",
       "tag": "v2.5.17",
       "publishedAt": "2026-12-03T12:57:45Z",
       "assets": [
