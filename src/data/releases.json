@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-17T05:37:55.594Z",
+  "generatedAt": "2026-12-17T15:01:20.692Z",
   "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"e97bb410593b7520784eef607ae07499f58612ad25a3c25d00fed5b903268961\"",
+      "etag": "W/\"eb292fb8fc32cbe14fbe28fe6fc70e5df6c983372d5a67e697a7cadd14419e4a\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -654,7 +654,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"ec80ca70bdb3e7d234519a2cc73d085770ee3b9d44df537577225ddbaa216332\"",
+      "etag": "W/\"6526e91d1af62e0f5fd36c0748582a6ed3c9ab07a08c23db49aa9aeb7514b6bd\"",
       "tag": "v2.11.38",
       "publishedAt": "2026-12-12T09:38:44Z",
       "assets": [
@@ -692,7 +692,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"8bfd820bfb9d6d0d98e475b7e14dc138524c7fb499641e2092435045be1fa6f5\"",
+      "etag": "W/\"6b6d8ea5a93e341a8d5966fc759aeda74932bf66bcf5fa801c338f7f983bef85\"",
       "tag": "v0.9.6",
       "publishedAt": "2026-12-15T10:39:25Z",
       "assets": [
@@ -785,7 +785,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"e36728e626c8e5eaf058620f61b18693a5b49e66ad5364ee545c1a50d9303337\"",
+      "etag": "W/\"e389f984f2bd6bc756894ce7d5ee85da93f37caa72155a8bd896e6f3d445ff3e\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -888,7 +888,7 @@
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"1251c13af63612f86b004694165908da485a8fe0db7d6431e86027f9b1fa04c5\"",
+      "etag": "W/\"1a11f64ca186801c6be25f500ad4be7af89bceec9dc2372b65a8825ca0dc0702\"",
       "tag": "v1.2.28.3100",
       "publishedAt": "2026-12-13T10:06:37Z",
       "assets": [
@@ -946,7 +946,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"e1d72eb2545004b8e322e64c7947377291ad6c38eca7506c318cee7b030ed55b\"",
+      "etag": "W/\"90a0f19f1238161e9f5c887e003010ed0c9230776796a596f45ad1d38cc015ed\"",
       "tag": "v1.0.34.2003",
       "publishedAt": "2026-12-07T05:34:48Z",
       "assets": [
@@ -1004,7 +1004,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"8bb559b7988f724db850864d1cdd0dbe72d02670f7d65350331591f77fc4d411\"",
+      "etag": "W/\"c34a62f681b82a5233f37fd9650d12af3ed7b1f19dcea22f31dd574b8dfce8a3\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1217,7 +1217,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"bfed2a0eba3239fbf3cb83a2a4ed24f4d496d28e087fb9c9e0cdc18ea1c91f72\"",
+      "etag": "W/\"ee5b26c95f3d203a543dbf15fea3caca6eff7ac801a7bfd9562195aad5de6f92\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1330,7 +1330,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"848cfad59caa79d96e35497f3662654ff0532f68263c40d39799573bad2abfa3\"",
+      "etag": "W/\"a74e6af0ef9ce76276e7bbe4e8166c13935fc0a350a65b5f59a66a0be490accd\"",
       "tag": "v1.14.9",
       "publishedAt": "2026-12-11T00:53:01Z",
       "assets": [
@@ -2178,7 +2178,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"ff85712e2b9aa664faf99bcf5856742797ddf2851f0fbb0430654b53f7e499f0\"",
+      "etag": "W/\"6120dd9dc284ba1372482acf7abc8702a5f8599874cd2a895524db6b557bc5f5\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2226,7 +2226,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"9c02c001414a45b829e0eaa557417176ac25c3033b9beefc26c655a9b030c397\"",
+      "etag": "W/\"430ef45f128e4c3fa9f1ce7cdf3f6cd66f45d2427b453eaacf55594ae1384ad9\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2269,7 +2269,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"0a1c914077b21d2859534f0fe80ca9d6072bab9137758582185c2e4a8f0fd586\"",
+      "etag": "W/\"a520ea81e8120c1e9a1a1c585a731f6f4a874d0b16925810c000f479e507ab66\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2297,7 +2297,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"487802efa4f5d2d7b224609f48164081f7a60496d5794ae070342287a93dee5d\"",
+      "etag": "W/\"e6954563c07ed48c87f83b4013c21b608cdc53fc5403103f2dec6a3d37508de7\"",
       "tag": "mobile-2.37.0",
       "publishedAt": "2026-12-09T02:19:43Z",
       "assets": [
@@ -2330,7 +2330,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"d74c72bff7e72d497a8b3906faac44c2b5ceda02f1eae70920c82089b72ce48f\"",
+      "etag": "W/\"17b32918acf5a31225db808d8e1e0315ece21d5f12d00e5810795c3cb5fe860b\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2353,7 +2353,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"e4b7ff61ef0d8ee20fd3f2f8baecdc7306ae76d6ca74a7a220e9fab914d46508\"",
+      "etag": "W/\"cdbd91209007e16c831291e81192c73467b064b7b82eb11b51330ce36e80772f\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2476,7 +2476,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"1513c26a14a3ad481343f95c55d74417bf37d032415475c633dc4889d9cf3bc5\"",
+      "etag": "W/\"5abd66eafd17644f9dc2fe534c4b17c7e295e212c2a94371fc43129763474428\"",
       "tag": "v1.20.4",
       "publishedAt": "2026-12-09T12:14:59Z",
       "assets": [
@@ -2659,7 +2659,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"a16ba0eb5240d88c5c544a60e4362b9b9f886b08df1f464a504c0dd4f130c79e\"",
+      "etag": "W/\"a1d624858f3dece99aabcfc83bbf3c1f6f4ce6b24bd7ee44204ecc8b38af5ead\"",
       "tag": "v2.0.5",
       "publishedAt": "2026-11-20T04:09:45Z",
       "assets": [
@@ -3112,7 +3112,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"504fa15f191fbb2c172cff9914d169100807acedc59e9e9477304b0d99873913\"",
+      "etag": "W/\"7c57be53e2835a9dfe4d7c6fb272828cae985b86eb21a7473e72c014a2adfbe2\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3130,7 +3130,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"afccef018b5b3dae3207c0c561d3cc138a46fe641787979a0f1bcc259adeefb7\"",
+      "etag": "W/\"431f4105b28aba006258b6ba724ad8fd8f74f308fc94330e256acb5f86f94371\"",
       "tag": "1.4.7",
       "publishedAt": "2026-12-17T04:05:17Z",
       "assets": [
@@ -3208,7 +3208,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"a42b6fb06feeda23ec4c934f98028226119427e79658e038253ab63b6d69b129\"",
+      "etag": "W/\"29e357c27047ea0aa8e7c710f97281efe84d0a405c3b1cd5161ccea270d756b4\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3221,7 +3221,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"a7cd5fa2a2bb15c6ca0590dfb0482e5ec2eefe97d66a11f23ab408df511edbfc\"",
+      "etag": "W/\"148e6f3f6ad124d566e271c356e56009504092702c189ccd0a28703049e41d11\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3234,7 +3234,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"3467d63f5047231b615515f534ef775412023f32c049981a6ef346f8102e19c3\"",
+      "etag": "W/\"d8004f08d5bbe0aabf0a7e62a993d11ae01e5e264fc44b0fb8d3456ee41a02bb\"",
       "tag": "v0.9.9.4",
       "publishedAt": "2026-12-09T04:25:50Z",
       "assets": [
@@ -3247,7 +3247,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"83e76c9bb95de007951766addbec26cbec0f2188a25d49871e5ff28f03ff44e5\"",
+      "etag": "W/\"e1bfc7302ccb8bedb6180714c535ddd766ea97dca9523267407aaf1ef092106b\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3270,37 +3270,37 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"e23935d55e227fa4f9b29bb1206a460522e07b517a8af29e76087bdc45452137\"",
-      "tag": "v0.7.2",
-      "publishedAt": "2026-12-11T01:52:00Z",
+      "etag": "W/\"6f92027a96b23508541e4c2efc5e5f414d31f9235f95dfa1a3c41c1e09c0442e\"",
+      "tag": "v0.7.3",
+      "publishedAt": "2026-12-17T07:06:10Z",
       "assets": [
         {
-          "name": "ArkClash-0.7.2-tablet-pc-unsigned.hap",
-          "size": 51283902,
-          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.2/ArkClash-0.7.2-tablet-pc-unsigned.hap"
+          "name": "ArkClash-0.7.3-ohos-arm64-unsigned.hap",
+          "size": 51515428,
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.3/ArkClash-0.7.3-ohos-arm64-unsigned.hap"
         },
         {
-          "name": "ArkClash-0.7.2-unsigned.hap",
-          "size": 51283974,
-          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.2/ArkClash-0.7.2-unsigned.hap"
+          "name": "ArkClash-0.7.3-ohos-tablet-2in1-arm64-unsigned.hap",
+          "size": 51515298,
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.3/ArkClash-0.7.3-ohos-tablet-2in1-arm64-unsigned.hap"
         },
         {
           "name": "SHA256SUMS",
-          "size": 202,
-          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.2/SHA256SUMS"
+          "size": 222,
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.3/SHA256SUMS"
         }
       ],
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"5a8b819d0a27f0ad2846a94d7bd5e866289bccf838cbb27e9558e61c8de74125\"",
+      "etag": "W/\"5018cdd9220ddb7aa9c1853923ae546a89d25922db8e27eb4d3e52d99cea9316\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"8e17c1cf9d1091c98ab47e864c99e8d2c50117a6c6406c9af61aeb391b23a363\"",
+      "etag": "W/\"b898a5986c6213151b59ace832baa9c359e8b59cba8cce4b735455901b262061\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3318,7 +3318,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"f0679f4e264f80690479c68979d68a7f5c2a2554d683a4eeabade253d02b5665\"",
+      "etag": "W/\"630bc7d3e188a48304877bd7bc3002e0eb2140283b03c8bc0d28038d77aaedc4\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3336,7 +3336,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"44366fbdfc70dd0ca61440b7cefbffdc7726ff86b00ccd9abc96e749a5c4d455\"",
+      "etag": "W/\"192385eb2832353e1a1ed6461e65d4d1c488f3dd888b1db032cd3d32d56a786b\"",
       "tag": "26.12.1-1",
       "publishedAt": "2026-12-01T15:12:33Z",
       "assets": [
@@ -3504,7 +3504,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"841207af9bf41ddb1e672912884c52b981affce8472602124a9730447475283b\"",
+      "etag": "W/\"fd31fdfff0a7e30736725de8bc9b6badbb8bbc78a25aafccf692fb0d9190c0e2\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3517,7 +3517,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"71bb3dc15bb281b5f4753822ec07006c2b089cd0b9461fee0b04092c82f2b4ce\"",
+      "etag": "W/\"73214940fcb1bf437c799b9e0f93b8b99b92d5b5a44b76fb04a8044ff944e36c\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -3860,7 +3860,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"9478a70214c8fbfee0b3a1693529c05f974a34eafa83997c5785224c9b076423\"",
+      "etag": "W/\"9b14e468d7e455fbac64cc813b926842d5c3dbf6e891527205c0d25aa3defe9b\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4618,7 +4618,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"b12d0a317850884eede2b24b1fbc1c30323159b178746e3e80a633b5260f0187\"",
+      "etag": "W/\"0f7d03ce5bd1c62ab3b1d4445d6b21c192b8ab2a01bddd34a26f939fd078d199\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4676,7 +4676,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"254d573153f0ba2779900f1957319f372a253da4291ec3a6105e854f1db491db\"",
+      "etag": "W/\"fff62e2ffa744d5f6cc195a9248ad1e3667ad0ce63ce9be6bcb1a93452a9df54\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -4901,7 +4901,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"2d0fc9a189106ce057ede3e92b6a5301e85962cb20da31a0b383a4c0aa205ffb\"",
+      "etag": "W/\"5f7821d28b1bae2891dee3a6c08e6acc61fb754d94d6faaa931e66d31d1ba7aa\"",
       "tag": "v1.280.2",
       "publishedAt": "2026-12-14T11:13:12Z",
       "assets": [
@@ -5006,7 +5006,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"4ad85f90633e3e9d2f45b025eef2b29911754a32e2b6470b03cd39140d1191d7\"",
+      "etag": "W/\"e5b4821b734c97ab2801c213f5ec7c3632c6b9e4b3667ee4b23c15178266a6f6\"",
       "tag": "v1.6.11",
       "publishedAt": "2026-12-12T23:38:56Z",
       "assets": [
@@ -5064,569 +5064,569 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"d66feb4f31ab4b71a1ff56988e207ba9fc148afc0f63327e0d657dd2feec1c41\"",
-      "tag": "v2.5.17",
-      "publishedAt": "2026-12-03T12:57:45Z",
+      "etag": "W/\"8f58e1cf416048c49d79b8bfa2873baf6f5627c76a3352729683dec889845fe1\"",
+      "tag": "v2.5.18",
+      "publishedAt": "2026-12-17T12:18:11Z",
       "assets": [
         {
-          "name": "installer_alpine_arm64_2.5.17.apk",
-          "size": 32319201,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_arm64_2.5.17.apk"
+          "name": "installer_alpine_arm64_2.5.18.apk",
+          "size": 32382406,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_arm64_2.5.18.apk"
         },
         {
-          "name": "installer_alpine_arm64_2.5.17.apk.sha256.txt",
+          "name": "installer_alpine_arm64_2.5.18.apk.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_arm64_2.5.17.apk.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_arm64_2.5.18.apk.sha256.txt"
         },
         {
-          "name": "installer_alpine_armv7_2.5.17.apk",
-          "size": 33201850,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_armv7_2.5.17.apk"
+          "name": "installer_alpine_armv7_2.5.18.apk",
+          "size": 33303116,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_armv7_2.5.18.apk"
         },
         {
-          "name": "installer_alpine_armv7_2.5.17.apk.sha256.txt",
+          "name": "installer_alpine_armv7_2.5.18.apk.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_armv7_2.5.17.apk.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_armv7_2.5.18.apk.sha256.txt"
         },
         {
-          "name": "installer_alpine_loongarch64_2.5.17.apk",
-          "size": 32878541,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_loongarch64_2.5.17.apk"
+          "name": "installer_alpine_loongarch64_2.5.18.apk",
+          "size": 32884085,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_loongarch64_2.5.18.apk"
         },
         {
-          "name": "installer_alpine_loongarch64_2.5.17.apk.sha256.txt",
+          "name": "installer_alpine_loongarch64_2.5.18.apk.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_loongarch64_2.5.17.apk.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_loongarch64_2.5.18.apk.sha256.txt"
         },
         {
-          "name": "installer_alpine_riscv64_2.5.17.apk",
-          "size": 33158475,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_riscv64_2.5.17.apk"
+          "name": "installer_alpine_riscv64_2.5.18.apk",
+          "size": 33209188,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_riscv64_2.5.18.apk"
         },
         {
-          "name": "installer_alpine_riscv64_2.5.17.apk.sha256.txt",
+          "name": "installer_alpine_riscv64_2.5.18.apk.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_riscv64_2.5.17.apk.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_riscv64_2.5.18.apk.sha256.txt"
         },
         {
-          "name": "installer_alpine_x64_2.5.17.apk",
-          "size": 34718813,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_x64_2.5.17.apk"
+          "name": "installer_alpine_x64_2.5.18.apk",
+          "size": 34784813,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_x64_2.5.18.apk"
         },
         {
-          "name": "installer_alpine_x64_2.5.17.apk.sha256.txt",
+          "name": "installer_alpine_x64_2.5.18.apk.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_x64_2.5.17.apk.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_x64_2.5.18.apk.sha256.txt"
         },
         {
-          "name": "installer_alpine_x86_2.5.17.apk",
-          "size": 33315017,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_x86_2.5.17.apk"
+          "name": "installer_alpine_x86_2.5.18.apk",
+          "size": 33398194,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_x86_2.5.18.apk"
         },
         {
-          "name": "installer_alpine_x86_2.5.17.apk.sha256.txt",
+          "name": "installer_alpine_x86_2.5.18.apk.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_alpine_x86_2.5.17.apk.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_alpine_x86_2.5.18.apk.sha256.txt"
         },
         {
-          "name": "installer_archlinux_arm64_2.5.17.pkg.tar.zst",
-          "size": 30350692,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_arm64_2.5.17.pkg.tar.zst"
+          "name": "installer_archlinux_arm64_2.5.18.pkg.tar.zst",
+          "size": 30450954,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_arm64_2.5.18.pkg.tar.zst"
         },
         {
-          "name": "installer_archlinux_arm64_2.5.17.pkg.tar.zst.sha256.txt",
+          "name": "installer_archlinux_arm64_2.5.18.pkg.tar.zst.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_arm64_2.5.17.pkg.tar.zst.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_arm64_2.5.18.pkg.tar.zst.sha256.txt"
         },
         {
-          "name": "installer_archlinux_armv7_2.5.17.pkg.tar.zst",
-          "size": 31026781,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_armv7_2.5.17.pkg.tar.zst"
+          "name": "installer_archlinux_armv7_2.5.18.pkg.tar.zst",
+          "size": 31164094,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_armv7_2.5.18.pkg.tar.zst"
         },
         {
-          "name": "installer_archlinux_armv7_2.5.17.pkg.tar.zst.sha256.txt",
+          "name": "installer_archlinux_armv7_2.5.18.pkg.tar.zst.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_armv7_2.5.17.pkg.tar.zst.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_armv7_2.5.18.pkg.tar.zst.sha256.txt"
         },
         {
-          "name": "installer_archlinux_loongarch64_2.5.17.pkg.tar.zst",
-          "size": 30623587,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_loongarch64_2.5.17.pkg.tar.zst"
+          "name": "installer_archlinux_loongarch64_2.5.18.pkg.tar.zst",
+          "size": 30773771,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_loongarch64_2.5.18.pkg.tar.zst"
         },
         {
-          "name": "installer_archlinux_loongarch64_2.5.17.pkg.tar.zst.sha256.txt",
+          "name": "installer_archlinux_loongarch64_2.5.18.pkg.tar.zst.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_loongarch64_2.5.17.pkg.tar.zst.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_loongarch64_2.5.18.pkg.tar.zst.sha256.txt"
         },
         {
-          "name": "installer_archlinux_riscv64_2.5.17.pkg.tar.zst",
-          "size": 31257572,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_riscv64_2.5.17.pkg.tar.zst"
+          "name": "installer_archlinux_riscv64_2.5.18.pkg.tar.zst",
+          "size": 31365873,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_riscv64_2.5.18.pkg.tar.zst"
         },
         {
-          "name": "installer_archlinux_riscv64_2.5.17.pkg.tar.zst.sha256.txt",
+          "name": "installer_archlinux_riscv64_2.5.18.pkg.tar.zst.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_riscv64_2.5.17.pkg.tar.zst.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_riscv64_2.5.18.pkg.tar.zst.sha256.txt"
         },
         {
-          "name": "installer_archlinux_x64_2.5.17.pkg.tar.zst",
-          "size": 32851731,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_x64_2.5.17.pkg.tar.zst"
+          "name": "installer_archlinux_x64_2.5.18.pkg.tar.zst",
+          "size": 32962321,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_x64_2.5.18.pkg.tar.zst"
         },
         {
-          "name": "installer_archlinux_x64_2.5.17.pkg.tar.zst.sha256.txt",
+          "name": "installer_archlinux_x64_2.5.18.pkg.tar.zst.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_x64_2.5.17.pkg.tar.zst.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_x64_2.5.18.pkg.tar.zst.sha256.txt"
         },
         {
-          "name": "installer_archlinux_x86_2.5.17.pkg.tar.zst",
-          "size": 31256804,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_x86_2.5.17.pkg.tar.zst"
+          "name": "installer_archlinux_x86_2.5.18.pkg.tar.zst",
+          "size": 31364742,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_x86_2.5.18.pkg.tar.zst"
         },
         {
-          "name": "installer_archlinux_x86_2.5.17.pkg.tar.zst.sha256.txt",
+          "name": "installer_archlinux_x86_2.5.18.pkg.tar.zst.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_archlinux_x86_2.5.17.pkg.tar.zst.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_archlinux_x86_2.5.18.pkg.tar.zst.sha256.txt"
         },
         {
-          "name": "installer_debian_arm64_2.5.17.deb",
-          "size": 30787136,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_arm64_2.5.17.deb"
+          "name": "installer_debian_arm64_2.5.18.deb",
+          "size": 30835802,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_arm64_2.5.18.deb"
         },
         {
-          "name": "installer_debian_arm64_2.5.17.deb.sha256.txt",
+          "name": "installer_debian_arm64_2.5.18.deb.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_arm64_2.5.17.deb.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_arm64_2.5.18.deb.sha256.txt"
         },
         {
-          "name": "installer_debian_armv7_2.5.17.deb",
-          "size": 31670210,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_armv7_2.5.17.deb"
+          "name": "installer_debian_armv7_2.5.18.deb",
+          "size": 31748892,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_armv7_2.5.18.deb"
         },
         {
-          "name": "installer_debian_armv7_2.5.17.deb.sha256.txt",
+          "name": "installer_debian_armv7_2.5.18.deb.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_armv7_2.5.17.deb.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_armv7_2.5.18.deb.sha256.txt"
         },
         {
-          "name": "installer_debian_loongarch64_2.5.17.deb",
-          "size": 31401960,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_loongarch64_2.5.17.deb"
+          "name": "installer_debian_loongarch64_2.5.18.deb",
+          "size": 31446532,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_loongarch64_2.5.18.deb"
         },
         {
-          "name": "installer_debian_loongarch64_2.5.17.deb.sha256.txt",
+          "name": "installer_debian_loongarch64_2.5.18.deb.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_loongarch64_2.5.17.deb.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_loongarch64_2.5.18.deb.sha256.txt"
         },
         {
-          "name": "installer_debian_riscv64_2.5.17.deb",
-          "size": 31714206,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_riscv64_2.5.17.deb"
+          "name": "installer_debian_riscv64_2.5.18.deb",
+          "size": 31761412,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_riscv64_2.5.18.deb"
         },
         {
-          "name": "installer_debian_riscv64_2.5.17.deb.sha256.txt",
+          "name": "installer_debian_riscv64_2.5.18.deb.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_riscv64_2.5.17.deb.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_riscv64_2.5.18.deb.sha256.txt"
         },
         {
-          "name": "installer_debian_x64_2.5.17.deb",
-          "size": 33117214,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x64_2.5.17.deb"
+          "name": "installer_debian_x64_2.5.18.deb",
+          "size": 33162550,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_x64_2.5.18.deb"
         },
         {
-          "name": "installer_debian_x64_2.5.17.deb.sha256.txt",
+          "name": "installer_debian_x64_2.5.18.deb.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x64_2.5.17.deb.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_x64_2.5.18.deb.sha256.txt"
         },
         {
-          "name": "installer_debian_x86_2.5.17.deb",
-          "size": 31781154,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x86_2.5.17.deb"
+          "name": "installer_debian_x86_2.5.18.deb",
+          "size": 31834102,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_x86_2.5.18.deb"
         },
         {
-          "name": "installer_debian_x86_2.5.17.deb.sha256.txt",
+          "name": "installer_debian_x86_2.5.18.deb.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_debian_x86_2.5.17.deb.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_debian_x86_2.5.18.deb.sha256.txt"
         },
         {
-          "name": "installer_redhat_arm64_2.5.17.rpm",
-          "size": 31803934,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_arm64_2.5.17.rpm"
+          "name": "installer_redhat_arm64_2.5.18.rpm",
+          "size": 31870269,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_arm64_2.5.18.rpm"
         },
         {
-          "name": "installer_redhat_arm64_2.5.17.rpm.sha256.txt",
+          "name": "installer_redhat_arm64_2.5.18.rpm.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_arm64_2.5.17.rpm.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_arm64_2.5.18.rpm.sha256.txt"
         },
         {
-          "name": "installer_redhat_armv7_2.5.17.rpm",
-          "size": 32710238,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_armv7_2.5.17.rpm"
+          "name": "installer_redhat_armv7_2.5.18.rpm",
+          "size": 32797692,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_armv7_2.5.18.rpm"
         },
         {
-          "name": "installer_redhat_armv7_2.5.17.rpm.sha256.txt",
+          "name": "installer_redhat_armv7_2.5.18.rpm.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_armv7_2.5.17.rpm.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_armv7_2.5.18.rpm.sha256.txt"
         },
         {
-          "name": "installer_redhat_loongarch64_2.5.17.rpm",
-          "size": 32461091,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_loongarch64_2.5.17.rpm"
+          "name": "installer_redhat_loongarch64_2.5.18.rpm",
+          "size": 32534559,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_loongarch64_2.5.18.rpm"
         },
         {
-          "name": "installer_redhat_loongarch64_2.5.17.rpm.sha256.txt",
+          "name": "installer_redhat_loongarch64_2.5.18.rpm.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_loongarch64_2.5.17.rpm.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_loongarch64_2.5.18.rpm.sha256.txt"
         },
         {
-          "name": "installer_redhat_riscv64_2.5.17.rpm",
-          "size": 32687893,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_riscv64_2.5.17.rpm"
+          "name": "installer_redhat_riscv64_2.5.18.rpm",
+          "size": 32781062,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_riscv64_2.5.18.rpm"
         },
         {
-          "name": "installer_redhat_riscv64_2.5.17.rpm.sha256.txt",
+          "name": "installer_redhat_riscv64_2.5.18.rpm.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_riscv64_2.5.17.rpm.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_riscv64_2.5.18.rpm.sha256.txt"
         },
         {
-          "name": "installer_redhat_x64_2.5.17.rpm",
-          "size": 34268450,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_x64_2.5.17.rpm"
+          "name": "installer_redhat_x64_2.5.18.rpm",
+          "size": 34314270,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_x64_2.5.18.rpm"
         },
         {
-          "name": "installer_redhat_x64_2.5.17.rpm.sha256.txt",
+          "name": "installer_redhat_x64_2.5.18.rpm.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_x64_2.5.17.rpm.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_x64_2.5.18.rpm.sha256.txt"
         },
         {
-          "name": "installer_redhat_x86_2.5.17.rpm",
-          "size": 32867004,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_x86_2.5.17.rpm"
+          "name": "installer_redhat_x86_2.5.18.rpm",
+          "size": 32876028,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_x86_2.5.18.rpm"
         },
         {
-          "name": "installer_redhat_x86_2.5.17.rpm.sha256.txt",
+          "name": "installer_redhat_x86_2.5.18.rpm.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_redhat_x86_2.5.17.rpm.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_redhat_x86_2.5.18.rpm.sha256.txt"
         },
         {
-          "name": "installer_windows_inno_arm64_2.5.17.exe",
-          "size": 24513640,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_windows_inno_arm64_2.5.17.exe"
+          "name": "installer_windows_inno_arm64_2.5.18.exe",
+          "size": 24662854,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_windows_inno_arm64_2.5.18.exe"
         },
         {
-          "name": "installer_windows_inno_arm64_2.5.17.exe.sha256.txt",
+          "name": "installer_windows_inno_arm64_2.5.18.exe.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_windows_inno_arm64_2.5.17.exe.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_windows_inno_arm64_2.5.18.exe.sha256.txt"
         },
         {
-          "name": "installer_windows_inno_x64_2.5.17.exe",
-          "size": 26610607,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_windows_inno_x64_2.5.17.exe"
+          "name": "installer_windows_inno_x64_2.5.18.exe",
+          "size": 26719006,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_windows_inno_x64_2.5.18.exe"
         },
         {
-          "name": "installer_windows_inno_x64_2.5.17.exe.sha256.txt",
+          "name": "installer_windows_inno_x64_2.5.18.exe.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/installer_windows_inno_x64_2.5.17.exe.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/installer_windows_inno_x64_2.5.18.exe.sha256.txt"
         },
         {
-          "name": "v2raya_core_darwin_arm64_2.5.17",
-          "size": 33756162,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_arm64_2.5.17"
+          "name": "v2raya_core_darwin_arm64_2.5.18",
+          "size": 33773202,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_darwin_arm64_2.5.18"
         },
         {
-          "name": "v2raya_core_darwin_arm64_2.5.17.sha256.txt",
+          "name": "v2raya_core_darwin_arm64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_arm64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_darwin_arm64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_darwin_x64_2.5.17",
-          "size": 35994160,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_x64_2.5.17"
+          "name": "v2raya_core_darwin_x64_2.5.18",
+          "size": 36031552,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_darwin_x64_2.5.18"
         },
         {
-          "name": "v2raya_core_darwin_x64_2.5.17.sha256.txt",
+          "name": "v2raya_core_darwin_x64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_darwin_x64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_darwin_x64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_freebsd_arm64_2.5.17",
-          "size": 32440490,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_freebsd_arm64_2.5.17"
+          "name": "v2raya_core_freebsd_arm64_2.5.18",
+          "size": 32506026,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_freebsd_arm64_2.5.18"
         },
         {
-          "name": "v2raya_core_freebsd_arm64_2.5.17.sha256.txt",
+          "name": "v2raya_core_freebsd_arm64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_freebsd_arm64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_freebsd_arm64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_freebsd_x64_2.5.17",
-          "size": 34885802,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_freebsd_x64_2.5.17"
+          "name": "v2raya_core_freebsd_x64_2.5.18",
+          "size": 34922666,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_freebsd_x64_2.5.18"
         },
         {
-          "name": "v2raya_core_freebsd_x64_2.5.17.sha256.txt",
+          "name": "v2raya_core_freebsd_x64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_freebsd_x64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_freebsd_x64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_linux_arm64_2.5.17",
-          "size": 33685664,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_arm64_2.5.17"
+          "name": "v2raya_core_linux_arm64_2.5.18",
+          "size": 33751200,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_arm64_2.5.18"
         },
         {
-          "name": "v2raya_core_linux_arm64_2.5.17.sha256.txt",
+          "name": "v2raya_core_linux_arm64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_arm64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_arm64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_linux_armv7_2.5.17",
-          "size": 34472096,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_armv7_2.5.17"
+          "name": "v2raya_core_linux_armv7_2.5.18",
+          "size": 34537632,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_armv7_2.5.18"
         },
         {
-          "name": "v2raya_core_linux_armv7_2.5.17.sha256.txt",
+          "name": "v2raya_core_linux_armv7_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_armv7_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_armv7_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_linux_loongarch64_2.5.17",
-          "size": 35664440,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_loongarch64_2.5.17"
+          "name": "v2raya_core_linux_loongarch64_2.5.18",
+          "size": 35679896,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_loongarch64_2.5.18"
         },
         {
-          "name": "v2raya_core_linux_loongarch64_2.5.17.sha256.txt",
+          "name": "v2raya_core_linux_loongarch64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_loongarch64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_loongarch64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_linux_riscv64_2.5.17",
+          "name": "v2raya_core_linux_riscv64_2.5.18",
           "size": 31850656,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_riscv64_2.5.17"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_riscv64_2.5.18"
         },
         {
-          "name": "v2raya_core_linux_riscv64_2.5.17.sha256.txt",
+          "name": "v2raya_core_linux_riscv64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_riscv64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_riscv64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_linux_x64_2.5.17",
-          "size": 36225184,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_x64_2.5.17"
+          "name": "v2raya_core_linux_x64_2.5.18",
+          "size": 36266144,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_x64_2.5.18"
         },
         {
-          "name": "v2raya_core_linux_x64_2.5.17.sha256.txt",
+          "name": "v2raya_core_linux_x64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_x64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_x64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_linux_x86_2.5.17",
-          "size": 34316448,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_x86_2.5.17"
+          "name": "v2raya_core_linux_x86_2.5.18",
+          "size": 34336928,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_x86_2.5.18"
         },
         {
-          "name": "v2raya_core_linux_x86_2.5.17.sha256.txt",
+          "name": "v2raya_core_linux_x86_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_linux_x86_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_linux_x86_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_openbsd_arm64_2.5.17",
+          "name": "v2raya_core_openbsd_arm64_2.5.18",
           "size": 32178459,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_openbsd_arm64_2.5.17"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_openbsd_arm64_2.5.18"
         },
         {
-          "name": "v2raya_core_openbsd_arm64_2.5.17.sha256.txt",
+          "name": "v2raya_core_openbsd_arm64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_openbsd_arm64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_openbsd_arm64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_openbsd_x64_2.5.17",
-          "size": 34631963,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_openbsd_x64_2.5.17"
+          "name": "v2raya_core_openbsd_x64_2.5.18",
+          "size": 34668827,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_openbsd_x64_2.5.18"
         },
         {
-          "name": "v2raya_core_openbsd_x64_2.5.17.sha256.txt",
+          "name": "v2raya_core_openbsd_x64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_openbsd_x64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_openbsd_x64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_core_windows_arm64_2.5.17.exe",
-          "size": 32847360,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_windows_arm64_2.5.17.exe"
+          "name": "v2raya_core_windows_arm64_2.5.18.exe",
+          "size": 32870912,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_windows_arm64_2.5.18.exe"
         },
         {
-          "name": "v2raya_core_windows_arm64_2.5.17.exe.sha256.txt",
+          "name": "v2raya_core_windows_arm64_2.5.18.exe.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_windows_arm64_2.5.17.exe.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_windows_arm64_2.5.18.exe.sha256.txt"
         },
         {
-          "name": "v2raya_core_windows_x64_2.5.17.exe",
-          "size": 35779072,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_windows_x64_2.5.17.exe"
+          "name": "v2raya_core_windows_x64_2.5.18.exe",
+          "size": 35821056,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_windows_x64_2.5.18.exe"
         },
         {
-          "name": "v2raya_core_windows_x64_2.5.17.exe.sha256.txt",
+          "name": "v2raya_core_windows_x64_2.5.18.exe.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_core_windows_x64_2.5.17.exe.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_core_windows_x64_2.5.18.exe.sha256.txt"
         },
         {
-          "name": "v2raya_darwin_arm64_2.5.17",
-          "size": 27611250,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_arm64_2.5.17"
+          "name": "v2raya_darwin_arm64_2.5.18",
+          "size": 27627762,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_darwin_arm64_2.5.18"
         },
         {
-          "name": "v2raya_darwin_arm64_2.5.17.sha256.txt",
+          "name": "v2raya_darwin_arm64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_arm64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_darwin_arm64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_darwin_x64_2.5.17",
-          "size": 29101248,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_x64_2.5.17"
+          "name": "v2raya_darwin_x64_2.5.18",
+          "size": 29105344,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_darwin_x64_2.5.18"
         },
         {
-          "name": "v2raya_darwin_x64_2.5.17.sha256.txt",
+          "name": "v2raya_darwin_x64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_darwin_x64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_darwin_x64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_freebsd_arm64_2.5.17",
+          "name": "v2raya_freebsd_arm64_2.5.18",
           "size": 26738858,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_freebsd_arm64_2.5.17"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_freebsd_arm64_2.5.18"
         },
         {
-          "name": "v2raya_freebsd_arm64_2.5.17.sha256.txt",
+          "name": "v2raya_freebsd_arm64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_freebsd_arm64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_freebsd_arm64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_freebsd_x64_2.5.17",
-          "size": 28303530,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_freebsd_x64_2.5.17"
+          "name": "v2raya_freebsd_x64_2.5.18",
+          "size": 28307626,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_freebsd_x64_2.5.18"
         },
         {
-          "name": "v2raya_freebsd_x64_2.5.17.sha256.txt",
+          "name": "v2raya_freebsd_x64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_freebsd_x64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_freebsd_x64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_linux_arm64_2.5.17",
+          "name": "v2raya_linux_arm64_2.5.18",
           "size": 27918496,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_arm64_2.5.17"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_arm64_2.5.18"
         },
         {
-          "name": "v2raya_linux_arm64_2.5.17.sha256.txt",
+          "name": "v2raya_linux_arm64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_arm64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_arm64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_linux_armv7_2.5.17",
+          "name": "v2raya_linux_armv7_2.5.18",
           "size": 28639392,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_armv7_2.5.17"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_armv7_2.5.18"
         },
         {
-          "name": "v2raya_linux_armv7_2.5.17.sha256.txt",
+          "name": "v2raya_linux_armv7_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_armv7_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_armv7_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_linux_loongarch64_2.5.17",
-          "size": 27748008,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_loongarch64_2.5.17"
+          "name": "v2raya_linux_loongarch64_2.5.18",
+          "size": 27753704,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_loongarch64_2.5.18"
         },
         {
-          "name": "v2raya_linux_loongarch64_2.5.17.sha256.txt",
+          "name": "v2raya_linux_loongarch64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_loongarch64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_loongarch64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_linux_riscv64_2.5.17",
+          "name": "v2raya_linux_riscv64_2.5.18",
           "size": 26214560,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_riscv64_2.5.17"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_riscv64_2.5.18"
         },
         {
-          "name": "v2raya_linux_riscv64_2.5.17.sha256.txt",
+          "name": "v2raya_linux_riscv64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_riscv64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_riscv64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_linux_x64_2.5.17",
-          "size": 29614240,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_x64_2.5.17"
+          "name": "v2raya_linux_x64_2.5.18",
+          "size": 29618336,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_x64_2.5.18"
         },
         {
-          "name": "v2raya_linux_x64_2.5.17.sha256.txt",
+          "name": "v2raya_linux_x64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_x64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_x64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_linux_x86_2.5.17",
-          "size": 28164256,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_x86_2.5.17"
+          "name": "v2raya_linux_x86_2.5.18",
+          "size": 28168352,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_x86_2.5.18"
         },
         {
-          "name": "v2raya_linux_x86_2.5.17.sha256.txt",
+          "name": "v2raya_linux_x86_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_linux_x86_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_linux_x86_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_openbsd_arm64_2.5.17",
+          "name": "v2raya_openbsd_arm64_2.5.18",
           "size": 26542363,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_openbsd_arm64_2.5.17"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_openbsd_arm64_2.5.18"
         },
         {
-          "name": "v2raya_openbsd_arm64_2.5.17.sha256.txt",
+          "name": "v2raya_openbsd_arm64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_openbsd_arm64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_openbsd_arm64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_openbsd_x64_2.5.17",
-          "size": 28266779,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_openbsd_x64_2.5.17"
+          "name": "v2raya_openbsd_x64_2.5.18",
+          "size": 28270875,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_openbsd_x64_2.5.18"
         },
         {
-          "name": "v2raya_openbsd_x64_2.5.17.sha256.txt",
+          "name": "v2raya_openbsd_x64_2.5.18.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_openbsd_x64_2.5.17.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_openbsd_x64_2.5.18.sha256.txt"
         },
         {
-          "name": "v2raya_windows_arm64_2.5.17.exe",
-          "size": 27186176,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_windows_arm64_2.5.17.exe"
+          "name": "v2raya_windows_arm64_2.5.18.exe",
+          "size": 27190784,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_windows_arm64_2.5.18.exe"
         },
         {
-          "name": "v2raya_windows_arm64_2.5.17.exe.sha256.txt",
+          "name": "v2raya_windows_arm64_2.5.18.exe.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_windows_arm64_2.5.17.exe.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_windows_arm64_2.5.18.exe.sha256.txt"
         },
         {
-          "name": "v2raya_windows_x64_2.5.17.exe",
-          "size": 29217280,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_windows_x64_2.5.17.exe"
+          "name": "v2raya_windows_x64_2.5.18.exe",
+          "size": 29221888,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_windows_x64_2.5.18.exe"
         },
         {
-          "name": "v2raya_windows_x64_2.5.17.exe.sha256.txt",
+          "name": "v2raya_windows_x64_2.5.18.exe.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/v2raya_windows_x64_2.5.17.exe.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/v2raya_windows_x64_2.5.18.exe.sha256.txt"
         },
         {
           "name": "web.tar.gz",
-          "size": 899905,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/web.tar.gz"
+          "size": 900922,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/web.tar.gz"
         },
         {
           "name": "web.tar.gz.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/web.tar.gz.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/web.tar.gz.sha256.txt"
         },
         {
           "name": "web.zip",
-          "size": 912146,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/web.zip"
+          "size": 913626,
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/web.zip"
         },
         {
           "name": "web.zip.sha256.txt",
           "size": 65,
-          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.17/web.zip.sha256.txt"
+          "browser_download_url": "https://github.com/v2rayA/v2rayA/releases/download/v2.5.18/web.zip.sha256.txt"
         }
       ],
       "license": "AGPL-3.0"
