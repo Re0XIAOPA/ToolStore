@@ -2,6 +2,16 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-18',
+    title: '在线动漫补四家',
+    tags: ['内容'],
+    items: [
+      'ACG 的在线动漫加了 Kazumi、Mi动漫、MiFun、Animeko，这一栏变成 12 个',
+      'Kazumi 和 Animeko 是开源追番客户端，标了「开源」；两个 Mi 系是 APP',
+      '四张图标都取各自官网的原始图，没有拿字母块凑',
+    ],
+  },
+  {
     date: '2026-12-15',
     title: '扩展页再加四款',
     tags: ['内容'],
