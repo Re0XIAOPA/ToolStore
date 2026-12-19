@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:00:59.609Z",
+  "generatedAt": "2026-12-19T22:57:01.263Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -115,10 +115,10 @@
     },
     "6785326793": {
       "id": "6785326793",
-      "version": "1.14.12",
+      "version": "1.14.13",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-12-10",
+      "releasedAt": "2026-12-18",
       "url": "https://apps.apple.com/us/app/sing-box-mt/id6785326793"
     }
   }
