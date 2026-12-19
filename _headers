@@ -1,0 +1,26 @@
+/
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+/index.html
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+
+/airports
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+/airports/*
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+
+/tools
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+/tools/*
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+
+/nav
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+/changelog
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+/speedtest
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+/404.html
+  Cache-Control: public, max-age=0, stale-while-revalidate=60
+
+/_astro/*
+  Cache-Control: public, max-age=31556952, immutable
