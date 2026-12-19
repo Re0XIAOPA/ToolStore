@@ -3,13 +3,9 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-19',
-    title: '镜像页挂上 ISOLib',
+    title: '镜像页新增 ISOLib',
     tags: ['内容'],
-    items: [
-      '系统镜像的「Windows 镜像站」第一条换成自家 ISOLib',
-      '按系统与版本筛，校验码和下载入口一页给全，不托管镜像文件',
-      '图标用的是站点自己的 favicon，没另画一个',
-    ],
+    items: ['新增自家「Windows 镜像站」ISOLib'],
   },
   {
     date: '2026-12-18',
