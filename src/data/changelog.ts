@@ -30,7 +30,12 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2026-12-14',
-    title: '「更新」导航只留标签，公告只留首页',
+    title: '「更新」导航下拉只留标签',
+    tags: ['站务'],
+  },
+  {
+    date: '2026-12-14',
+    title: '「删除」公告横幅只留首页',
     tags: ['站务'],
   },
   {
@@ -40,7 +45,7 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2026-12-14',
-    title: '「添加」浏览器扩展页，11 个',
+    title: '「添加」浏览器扩展页 11 个',
     tags: ['网址导航'],
   },
   {
@@ -196,7 +201,12 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2026-12-11',
-    title: '「更新」工具类目缩成四类，补齐商店截图',
+    title: '「更新」工具类目缩成四类',
+    tags: ['工具', '站点'],
+  },
+  {
+    date: '2026-12-11',
+    title: '「添加」工具商店截图',
     tags: ['工具', '站点'],
   },
   {
@@ -217,7 +227,12 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2026-12-11',
-    title: '「更新」导航去掉「社区」，页脚重排',
+    title: '「删除」导航「社区」入口',
+    tags: ['站点'],
+  },
+  {
+    date: '2026-12-11',
+    title: '「更新」页脚重排',
     tags: ['站点'],
   },
   {
@@ -297,7 +312,7 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2026-12-07',
-    title: '「更新」模型榜图标放大，加国旗',
+    title: '「更新」模型榜图标放大并加国旗',
     tags: ['模型'],
   },
   {
@@ -322,7 +337,12 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2026-12-06',
-    title: '「更新」热门改图标，条款页上线',
+    title: '「更新」热门机场换图标',
+    tags: ['机场', '站点'],
+  },
+  {
+    date: '2026-12-06',
+    title: '「添加」条款页',
     tags: ['机场', '站点'],
   },
   {
@@ -357,7 +377,12 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2026-12-05',
-    title: '「添加」顶部加载条，修 iOS 卡片闪白',
+    title: '「添加」顶部加载条',
+    tags: ['站点'],
+  },
+  {
+    date: '2026-12-05',
+    title: '「修复」iOS 卡片加载闪白',
     tags: ['站点'],
   },
   {
@@ -394,12 +419,22 @@ export const changelog: ChangelogEntry[] = [
   },
   {
     date: '2026-12-04',
-    title: '「添加」花海云，筛选状态可记忆',
+    title: '「添加」花海云',
     tags: ['内容', '站点'],
   },
   {
     date: '2026-12-04',
-    title: '「添加」Tapcloud 与「已跑路」分类',
+    title: '「添加」筛选状态记忆',
+    tags: ['内容', '站点'],
+  },
+  {
+    date: '2026-12-04',
+    title: '「添加」Tapcloud',
+    tags: ['内容', '站点'],
+  },
+  {
+    date: '2026-12-04',
+    title: '「添加」机场「已跑路」分类',
     tags: ['内容', '站点'],
   },
   {
