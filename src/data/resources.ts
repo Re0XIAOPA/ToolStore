@@ -135,6 +135,7 @@ const raw: RawGroup[] = [
         id: 'windows-mirror',
         label: 'Windows 镜像站',
         items: [
+          { name: 'ISOLib', desc: '本站自建的镜像索引，版本与校验码齐全', url: 'https://isolib.toolstd.cn/', slug: 'isolib', tags: ['zh'] },
           { name: 'MSDN ITellYou', desc: '老站，经典原版镜像与校验码', url: 'https://msdn.itellyou.cn/', slug: 'itellyou', tags: ['zh'] },
           { name: 'MSDN i tell you', desc: '新站，镜像与工具更全', url: 'https://next.itellyou.cn/', slug: 'nextitellyou', tags: ['zh'] },
           { name: 'helloWindows', desc: '原版系统与 Office 下载', url: 'https://hellowindows.net/', slug: 'hellowindows', tags: ['zh'] },
