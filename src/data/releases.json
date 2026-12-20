@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T04:44:01.822Z",
+  "generatedAt": "2026-12-20T14:20:41.256Z",
   "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"917c63d8fb860abc7896b8b9a77fdd602455ddbcf2e0d5d04e2a25d790deac17\"",
+      "etag": "W/\"637b65d0f92724c51b5785cbece7875950a26c4a4deca46ec6e6b414390e4b41\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -654,7 +654,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"7be5459a264181db57932d874ae8a352165989587da3651027ec3a888d9dd45b\"",
+      "etag": "W/\"5c27ed8dead47b3a594d9b25e0c0444c205fcad50470384f32a243886c789aa8\"",
       "tag": "v2.11.38",
       "publishedAt": "2026-12-12T09:38:44Z",
       "assets": [
@@ -692,7 +692,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"063f8777aba1b95cc70f7307c480c7bd781fa22a7f7945464000e58026eaf336\"",
+      "etag": "W/\"d9dc2dd91ca0793f961efd5d16d8519de1a8c71ef79399a4f4227e6630e3078a\"",
       "tag": "v0.9.6",
       "publishedAt": "2026-12-15T10:39:25Z",
       "assets": [
@@ -785,7 +785,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"6a4767f5fa45cb44dab979f8ab61fd4207e80aff2ffce2d661168a47582094b4\"",
+      "etag": "W/\"2f7aaff2224c983df65e06692d8e750058582fd954168667e6071ff682aa435d\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -888,7 +888,7 @@
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"abbbf489358359e82fa04b3691b0c6423245d8f0deddeb14e9afbcc5d5113976\"",
+      "etag": "W/\"6d5fce76385c4f0ba568a7962006f43ee37395140fdf2103dd216e9f5fcd49cb\"",
       "tag": "v1.2.28.3100",
       "publishedAt": "2026-12-13T10:06:37Z",
       "assets": [
@@ -946,7 +946,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"73d8348cf3cb4bc98883a6d2f73440cee177f517608e5e6988991ded07cf9542\"",
+      "etag": "W/\"3e2b27fb04d36ec4b671eb0ce997e86367f18c41ab908897064292f590147f30\"",
       "tag": "v1.0.34.2003",
       "publishedAt": "2026-12-07T05:34:48Z",
       "assets": [
@@ -1004,7 +1004,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"a8759ed4395547de995907a2d22997fc582e93390b2169424d67c2fa6ed97401\"",
+      "etag": "W/\"6e08f0b6c0bb8ec33456e48463d8328d0b601dd2fe11f99ff942743b2fb9ac17\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1217,7 +1217,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"4efda65bf57c54140a132b6aefdf245e5879e2d9f713c8896e580c87b4ad1d76\"",
+      "etag": "W/\"9f251f344241afcc8a50d27fcedf237397f9691d5a79c914778ecf6b78cdc798\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1330,7 +1330,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"80136d65129515b108fd5e871c270beb6e43991bef1ea9f0c4427c4bb80fc647\"",
+      "etag": "W/\"936fe50f7abc8ece263135bf99e8bbd070c744c1bd38199a8435eadf5e9b9c17\"",
       "tag": "v1.14.10",
       "publishedAt": "2026-12-18T08:28:58Z",
       "assets": [
@@ -2158,7 +2158,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"0cdd7c5d775a13e8d3cfa5e86fcc450baf6f736dda6e41793d8ddc37c00e8722\"",
+      "etag": "W/\"d85dbbf3fb8b182ef3feac28259b2dbcb2336775d0293a448ba22bfbc42a877f\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2206,7 +2206,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"1bc7e769b9ec5e1f7d195b3e96d9b2cff784b0c212206dd8fc2a426bc2e204e5\"",
+      "etag": "W/\"91894e468f60f85fa0f7e32f6e602f6e8a3bdd6a40951b4b6db048ba975a6ce5\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2249,7 +2249,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"6f612341471a0ed038c1ba92a4dfcaf32caf51c998c0de8d8faf8c0bad9be9f2\"",
+      "etag": "W/\"9053baa95f481f068a22bb05c73844187667b9b09c4a292ed31dc087e17d58e8\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2277,7 +2277,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"2c46e5962538c734beda94744d32d1d64f95a4840563b9725e6cef2939557e62\"",
+      "etag": "W/\"0f3896fe6d4eda45dff5d52eb786c7be8034b43de65dfbafe344049bc9a47620\"",
       "tag": "mobile-2.37.0",
       "publishedAt": "2026-12-09T02:19:43Z",
       "assets": [
@@ -2310,7 +2310,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"f33d49bc98b055c6729a97fd60f643e5a7e268fbe55c053b0ad9d35b12fb6e62\"",
+      "etag": "W/\"cca699d3579e5895c387dc8633483fa3a3d40830a82202a4bb753c9cebd1145d\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2333,7 +2333,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"a2788c23c6f7b8dc5c0b62ef8e7f2d05dedbe665cbc08cb3d67d4c6ba926dfb1\"",
+      "etag": "W/\"b019ff643b2d49ce63124cac7cf6c2a89a7be37c45c74250abbd473516654103\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2456,7 +2456,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"1005a3da59ea3b78002a51d84608a24156a7599eeeffc5bd2b42ac294b6ecf9c\"",
+      "etag": "W/\"1be9bf112dc4ec54b9bd93ace96c9837ed104cf36e68193dfc153418224b8307\"",
       "tag": "v1.20.5",
       "publishedAt": "2026-12-18T06:48:57Z",
       "assets": [
@@ -2639,460 +2639,460 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"6ae873dd2985dcf054ff7435a45f7bae629f1589a80034cfcc63295a354da42c\"",
-      "tag": "v2.0.5",
-      "publishedAt": "2026-11-20T04:09:45Z",
+      "etag": "W/\"eab8ec1a54413076a12aaf3fb80bf379321b71c8f1af5f97d22868c8f1b53466\"",
+      "tag": "v2.0.6",
+      "publishedAt": "2026-12-20T08:49:58Z",
       "assets": [
         {
-          "name": "clash-party-catalina-2.0.5-arm64.pkg",
-          "size": 222472089,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-catalina-2.0.5-arm64.pkg"
+          "name": "clash-party-catalina-2.0.6-arm64.pkg",
+          "size": 218694609,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-catalina-2.0.6-arm64.pkg"
         },
         {
-          "name": "clash-party-catalina-2.0.5-arm64.pkg.sha256",
+          "name": "clash-party-catalina-2.0.6-arm64.pkg.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-catalina-2.0.5-arm64.pkg.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-catalina-2.0.6-arm64.pkg.sha256"
         },
         {
-          "name": "clash-party-catalina-2.0.5-x64.pkg",
-          "size": 240715320,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-catalina-2.0.5-x64.pkg"
+          "name": "clash-party-catalina-2.0.6-x64.pkg",
+          "size": 237209739,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-catalina-2.0.6-x64.pkg"
         },
         {
-          "name": "clash-party-catalina-2.0.5-x64.pkg.sha256",
+          "name": "clash-party-catalina-2.0.6-x64.pkg.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-catalina-2.0.5-x64.pkg.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-catalina-2.0.6-x64.pkg.sha256"
         },
         {
-          "name": "clash-party-linux-2.0.5-aarch64.pkg.tar.zst",
-          "size": 237754982,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-aarch64.pkg.tar.zst"
+          "name": "clash-party-linux-2.0.6-aarch64.pkg.tar.zst",
+          "size": 235646974,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-aarch64.pkg.tar.zst"
         },
         {
-          "name": "clash-party-linux-2.0.5-aarch64.pkg.tar.zst.sha256",
+          "name": "clash-party-linux-2.0.6-aarch64.pkg.tar.zst.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-aarch64.pkg.tar.zst.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-aarch64.pkg.tar.zst.sha256"
         },
         {
-          "name": "clash-party-linux-2.0.5-aarch64.rpm",
-          "size": 155581235,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-aarch64.rpm"
+          "name": "clash-party-linux-2.0.6-aarch64.rpm",
+          "size": 153191569,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-aarch64.rpm"
         },
         {
-          "name": "clash-party-linux-2.0.5-aarch64.rpm.sha256",
+          "name": "clash-party-linux-2.0.6-aarch64.rpm.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-aarch64.rpm.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-aarch64.rpm.sha256"
         },
         {
-          "name": "clash-party-linux-2.0.5-amd64.deb",
-          "size": 204913880,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-amd64.deb"
+          "name": "clash-party-linux-2.0.6-amd64.deb",
+          "size": 204393024,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-amd64.deb"
         },
         {
-          "name": "clash-party-linux-2.0.5-amd64.deb.sha256",
+          "name": "clash-party-linux-2.0.6-amd64.deb.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-amd64.deb.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-amd64.deb.sha256"
         },
         {
-          "name": "clash-party-linux-2.0.5-arm64.deb",
-          "size": 190623596,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-arm64.deb"
+          "name": "clash-party-linux-2.0.6-arm64.deb",
+          "size": 188934532,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-arm64.deb"
         },
         {
-          "name": "clash-party-linux-2.0.5-arm64.deb.sha256",
+          "name": "clash-party-linux-2.0.6-arm64.deb.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-arm64.deb.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-arm64.deb.sha256"
         },
         {
-          "name": "clash-party-linux-2.0.5-arm64.tar.gz",
-          "size": 237681923,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-arm64.tar.gz"
+          "name": "clash-party-linux-2.0.6-arm64.tar.gz",
+          "size": 234044895,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-arm64.tar.gz"
         },
         {
-          "name": "clash-party-linux-2.0.5-arm64.tar.gz.sha256",
+          "name": "clash-party-linux-2.0.6-arm64.tar.gz.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-arm64.tar.gz.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-arm64.tar.gz.sha256"
         },
         {
-          "name": "clash-party-linux-2.0.5-x64.pkg.tar.zst",
-          "size": 245626266,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-x64.pkg.tar.zst"
+          "name": "clash-party-linux-2.0.6-x64.pkg.tar.zst",
+          "size": 244747648,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-x64.pkg.tar.zst"
         },
         {
-          "name": "clash-party-linux-2.0.5-x64.pkg.tar.zst.sha256",
+          "name": "clash-party-linux-2.0.6-x64.pkg.tar.zst.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-x64.pkg.tar.zst.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-x64.pkg.tar.zst.sha256"
         },
         {
-          "name": "clash-party-linux-2.0.5-x64.tar.gz",
-          "size": 245693770,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-x64.tar.gz"
+          "name": "clash-party-linux-2.0.6-x64.tar.gz",
+          "size": 243150652,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-x64.tar.gz"
         },
         {
-          "name": "clash-party-linux-2.0.5-x64.tar.gz.sha256",
+          "name": "clash-party-linux-2.0.6-x64.tar.gz.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-x64.tar.gz.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-x64.tar.gz.sha256"
         },
         {
-          "name": "clash-party-linux-2.0.5-x86_64.rpm",
-          "size": 167849047,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-x86_64.rpm"
+          "name": "clash-party-linux-2.0.6-x86_64.rpm",
+          "size": 171304177,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-x86_64.rpm"
         },
         {
-          "name": "clash-party-linux-2.0.5-x86_64.rpm.sha256",
+          "name": "clash-party-linux-2.0.6-x86_64.rpm.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-linux-2.0.5-x86_64.rpm.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-linux-2.0.6-x86_64.rpm.sha256"
         },
         {
-          "name": "clash-party-macos-2.0.5-arm64.pkg",
-          "size": 246082466,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-macos-2.0.5-arm64.pkg"
+          "name": "clash-party-macos-2.0.6-arm64.pkg",
+          "size": 242487032,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-macos-2.0.6-arm64.pkg"
         },
         {
-          "name": "clash-party-macos-2.0.5-arm64.pkg.sha256",
+          "name": "clash-party-macos-2.0.6-arm64.pkg.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-macos-2.0.5-arm64.pkg.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-macos-2.0.6-arm64.pkg.sha256"
         },
         {
-          "name": "clash-party-macos-2.0.5-x64.pkg",
-          "size": 264392791,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-macos-2.0.5-x64.pkg"
+          "name": "clash-party-macos-2.0.6-x64.pkg",
+          "size": 261152321,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-macos-2.0.6-x64.pkg"
         },
         {
-          "name": "clash-party-macos-2.0.5-x64.pkg.sha256",
+          "name": "clash-party-macos-2.0.6-x64.pkg.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-macos-2.0.5-x64.pkg.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-macos-2.0.6-x64.pkg.sha256"
         },
         {
-          "name": "clash-party-win7-2.0.5-ia32-portable.7z",
-          "size": 136651449,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-win7-2.0.5-ia32-portable.7z"
+          "name": "clash-party-win7-2.0.6-ia32-portable.7z",
+          "size": 136977234,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-win7-2.0.6-ia32-portable.7z"
         },
         {
-          "name": "clash-party-win7-2.0.5-ia32-portable.7z.sha256",
+          "name": "clash-party-win7-2.0.6-ia32-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-win7-2.0.5-ia32-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-win7-2.0.6-ia32-portable.7z.sha256"
         },
         {
-          "name": "clash-party-win7-2.0.5-ia32-setup.exe",
-          "size": 164410002,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-win7-2.0.5-ia32-setup.exe"
+          "name": "clash-party-win7-2.0.6-ia32-setup.exe",
+          "size": 162950203,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-win7-2.0.6-ia32-setup.exe"
         },
         {
-          "name": "clash-party-win7-2.0.5-ia32-setup.exe.sha256",
+          "name": "clash-party-win7-2.0.6-ia32-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-win7-2.0.5-ia32-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-win7-2.0.6-ia32-setup.exe.sha256"
         },
         {
-          "name": "clash-party-win7-2.0.5-x64-portable.7z",
-          "size": 145605760,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-win7-2.0.5-x64-portable.7z"
+          "name": "clash-party-win7-2.0.6-x64-portable.7z",
+          "size": 146506901,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-win7-2.0.6-x64-portable.7z"
         },
         {
-          "name": "clash-party-win7-2.0.5-x64-portable.7z.sha256",
+          "name": "clash-party-win7-2.0.6-x64-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-win7-2.0.5-x64-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-win7-2.0.6-x64-portable.7z.sha256"
         },
         {
-          "name": "clash-party-win7-2.0.5-x64-setup.exe",
-          "size": 172006822,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-win7-2.0.5-x64-setup.exe"
+          "name": "clash-party-win7-2.0.6-x64-setup.exe",
+          "size": 170615460,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-win7-2.0.6-x64-setup.exe"
         },
         {
-          "name": "clash-party-win7-2.0.5-x64-setup.exe.sha256",
+          "name": "clash-party-win7-2.0.6-x64-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-win7-2.0.5-x64-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-win7-2.0.6-x64-setup.exe.sha256"
         },
         {
-          "name": "clash-party-windows-2.0.5-arm64-portable.7z",
-          "size": 148512834,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-arm64-portable.7z"
+          "name": "clash-party-windows-2.0.6-arm64-portable.7z",
+          "size": 148759261,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-arm64-portable.7z"
         },
         {
-          "name": "clash-party-windows-2.0.5-arm64-portable.7z.sha256",
+          "name": "clash-party-windows-2.0.6-arm64-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-arm64-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-arm64-portable.7z.sha256"
         },
         {
-          "name": "clash-party-windows-2.0.5-arm64-setup.exe",
-          "size": 196768791,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-arm64-setup.exe"
+          "name": "clash-party-windows-2.0.6-arm64-setup.exe",
+          "size": 195175323,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-arm64-setup.exe"
         },
         {
-          "name": "clash-party-windows-2.0.5-arm64-setup.exe.sha256",
+          "name": "clash-party-windows-2.0.6-arm64-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-arm64-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-arm64-setup.exe.sha256"
         },
         {
-          "name": "clash-party-windows-2.0.5-ia32-portable.7z",
-          "size": 159896008,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-ia32-portable.7z"
+          "name": "clash-party-windows-2.0.6-ia32-portable.7z",
+          "size": 160202353,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-ia32-portable.7z"
         },
         {
-          "name": "clash-party-windows-2.0.5-ia32-portable.7z.sha256",
+          "name": "clash-party-windows-2.0.6-ia32-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-ia32-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-ia32-portable.7z.sha256"
         },
         {
-          "name": "clash-party-windows-2.0.5-ia32-setup.exe",
-          "size": 192570040,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-ia32-setup.exe"
+          "name": "clash-party-windows-2.0.6-ia32-setup.exe",
+          "size": 191225719,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-ia32-setup.exe"
         },
         {
-          "name": "clash-party-windows-2.0.5-ia32-setup.exe.sha256",
+          "name": "clash-party-windows-2.0.6-ia32-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-ia32-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-ia32-setup.exe.sha256"
         },
         {
-          "name": "clash-party-windows-2.0.5-x64-portable.7z",
-          "size": 177057188,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-x64-portable.7z"
+          "name": "clash-party-windows-2.0.6-x64-portable.7z",
+          "size": 178010880,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-x64-portable.7z"
         },
         {
-          "name": "clash-party-windows-2.0.5-x64-portable.7z.sha256",
+          "name": "clash-party-windows-2.0.6-x64-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-x64-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-x64-portable.7z.sha256"
         },
         {
-          "name": "clash-party-windows-2.0.5-x64-setup.exe",
-          "size": 209864254,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-x64-setup.exe"
+          "name": "clash-party-windows-2.0.6-x64-setup.exe",
+          "size": 208676899,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-x64-setup.exe"
         },
         {
-          "name": "clash-party-windows-2.0.5-x64-setup.exe.sha256",
+          "name": "clash-party-windows-2.0.6-x64-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/clash-party-windows-2.0.5-x64-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/clash-party-windows-2.0.6-x64-setup.exe.sha256"
         },
         {
           "name": "latest.yml",
-          "size": 1900,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/latest.yml"
+          "size": 2009,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/latest.yml"
         },
         {
-          "name": "mihomo-party-catalina-2.0.5-arm64.pkg",
-          "size": 222472089,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-catalina-2.0.5-arm64.pkg"
+          "name": "mihomo-party-catalina-2.0.6-arm64.pkg",
+          "size": 218694609,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-catalina-2.0.6-arm64.pkg"
         },
         {
-          "name": "mihomo-party-catalina-2.0.5-arm64.pkg.sha256",
+          "name": "mihomo-party-catalina-2.0.6-arm64.pkg.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-catalina-2.0.5-arm64.pkg.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-catalina-2.0.6-arm64.pkg.sha256"
         },
         {
-          "name": "mihomo-party-catalina-2.0.5-x64.pkg",
-          "size": 240715320,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-catalina-2.0.5-x64.pkg"
+          "name": "mihomo-party-catalina-2.0.6-x64.pkg",
+          "size": 237209739,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-catalina-2.0.6-x64.pkg"
         },
         {
-          "name": "mihomo-party-catalina-2.0.5-x64.pkg.sha256",
+          "name": "mihomo-party-catalina-2.0.6-x64.pkg.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-catalina-2.0.5-x64.pkg.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-catalina-2.0.6-x64.pkg.sha256"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-aarch64.pkg.tar.zst",
-          "size": 237754982,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-aarch64.pkg.tar.zst"
+          "name": "mihomo-party-linux-2.0.6-aarch64.pkg.tar.zst",
+          "size": 235646974,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-aarch64.pkg.tar.zst"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-aarch64.pkg.tar.zst.sha256",
+          "name": "mihomo-party-linux-2.0.6-aarch64.pkg.tar.zst.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-aarch64.pkg.tar.zst.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-aarch64.pkg.tar.zst.sha256"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-aarch64.rpm",
-          "size": 155581235,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-aarch64.rpm"
+          "name": "mihomo-party-linux-2.0.6-aarch64.rpm",
+          "size": 153191569,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-aarch64.rpm"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-aarch64.rpm.sha256",
+          "name": "mihomo-party-linux-2.0.6-aarch64.rpm.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-aarch64.rpm.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-aarch64.rpm.sha256"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-amd64.deb",
-          "size": 204913880,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-amd64.deb"
+          "name": "mihomo-party-linux-2.0.6-amd64.deb",
+          "size": 204393024,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-amd64.deb"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-amd64.deb.sha256",
+          "name": "mihomo-party-linux-2.0.6-amd64.deb.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-amd64.deb.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-amd64.deb.sha256"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-arm64.deb",
-          "size": 190623596,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-arm64.deb"
+          "name": "mihomo-party-linux-2.0.6-arm64.deb",
+          "size": 188934532,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-arm64.deb"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-arm64.deb.sha256",
+          "name": "mihomo-party-linux-2.0.6-arm64.deb.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-arm64.deb.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-arm64.deb.sha256"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-arm64.tar.gz",
-          "size": 237681923,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-arm64.tar.gz"
+          "name": "mihomo-party-linux-2.0.6-arm64.tar.gz",
+          "size": 234044895,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-arm64.tar.gz"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-arm64.tar.gz.sha256",
+          "name": "mihomo-party-linux-2.0.6-arm64.tar.gz.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-arm64.tar.gz.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-arm64.tar.gz.sha256"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-x64.pkg.tar.zst",
-          "size": 245626266,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-x64.pkg.tar.zst"
+          "name": "mihomo-party-linux-2.0.6-x64.pkg.tar.zst",
+          "size": 244747648,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-x64.pkg.tar.zst"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-x64.pkg.tar.zst.sha256",
+          "name": "mihomo-party-linux-2.0.6-x64.pkg.tar.zst.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-x64.pkg.tar.zst.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-x64.pkg.tar.zst.sha256"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-x64.tar.gz",
-          "size": 245693770,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-x64.tar.gz"
+          "name": "mihomo-party-linux-2.0.6-x64.tar.gz",
+          "size": 243150652,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-x64.tar.gz"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-x64.tar.gz.sha256",
+          "name": "mihomo-party-linux-2.0.6-x64.tar.gz.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-x64.tar.gz.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-x64.tar.gz.sha256"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-x86_64.rpm",
-          "size": 167849047,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-x86_64.rpm"
+          "name": "mihomo-party-linux-2.0.6-x86_64.rpm",
+          "size": 171304177,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-x86_64.rpm"
         },
         {
-          "name": "mihomo-party-linux-2.0.5-x86_64.rpm.sha256",
+          "name": "mihomo-party-linux-2.0.6-x86_64.rpm.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-linux-2.0.5-x86_64.rpm.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-linux-2.0.6-x86_64.rpm.sha256"
         },
         {
-          "name": "mihomo-party-macos-2.0.5-arm64.pkg",
-          "size": 246082466,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-macos-2.0.5-arm64.pkg"
+          "name": "mihomo-party-macos-2.0.6-arm64.pkg",
+          "size": 242487032,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-macos-2.0.6-arm64.pkg"
         },
         {
-          "name": "mihomo-party-macos-2.0.5-arm64.pkg.sha256",
+          "name": "mihomo-party-macos-2.0.6-arm64.pkg.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-macos-2.0.5-arm64.pkg.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-macos-2.0.6-arm64.pkg.sha256"
         },
         {
-          "name": "mihomo-party-macos-2.0.5-x64.pkg",
-          "size": 264392791,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-macos-2.0.5-x64.pkg"
+          "name": "mihomo-party-macos-2.0.6-x64.pkg",
+          "size": 261152321,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-macos-2.0.6-x64.pkg"
         },
         {
-          "name": "mihomo-party-macos-2.0.5-x64.pkg.sha256",
+          "name": "mihomo-party-macos-2.0.6-x64.pkg.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-macos-2.0.5-x64.pkg.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-macos-2.0.6-x64.pkg.sha256"
         },
         {
-          "name": "mihomo-party-win7-2.0.5-ia32-portable.7z",
-          "size": 136651449,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-win7-2.0.5-ia32-portable.7z"
+          "name": "mihomo-party-win7-2.0.6-ia32-portable.7z",
+          "size": 136977234,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-win7-2.0.6-ia32-portable.7z"
         },
         {
-          "name": "mihomo-party-win7-2.0.5-ia32-portable.7z.sha256",
+          "name": "mihomo-party-win7-2.0.6-ia32-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-win7-2.0.5-ia32-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-win7-2.0.6-ia32-portable.7z.sha256"
         },
         {
-          "name": "mihomo-party-win7-2.0.5-ia32-setup.exe",
-          "size": 164410002,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-win7-2.0.5-ia32-setup.exe"
+          "name": "mihomo-party-win7-2.0.6-ia32-setup.exe",
+          "size": 162950203,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-win7-2.0.6-ia32-setup.exe"
         },
         {
-          "name": "mihomo-party-win7-2.0.5-ia32-setup.exe.sha256",
+          "name": "mihomo-party-win7-2.0.6-ia32-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-win7-2.0.5-ia32-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-win7-2.0.6-ia32-setup.exe.sha256"
         },
         {
-          "name": "mihomo-party-win7-2.0.5-x64-portable.7z",
-          "size": 145605760,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-win7-2.0.5-x64-portable.7z"
+          "name": "mihomo-party-win7-2.0.6-x64-portable.7z",
+          "size": 146506901,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-win7-2.0.6-x64-portable.7z"
         },
         {
-          "name": "mihomo-party-win7-2.0.5-x64-portable.7z.sha256",
+          "name": "mihomo-party-win7-2.0.6-x64-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-win7-2.0.5-x64-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-win7-2.0.6-x64-portable.7z.sha256"
         },
         {
-          "name": "mihomo-party-win7-2.0.5-x64-setup.exe",
-          "size": 172006822,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-win7-2.0.5-x64-setup.exe"
+          "name": "mihomo-party-win7-2.0.6-x64-setup.exe",
+          "size": 170615460,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-win7-2.0.6-x64-setup.exe"
         },
         {
-          "name": "mihomo-party-win7-2.0.5-x64-setup.exe.sha256",
+          "name": "mihomo-party-win7-2.0.6-x64-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-win7-2.0.5-x64-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-win7-2.0.6-x64-setup.exe.sha256"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-arm64-portable.7z",
-          "size": 148512834,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-arm64-portable.7z"
+          "name": "mihomo-party-windows-2.0.6-arm64-portable.7z",
+          "size": 148759261,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-arm64-portable.7z"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-arm64-portable.7z.sha256",
+          "name": "mihomo-party-windows-2.0.6-arm64-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-arm64-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-arm64-portable.7z.sha256"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-arm64-setup.exe",
-          "size": 196768791,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-arm64-setup.exe"
+          "name": "mihomo-party-windows-2.0.6-arm64-setup.exe",
+          "size": 195175323,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-arm64-setup.exe"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-arm64-setup.exe.sha256",
+          "name": "mihomo-party-windows-2.0.6-arm64-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-arm64-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-arm64-setup.exe.sha256"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-ia32-portable.7z",
-          "size": 159896008,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-ia32-portable.7z"
+          "name": "mihomo-party-windows-2.0.6-ia32-portable.7z",
+          "size": 160202353,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-ia32-portable.7z"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-ia32-portable.7z.sha256",
+          "name": "mihomo-party-windows-2.0.6-ia32-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-ia32-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-ia32-portable.7z.sha256"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-ia32-setup.exe",
-          "size": 192570040,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-ia32-setup.exe"
+          "name": "mihomo-party-windows-2.0.6-ia32-setup.exe",
+          "size": 191225719,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-ia32-setup.exe"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-ia32-setup.exe.sha256",
+          "name": "mihomo-party-windows-2.0.6-ia32-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-ia32-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-ia32-setup.exe.sha256"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-x64-portable.7z",
-          "size": 177057188,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-x64-portable.7z"
+          "name": "mihomo-party-windows-2.0.6-x64-portable.7z",
+          "size": 178010880,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-x64-portable.7z"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-x64-portable.7z.sha256",
+          "name": "mihomo-party-windows-2.0.6-x64-portable.7z.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-x64-portable.7z.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-x64-portable.7z.sha256"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-x64-setup.exe",
-          "size": 209864254,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-x64-setup.exe"
+          "name": "mihomo-party-windows-2.0.6-x64-setup.exe",
+          "size": 208676899,
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-x64-setup.exe"
         },
         {
-          "name": "mihomo-party-windows-2.0.5-x64-setup.exe.sha256",
+          "name": "mihomo-party-windows-2.0.6-x64-setup.exe.sha256",
           "size": 64,
-          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.5/mihomo-party-windows-2.0.5-x64-setup.exe.sha256"
+          "browser_download_url": "https://github.com/mihomo-party-org/clash-party/releases/download/v2.0.6/mihomo-party-windows-2.0.6-x64-setup.exe.sha256"
         }
       ],
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"ace81839a9336e4d6a4a67cbcb3cc7b10bc212285ae3a8dbd71bfae2fd1db923\"",
+      "etag": "W/\"73b63b62566aa050028d85e084e95a4e483a6391c2dcda47f1fb1c04715dc32f\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3110,7 +3110,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"354717b03573cf2812041e2fd5722bab619ec68a7332257aeec88acbbe3f9e38\"",
+      "etag": "W/\"7a06f07c9b043ee6487219d1fc53613995b8fc58d48d060300d32db0c34c82b6\"",
       "tag": "1.4.7",
       "publishedAt": "2026-12-17T04:05:17Z",
       "assets": [
@@ -3188,7 +3188,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"0f69af2fd4cfe17f2978d0a2b0ceee6c584cf23fbd9a83c6d74bc5a5be4a6478\"",
+      "etag": "W/\"c1e5d532c2cba7b89c4cc5a1ba69143339bf8b6c19c6d133588d61adae8a377e\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3201,7 +3201,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"b62a175fda53cdc8b738e38a67418a88b27871adb674bfb639e9d05ecffa7112\"",
+      "etag": "W/\"973d3528ce69b0d1d8098f18824cd9c174f222a1c767912c8a78cd46eb68d1ac\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3214,7 +3214,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"5151cfccd0fad008554f2ddace68b8e41269c19020644e80ad56ffa07af00904\"",
+      "etag": "W/\"f5c6f746428d2d09ac2d7fab4ec73eb22a3cd00033a273547ef7a3a20b5b8d50\"",
       "tag": "v0.9.9.4",
       "publishedAt": "2026-12-09T04:25:50Z",
       "assets": [
@@ -3227,7 +3227,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"008b754325f7dd0dbfc4651e3a2e5b7d92d8ca1b8f6df430c0c903463ce7b52a\"",
+      "etag": "W/\"1a42a8300517c499206231437373c2c7e9f07379814c2b457a1d1e4262982447\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3250,37 +3250,37 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"7ff96ce2dd83183921de8b5eeed76e7bd7deebc52c1557f56f85f3437bb25629\"",
-      "tag": "v0.7.3",
-      "publishedAt": "2026-12-17T07:06:10Z",
+      "etag": "W/\"55ab7c895a4a1a67199c4e5de64b2066d2bf9182274da38e5a2ff0d6a3f51e2b\"",
+      "tag": "v0.7.4",
+      "publishedAt": "2026-12-20T07:50:39Z",
       "assets": [
         {
-          "name": "ArkClash-0.7.3-ohos-arm64-unsigned.hap",
-          "size": 51515428,
-          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.3/ArkClash-0.7.3-ohos-arm64-unsigned.hap"
+          "name": "ArkClash-0.7.4-ohos-arm64-unsigned.hap",
+          "size": 54769360,
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.4/ArkClash-0.7.4-ohos-arm64-unsigned.hap"
         },
         {
-          "name": "ArkClash-0.7.3-ohos-tablet-2in1-arm64-unsigned.hap",
-          "size": 51515298,
-          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.3/ArkClash-0.7.3-ohos-tablet-2in1-arm64-unsigned.hap"
+          "name": "ArkClash-0.7.4-ohos-tablet-2in1-arm64-unsigned.hap",
+          "size": 54769230,
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.4/ArkClash-0.7.4-ohos-tablet-2in1-arm64-unsigned.hap"
         },
         {
           "name": "SHA256SUMS",
           "size": 222,
-          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.3/SHA256SUMS"
+          "browser_download_url": "https://github.com/VOD-Studio/ArkClash/releases/download/v0.7.4/SHA256SUMS"
         }
       ],
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"8501faaa20ed0c84f921e3a4ba28db7ffe2280796995ea5d3b49a229e862f9db\"",
+      "etag": "W/\"5dd400bb238aa02be000fd3ed702fabab87fdf5e229b6fa1b08969df40916e42\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"79a38479a5c17d6a8ed0312d5a31f686fe0c68f2164d053272300d326cda2dca\"",
+      "etag": "W/\"5ee9ab24769fb1c2fd1559d6a1607a9072ede641a5a600b723dee8f34e5d609d\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3298,7 +3298,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"7380131cedb97f57bfa93405ebcd8be8c1ca7b1e171ad96df46cedcf0dc95b17\"",
+      "etag": "W/\"a2cc44e601b66600c5867ee7bb977b76e28246aaed8da240d5447982ed016b0d\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3316,7 +3316,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"c073bc59732bdd6c788b1a3f2c6d7dd50ea3beb0d4c07d41e48d6b9f873d6933\"",
+      "etag": "W/\"519c359970d91f4b205fdc49ffc8396c646e1476e9761d04b082a85ccc6b4bdc\"",
       "tag": "26.12.1-1",
       "publishedAt": "2026-12-01T15:12:33Z",
       "assets": [
@@ -3484,7 +3484,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"488a33c48fcc7c6d0736cd3b9e6789477c9919ec37c0a09ddc6cedf4a9bdb48b\"",
+      "etag": "W/\"83825e00e6081b5c9bd4128504d04dca140607bdc9e6965780bccbeb7f6384ac\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3497,7 +3497,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"bb09e90ff31787b324348c71ad34854b44afbd8ac857990a2d670855032addbc\"",
+      "etag": "W/\"b5d69821cb4f5686263eb3991fbb7e62fe10f9e1a064f60a8ffa0d4dd0ff815d\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -3840,7 +3840,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"2cb6e1a0cdd8fe3eecfc6090c2689c6404aad11ec3790546cb59b4bd0945e957\"",
+      "etag": "W/\"7253e71a6d9411dc9b1389e0064d9b36bf361a09cac8aa83a219833b41dc4178\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4598,7 +4598,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"3aa129aa00715469db282f948fec46a81206a17938dac51546c6006b0d216855\"",
+      "etag": "W/\"8282c1c9d331a4a5d6b088c3e96eb6be752e902f35e07e0b63db955ceaa00d8f\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4656,7 +4656,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"556f8524d069dd9f88e4f91ed492a20d08903bf1843bab0c8e9dd0c6893efa90\"",
+      "etag": "W/\"ee919d277719aad8bd1f8d2f3b83d3812232d899f0ac6284f43eccd00918c5e1\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -4881,99 +4881,29 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"56a003afe82dc2432eb950efce305e73bb3043c03c49a1d91985386ee06a7f41\"",
-      "tag": "v1.280.2",
-      "publishedAt": "2026-12-14T11:13:12Z",
+      "etag": "W/\"80b36d71b37dc74c5b635abf782c4106773b8a353eda9285b573ebe5aa262565\"",
+      "tag": "v1.280.4",
+      "publishedAt": "2026-12-20T14:16:25Z",
       "assets": [
         {
           "name": "compressed-dist.tgz",
-          "size": 2628246,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/compressed-dist.tgz"
+          "size": 2630426,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/compressed-dist.tgz"
         },
         {
-          "name": "MetaCubeXD-1.280.2-linux-aarch64.pacman",
-          "size": 101678128,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-aarch64.pacman"
+          "name": "MetaCubeXD-1.280.4-mac-arm64.dmg",
+          "size": 140005875,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-mac-arm64.dmg"
         },
         {
-          "name": "MetaCubeXD-1.280.2-linux-aarch64.rpm",
-          "size": 98848731,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-aarch64.rpm"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-linux-amd64.deb",
-          "size": 118824504,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-amd64.deb"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-linux-arm64.AppImage",
-          "size": 136117387,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-arm64.AppImage"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-linux-arm64.deb",
-          "size": 111438052,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-arm64.deb"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-linux-x64.pacman",
-          "size": 108944084,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-x64.pacman"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-linux-x86_64.AppImage",
-          "size": 137835795,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-x86_64.AppImage"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-linux-x86_64.rpm",
-          "size": 105498067,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-linux-x86_64.rpm"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-mac-arm64.dmg",
-          "size": 140003562,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-mac-arm64.dmg"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-mac-arm64.zip",
-          "size": 135651958,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-mac-arm64.zip"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-mac-x64.dmg",
-          "size": 147452970,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-mac-x64.dmg"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-mac-x64.zip",
-          "size": 143090081,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-mac-x64.zip"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-win-arm64.exe",
-          "size": 129705758,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-win-arm64.exe"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-win-x64.exe",
-          "size": 137520164,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-win-x64.exe"
-        },
-        {
-          "name": "MetaCubeXD-1.280.2-win.exe",
-          "size": 266286107,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-1.280.2-win.exe"
+          "name": "MetaCubeXD-1.280.4-mac-arm64.zip",
+          "size": 135656379,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-mac-arm64.zip"
         },
         {
           "name": "MetaCubeXD-mac-arm64.dmg",
-          "size": 140003562,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-mac-arm64.dmg"
-        },
-        {
-          "name": "MetaCubeXD-mac-x64.dmg",
-          "size": 147452970,
-          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.2/MetaCubeXD-mac-x64.dmg"
+          "size": 140005875,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-mac-arm64.dmg"
         }
       ],
       "license": "MIT"
@@ -4986,7 +4916,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"8007fd1de19797dcd015f5fa77fee3145658d92ba53a1a15605307b55d27078b\"",
+      "etag": "W/\"3c2c7080d9fd4dd6b89c629c97d900fb80be0e393e471e0e1934b51ef1577ad6\"",
       "tag": "v1.6.12",
       "publishedAt": "2026-12-19T14:54:04Z",
       "assets": [
@@ -5044,7 +4974,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"ecc6e4221d8647ca6a4d01019a36234bbce93849e0e8d071f414c55f19e868d4\"",
+      "etag": "W/\"bf83327b9f7a0310114cd159e0751878f18923c331c3e0a08dc8f5fd684249b0\"",
       "tag": "v2.5.18",
       "publishedAt": "2026-12-17T12:18:11Z",
       "assets": [
