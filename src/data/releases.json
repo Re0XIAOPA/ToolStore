@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-20T14:20:41.256Z",
+  "generatedAt": "2026-12-20T19:56:06.272Z",
   "limit": 50,
   "repos": {
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"637b65d0f92724c51b5785cbece7875950a26c4a4deca46ec6e6b414390e4b41\"",
+      "etag": "W/\"9957a44aa5e01412a45408c07f107254119e5704900370208d17438819b4f8b2\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -654,7 +654,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"5c27ed8dead47b3a594d9b25e0c0444c205fcad50470384f32a243886c789aa8\"",
+      "etag": "W/\"8057357711a90150648df5c6fc283bbea362b18e33ed7d873a15ba9ffc9e5c1d\"",
       "tag": "v2.11.38",
       "publishedAt": "2026-12-12T09:38:44Z",
       "assets": [
@@ -692,100 +692,100 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"d9dc2dd91ca0793f961efd5d16d8519de1a8c71ef79399a4f4227e6630e3078a\"",
-      "tag": "v0.9.6",
-      "publishedAt": "2026-12-15T10:39:25Z",
+      "etag": "W/\"2303eef6ddbc688d86e4ce34619a8fef4a10f88f4d616be9278fc346e6696176\"",
+      "tag": "v0.9.7",
+      "publishedAt": "2026-12-20T19:27:15Z",
       "assets": [
         {
-          "name": "FlClash-0.9.6-android-amd64.apk",
-          "size": 51413531,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-android-amd64.apk"
+          "name": "FlClash-0.9.7-android-amd64.apk",
+          "size": 51887588,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-amd64.apk"
         },
         {
-          "name": "FlClash-0.9.6-android-arm64.apk",
-          "size": 49437143,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-android-arm64.apk"
+          "name": "FlClash-0.9.7-android-arm64.apk",
+          "size": 49893320,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-arm64.apk"
         },
         {
-          "name": "FlClash-0.9.6-android-armv7.apk",
-          "size": 47149755,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-android-armv7.apk"
+          "name": "FlClash-0.9.7-android-armv7.apk",
+          "size": 47507360,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-android-armv7.apk"
         },
         {
-          "name": "FlClash-0.9.6-linux-amd64.AppImage",
-          "size": 57844928,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.AppImage"
+          "name": "FlClash-0.9.7-linux-amd64.AppImage",
+          "size": 58590400,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.AppImage"
         },
         {
-          "name": "FlClash-0.9.6-linux-amd64.deb",
-          "size": 34911916,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.deb"
+          "name": "FlClash-0.9.7-linux-amd64.deb",
+          "size": 35560296,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.deb"
         },
         {
-          "name": "FlClash-0.9.6-linux-amd64.rpm",
-          "size": 49108656,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-amd64.rpm"
+          "name": "FlClash-0.9.7-linux-amd64.rpm",
+          "size": 49879079,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-amd64.rpm"
         },
         {
-          "name": "FlClash-0.9.6-linux-arm64.AppImage",
-          "size": 55771520,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-arm64.AppImage"
+          "name": "FlClash-0.9.7-linux-arm64.AppImage",
+          "size": 56508800,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.AppImage"
         },
         {
-          "name": "FlClash-0.9.6-linux-arm64.deb",
-          "size": 32025544,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-arm64.deb"
+          "name": "FlClash-0.9.7-linux-arm64.deb",
+          "size": 32501900,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.deb"
         },
         {
-          "name": "FlClash-0.9.6-linux-arm64.rpm",
-          "size": 47269466,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-linux-arm64.rpm"
+          "name": "FlClash-0.9.7-linux-arm64.rpm",
+          "size": 48006752,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-linux-arm64.rpm"
         },
         {
-          "name": "FlClash-0.9.6-macos-amd64.dmg",
-          "size": 48845415,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-amd64.dmg"
+          "name": "FlClash-0.9.7-macos-amd64.dmg",
+          "size": 49920166,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-amd64.dmg"
         },
         {
-          "name": "FlClash-0.9.6-macos-arm64.dmg",
-          "size": 45501660,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-macos-arm64.dmg"
+          "name": "FlClash-0.9.7-macos-arm64.dmg",
+          "size": 46557472,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-macos-arm64.dmg"
         },
         {
-          "name": "FlClash-0.9.6-SHA256SUMS",
+          "name": "FlClash-0.9.7-SHA256SUMS",
           "size": 1494,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-SHA256SUMS"
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-SHA256SUMS"
         },
         {
-          "name": "FlClash-0.9.6-windows-amd64-portable.zip",
-          "size": 57592013,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-amd64-portable.zip"
+          "name": "FlClash-0.9.7-windows-amd64-portable.zip",
+          "size": 58399361,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-portable.zip"
         },
         {
-          "name": "FlClash-0.9.6-windows-amd64-setup.exe",
-          "size": 37812520,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-amd64-setup.exe"
+          "name": "FlClash-0.9.7-windows-amd64-setup.exe",
+          "size": 38246079,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-amd64-setup.exe"
         },
         {
-          "name": "FlClash-0.9.6-windows-arm64-portable.zip",
-          "size": 54609087,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-arm64-portable.zip"
+          "name": "FlClash-0.9.7-windows-arm64-portable.zip",
+          "size": 55420581,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-arm64-portable.zip"
         },
         {
-          "name": "FlClash-0.9.6-windows-arm64-setup.exe",
-          "size": 35326497,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/FlClash-0.9.6-windows-arm64-setup.exe"
+          "name": "FlClash-0.9.7-windows-arm64-setup.exe",
+          "size": 35783700,
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/FlClash-0.9.7-windows-arm64-setup.exe"
         },
         {
           "name": "manifest.json",
           "size": 5313,
-          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.6/manifest.json"
+          "browser_download_url": "https://github.com/concord-net/FlClash/releases/download/v0.9.7/manifest.json"
         }
       ],
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"2f7aaff2224c983df65e06692d8e750058582fd954168667e6071ff682aa435d\"",
+      "etag": "W/\"83b7b4c2591ab2d63ef69d4e80dc29dc076d3c6bf429d27ed4948a285555b96b\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -888,7 +888,7 @@
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"6d5fce76385c4f0ba568a7962006f43ee37395140fdf2103dd216e9f5fcd49cb\"",
+      "etag": "W/\"d73f2e6680f299b29ae6f7f4708a32ce419720af5af2ceb201daf1bd92153dda\"",
       "tag": "v1.2.28.3100",
       "publishedAt": "2026-12-13T10:06:37Z",
       "assets": [
@@ -946,7 +946,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"3e2b27fb04d36ec4b671eb0ce997e86367f18c41ab908897064292f590147f30\"",
+      "etag": "W/\"631605998fcbf22c836aa958a6b8963ae0896ee1bbcbe1d52e2c4972ac0e77f8\"",
       "tag": "v1.0.34.2003",
       "publishedAt": "2026-12-07T05:34:48Z",
       "assets": [
@@ -1004,7 +1004,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"6e08f0b6c0bb8ec33456e48463d8328d0b601dd2fe11f99ff942743b2fb9ac17\"",
+      "etag": "W/\"0280ebeab7441626fb8ddb01f65193818d9749ab8c701e7e09bff9882e9b8020\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1217,7 +1217,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"9f251f344241afcc8a50d27fcedf237397f9691d5a79c914778ecf6b78cdc798\"",
+      "etag": "W/\"0737363fe9465edc01ea423953f197a5d65857bcac2561a54d745471682f663a\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1330,7 +1330,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"936fe50f7abc8ece263135bf99e8bbd070c744c1bd38199a8435eadf5e9b9c17\"",
+      "etag": "W/\"5cd88ec5c03a00f76a6bb74187b6aff27146f3c49d73345431f2bf17fac5f1c6\"",
       "tag": "v1.14.10",
       "publishedAt": "2026-12-18T08:28:58Z",
       "assets": [
@@ -2158,7 +2158,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"d85dbbf3fb8b182ef3feac28259b2dbcb2336775d0293a448ba22bfbc42a877f\"",
+      "etag": "W/\"af022a439674324e6f2b1977bb77ad9c13d89e880b253fdc7bdd36cd641420dd\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:28:10Z",
       "assets": [
@@ -2206,7 +2206,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"91894e468f60f85fa0f7e32f6e602f6e8a3bdd6a40951b4b6db048ba975a6ce5\"",
+      "etag": "W/\"4b9cbadf311dad30fd5212e2ca8fad47cd00843e4de92fc60515aadcb34811cc\"",
       "tag": "v1.29.0",
       "publishedAt": "2026-11-10T14:13:07Z",
       "assets": [
@@ -2249,7 +2249,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"9053baa95f481f068a22bb05c73844187667b9b09c4a292ed31dc087e17d58e8\"",
+      "etag": "W/\"0c68426760538d327324170183c48d430c00cf2984c563e522bdb540ef6015f7\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2277,7 +2277,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"0f3896fe6d4eda45dff5d52eb786c7be8034b43de65dfbafe344049bc9a47620\"",
+      "etag": "W/\"3324ad25cd342668c0a61f5ed8ca38ee0941de3484d1850bf052d252e2a913d3\"",
       "tag": "mobile-2.37.0",
       "publishedAt": "2026-12-09T02:19:43Z",
       "assets": [
@@ -2310,7 +2310,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"cca699d3579e5895c387dc8633483fa3a3d40830a82202a4bb753c9cebd1145d\"",
+      "etag": "W/\"34c83f32530965d4e057c29112b5c5de25e274079701e1bdef678909ebb63336\"",
       "tag": "v5.4.1",
       "publishedAt": "2026-11-08T13:26:18Z",
       "assets": [
@@ -2333,7 +2333,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"b019ff643b2d49ce63124cac7cf6c2a89a7be37c45c74250abbd473516654103\"",
+      "etag": "W/\"c9a2ca8c139e0566a723f3f6903d5d3137795a69b9af10a502676356f6bd2eb8\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2456,7 +2456,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"1be9bf112dc4ec54b9bd93ace96c9837ed104cf36e68193dfc153418224b8307\"",
+      "etag": "W/\"8b4e8afecc2a281a1827d749611a0a04ed6cd06cfd52d43b76b5a12da713aa0d\"",
       "tag": "v1.20.5",
       "publishedAt": "2026-12-18T06:48:57Z",
       "assets": [
@@ -2639,7 +2639,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"eab8ec1a54413076a12aaf3fb80bf379321b71c8f1af5f97d22868c8f1b53466\"",
+      "etag": "W/\"78dd5b33181b480bf45a9fde95fa0c85c70bfadd5b88b1ba41beb4287895910e\"",
       "tag": "v2.0.6",
       "publishedAt": "2026-12-20T08:49:58Z",
       "assets": [
@@ -3092,7 +3092,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"73b63b62566aa050028d85e084e95a4e483a6391c2dcda47f1fb1c04715dc32f\"",
+      "etag": "W/\"d3e675a3cfb8b2e9de17fb70251c162b1ba67b9914008d113ce3a42065cbf83d\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3110,7 +3110,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"7a06f07c9b043ee6487219d1fc53613995b8fc58d48d060300d32db0c34c82b6\"",
+      "etag": "W/\"d88ab5846ab35a1a3c32ff6270c72952a72d8ba88a6a764a911b8587ed004109\"",
       "tag": "1.4.7",
       "publishedAt": "2026-12-17T04:05:17Z",
       "assets": [
@@ -3188,7 +3188,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"c1e5d532c2cba7b89c4cc5a1ba69143339bf8b6c19c6d133588d61adae8a377e\"",
+      "etag": "W/\"051740b9e382dd532928cf18d89be8b5d52f559efda778766a4b94443081e43c\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3201,7 +3201,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"973d3528ce69b0d1d8098f18824cd9c174f222a1c767912c8a78cd46eb68d1ac\"",
+      "etag": "W/\"e265f0d000be9ee64401bb46f4c6f4272079559a76e770fae6105c728a9fe964\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3214,7 +3214,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"f5c6f746428d2d09ac2d7fab4ec73eb22a3cd00033a273547ef7a3a20b5b8d50\"",
+      "etag": "W/\"27fd78b83ec97601d97f75e2453b181d973817baf5f4ccf04432fe7d74cc2521\"",
       "tag": "v0.9.9.4",
       "publishedAt": "2026-12-09T04:25:50Z",
       "assets": [
@@ -3227,7 +3227,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"1a42a8300517c499206231437373c2c7e9f07379814c2b457a1d1e4262982447\"",
+      "etag": "W/\"0c49ffa3c06137596be3d75827d6a136606c1281d2c8a4b54bae65d37095d350\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3250,7 +3250,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"55ab7c895a4a1a67199c4e5de64b2066d2bf9182274da38e5a2ff0d6a3f51e2b\"",
+      "etag": "W/\"cb0941914c1305af4f26e235a6d2f6d12fe5a3c944ad658c9aabeebc42ffeed0\"",
       "tag": "v0.7.4",
       "publishedAt": "2026-12-20T07:50:39Z",
       "assets": [
@@ -3273,14 +3273,14 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"5dd400bb238aa02be000fd3ed702fabab87fdf5e229b6fa1b08969df40916e42\"",
+      "etag": "W/\"d2331e17e8d06e45bf8fe7ce84fa9a2faa8c09d496bb45f3bd015b5e8040ddb9\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"5ee9ab24769fb1c2fd1559d6a1607a9072ede641a5a600b723dee8f34e5d609d\"",
+      "etag": "W/\"adcd5972a280286bc681aecd5335159ad64532a7ba9ec365427677bd193d4da1\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3298,7 +3298,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"a2cc44e601b66600c5867ee7bb977b76e28246aaed8da240d5447982ed016b0d\"",
+      "etag": "W/\"325ddab33572002bcfa703f8533f386b90683cff13a1c6d0b6fb94b8ab5883a8\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3316,7 +3316,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"519c359970d91f4b205fdc49ffc8396c646e1476e9761d04b082a85ccc6b4bdc\"",
+      "etag": "W/\"88bcfc697c80366a34074b9e2585ffd08eed1d6df526c87740e6d55d16490890\"",
       "tag": "26.12.1-1",
       "publishedAt": "2026-12-01T15:12:33Z",
       "assets": [
@@ -3484,7 +3484,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"83825e00e6081b5c9bd4128504d04dca140607bdc9e6965780bccbeb7f6384ac\"",
+      "etag": "W/\"b9ed624183362de11987eeb75800f5fb772f33c0db269dcf0c82bfe91138564f\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3497,7 +3497,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"b5d69821cb4f5686263eb3991fbb7e62fe10f9e1a064f60a8ffa0d4dd0ff815d\"",
+      "etag": "W/\"a34037e48ee10e88903d06f8a6e3bba6f2f2f9a704e2d4625e346966d89baee2\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -3840,7 +3840,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"7253e71a6d9411dc9b1389e0064d9b36bf361a09cac8aa83a219833b41dc4178\"",
+      "etag": "W/\"b47a9bd44f7f259794a8ff8bce293580a227adb02b3a3737124e30913588b46f\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4598,7 +4598,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"8282c1c9d331a4a5d6b088c3e96eb6be752e902f35e07e0b63db955ceaa00d8f\"",
+      "etag": "W/\"39691c5bbb899439b2e79f62385ec07a81509bf2b532d75b6f43ee038945de06\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4656,7 +4656,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"ee919d277719aad8bd1f8d2f3b83d3812232d899f0ac6284f43eccd00918c5e1\"",
+      "etag": "W/\"d161e8cac2b85d55c433f9cd9a2a1c5e7e4dba2933cc5785f8eeaef7c8f484ae\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -4881,7 +4881,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"80b36d71b37dc74c5b635abf782c4106773b8a353eda9285b573ebe5aa262565\"",
+      "etag": "W/\"6a7802e640caf7df9cd48f5c711d7218b9b5ab78bf09e2fb169ba4f4c3005d7b\"",
       "tag": "v1.280.4",
       "publishedAt": "2026-12-20T14:16:25Z",
       "assets": [
@@ -4889,6 +4889,46 @@
           "name": "compressed-dist.tgz",
           "size": 2630426,
           "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/compressed-dist.tgz"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-linux-aarch64.pacman",
+          "size": 101910008,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-linux-aarch64.pacman"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-linux-aarch64.rpm",
+          "size": 98842175,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-linux-aarch64.rpm"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-linux-amd64.deb",
+          "size": 118930280,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-linux-amd64.deb"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-linux-arm64.AppImage",
+          "size": 136121815,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-linux-arm64.AppImage"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-linux-arm64.deb",
+          "size": 111690184,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-linux-arm64.deb"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-linux-x64.pacman",
+          "size": 109007548,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-linux-x64.pacman"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-linux-x86_64.AppImage",
+          "size": 137840174,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-linux-x86_64.AppImage"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-linux-x86_64.rpm",
+          "size": 105499255,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-linux-x86_64.rpm"
         },
         {
           "name": "MetaCubeXD-1.280.4-mac-arm64.dmg",
@@ -4901,9 +4941,39 @@
           "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-mac-arm64.zip"
         },
         {
+          "name": "MetaCubeXD-1.280.4-mac-x64.dmg",
+          "size": 147467825,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-mac-x64.dmg"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-mac-x64.zip",
+          "size": 143094495,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-mac-x64.zip"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-win-arm64.exe",
+          "size": 129700746,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-win-arm64.exe"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-win-x64.exe",
+          "size": 137514831,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-win-x64.exe"
+        },
+        {
+          "name": "MetaCubeXD-1.280.4-win.exe",
+          "size": 266275652,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-1.280.4-win.exe"
+        },
+        {
           "name": "MetaCubeXD-mac-arm64.dmg",
           "size": 140005875,
           "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-mac-arm64.dmg"
+        },
+        {
+          "name": "MetaCubeXD-mac-x64.dmg",
+          "size": 147467825,
+          "browser_download_url": "https://github.com/MetaCubeX/metacubexd/releases/download/v1.280.4/MetaCubeXD-mac-x64.dmg"
         }
       ],
       "license": "MIT"
@@ -4916,7 +4986,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"3c2c7080d9fd4dd6b89c629c97d900fb80be0e393e471e0e1934b51ef1577ad6\"",
+      "etag": "W/\"cc73935083a1b39018dc4258842684096042140548050cee8b22bf3862f78ebc\"",
       "tag": "v1.6.12",
       "publishedAt": "2026-12-19T14:54:04Z",
       "assets": [
@@ -4974,7 +5044,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"bf83327b9f7a0310114cd159e0751878f18923c331c3e0a08dc8f5fd684249b0\"",
+      "etag": "W/\"1e983ebfa9bccc18ca455a81339010fe88f20bfb2e399725bf5ed229b527b76c\"",
       "tag": "v2.5.18",
       "publishedAt": "2026-12-17T12:18:11Z",
       "assets": [
