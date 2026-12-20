@@ -50,4 +50,11 @@ export const showcases: ShowcaseItem[] = [
     href: 'https://apexkey.top/register?ref=9R68HUQS',
     alt: 'Apex Network · 美日韩港新英六国直连，Nano 套餐低至 ¥6/年起，AI 家宽专线 ¥30/月',
   },
+  {
+    image: '/images/showcase/kitty-strip.jpg',
+    tabletImage: '/images/showcase/kitty-table.jpg',
+    mobileImage: '/images/showcase/kitty-mobile.jpg',
+    href: 'https://kitty.fo/register?invite=QY876M9I',
+    alt: 'Kitty Network · 万顷波中得自由，高速 IPLC/BGP 专线，全平台解锁流媒体与 AI',
+  },
 ];

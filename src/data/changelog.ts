@@ -2,6 +2,14 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-20',
+    title: '「添加」一个新的推广',
+    items: [  
+    'Kitty Network 机场',
+    ],
+    tags: ['推广']
+  },
+  {
     date: '2026-12-19',
     title: '「添加」自家系统镜像站',
     items: [
