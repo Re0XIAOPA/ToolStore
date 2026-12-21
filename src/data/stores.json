@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T22:57:01.263Z",
+  "generatedAt": "2026-12-21T17:50:23.232Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -51,10 +51,10 @@
     },
     "1596063349": {
       "id": "1596063349",
-      "version": "5.1.0",
+      "version": "5.1.1",
       "price": "$5.99",
       "currency": "USD",
-      "releasedAt": "2026-12-11",
+      "releasedAt": "2026-12-21",
       "url": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349"
     },
     "1616105820": {
