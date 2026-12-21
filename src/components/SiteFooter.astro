@@ -115,7 +115,9 @@ const year = new Date().getFullYear();
    *
    * 取数：GET /api/stats?days=7 —— 站点归属由服务端按 Origin 判定，前端不用传站点名。
    * 失败兜底：请求最多等 6 秒，取不到就把两块骨架换成「—」，不会一直灰着。
-   * 刷新：一次页面加载取一次；SPA 换页（astro:page-load）重取，60 秒内复用上次结果。
+   * 刷新：首屏取一次；SPA 换页（astro:page-load）后页脚是全新的 DOM，节点又带着
+   *       is-loading 骨架，所以 60 秒内复用上次结果时必须把数字重画到新节点上，
+   *       否则换页后骨架一直闪、只有整页刷新才回数字。
    */
   (function () {
     var STATS = 'https://pv.toolstd.cn/api/stats?days=7';
@@ -137,7 +139,13 @@ const year = new Date().getFullYear();
     };
 
     var lastAt = 0;
+    var lastData = null;
     var inflight = null;
+
+    var show = function (data) {
+      paint('total', data.total);
+      paint('today', data.today);
+    };
 
     var read = function () {
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
@@ -158,13 +166,13 @@ const year = new Date().getFullYear();
     var load = function () {
       if (!el('total') && !el('today')) return;
       if (inflight) return;
-      if (Date.now() - lastAt < REUSE_MS) return;
+      if (lastData && Date.now() - lastAt < REUSE_MS) { show(lastData); return; }
 
       inflight = read().then(function (data) {
         inflight = null;
         lastAt = Date.now();
-        paint('total', data.total);
-        paint('today', data.today);
+        lastData = data;
+        show(data);
       }, function () {
         inflight = null;
         dash('total');

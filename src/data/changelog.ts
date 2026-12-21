@@ -2,6 +2,15 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-21',
+    title: '「修复」站内换页后页脚访问量卡在骨架',
+    items: [
+      '换页后页脚换成全新节点，又回到骨架占位，只有整页刷新才见数字',
+      '60 秒内复用上次结果时把累计与今日重画到新节点上，超时才重新请求',
+    ],
+    tags: ['站点'],
+  },
+  {
     date: '2026-12-20',
     title: '「添加」一个新的推广',
     items: [  
