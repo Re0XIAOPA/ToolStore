@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-22T19:08:17.509Z",
+  "generatedAt": "2026-12-23T00:20:47.665Z",
   "apps": {
     "932747118": {
       "id": "932747118",
-      "version": "2.2.93",
+      "version": "2.2.94",
       "price": "$2.99",
       "currency": "USD",
-      "releasedAt": "2026-10-29",
+      "releasedAt": "2026-12-22",
       "url": "https://apps.apple.com/us/app/shadowrocket/id932747118"
     },
     "1239860606": {
