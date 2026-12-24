@@ -1,0 +1,36 @@
+name: patch-20261224a
+
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-20261224a.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: download patch
+        run: curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors "https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/6f2a6415be9648feac299a2bba5bdaac.tgz?lk3s=8e244e95&rcl=20261224163649E611AF2F4C84D38AE05A&rrcfp=cb23d0ed&x-expires=1798706622&x-signature=V3F3ntWAtHxC9aUqqoFS7uIO%2FQI%3D" -o /tmp/p.tgz && tar xzf /tmp/p.tgz -C .
+      - run: npm ci
+      - name: build
+        run: npm run build
+        env:
+          BASE_PATH: /
+          FLAT_URLS: 1
+      - name: commit
+        run: |
+          git add -A src public
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "fix: 补 ClashBox / OpenWrt-nikki / PassWall 2 图标"
+          git pull --rebase --autostash origin master
+          git push
