@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T00:20:47.665Z",
+  "generatedAt": "2026-12-24T11:21:44.857Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -19,10 +19,10 @@
     },
     "1373567447": {
       "id": "1373567447",
-      "version": "3.5.4",
+      "version": "3.5.5",
       "price": "$7.99",
       "currency": "USD",
-      "releasedAt": "2026-12-10",
+      "releasedAt": "2026-12-24",
       "url": "https://apps.apple.com/us/app/loon/id1373567447"
     },
     "1442620678": {
