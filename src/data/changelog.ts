@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: '「新增」合作页补变更与下架条款',
+    items: [
+      '换域名或落地页的，跟进改横幅链接与站内收录入口',
+      '停运、跑路、长期失联且无新地址的，横幅下架',
+      '机场条目按既有规则转归档页，跑路原因保留在条目里',
+    ],
+    tags: ['站点', '内容'],
+  },
+  {
+    date: '2026-12-25',
     title: '「优化」合作页改成表格与 TG 入口',
     items: [
       '联系渠道换成 Telegram 个人号与机器人，GitHub Issues 退到备选',
