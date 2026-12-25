@@ -33,7 +33,25 @@ const {
   banners = [],
 } = Astro.props;
 
-const slides: ShowcaseItem[] = banners.length > 0 ? banners : image ? [{ image, href, alt: title }] : [];
+/** 每张停留时长；三条一轮 15 秒，够看清又不至于等太久 */
+const INTERVAL = 5000;
+
+/** 到期时间统一换成毫秒时间戳：只写日期就按 UTC+8 当天最后一秒算 */
+const expireAt = (value?: string): number => {
+  if (!value) return 0;
+  const text = value.length === 10 ? `${value}T23:59:59+08:00` : value;
+  const at = Date.parse(text);
+  return Number.isFinite(at) ? at : 0;
+};
+
+/** 构建时先把已到期的摘掉；构建之后才到期的那一帧由下面的脚本在浏览器里摘 */
+const now = Date.now();
+const live = banners.filter((item) => {
+  const at = expireAt(item.expiresAt);
+  return at === 0 || at > now;
+});
+
+const slides: ShowcaseItem[] = live.length > 0 ? live : image ? [{ image, href, alt: title }] : [];
 
 /** alt 的约定写法是「平台名 · 一句话说明」，手机端没有竖版素材时拆出来当可读文案 */
 const splitAlt = (alt: string) => {
@@ -49,7 +67,7 @@ const rotating = slides.length > 1;
       class:list={['tslot', 'tslot--strip', rotating && 'tslot--rotate']}
       data-tslot={id}
       data-rotator={rotating ? '' : undefined}
-      data-interval="7000"
+      data-interval={INTERVAL}
       aria-label="推广位"
     >
       <div class="tslot__stage">
@@ -59,6 +77,7 @@ const rotating = slides.length > 1;
             href={slide.href}
             target="_blank"
             rel="noopener noreferrer"
+            data-expires={expireAt(slide.expiresAt) || undefined}
             aria-hidden={i === 0 ? 'false' : 'true'}
             tabindex={i === 0 ? 0 : -1}
           >
@@ -96,6 +115,7 @@ const rotating = slides.length > 1;
               type="button"
               class:list={['tslot__dot', i === 0 && 'is-active']}
               data-dot={i}
+              data-expires={expireAt(slides[i].expiresAt) || undefined}
               aria-label={`第 ${i + 1} 条推广`}
             />
           ))}
@@ -124,10 +144,30 @@ const rotating = slides.length > 1;
         var nodes = document.querySelectorAll('[data-rotator][data-interval]');
         for (var n = 0; n < nodes.length; n++) {
           var el = nodes[n];
+          // 构建之后才到期的包期合作：先把这一帧摘掉，免得首屏闪一下过期素材
+          var stale = el.querySelectorAll('[data-expires]');
+          for (var s = stale.length - 1; s >= 0; s--) {
+            var until = Number(stale[s].dataset.expires);
+            if (until && until <= Date.now()) stale[s].remove();
+          }
           var slides = el.querySelectorAll('.tslot__frame');
           var count = slides.length;
-          if (count < 2) continue;
-          var interval = Number(el.dataset.interval) || 7000;
+          if (count === 0) {
+            el.hidden = true;
+            continue;
+          }
+          var pager = el.querySelector('.tslot__pager');
+          if (count < 2) {
+            // 只剩一条（或本来就只有一条）：按静态图处理
+            slides[0].classList.add('is-active');
+            slides[0].setAttribute('aria-hidden', 'false');
+            slides[0].tabIndex = 0;
+            if (pager) pager.remove();
+            el.classList.remove('tslot--rotate');
+            el.removeAttribute('data-rotator');
+            continue;
+          }
+          var interval = Number(el.dataset.interval) || 5000;
           var frame = 0;
           try {
             var clock = JSON.parse(sessionStorage.getItem(KEY) || 'null');
@@ -188,15 +228,44 @@ const rotating = slides.length > 1;
   /** 活着的轮播实例，换页 / 切后台时要用 */
   const instances: Array<{ stop: () => void; sync: () => void }> = [];
 
+  /**
+   * 摘掉已到期的包期合作，再把 DOM 归到可轮播的状态。
+   * 换页时页面里的 inline 脚本不会重跑，所以这套兜底必须在这里也走一遍。
+   * 返回 null 表示这个位已经不该转（全过期藏起来，只剩一条退化成静态图）。
+   */
+  const normalize = (el: HTMLElement): HTMLElement[] | null => {
+    const now = Date.now();
+    el.querySelectorAll<HTMLElement>('[data-expires]').forEach((node) => {
+      const until = Number(node.dataset.expires);
+      if (until && until <= now) node.remove();
+    });
+    const slides = Array.from(el.querySelectorAll<HTMLElement>('.tslot__frame'));
+    if (slides.length === 0) {
+      el.hidden = true;
+      return null;
+    }
+    if (slides.length < 2) {
+      slides[0].classList.add('is-active');
+      slides[0].setAttribute('aria-hidden', 'false');
+      slides[0].tabIndex = 0;
+      const pager = el.querySelector('.tslot__pager');
+      if (pager) pager.remove();
+      el.classList.remove('tslot--rotate');
+      el.removeAttribute('data-rotator');
+      return null;
+    }
+    return slides;
+  };
+
   const initBanners = () => {
     document.querySelectorAll<HTMLElement>('[data-rotator][data-interval]').forEach((el) => {
       if (el.dataset.started === 'true') return;
-      const slides = Array.from(el.querySelectorAll<HTMLElement>('.tslot__frame'));
-      if (slides.length < 2) return;
+      const slides = normalize(el);
+      if (!slides) return;
       el.dataset.started = 'true';
 
       const dots = Array.from(el.querySelectorAll<HTMLButtonElement>('.tslot__dot'));
-      const interval = Number(el.dataset.interval) || 7000;
+      const interval = Number(el.dataset.interval) || 5000;
       const count = slides.length;
       const clock = readClock(count, interval);
       const frameAt = (now: number) => Math.floor((now - clock.epoch) / interval);
