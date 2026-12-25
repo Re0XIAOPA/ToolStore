@@ -61,9 +61,12 @@ order: 4
 
 ## 五、如何联系
 
-**Telegram（首选）**：个人 [@Re0XIAOPA](https://t.me/Re0XIAOPA)，机器人 [@Re0XIAOPA_bot](https://t.me/Re0XIAOPA_bot)。机器人是双向的，发给它等于发给我，只写一句「推广合作」也能收到。
+| 渠道 | 怎么用 |
+| --- | --- |
+| **Telegram** | 个人 [@Re0XIAOPA](https://t.me/Re0XIAOPA)，双向机器人 [@Re0XIAOPA_bot](https://t.me/Re0XIAOPA_bot)。 |
+| **GitHub** | 不方便用 TG，就在 [Issues](https://github.com/Re0XIAOPA/ToolStore/issues) 开一条，标题写「推广合作」、「广告合作」，正文照下表 |
 
-**GitHub Issues（备选）**：不方便用 TG，就在 [Issues](https://github.com/Re0XIAOPA/ToolStore/issues) 开一条，标题写「推广合作」，正文照下表，知道多少填多少，不知道的先空着。
+GitHub Issues 的正文按这张填，知道的写、不知道的先空着：
 
 | 项目 | 填什么 | 举例 |
 | --- | --- | --- |
