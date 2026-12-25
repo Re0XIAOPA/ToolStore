@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T18:39:03.471Z",
+  "generatedAt": "2026-12-25T00:03:38.708Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -19,18 +19,18 @@
     },
     "1373567447": {
       "id": "1373567447",
-      "version": "3.5.4",
+      "version": "3.5.5",
       "price": "$7.99",
       "currency": "USD",
-      "releasedAt": "2026-12-10",
+      "releasedAt": "2026-12-24",
       "url": "https://apps.apple.com/us/app/loon/id1373567447"
     },
     "1442620678": {
       "id": "1442620678",
-      "version": "6.1.0",
+      "version": "6.1.1",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-12-15",
+      "releasedAt": "2026-12-24",
       "url": "https://apps.apple.com/us/app/surge-6/id1442620678"
     },
     "1443988620": {
