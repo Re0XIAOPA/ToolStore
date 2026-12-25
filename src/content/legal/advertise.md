@@ -61,16 +61,17 @@ order: 4
 
 ## 五、如何联系
 
-**Telegram（最快）**：个人 [@Re0XIAOPA](https://t.me/Re0XIAOPA)，或机器人 [@Re0XIAOPA_bot](https://t.me/Re0XIAOPA_bot)，两条都能到我。
+**Telegram（首选）**：个人 [@Re0XIAOPA](https://t.me/Re0XIAOPA)，机器人 [@Re0XIAOPA_bot](https://t.me/Re0XIAOPA_bot)。机器人是双向的，发给它等于发给我，只写一句「推广合作」也能收到。
 
-不方便用 TG，就走 [GitHub Issues](https://github.com/Re0XIAOPA/ToolStore/issues) 提意向，标题注明「推广合作」，正文按这张表填就行，缺项先空着：
+**GitHub Issues（备选）**：不方便用 TG，就在 [Issues](https://github.com/Re0XIAOPA/ToolStore/issues) 开一条，标题写「推广合作」，正文照下表，知道多少填多少，不知道的先空着。
 
-| 项目 | 填什么 | 示例 |
+| 项目 | 填什么 | 举例 |
 | --- | --- | --- |
-| 品牌 | 机场或服务名称 | Apex Network |
-| 地址 | 落地页，带推广参数；还没有参数就先给官网，我注册后自己取 | `https://apexkey.top/register?ref=9R68HUQS` |
-| 页面 | 想挂在哪几个页面 | 机场推荐、代理工具 |
-| 档期 | 起止日期，长期写长期 | 2027 年 1 月—3 月 |
-| 联系 | TG 或邮箱 | `@your_tg` |
+| 品牌 | 机场或服务名 | 示例机场 |
+| 地址 | 注册链接，带邀请码或推广参数；暂时没有就发官网 | `https://example.com/?code=ABC` |
+| 档期 | 起止日期，长期就写长期 | `3 个月` |
+| 联系 | TG 或邮箱 | `@example` |
 
-素材可以后补，先把落地页和档期定下来。需要私密沟通就在 Issue 里留一句「详聊」，我单独联系。
+站内四个页面共用一组横幅位，不用挑页面，素材也可以后补，先把地址和档期定下来。
+
+出价、分成这类不适合公开谈的内容别写进 Issue，直接 TG 找我。
