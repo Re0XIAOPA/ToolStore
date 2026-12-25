@@ -230,6 +230,12 @@
   min-width: 4.5em;
 }
 
+/* 第二列有时只放「必填 / 选填」这种两字标签，同理别让它断成两行 */
+.legal-body th:nth-child(2),
+.legal-body td:nth-child(2) {
+  min-width: 6em;
+}
+
 /* 窄屏放不下就整块左右滑，别把每列压成一两个字竖排 */
 @media (max-width: 640px) {
   .legal-body {
@@ -238,6 +244,11 @@
 
   .legal-body table {
     min-width: 520px;
+  }
+
+  /* 四列的表格（项目 / 要求 / 填什么 / 举例）列多，给宽些再滑，免得后两列被挤没 */
+  .legal-body table:has(thead th:nth-child(4)) {
+    min-width: 660px;
   }
 }
 
