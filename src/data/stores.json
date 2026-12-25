@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T00:03:38.708Z",
+  "generatedAt": "2026-12-25T11:28:08.778Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -67,10 +67,10 @@
     },
     "1629465476": {
       "id": "1629465476",
-      "version": "57.2",
+      "version": "57.3",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-10-02",
+      "releasedAt": "2026-12-25",
       "url": "https://apps.apple.com/us/app/npv-tunnel/id1629465476"
     },
     "6596777532": {
