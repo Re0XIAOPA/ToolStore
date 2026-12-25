@@ -70,14 +70,14 @@ GitHub Issues 的正文按这张填。前四项必填，缺一项就排不上；
 
 | 项目 | 要求 | 填什么 | 举例 |
 | --- | --- | --- | --- |
-| 品牌 | <span style="color: #D93025;">必填</span> | 机场或服务名 | 示例机场 |
-| 地址 | <span style="color: #D93025;">必填</span> | 注册链接，带邀请码或推广参数；暂时没有就发官网 | `https://example.com/?code=ABC` |
-| 档期 | <span style="color: #D93025;">必填</span> | 起止日期，长期就写长期 | `长期` |
-| 联系 | <span style="color: #D93025;">必填</span> | TG 或邮箱 | `@example` |
-| 线路 | 选填 | 专线（IPLC/IEPL）、中转（隧道转发）、直连，挑一个 | `中转` |
+| 品牌 | <span style="color: var(--red);">必填</span> | 机场或服务名 | 示例机场 |
+| 地址 | <span style="color: var(--red);">必填</span> | 注册链接，带邀请码或推广参数；暂时没有就发官网 | `https://example.com/?code=ABC` |
+| 档期 | <span style="color: var(--red);">必填</span> | 起止日期，长期就写长期 | `长期` |
+| 联系 | <span style="color: var(--red);">必填</span> | TG 或邮箱 | `@example` |
+| 线路 | 选填 | 专线（IPLC/IEPL）、中转（隧道转发）、直连，可多选 | `中转` |
 | 协议 | 选填 | 客户端支持的协议，写主要的就行 | `VLESS / Hysteria2` |
 | 节点 | 选填 | 大致哪些地区、多少个节点 | `香港、日本、美国，约 65 个` |
-| logo | 选填 | 图片就行；若没有会以品牌首字母为占位图 | `logo.png` |
+| logo | 选填 | 方形图就行，透明底更好；没有就用品牌首字母占位 | `logo.png` |
 
 填好大概长这样，前四行是必填，空一行后面是选填：
 
