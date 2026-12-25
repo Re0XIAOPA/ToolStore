@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T00:20:47.665Z",
+  "generatedAt": "2026-12-25T11:28:08.778Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -19,18 +19,18 @@
     },
     "1373567447": {
       "id": "1373567447",
-      "version": "3.5.4",
+      "version": "3.5.5",
       "price": "$7.99",
       "currency": "USD",
-      "releasedAt": "2026-12-10",
+      "releasedAt": "2026-12-24",
       "url": "https://apps.apple.com/us/app/loon/id1373567447"
     },
     "1442620678": {
       "id": "1442620678",
-      "version": "6.1.0",
+      "version": "6.1.1",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-12-15",
+      "releasedAt": "2026-12-24",
       "url": "https://apps.apple.com/us/app/surge-6/id1442620678"
     },
     "1443988620": {
@@ -67,10 +67,10 @@
     },
     "1629465476": {
       "id": "1629465476",
-      "version": "57.2",
+      "version": "57.3",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-10-02",
+      "releasedAt": "2026-12-25",
       "url": "https://apps.apple.com/us/app/npv-tunnel/id1629465476"
     },
     "6596777532": {

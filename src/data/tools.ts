@@ -980,7 +980,7 @@ export const tools: Tool[] = sortByRankThenName(
     core: 'Mihomo',
     description:
       '面向 HarmonyOS NEXT 的 Clash 客户端，基于 mihomo 内核，支持订阅导入、规则分流与代理组管理。鸿蒙的 VPN 权限和签名流程与 Android 不同，安装前先看仓库说明。',
-    logo: '',
+    logo: '/images/tools/ClashBox.png',
     mark: autoMark('clashbox', 'CB'),
     repo: 'https://github.com/xiaobaigroup/ClashBox',
     license: 'open',
@@ -1105,7 +1105,7 @@ export const tools: Tool[] = sortByRankThenName(
     core: 'Xray / sing-box',
     description:
       'OpenWrt 的老牌分流插件第二代，支持 Xray 与 sing-box 内核、按域名和 IP 分流、多节点负载。适合已经有一套自建节点、只需要在路由器上做规则的用户。',
-    logo: '',
+    logo: '/images/tools/PassWall2.png',
     mark: autoMark('passwall2', 'PW'),
     repo: 'https://github.com/Openwrt-Passwall/openwrt-passwall2',
     category: 'router',
@@ -1141,7 +1141,7 @@ export const tools: Tool[] = sortByRankThenName(
     core: 'Mihomo',
     description:
       '新一代 OpenWrt 代理插件，直接跑 mihomo 内核，LuCI 界面比老插件清爽，支持订阅、规则集与 TUN。项目更新比较勤，适合追新内核的用户。',
-    logo: '',
+    logo: '/images/tools/OpenWrt-nikki.png',
     mark: autoMark('openwrt-nikki', 'NK'),
     repo: 'https://github.com/nikkinikki-org/OpenWrt-nikki',
     category: 'router',

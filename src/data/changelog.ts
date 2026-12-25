@@ -51,6 +51,16 @@ export const changelog: ChangelogEntry[] = [
     tags: ['内容'],
   },
   {
+    date: '2026-12-24',
+    title: '「修复」三款路由器工具缺图标',
+    items: [
+      'ClashBox 用仓库里的猫盒应用图标',
+      'OpenWrt-nikki、PassWall 2 用各自 GitHub 头像',
+      'ShellCrash、openwrt-packages 上游没提供图标，仍是字母标'
+    ],
+    tags: ['内容'],
+  },
+  {
     date: '2026-12-21',
     title: '「修复」站内换页后页脚访问量卡在骨架',
     items: [
