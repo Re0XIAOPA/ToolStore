@@ -224,6 +224,23 @@
   font-weight: 600;
 }
 
+/* 首列多是两三个字的短标签，跟长内容挤在一起时会被压成竖排，给个最小宽度兜住 */
+.legal-body th:first-child,
+.legal-body td:first-child {
+  min-width: 4.5em;
+}
+
+/* 窄屏放不下就整块左右滑，别把每列压成一两个字竖排 */
+@media (max-width: 640px) {
+  .legal-body {
+    overflow-x: auto;
+  }
+
+  .legal-body table {
+    min-width: 520px;
+  }
+}
+
 .legal-body blockquote {
   margin: 0 0 18px;
   padding: 2px 0 2px 16px;

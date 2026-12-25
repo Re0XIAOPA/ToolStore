@@ -3,6 +3,16 @@ import type { ChangelogEntry } from './types';
 export const changelog: ChangelogEntry[] = [
   {
     date: '2026-12-25',
+    title: '「优化」合作页改成表格与 TG 入口',
+    items: [
+      '联系渠道换成 Telegram 个人号与机器人，GitHub Issues 退到备选',
+      '要填的信息列成表（品牌、地址、页面、档期、联系），去掉站长手上没有的「专属码」',
+      '法务页表格首列给最小宽度、窄屏整块左右滑，两字标签不再被压成竖排',
+    ],
+    tags: ['站点', '设计'],
+  },
+  {
+    date: '2026-12-25',
     title: '「调整」推广横幅改为 5 秒一换',
     items: [
       '三条一轮从 21 秒缩到 15 秒，7 秒时一轮等太久',

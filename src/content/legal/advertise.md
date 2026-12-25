@@ -61,14 +61,16 @@ order: 4
 
 ## 五、如何联系
 
-通过 [GitHub Issues](https://github.com/Re0XIAOPA/ToolStore/issues) 提交合作意向，标题注明「推广合作」，正文按这个格式写就行：
+**Telegram（最快）**：个人 [@Re0XIAOPA](https://t.me/Re0XIAOPA)，或机器人 [@Re0XIAOPA_bot](https://t.me/Re0XIAOPA_bot)，两条都能到我。
 
-```text
-品牌：
-落地页：（带推广参数或邀请码）
-专属码：（返佣类填，包期可留空）
-期望页面与时间：例如 机场推荐 + 代理工具，2027 年 1 月起 3 个月
-联系方式：（邮箱 / TG / 其他）
-```
+不方便用 TG，就走 [GitHub Issues](https://github.com/Re0XIAOPA/ToolStore/issues) 提意向，标题注明「推广合作」，正文按这张表填就行，缺项先空着：
 
-需要私密沟通就在 Issue 里留一句「详聊」，确认后单独联系。
+| 项目 | 填什么 | 示例 |
+| --- | --- | --- |
+| 品牌 | 机场或服务名称 | Apex Network |
+| 地址 | 落地页，带推广参数；还没有参数就先给官网，我注册后自己取 | `https://apexkey.top/register?ref=9R68HUQS` |
+| 页面 | 想挂在哪几个页面 | 机场推荐、代理工具 |
+| 档期 | 起止日期，长期写长期 | 2027 年 1 月—3 月 |
+| 联系 | TG 或邮箱 | `@your_tg` |
+
+素材可以后补，先把落地页和档期定下来。需要私密沟通就在 Issue 里留一句「详聊」，我单独联系。
