@@ -19,7 +19,7 @@ order: 4
 
 以上数据不会随请求发送到本站服务器（静态站没有可写入的后端），也不含任何身份标识。
 
-## 三、CDN 侧
+## 三、Cloudflare 那一层
 
 页面由 Cloudflare 分发。Cloudflare 可能为安全防护（如区分正常访问与攻击流量）设置其自有 Cookie，这属于其平台层面的必要处理，本站无法读取其内容，也不参与其设置。详见 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/)。
 

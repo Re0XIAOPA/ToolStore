@@ -16,7 +16,7 @@ order: 5
 | [Astro](https://astro.build/) | 静态站点框架 | MIT |
 | [TypeScript](https://www.typescriptlang.org/) | 类型系统 | Apache-2.0 |
 | [Cloudflare](https://www.cloudflare.com/) | 托管、CDN 与 Pages 静态分发 | 平台服务 |
-| 自建访问统计（Cloudflare Workers + D1） | 页脚访问计数（累计 / 今日） | 本站自建 |
+| [Cloudflare Workers](https://workers.cloudflare.com/) + D1 | 页脚访问计数（累计 / 今日），本站自建 | 平台服务 |
 | [lottie-web](https://github.com/airbnb/lottie-web) | 播放 Lottie 动画 | MIT |
 | [pinyin-pro](https://github.com/zh-lx/pinyin-pro) | 中文排序取拼音 | MIT |
 | [simple-icons](https://simpleicons.org/) | 品牌图标 | CC0 1.0 |
