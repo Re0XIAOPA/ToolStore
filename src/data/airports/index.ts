@@ -3,6 +3,7 @@ import { sortByBadgeThenRank, sortByRankThenName } from '../../lib/sort';
 
 import goneList from './gone';
 import naixi from './naixi';
+import luwu from './luwu';
 import tag from './tag';
 import kuromis from './kuromis';
 import kitty from './kitty';
@@ -85,6 +86,7 @@ function withDefaults(list: Airport[], category: 'paid' | 'free'): Airport[] {
 //   2) 组内先看 showcase（本期精选序号），再看 rank（数字越小越靠前），最后 A-Z。
 // 新增机场：新建 ./slug.ts → 上面 import → 在这里插入即可，位置不再影响排序。
 const airportList: Airport[] = [
+  luwu,
   naixi,
   tag,
   kuromis,

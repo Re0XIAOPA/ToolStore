@@ -1,7 +1,239 @@
 {
-  "generatedAt": "2026-12-26T05:38:14.730Z",
+  "generatedAt": "2026-12-26T14:47:06.292Z",
   "limit": 50,
   "repos": {
+      "21stware/bowel": {
+        "tag": "v0.5.11",
+        "publishedAt": "2026-12-22T11:49:14Z",
+        "assets": [
+          {
+            "name": "bowel-0.5.10-to-0.5.11-darwin-amd64.delta",
+            "size": 6609636,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-darwin-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.10-to-0.5.11-darwin-arm64.delta",
+            "size": 5838148,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-darwin-arm64.delta"
+          },
+          {
+            "name": "bowel-0.5.10-to-0.5.11-linux-amd64.delta",
+            "size": 5143960,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-linux-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.10-to-0.5.11-linux-arm64.delta",
+            "size": 4958295,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-linux-arm64.delta"
+          },
+          {
+            "name": "bowel-0.5.10-to-0.5.11-windows-amd64.delta",
+            "size": 5613743,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-windows-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.10-to-0.5.11-windows-arm64.delta",
+            "size": 5012092,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-windows-arm64.delta"
+          },
+          {
+            "name": "bowel-0.5.11-1.aarch64.rpm",
+            "size": 42411130,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-1.aarch64.rpm"
+          },
+          {
+            "name": "bowel-0.5.11-1.x86_64.rpm",
+            "size": 46180043,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-1.x86_64.rpm"
+          },
+          {
+            "name": "bowel-0.5.11-amd64.dmg",
+            "size": 34349003,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-amd64.dmg"
+          },
+          {
+            "name": "bowel-0.5.11-android-arm64.apk",
+            "size": 41487769,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-android-arm64.apk"
+          },
+          {
+            "name": "bowel-0.5.11-android-armv7.apk",
+            "size": 42412154,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-android-armv7.apk"
+          },
+          {
+            "name": "bowel-0.5.11-arm64.dmg",
+            "size": 29526475,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-arm64.dmg"
+          },
+          {
+            "name": "bowel-0.5.11-darwin-amd64.tar.gz",
+            "size": 44497939,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-darwin-amd64.tar.gz"
+          },
+          {
+            "name": "bowel-0.5.11-darwin-arm64.tar.gz",
+            "size": 40343568,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-darwin-arm64.tar.gz"
+          },
+          {
+            "name": "bowel-0.5.11-linux-amd64.tar.gz",
+            "size": 45038359,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-linux-amd64.tar.gz"
+          },
+          {
+            "name": "bowel-0.5.11-linux-arm64.tar.gz",
+            "size": 41456947,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-linux-arm64.tar.gz"
+          },
+          {
+            "name": "bowel-0.5.11-windows-amd64.tar.gz",
+            "size": 44782647,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-windows-amd64.tar.gz"
+          },
+          {
+            "name": "bowel-0.5.11-windows-arm64.tar.gz",
+            "size": 40593027,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-windows-arm64.tar.gz"
+          },
+          {
+            "name": "bowel-0.5.11.mcpb",
+            "size": 50795,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11.mcpb"
+          },
+          {
+            "name": "bowel-0.5.8-to-0.5.11-darwin-amd64.delta",
+            "size": 7473071,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-darwin-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.8-to-0.5.11-darwin-arm64.delta",
+            "size": 6577083,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-darwin-arm64.delta"
+          },
+          {
+            "name": "bowel-0.5.8-to-0.5.11-linux-amd64.delta",
+            "size": 6147521,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-linux-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.8-to-0.5.11-linux-arm64.delta",
+            "size": 5816573,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-linux-arm64.delta"
+          },
+          {
+            "name": "bowel-0.5.8-to-0.5.11-windows-amd64.delta",
+            "size": 6586198,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-windows-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.8-to-0.5.11-windows-arm64.delta",
+            "size": 5767615,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-windows-arm64.delta"
+          },
+          {
+            "name": "bowel-0.5.9-to-0.5.11-darwin-amd64.delta",
+            "size": 6949878,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-darwin-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.9-to-0.5.11-darwin-arm64.delta",
+            "size": 6102640,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-darwin-arm64.delta"
+          },
+          {
+            "name": "bowel-0.5.9-to-0.5.11-linux-amd64.delta",
+            "size": 5496934,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-linux-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.9-to-0.5.11-linux-arm64.delta",
+            "size": 5173282,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-linux-arm64.delta"
+          },
+          {
+            "name": "bowel-0.5.9-to-0.5.11-windows-amd64.delta",
+            "size": 5971333,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-windows-amd64.delta"
+          },
+          {
+            "name": "bowel-0.5.9-to-0.5.11-windows-arm64.delta",
+            "size": 5229125,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-windows-arm64.delta"
+          },
+          {
+            "name": "bowel-setup-0.5.11-amd64.exe",
+            "size": 32106193,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-setup-0.5.11-amd64.exe"
+          },
+          {
+            "name": "bowel-setup-0.5.11-arm64.exe",
+            "size": 27808517,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-setup-0.5.11-arm64.exe"
+          },
+          {
+            "name": "bowel_0.5.11_amd64.deb",
+            "size": 44145360,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel_0.5.11_amd64.deb"
+          },
+          {
+            "name": "bowel_0.5.11_arm64.deb",
+            "size": 40445974,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel_0.5.11_arm64.deb"
+          },
+          {
+            "name": "install.ps1",
+            "size": 6971,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/install.ps1"
+          },
+          {
+            "name": "install.sh",
+            "size": 23058,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/install.sh"
+          },
+          {
+            "name": "mihomo-v1.19.35-source.tar.gz",
+            "size": 1307936,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/mihomo-v1.19.35-source.tar.gz"
+          },
+          {
+            "name": "SHA256SUMS",
+            "size": 4248,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/SHA256SUMS"
+          },
+          {
+            "name": "update-darwin-amd64.json",
+            "size": 69839,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-darwin-amd64.json"
+          },
+          {
+            "name": "update-darwin-arm64.json",
+            "size": 69839,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-darwin-arm64.json"
+          },
+          {
+            "name": "update-linux-amd64.json",
+            "size": 69833,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-linux-amd64.json"
+          },
+          {
+            "name": "update-linux-arm64.json",
+            "size": 69833,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-linux-arm64.json"
+          },
+          {
+            "name": "update-windows-amd64.json",
+            "size": 69845,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-windows-amd64.json"
+          },
+          {
+            "name": "update-windows-arm64.json",
+            "size": 69845,
+            "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-windows-arm64.json"
+          }
+        ],
+        "license": ""
+      },
     "libnyanpasu/clash-nyanpasu": {
       "etag": "W/\"dc3b092d13574db0e851a5a728009c7c1ebcaee7aea6ad1ce8486be43f1cba83\"",
       "tag": "v2.0.1",

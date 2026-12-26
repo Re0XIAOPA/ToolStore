@@ -2,6 +2,15 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-26',
+    title: '「新增」Luwu Network 与 bowel 客户端',
+    items: [
+      'Luwu Network（鹿雾 LUWU）入站，返佣合作，常驻位第一，四个目录页横幅排首位',
+      '代理工具新增 bowel：mihomo 内核的 Go 原生客户端，内置 MCP 服务，四个平台安装包按 Release 自动挑',
+    ],
+    tags: ['机场', '工具'],
+  },
+  {
     date: '2026-12-25',
     title: '「新增」合作页补变更与下架条款',
     items: [

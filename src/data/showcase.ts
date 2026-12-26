@@ -44,6 +44,13 @@ export interface ShowcaseItem {
  */
 export const showcases: ShowcaseItem[] = [
   {
+    image: '/images/showcase/luwu-strip.jpg',
+    tabletImage: '/images/showcase/luwu-tablet.jpg',
+    mobileImage: '/images/showcase/luwu-mobile.jpg',
+    href: 'https://luwu.fyi/console/register?aff=XNT7DT',
+    alt: 'Luwu Network 鹿雾 · 七国直连与中转，月付 ¥9.9 起，限时 5 折',
+  },
+  {
     image: '/images/showcase/yhlxj-strip.jpg',
     tabletImage: '/images/showcase/yhlxj-tablet.jpg',
     mobileImage: '/images/showcase/yhlxj-mobile.jpg',
