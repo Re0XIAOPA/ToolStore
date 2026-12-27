@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:16:26.127Z",
+  "generatedAt": "2026-12-27T20:32:13.156Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -11,10 +11,10 @@
     },
     "1239860606": {
       "id": "1239860606",
-      "version": "3.6.0",
+      "version": "3.6.1",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-12-14",
+      "releasedAt": "2026-12-27",
       "url": "https://apps.apple.com/us/app/potatso/id1239860606"
     },
     "1373567447": {
