@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:57:27.487Z",
+  "generatedAt": "2026-12-28T18:54:08.037Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -91,10 +91,10 @@
     },
     "6744321968": {
       "id": "6744321968",
-      "version": "1.0.34.2003",
+      "version": "1.0.35.3002",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-12-09",
+      "releasedAt": "2026-12-28",
       "url": "https://apps.apple.com/us/app/clash-mi/id6744321968"
     },
     "6450534064": {
@@ -115,10 +115,10 @@
     },
     "6785326793": {
       "id": "6785326793",
-      "version": "1.14.13",
+      "version": "1.14.14",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2026-12-18",
+      "releasedAt": "2026-12-28",
       "url": "https://apps.apple.com/us/app/sing-box-mt/id6785326793"
     }
   }
