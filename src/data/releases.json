@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T02:54:10.724Z",
+  "generatedAt": "2026-12-29T12:17:53.900Z",
   "limit": 50,
   "repos": {
     "21stware/bowel": {
-      "etag": "W/\"089d513e06ea702387054964813800d301e463292ded18ea193c2db91a1d9910\"",
+      "etag": "W/\"602c9c8b9552c48317634920551275530265f427772e591810d35bc9d6cfac10\"",
       "tag": "v0.5.11",
       "publishedAt": "2026-12-22T11:49:14Z",
       "assets": [
@@ -236,7 +236,7 @@
       "license": ""
     },
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"b1a91b7785aeb146d559babb90783fe94dcf886591e56ec2a520cb69042d5831\"",
+      "etag": "W/\"d39508336f986dcae325ae162011e31b09b21e7b2432030c0e79ebbaf8da3330\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -887,7 +887,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"f622bf3ca6a69898c6bf97b903ad6834f759216a685a7ca8728a7d499ddbcb80\"",
+      "etag": "W/\"b72e658d6d094014e11e10815733a09329b4912fe535a6af005ad012644bc4bf\"",
       "tag": "v2.11.39",
       "publishedAt": "2026-12-24T13:35:55Z",
       "assets": [
@@ -925,7 +925,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"047064713f9c73d457d27915d534a41eb00bbb6dc64b98393400acd1082a7a2e\"",
+      "etag": "W/\"6a26edcad04349b2cdb3046080bb55de6afa02a7f7e433c9f433dfe9a8b9af5d\"",
       "tag": "v0.9.7",
       "publishedAt": "2026-12-20T19:27:15Z",
       "assets": [
@@ -1018,7 +1018,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"f8f0ba314877242385009e8cc1bafca0612bd6c2fa0dc27148995cc7e801fbf3\"",
+      "etag": "W/\"1f8d896dc1e7c46b2055160ce28715826eb6fa1e94e9965d7b9edb3dad826fde\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -1121,7 +1121,7 @@
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"1b654d189460198fae6acee8b3a872ac374d42f26ab200afdb2e0555d4029250\"",
+      "etag": "W/\"c92008b7459f1e516e7be207348f375c3bbab16034ddd7a7cb3114a1085b97ca\"",
       "tag": "v1.2.29.3212",
       "publishedAt": "2026-12-24T10:20:18Z",
       "assets": [
@@ -1179,7 +1179,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"1cbfcd3c06ff42c70537e68cbbd5c91d45f71125dcc57c9ff81688a6d75649ee\"",
+      "etag": "W/\"cafcace141fe0fd92e236562d7f4acfee6562c06bb555f4addf008d37d399f60\"",
       "tag": "v1.0.35.3002",
       "publishedAt": "2026-12-23T04:18:18Z",
       "assets": [
@@ -1237,7 +1237,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"1dfc5f0ea0a48b0efbd52caa4177df40a1a68ee8bb88e6fc0ec523c16d8903fd\"",
+      "etag": "W/\"bd728a87b597425da930c71e532d5f62c5acd4f7706a89eb24e84a9e843fa07d\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1450,7 +1450,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"9db96da023a1346faa451ee15cfdccc9be1507cc16970c69efdafebd70443c74\"",
+      "etag": "W/\"0f7c6931d3969876ae5796e25814cadb46f5e4db44667eda668848739695b119\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1563,7 +1563,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"408819ebf55a9ad393aa83ebd8d2f5eb0b86f56c6e50bccfec6b6648b25b160d\"",
+      "etag": "W/\"651a37ded8dcae36fde21d9ec63e9b36aa465196170793add4f99e73405703bf\"",
       "tag": "v1.14.12",
       "publishedAt": "2026-12-28T15:13:30Z",
       "assets": [
@@ -2391,7 +2391,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"a1b7bd366780ffa332628935efa5aec0af9fda4c429057331e1d668597208cba\"",
+      "etag": "W/\"aab94092c3c545bb31a5a6b9295b2ceb32267405bcfa5aac563f22e0a0bfec64\"",
       "tag": "v1.30.0",
       "publishedAt": "2026-12-25T15:13:24Z",
       "assets": [
@@ -2434,7 +2434,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"387dbbb1221dbed5e8c649357ec214ab88b5aa0f7af523d706b0dab2efe6bc4a\"",
+      "etag": "W/\"1f6f785432bb0e15b337fc29f4a753e38cfa83fea3b8a2a1dd1bffe658527444\"",
       "tag": "v1.30.0",
       "publishedAt": "2026-12-25T15:13:11Z",
       "assets": [
@@ -2477,7 +2477,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"0cd06a3f6fa2ae5ca36564f7154c6ce20d464d0fb3eae5eed03731d9108153a0\"",
+      "etag": "W/\"e90339efdad28de1602b6a6ba4fcdfe9480dbb270dd2834ca4120ac85d5432d1\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2505,7 +2505,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"40e00823645fe4b172c02dafa6da74dffc93bc888eb1a190e98df7deade48d70\"",
+      "etag": "W/\"5fe13317588db82849cd926c744a7ecf2e1f3bc15a371998ad57a60c013a4564\"",
       "tag": "mobile-2.38.0",
       "publishedAt": "2026-12-20T16:49:49Z",
       "assets": [
@@ -2538,7 +2538,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"367054109682d42cec23abe6b16552cd9f38a60aadece2ea329fb67f15fe487b\"",
+      "etag": "W/\"fa498369dc05f66bb9e840fa420a10b572a538f136e2a0d3d8619ce6de4dbcec\"",
       "tag": "v5.4.2",
       "publishedAt": "2026-12-22T16:16:49Z",
       "assets": [
@@ -2561,7 +2561,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"312f5a5dfe947c3f156c24c6dab69b1f153975153889b20783dbf5544dae404d\"",
+      "etag": "W/\"844575c590d544ccf223fd93577c578c0e2e98aa49fdf970f1d21551ed4028ae\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2684,7 +2684,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"920b3f69fb32b6aca28f6035f4b6cdaa8867f23cf9aaefed98e8cb4cc0c3c4b0\"",
+      "etag": "W/\"6a52e1069ab0cefacd4988d2e769cc4278b33e4270a8df4750cb7c6c8277ecbf\"",
       "tag": "v1.20.6",
       "publishedAt": "2026-12-24T06:19:42Z",
       "assets": [
@@ -2867,7 +2867,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"7a31771e63e0ff430d067f91d3a970585998f4cb158cbda0badff075ea092249\"",
+      "etag": "W/\"511b88bd258ded1f5af52f3953227b4b273a18ca1c2806354dfbc384d1d34198\"",
       "tag": "v2.0.6",
       "publishedAt": "2026-12-20T08:49:58Z",
       "assets": [
@@ -3320,7 +3320,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"565285fad083dd835e49f62989b68f9b1256f6ac711f484013d311a8291b9b2d\"",
+      "etag": "W/\"b616927fba44020097f766b5e9c85ce0ee46642bc5ed138ffa661020fadf3a8c\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3338,85 +3338,80 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"bd744d4e09fd6382438e04443ffaaadc27be88f61c2e9e149b53b335e637cc65\"",
-      "tag": "1.4.7",
-      "publishedAt": "2026-12-17T04:05:17Z",
+      "etag": "W/\"4e9610d417f04b359798f59c83f873ab08eb79c1328061444f6619046bb5c80b\"",
+      "tag": "1.5.0",
+      "publishedAt": "2026-12-29T11:26:05Z",
       "assets": [
         {
-          "name": "Throne-1.4.7-debian-amd64.deb",
-          "size": 56239352,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-debian-amd64.deb"
+          "name": "Throne-1.5.0-debian-amd64.deb",
+          "size": 55270188,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-debian-amd64.deb"
         },
         {
-          "name": "Throne-1.4.7-debian-arm64.deb",
-          "size": 50528816,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-debian-arm64.deb"
+          "name": "Throne-1.5.0-debian-arm64.deb",
+          "size": 49682648,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-debian-arm64.deb"
         },
         {
-          "name": "Throne-1.4.7-fedora-amd64.rpm",
-          "size": 59922923,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-fedora-amd64.rpm"
+          "name": "Throne-1.5.0-fedora-amd64.rpm",
+          "size": 58934814,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-fedora-amd64.rpm"
         },
         {
-          "name": "Throne-1.4.7-fedora-arm64.rpm",
-          "size": 56335623,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-fedora-arm64.rpm"
+          "name": "Throne-1.5.0-fedora-arm64.rpm",
+          "size": 55351477,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-fedora-arm64.rpm"
         },
         {
-          "name": "Throne-1.4.7-linux-amd64.zip",
-          "size": 75035484,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-linux-amd64.zip"
+          "name": "Throne-1.5.0-linux-amd64.zip",
+          "size": 73644661,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-linux-amd64.zip"
         },
         {
-          "name": "Throne-1.4.7-linux-arm64.zip",
-          "size": 70796193,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-linux-arm64.zip"
+          "name": "Throne-1.5.0-linux-arm64.zip",
+          "size": 69532442,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-linux-arm64.zip"
         },
         {
-          "name": "Throne-1.4.7-macos-amd64.zip",
-          "size": 63518247,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-macos-amd64.zip"
+          "name": "Throne-1.5.0-macos-amd64.zip",
+          "size": 63514747,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-macos-amd64.zip"
         },
         {
-          "name": "Throne-1.4.7-macos-arm64.zip",
-          "size": 57114528,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-macos-arm64.zip"
+          "name": "Throne-1.5.0-macos-arm64.zip",
+          "size": 57824825,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-macos-arm64.zip"
         },
         {
-          "name": "Throne-1.4.7-macoslegacy-amd64.zip",
-          "size": 64295049,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-macoslegacy-amd64.zip"
+          "name": "Throne-1.5.0-windows-arm64.zip",
+          "size": 52344100,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-windows-arm64.zip"
         },
         {
-          "name": "Throne-1.4.7-windows-arm64.zip",
-          "size": 53419495,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-windows-arm64.zip"
+          "name": "Throne-1.5.0-windows-universal-installer.exe",
+          "size": 114123759,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-windows-universal-installer.exe"
         },
         {
-          "name": "Throne-1.4.7-windows-universal-installer.exe",
-          "size": 155943896,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-windows-universal-installer.exe"
+          "name": "Throne-1.5.0-windows32.zip",
+          "size": 48768258,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-windows32.zip"
         },
         {
-          "name": "Throne-1.4.7-windows32.zip",
-          "size": 50895784,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-windows32.zip"
+          "name": "Throne-1.5.0-windows64.zip",
+          "size": 56554725,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-windows64.zip"
         },
         {
-          "name": "Throne-1.4.7-windows64.zip",
-          "size": 58717384,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-windows64.zip"
-        },
-        {
-          "name": "Throne-1.4.7-windowslegacy64.zip",
-          "size": 54069921,
-          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.4.7/Throne-1.4.7-windowslegacy64.zip"
+          "name": "Throne-1.5.0-windowslegacy64.zip",
+          "size": 56554725,
+          "browser_download_url": "https://github.com/throneproj/Throne/releases/download/1.5.0/Throne-1.5.0-windowslegacy64.zip"
         }
       ],
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"1998615afd642cb0c56270b7222400634e3ea7f6990f9d453675d1285c6158ca\"",
+      "etag": "W/\"0b4b5c53927b4c9ad4e23b5a4e7f5b187fad69e812c18939ff91597a5b3877ba\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3429,7 +3424,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"1ed87c213667b54192ec866b64136f1940b73375218961f6611a3d50ba6305e0\"",
+      "etag": "W/\"ceb6d87109504a53380d913c3f5cae5376c02b70135d976894f77a35300feb8c\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3442,20 +3437,20 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"abd77832308f07e08cdba5f7cc2889de2ab89d3b90ae219f702acafbc392a112\"",
-      "tag": "v0.9.9.7",
-      "publishedAt": "2026-12-21T07:23:33Z",
+      "etag": "W/\"60a016aaf6fe58cc4e52632c055a01bc321464dacf8ae54a6d3d462ae3385203\"",
+      "tag": "v1.0.0",
+      "publishedAt": "2026-12-29T05:12:07Z",
       "assets": [
         {
-          "name": "TunBox-0.9.9.7-unsigned.hap",
-          "size": 18733137,
-          "browser_download_url": "https://github.com/xiaoli8571/TunBox/releases/download/v0.9.9.7/TunBox-0.9.9.7-unsigned.hap"
+          "name": "TunBox-1.0.0-unsigned.hap",
+          "size": 26209653,
+          "browser_download_url": "https://github.com/xiaoli8571/TunBox/releases/download/v1.0.0/TunBox-1.0.0-unsigned.hap"
         }
       ],
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"109321575d8801e35b957264a055b3b55ce9e74a6e7e75f354844f4be3b180ba\"",
+      "etag": "W/\"38be98ec9eadbc5c0ff68ed93a3e4ed13c4fb1babe54bfa8c297ae1e109156eb\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3478,7 +3473,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"0ba08c1b7b68e2f97b3523c16ad59ecf472e7373beb2b1e4e22f52acd197608a\"",
+      "etag": "W/\"a12345f5fc6a0599e618417ffed9b9b166b3bbde8018a157df0984f28a4fc748\"",
       "tag": "v0.7.4",
       "publishedAt": "2026-12-20T07:50:39Z",
       "assets": [
@@ -3501,14 +3496,14 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"454ebe1d8bf51f1c855904153f669c25f50ddcd9dc09154cf471c75d7d0fdf8e\"",
+      "etag": "W/\"28899f81f7061240706dcd7baafcbd5d12ab658b40f04991c82bf5712d3fc3ac\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"2d1fd52de71a8ebd0e9f7d705b36febd4c996d3c9f46a9dac603a61f634682be\"",
+      "etag": "W/\"85b2089c74ef0554a5b9e0e2321b7b6393e997071a6e9079c3e1f08af1c7fef2\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3526,7 +3521,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"1b41ec17ed44f2b89ea3085bf7e70be2033283eb777683056ca723a6a55862f1\"",
+      "etag": "W/\"2830ede53e4788e2b6959677415b6f5fa792032e6f24c39ebaf277fce65055a5\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3544,7 +3539,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"725c4b7cd3d91e9d97eb0a5e7cd2e77be4385a2486c9f44e94355b1a86a6effc\"",
+      "etag": "W/\"26018decf147fd3d6da355e954fce4433ee9861f3ed792fa0be0f229c69920be\"",
       "tag": "26.12.1-1",
       "publishedAt": "2026-12-01T15:12:33Z",
       "assets": [
@@ -3712,7 +3707,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"84408e60dea6666c82543fd908b52a74ea744a37cf73ddcd3eee95b3ec433c23\"",
+      "etag": "W/\"43c287400c2ededa98df28033dc90105205c545b1fc3dda239eb703e3f478f68\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3725,7 +3720,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"159a12b4db19b46b4c627e5686e36399eb71844339521868488cf66db8846807\"",
+      "etag": "W/\"1bc7f135c10adfde7f8aea6848c57521549e8ac160c35834214681fb982c5de1\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -4068,7 +4063,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"f4e5754ff198d70de15d500f85f03b9d46d42bd65b3828fddf2f7dd0c137d5b6\"",
+      "etag": "W/\"5e37d4a297f382bfaff4fd8949da86e98c72e8131a292d50db79d85302e0aacf\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4826,7 +4821,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"190d840c608d61cbd1627ad0154994b575d2bd21b23669b77d40b56e8376af4a\"",
+      "etag": "W/\"d90082c9c6468fe6a6d67514799a5afb124d85f67c69c07127334e98b85f785b\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4884,7 +4879,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"bef0386b9ee7aeeb28bb0f9052eb167b62b3e903997d918db1ac033689e23666\"",
+      "etag": "W/\"ad5c9e0b5155400ea8db012251137ef887dcc8780e23fee6c2e0d878b301280a\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -5109,7 +5104,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"f08b9b547f7c709f9b5b60e9bb1dcb4a7da5fe5e2961e20329ee5e5e106ab58b\"",
+      "etag": "W/\"017098c997485e3f35aa4477356aafc705136b26c3725aa42ecb5fa4d5810dd3\"",
       "tag": "v1.281.1",
       "publishedAt": "2026-12-22T08:26:43Z",
       "assets": [
@@ -5214,7 +5209,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"c56d8e40b0f0c628b73fdeab0a176061acc63bdd651ae4b59a7d10f6434a5660\"",
+      "etag": "W/\"c5306dec152ba5f14bb6bd3e7047d009c4360d34e3ebfda1e893c36db4b0d6a2\"",
       "tag": "v1.7.2",
       "publishedAt": "2026-12-29T00:44:22Z",
       "assets": [
@@ -5272,7 +5267,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"6e89ccbdf4fd7e8d0c86bdc297cd7537befb5b83f24e26e849e81a026073d4c4\"",
+      "etag": "W/\"03e18323e7ab587531b9810a6b1e318eb749899ade35a37bf6395fea78212d84\"",
       "tag": "v2.5.18",
       "publishedAt": "2026-12-17T12:18:11Z",
       "assets": [
