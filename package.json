@@ -16,6 +16,7 @@
     "sync": "node scripts/sync-releases.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.1",
     "lottie-web": "^5.13.0",
     "pinyin-pro": "^3.29.5",

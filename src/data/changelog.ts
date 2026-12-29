@@ -2,6 +2,35 @@ import type { ChangelogEntry } from './types';
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: '2026-12-30',
+    title: '「新增」自动生成 sitemap 与 robots.txt',
+    items: [
+      '构建时扫全部页面出 sitemap-index.xml 与分片，新增页面不用手动登记',
+      '按层级给权重：首页 1.0、栏目 0.8、详情 0.6、法务与归档 0.3',
+      'robots.txt 由构建生成并指向 sitemap 索引，404 与 /_astro/ 不收录',
+    ],
+    tags: ['站点'],
+  },
+  {
+    date: '2026-12-30',
+    title: '「新增」每页补 canonical 与结构化数据',
+    items: [
+      '每页输出 canonical 与 og:url，站点名、分享图、语言一并补齐',
+      '工具详情报 SoftwareApplication，教程页报 Article，带版本与更新日期',
+      '全站共用一张 1200×630 分享图，换成自己的 logo 与站点名',
+    ],
+    tags: ['站点'],
+  },
+  {
+    date: '2026-12-30',
+    title: '「调整」合作页包期方式划线停用',
+    items: [
+      '固定周期包期一行加删除线，表格里留着备查，不再当作可选方式',
+      '返佣方式照旧',
+    ],
+    tags: ['站点'],
+  },
+  {
     date: '2026-12-26',
     title: '「新增」Luwu Network 与 bowel 客户端',
     items: [

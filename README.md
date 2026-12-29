@@ -156,6 +156,20 @@ BASE_PATH=/ToolStore npm run build
 
 注意 `GITHUB_TOKEN` 的 push 不会再触发 `push` 事件，所以同步工作流提交后会显式 `gh workflow run deploy.yml` 叫醒部署；若要避免这一步，可以换成 PAT 推送。
 
+### SEO 产物（robots、sitemap、canonical）
+
+都是构建期自动生成的，不用提交静态文件、也不用为新页面登记：
+
+| 产物 | 来源 | 说明 |
+| --- | --- | --- |
+| `/sitemap-index.xml` + `/sitemap-0.xml` | `@astrojs/sitemap`（`astro.config.ts`） | 扫 `dist` 全部页面；权重首页 1.0、栏目 0.8、详情 0.6、法务与归档 0.3；404 与 `mock-stats` 排除 |
+| `/robots.txt` | `src/pages/robots.txt.ts` | 指向上面的 sitemap 索引，禁止 `/404` 与 `/_astro/` |
+| `<link rel=canonical>`、`og:url`、JSON-LD | `src/layouts/BaseLayout.astro` | 站点级 `Organization` + `WebSite` + `WebPage` 一份 @graph；工具详情并 `SoftwareApplication`，教程页并 `Article` |
+
+域名从 `SITE_URL` 读，缺省按 `BASE_PATH` 判断：根路径用 `https://toolstd.cn`，子路径构建用 `https://re0xiaopa.github.io`（否则会拼出主站上不存在的 `/ToolStore/...`）。改域名只改 `astro.config.ts` 里那一处。
+
+分享图是 `public/og.png`（1200×630），要换就用同名覆盖，页面上只引用这一个路径。
+
 ## 说明
 
 本站仅整理公开信息，不提供任何代理或加速服务，不托管安装包；所有下载链接指向官方仓库或应用商店。请遵守所在地法律法规。

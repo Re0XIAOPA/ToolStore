@@ -13,7 +13,7 @@ import { toolStatusLabels } from '../../lib/auto';
 import { canMirror, githubMirrors } from '../../data/mirrors';
 import { appStoreId } from '../../lib/appstore';
 import { storeGallery } from '../../lib/appshots';
-import { withBase } from '../../lib/url';
+import { cleanPath, withBase } from '../../lib/url';
 import type { Tool } from '../../data/types';
 
 export function getStaticPaths() {
@@ -65,11 +65,29 @@ const licenseText = tool.license === 'open' ? (tool.licenseSpdx ? `开源 · ${t
 const storeUrl =
   tool.downloads.find((item) => item.url?.includes('apps.apple.com'))?.url ?? tool.homepage;
 const gallery = tool.gallery ?? storeGallery(appStoreId(storeUrl));
+
+/** 结构化数据：软件类目、平台、版本、仓库，给搜索引擎认成「一个软件」而不是普通网页 */
+const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? new URL('https://toolstd.cn')).href;
+const jsonLd = {
+  '@type': 'SoftwareApplication',
+  '@id': `${pageUrl}#software`,
+  name: tool.name,
+  description: tool.description ?? tool.tagline,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: platforms.length ? platforms.join(', ') : 'OpenWrt',
+  ...(tool.version ? { softwareVersion: tool.version } : {}),
+  url: pageUrl,
+  inLanguage: 'zh-CN',
+  ...(tool.license === 'open' ? { license: tool.licenseSpdx ?? 'Open Source' } : {}),
+  ...(tool.repo || tool.homepage ? { sameAs: [tool.repo, tool.homepage].filter(Boolean) } : {}),
+};
 ---
 
 <BaseLayout
   title={`${tool.name} — ${categoryLabel}`}
   description={`${tool.tagline ? `${tool.name}：${tool.tagline}。` : ``}${versionText}${platforms.length ? `支持 ${platforms.join('、')}，提供官方安装包下载。` : `${categoryLabel}，提供官方项目入口与说明。`}`}
+  type="article"
+  jsonLd={jsonLd}
 >
   <div class="container">
     <a class="back-link" data-back-list href={withBase(tool.archivedAt ? '/archive' : '/tools')}>

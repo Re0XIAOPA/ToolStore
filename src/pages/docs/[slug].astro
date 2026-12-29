@@ -5,7 +5,7 @@ import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatCnDate } from '../../lib/date';
 import { docGroup } from '../../lib/docs';
-import { withBase } from '../../lib/url';
+import { cleanPath, withBase } from '../../lib/url';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
@@ -53,9 +53,22 @@ const all = (await getCollection('docs'))
 const index = all.findIndex((item) => item.id === doc.id);
 const prev = index > 0 ? all[index - 1] : null;
 const next = index >= 0 && index < all.length - 1 ? all[index + 1] : null;
+
+/** 结构化数据：教程页按 Article 报，带更新日期与所属栏目 */
+const pageUrl = new URL(cleanPath(Astro.url.pathname), Astro.site ?? new URL('https://toolstd.cn')).href;
+const jsonLd = {
+  '@type': 'Article',
+  '@id': `${pageUrl}#article`,
+  headline: title,
+  description,
+  inLanguage: 'zh-CN',
+  ...(updated ? { datePublished: updated, dateModified: updated } : {}),
+  isPartOf: { '@id': `${(Astro.site ?? new URL('https://toolstd.cn')).origin}/#website` },
+  mainEntityOfPage: pageUrl,
+};
 ---
 
-<BaseLayout title={`${title} — 文档`} description={description}>
+<BaseLayout title={`${title} — 文档`} description={description} type="article" jsonLd={jsonLd}>
   <div class="container docs-single">
     <div class="docs-col">
     <a class="back-link" href={withBase(isArchived ? '/archive' : '/docs')}>

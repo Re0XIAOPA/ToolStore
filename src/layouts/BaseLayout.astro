@@ -6,7 +6,7 @@ import AnnouncementBar from '../components/AnnouncementBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ImageZoom from '../components/ImageZoom.astro';
 import LoadingBar from '../components/LoadingBar.astro';
-import { withBase } from '../lib/url';
+import { cleanPath, withBase } from '../lib/url';
 import { getCollection } from 'astro:content';
 import { bannerAnnouncement, dismissKey } from '../lib/announcements';
 
@@ -18,6 +18,14 @@ interface Props {
   /** 是否在顶栏下面挂公告横幅。只有首页传 true —— 横幅是「进站第一眼」的东西，
       挂到每个页面会把每页的内容都顶下去一截，也容易让人误以为每页都有新通知。 */
   notice?: boolean;
+  /** 页面类型：文档、条目详情给 article，其余保持 website */
+  type?: 'website' | 'article';
+  /** 社交平台分享图，缺省用站点统一的一张 */
+  image?: string;
+  /** 不收的页面（404 之类）传 true，其余一律照常收录 */
+  noindex?: boolean;
+  /** 页面级结构化数据，会并到站点 @graph 里 */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -25,9 +33,57 @@ const {
   description = 'ToolStore 收录稳定可用的机场、代理客户端与常用网站，提供套餐信息、节点协议、版本下载与更新日志。',
   aurora = true,
   notice: showNotice = false,
+  type = 'website',
+  image,
+  noindex = false,
+  jsonLd,
 } = Astro.props;
 
 const fullTitle = title.includes('ToolStore') ? title : `${title} — ToolStore`;
+
+/**
+ * 站点级 SEO 数据：canonical、og:url、sitemap 都从 astro.config 的 site + base 拼，
+ * 主站与 GitHub Pages 镜像各算各的，不写死域名。
+ */
+const siteUrl = (Astro.site ?? new URL('https://toolstd.cn')).href;
+const canonical = new URL(cleanPath(Astro.url.pathname), siteUrl).href;
+const ogImage = new URL(image ?? withBase('/og.png'), siteUrl).href;
+const siteOrigin = new URL(siteUrl).origin;
+const basePrefix = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// 结构化数据：站点与组织全站共用一份，页面级 Schema 由各页传入后并进同一个 @graph
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteOrigin}/#organization`,
+    name: 'ToolStore',
+    url: `${siteOrigin}${basePrefix}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteOrigin}${basePrefix}/apple-touch-icon.png`,
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteOrigin}/#website`,
+    name: 'ToolStore',
+    alternateName: 'ToolStore 机场与代理工具导航',
+    url: `${siteOrigin}${basePrefix}/`,
+    description,
+    inLanguage: 'zh-CN',
+    publisher: { '@id': `${siteOrigin}/#organization` },
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: fullTitle,
+    description,
+    isPartOf: { '@id': `${siteOrigin}/#website` },
+    inLanguage: 'zh-CN',
+  },
+  ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []),
+];
 
 /**
  * 横幅公告的状态要在首屏绘制前就知道，否则「已关闭」的访客每换一页都会看到它闪一下。
@@ -52,12 +108,29 @@ const noticeKey = notice ? dismissKey(notice) : undefined;
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}
+    />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content="ToolStore" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={fullTitle} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />
 
     <script is:inline>
       // 这行必须在样式之前跑：先把「关过公告」标到 <html> 上，首屏就不会闪出一条横幅。

@@ -24,3 +24,12 @@
 
 /_astro/*
   Cache-Control: public, max-age=31556952, immutable
+
+/sitemap*.xml
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/og.png
+  Cache-Control: public, max-age=604800
