@@ -179,6 +179,18 @@
   font-weight: 600;
 }
 
+/* 划线停用的内容：默认 1px 半透明线在浅底上几乎看不见，
+   这里加粗到 2px 并压灰，一眼能认出「这条不算了」 */
+.legal-body del {
+  color: var(--muted);
+  text-decoration-color: rgba(17, 24, 39, 0.55);
+  text-decoration-thickness: 2px;
+}
+
+.legal-body del strong {
+  color: var(--muted);
+}
+
 .legal-body code {
   padding: 2px 6px;
   border-radius: 6px;
