@@ -1,0 +1,27 @@
+name: labels-cn-fix
+
+on:
+  push:
+    paths:
+      - '.github/workflows/labels-cn-fix.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 补全被截断的标签说明
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: Re0XIAOPA
+          REPO: ToolStore
+        run: |
+          set -euo pipefail
+          enc() { python3 -c 'import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1"; }
+          gh api -X PATCH "repos/$OWNER/$REPO/labels/$(enc 更新日志)" -f description="changelog 条目与站内公告" >/dev/null
+          gh api -X PATCH "repos/$OWNER/$REPO/labels/$(enc 重复)" -f description="与已有 Issue 重复" >/dev/null
+          gh api --paginate "repos/$OWNER/$REPO/labels?per_page=100" -q '.[] | "\(.name)  \(.description)"'
