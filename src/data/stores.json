@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T18:54:08.037Z",
+  "generatedAt": "2026-12-29T02:54:11.211Z",
   "apps": {
     "932747118": {
       "id": "932747118",
@@ -43,10 +43,10 @@
     },
     "1545555197": {
       "id": "1545555197",
-      "version": "2.5.0",
+      "version": "3.0.0",
       "price": "免费",
       "currency": "USD",
-      "releasedAt": "2022-01-22",
+      "releasedAt": "2026-12-29",
       "url": "https://apps.apple.com/us/app/oneclick-safe-easy-fast/id1545555197"
     },
     "1596063349": {
