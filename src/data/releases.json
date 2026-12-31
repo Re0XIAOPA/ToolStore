@@ -1,242 +1,242 @@
 {
-  "generatedAt": "2026-12-30T22:00:21.275Z",
+  "generatedAt": "2026-12-31T06:00:22.602Z",
   "limit": 50,
   "repos": {
     "21stware/bowel": {
-      "etag": "W/\"361340b46a09b2ecb9f89aa8ecde54171fbe57b8e72870682c5cadb542be04ea\"",
-      "tag": "v0.5.11",
-      "publishedAt": "2026-12-22T11:49:14Z",
+      "etag": "W/\"d07b7b868bc03899bd2172a54dafb1597e4547d7ee71783d8997800d1d207f5b\"",
+      "tag": "v0.6.0",
+      "publishedAt": "2026-12-31T03:59:44Z",
       "assets": [
         {
-          "name": "bowel-0.5.10-to-0.5.11-darwin-amd64.delta",
-          "size": 6609636,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-darwin-amd64.delta"
+          "name": "bowel-0.5.10-to-0.6.0-darwin-amd64.delta",
+          "size": 8797034,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.10-to-0.6.0-darwin-amd64.delta"
         },
         {
-          "name": "bowel-0.5.10-to-0.5.11-darwin-arm64.delta",
-          "size": 5838148,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-darwin-arm64.delta"
+          "name": "bowel-0.5.10-to-0.6.0-darwin-arm64.delta",
+          "size": 7789569,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.10-to-0.6.0-darwin-arm64.delta"
         },
         {
-          "name": "bowel-0.5.10-to-0.5.11-linux-amd64.delta",
-          "size": 5143960,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-linux-amd64.delta"
+          "name": "bowel-0.5.10-to-0.6.0-linux-amd64.delta",
+          "size": 8178971,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.10-to-0.6.0-linux-amd64.delta"
         },
         {
-          "name": "bowel-0.5.10-to-0.5.11-linux-arm64.delta",
-          "size": 4958295,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-linux-arm64.delta"
+          "name": "bowel-0.5.10-to-0.6.0-linux-arm64.delta",
+          "size": 6989271,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.10-to-0.6.0-linux-arm64.delta"
         },
         {
-          "name": "bowel-0.5.10-to-0.5.11-windows-amd64.delta",
-          "size": 5613743,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-windows-amd64.delta"
+          "name": "bowel-0.5.10-to-0.6.0-windows-amd64.delta",
+          "size": 7947612,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.10-to-0.6.0-windows-amd64.delta"
         },
         {
-          "name": "bowel-0.5.10-to-0.5.11-windows-arm64.delta",
-          "size": 5012092,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.10-to-0.5.11-windows-arm64.delta"
+          "name": "bowel-0.5.10-to-0.6.0-windows-arm64.delta",
+          "size": 7094771,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.10-to-0.6.0-windows-arm64.delta"
         },
         {
-          "name": "bowel-0.5.11-1.aarch64.rpm",
-          "size": 42411130,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-1.aarch64.rpm"
+          "name": "bowel-0.5.11-to-0.6.0-darwin-amd64.delta",
+          "size": 5246475,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.11-to-0.6.0-darwin-amd64.delta"
         },
         {
-          "name": "bowel-0.5.11-1.x86_64.rpm",
-          "size": 46180043,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-1.x86_64.rpm"
+          "name": "bowel-0.5.11-to-0.6.0-darwin-arm64.delta",
+          "size": 4706529,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.11-to-0.6.0-darwin-arm64.delta"
         },
         {
-          "name": "bowel-0.5.11-amd64.dmg",
-          "size": 34349003,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-amd64.dmg"
+          "name": "bowel-0.5.11-to-0.6.0-linux-amd64.delta",
+          "size": 7089031,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.11-to-0.6.0-linux-amd64.delta"
         },
         {
-          "name": "bowel-0.5.11-android-arm64.apk",
-          "size": 41487769,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-android-arm64.apk"
+          "name": "bowel-0.5.11-to-0.6.0-linux-arm64.delta",
+          "size": 4244707,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.11-to-0.6.0-linux-arm64.delta"
         },
         {
-          "name": "bowel-0.5.11-android-armv7.apk",
-          "size": 42412154,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-android-armv7.apk"
+          "name": "bowel-0.5.11-to-0.6.0-windows-amd64.delta",
+          "size": 4842893,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.11-to-0.6.0-windows-amd64.delta"
         },
         {
-          "name": "bowel-0.5.11-arm64.dmg",
-          "size": 29526475,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-arm64.dmg"
+          "name": "bowel-0.5.11-to-0.6.0-windows-arm64.delta",
+          "size": 4413642,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.11-to-0.6.0-windows-arm64.delta"
         },
         {
-          "name": "bowel-0.5.11-darwin-amd64.tar.gz",
-          "size": 44497939,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-darwin-amd64.tar.gz"
+          "name": "bowel-0.5.9-to-0.6.0-darwin-amd64.delta",
+          "size": 8953517,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.9-to-0.6.0-darwin-amd64.delta"
         },
         {
-          "name": "bowel-0.5.11-darwin-arm64.tar.gz",
-          "size": 40343568,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-darwin-arm64.tar.gz"
+          "name": "bowel-0.5.9-to-0.6.0-darwin-arm64.delta",
+          "size": 7918912,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.9-to-0.6.0-darwin-arm64.delta"
         },
         {
-          "name": "bowel-0.5.11-linux-amd64.tar.gz",
-          "size": 45038359,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-linux-amd64.tar.gz"
+          "name": "bowel-0.5.9-to-0.6.0-linux-amd64.delta",
+          "size": 8341871,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.9-to-0.6.0-linux-amd64.delta"
         },
         {
-          "name": "bowel-0.5.11-linux-arm64.tar.gz",
-          "size": 41456947,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-linux-arm64.tar.gz"
+          "name": "bowel-0.5.9-to-0.6.0-linux-arm64.delta",
+          "size": 7113989,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.9-to-0.6.0-linux-arm64.delta"
         },
         {
-          "name": "bowel-0.5.11-windows-amd64.tar.gz",
-          "size": 44782647,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-windows-amd64.tar.gz"
+          "name": "bowel-0.5.9-to-0.6.0-windows-amd64.delta",
+          "size": 8079958,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.9-to-0.6.0-windows-amd64.delta"
         },
         {
-          "name": "bowel-0.5.11-windows-arm64.tar.gz",
-          "size": 40593027,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11-windows-arm64.tar.gz"
+          "name": "bowel-0.5.9-to-0.6.0-windows-arm64.delta",
+          "size": 7215783,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.5.9-to-0.6.0-windows-arm64.delta"
         },
         {
-          "name": "bowel-0.5.11.mcpb",
-          "size": 50795,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.11.mcpb"
+          "name": "bowel-0.6.0-1.aarch64.rpm",
+          "size": 42780708,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-1.aarch64.rpm"
         },
         {
-          "name": "bowel-0.5.8-to-0.5.11-darwin-amd64.delta",
-          "size": 7473071,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-darwin-amd64.delta"
+          "name": "bowel-0.6.0-1.x86_64.rpm",
+          "size": 46604392,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-1.x86_64.rpm"
         },
         {
-          "name": "bowel-0.5.8-to-0.5.11-darwin-arm64.delta",
-          "size": 6577083,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-darwin-arm64.delta"
+          "name": "bowel-0.6.0-amd64.dmg",
+          "size": 34858525,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-amd64.dmg"
         },
         {
-          "name": "bowel-0.5.8-to-0.5.11-linux-amd64.delta",
-          "size": 6147521,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-linux-amd64.delta"
+          "name": "bowel-0.6.0-android-arm64.apk",
+          "size": 42025025,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-android-arm64.apk"
         },
         {
-          "name": "bowel-0.5.8-to-0.5.11-linux-arm64.delta",
-          "size": 5816573,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-linux-arm64.delta"
+          "name": "bowel-0.6.0-android-armv7.apk",
+          "size": 42947730,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-android-armv7.apk"
         },
         {
-          "name": "bowel-0.5.8-to-0.5.11-windows-amd64.delta",
-          "size": 6586198,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-windows-amd64.delta"
+          "name": "bowel-0.6.0-arm64.dmg",
+          "size": 29935133,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-arm64.dmg"
         },
         {
-          "name": "bowel-0.5.8-to-0.5.11-windows-arm64.delta",
-          "size": 5767615,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.8-to-0.5.11-windows-arm64.delta"
+          "name": "bowel-0.6.0-darwin-amd64.tar.gz",
+          "size": 44919279,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-darwin-amd64.tar.gz"
         },
         {
-          "name": "bowel-0.5.9-to-0.5.11-darwin-amd64.delta",
-          "size": 6949878,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-darwin-amd64.delta"
+          "name": "bowel-0.6.0-darwin-arm64.tar.gz",
+          "size": 40734909,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-darwin-arm64.tar.gz"
         },
         {
-          "name": "bowel-0.5.9-to-0.5.11-darwin-arm64.delta",
-          "size": 6102640,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-darwin-arm64.delta"
+          "name": "bowel-0.6.0-linux-amd64.tar.gz",
+          "size": 45481757,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-linux-amd64.tar.gz"
         },
         {
-          "name": "bowel-0.5.9-to-0.5.11-linux-amd64.delta",
-          "size": 5496934,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-linux-amd64.delta"
+          "name": "bowel-0.6.0-linux-arm64.tar.gz",
+          "size": 41823782,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-linux-arm64.tar.gz"
         },
         {
-          "name": "bowel-0.5.9-to-0.5.11-linux-arm64.delta",
-          "size": 5173282,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-linux-arm64.delta"
+          "name": "bowel-0.6.0-windows-amd64.tar.gz",
+          "size": 45203874,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-windows-amd64.tar.gz"
         },
         {
-          "name": "bowel-0.5.9-to-0.5.11-windows-amd64.delta",
-          "size": 5971333,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-windows-amd64.delta"
+          "name": "bowel-0.6.0-windows-arm64.tar.gz",
+          "size": 40980099,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0-windows-arm64.tar.gz"
         },
         {
-          "name": "bowel-0.5.9-to-0.5.11-windows-arm64.delta",
-          "size": 5229125,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-0.5.9-to-0.5.11-windows-arm64.delta"
+          "name": "bowel-0.6.0.mcpb",
+          "size": 50793,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-0.6.0.mcpb"
         },
         {
-          "name": "bowel-setup-0.5.11-amd64.exe",
-          "size": 32106193,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-setup-0.5.11-amd64.exe"
+          "name": "bowel-setup-0.6.0-amd64.exe",
+          "size": 32417233,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-setup-0.6.0-amd64.exe"
         },
         {
-          "name": "bowel-setup-0.5.11-arm64.exe",
-          "size": 27808517,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel-setup-0.5.11-arm64.exe"
+          "name": "bowel-setup-0.6.0-arm64.exe",
+          "size": 28072338,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel-setup-0.6.0-arm64.exe"
         },
         {
-          "name": "bowel_0.5.11_amd64.deb",
-          "size": 44145360,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel_0.5.11_amd64.deb"
+          "name": "bowel_0.6.0_amd64.deb",
+          "size": 44571912,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel_0.6.0_amd64.deb"
         },
         {
-          "name": "bowel_0.5.11_arm64.deb",
-          "size": 40445974,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/bowel_0.5.11_arm64.deb"
+          "name": "bowel_0.6.0_arm64.deb",
+          "size": 40806368,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/bowel_0.6.0_arm64.deb"
         },
         {
           "name": "install.ps1",
           "size": 6971,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/install.ps1"
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/install.ps1"
         },
         {
           "name": "install.sh",
-          "size": 23058,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/install.sh"
+          "size": 22945,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/install.sh"
         },
         {
           "name": "mihomo-v1.19.35-source.tar.gz",
           "size": 1307936,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/mihomo-v1.19.35-source.tar.gz"
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/mihomo-v1.19.35-source.tar.gz"
         },
         {
           "name": "SHA256SUMS",
-          "size": 4248,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/SHA256SUMS"
+          "size": 4220,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/SHA256SUMS"
         },
         {
           "name": "update-darwin-amd64.json",
-          "size": 69839,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-darwin-amd64.json"
+          "size": 47815,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/update-darwin-amd64.json"
         },
         {
           "name": "update-darwin-arm64.json",
-          "size": 69839,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-darwin-arm64.json"
+          "size": 47815,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/update-darwin-arm64.json"
         },
         {
           "name": "update-linux-amd64.json",
-          "size": 69833,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-linux-amd64.json"
+          "size": 47809,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/update-linux-amd64.json"
         },
         {
           "name": "update-linux-arm64.json",
-          "size": 69833,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-linux-arm64.json"
+          "size": 47809,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/update-linux-arm64.json"
         },
         {
           "name": "update-windows-amd64.json",
-          "size": 69845,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-windows-amd64.json"
+          "size": 47821,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/update-windows-amd64.json"
         },
         {
           "name": "update-windows-arm64.json",
-          "size": 69845,
-          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.5.11/update-windows-arm64.json"
+          "size": 47821,
+          "browser_download_url": "https://github.com/21stware/bowel/releases/download/v0.6.0/update-windows-arm64.json"
         }
       ],
       "license": ""
     },
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"88a3b48b401d2c28bf5049231bbd13d69287e20029076be3a7db8a047a60b6ec\"",
+      "etag": "W/\"f6ee3f273d495da9a245b2e45716790ff4395d0797ee2d040c46c45a73e85453\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -887,7 +887,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"c5d6523984c2c1d004d605e268988aeb223a11966ae937da1c9929006535ce76\"",
+      "etag": "W/\"d99e0b811087e13a8a88ae1d3c8af252dd8afa00b22cc7af1b61856a592293cb\"",
       "tag": "v2.11.39",
       "publishedAt": "2026-12-24T13:35:55Z",
       "assets": [
@@ -925,7 +925,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"3e2c7892b079d8780af471408f28672bbe941ef499da40592716d1640ab92157\"",
+      "etag": "W/\"7867398af7671b14a82ba2e651ad3d60e6b5038ee19a2d570ffbb44b84b06e6a\"",
       "tag": "v0.9.7",
       "publishedAt": "2026-12-20T19:27:15Z",
       "assets": [
@@ -1018,7 +1018,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"7442f1d8e1f0255acdfe5a09fc24fb14228cb26f9d8de0636dd9e97f9f733b03\"",
+      "etag": "W/\"974173d6df1bef44d1792010665f42190b383f6a2493fb0325fceb15dc4d8404\"",
       "tag": "v5.9.15",
       "publishedAt": "2026-11-19T07:44:59Z",
       "assets": [
@@ -1121,7 +1121,7 @@
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"947b620dbd3a8231168d3f862034cbf70fc55e4f35818c5cd2e119917a348d35\"",
+      "etag": "W/\"56bbcaf97657583f475f81129bb1f4ac5a258787c639ea137fdd69264e5f1e5e\"",
       "tag": "v1.2.29.3212",
       "publishedAt": "2026-12-24T10:20:18Z",
       "assets": [
@@ -1179,7 +1179,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"db995ae8d94be043a000d885300d4edbbfa54c4a5a8ac8c8bc7bc7d88c4bb08f\"",
+      "etag": "W/\"91ef3c5300b6351671668de8ac82b1508fafb79749f4021eed54e72f2d50b428\"",
       "tag": "v1.0.35.3002",
       "publishedAt": "2026-12-23T04:18:18Z",
       "assets": [
@@ -1237,7 +1237,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"3ab1c5a6882715fb67a3deaf6fc2d61f861a134434eb56c4e485247d741b3dd1\"",
+      "etag": "W/\"ad3a1a66ce5fd7dc667e3ba6169128722b06518f12358a9fc5b4cb632562a3ce\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1450,7 +1450,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"e4e6067c75a2c82f44b5dfb28747ff1f861a2c053d8c3e309a74794832bcd316\"",
+      "etag": "W/\"99f50d333079a3c20e8726b9cb82fe2e4977216a4aa874949a6540b377fb84b4\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1563,7 +1563,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"e1e70719c06eecba58f8e70c4fcada499d8e69dfbfebf9d340d3dc66fa7f6f1a\"",
+      "etag": "W/\"f20b0e7f6e8b7fd224337e25bae8cabd0d9a9567f868865e1f41b789d69d28a0\"",
       "tag": "v1.14.12",
       "publishedAt": "2026-12-28T15:13:30Z",
       "assets": [
@@ -2391,7 +2391,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"1f24cb2a869b0d1a61a1b43a7e7882c49820992cd89a8453e266c1757fc296d3\"",
+      "etag": "W/\"c920891ad3a28dc2a8be9039cfcfb24087918ae97384b08ba2698ca13bdeecd2\"",
       "tag": "v2.0.0-dev",
       "publishedAt": "2026-12-27T15:47:52Z",
       "assets": [
@@ -2434,7 +2434,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"8de8637f330c2bb407538eee103c001daf5f93b83e93c6b8ac176c5017def567\"",
+      "etag": "W/\"4053ecad3e998f1e3b29a045194032fc906079367ef09bacab94cdfed454cdb4\"",
       "tag": "v2.0.0-dev",
       "publishedAt": "2026-12-27T15:28:40Z",
       "assets": [
@@ -2477,7 +2477,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"ed7a3467ccaf8c70112389f1d00d6a6a31938a9d551c3f240f1de326c648f990\"",
+      "etag": "W/\"9840db7fe07b74f8281163a17341d00ca0618db6acefc223bc357b346aa62253\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2505,7 +2505,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"b2a7e11c2912bef66acdb39345691ab8dd07983b0fa3264977b6fc9e5db7dcdd\"",
+      "etag": "W/\"fdec80324966343230558bde49520856f8559f5c5171e5bdff0eecf6b406ed23\"",
       "tag": "mobile-2.38.2",
       "publishedAt": "2026-12-29T17:58:05Z",
       "assets": [
@@ -2543,7 +2543,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"61bbff8d0a4f6302a924fa926f84b07803a325920848c25c6af49357aa7db6f2\"",
+      "etag": "W/\"48913348b2ae8b56e9c96510729da2a15ba4b2f3ab02476dc54af6340c28b235\"",
       "tag": "v5.4.2",
       "publishedAt": "2026-12-22T16:16:49Z",
       "assets": [
@@ -2566,7 +2566,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"75e8bf3af5b4d6ed6c3909f7205275b3185570bd66ef6e9661b95ca3d59f83ca\"",
+      "etag": "W/\"c94e9172d2ea3d79a885885d193f1d91a31d35d7e184fb8d1b36c353d62685df\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2689,7 +2689,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"ca974f63e0a05392cf8f91a337cc9c50907f0836ae05a70bf811f77ec34ed753\"",
+      "etag": "W/\"907fa3af68814dbcf077308464a6b50fea097207cc6116fd6579122a2963455b\"",
       "tag": "v1.20.6",
       "publishedAt": "2026-12-24T06:19:42Z",
       "assets": [
@@ -2872,7 +2872,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"7107a8fba7a38b0b03b6499a485efb11cfb3ad854247450ed9e17c68488aa9a8\"",
+      "etag": "W/\"070f23a616237de3149b22b8887a7ee8d8fbb648fff6d17af07031b08654f38f\"",
       "tag": "v2.0.6",
       "publishedAt": "2026-12-20T08:49:58Z",
       "assets": [
@@ -3325,7 +3325,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"73c35344d9bdf4673ae789642e93fb94d986b7791b560b2876b8bac97823e6e9\"",
+      "etag": "W/\"9e77886e6d510844c78db371478c55232020c9e77e77bca9219c0150b2b11b0a\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3343,7 +3343,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"4a00bba62137390400315dd54aa1df52d7b417a5164b912a89f56b4f2899bd31\"",
+      "etag": "W/\"2704e28d8bbabc84dd2e7995a913cfe7d8fd8ee64be55fa68dba1c6bc46974b8\"",
       "tag": "1.5.0",
       "publishedAt": "2026-12-29T11:26:05Z",
       "assets": [
@@ -3416,7 +3416,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"89977f8dc75df8d9f39dff2fe03bb3f6a85f93682b2a742eaf212e8568b55c65\"",
+      "etag": "W/\"f85991369e8448443e31cbeccacb3177f8b97c5a5d6f998e8faee64b05c50361\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3429,7 +3429,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"58bf24dc9512b498b08ed5ef7b379ca00e2f5593cdfe264925009a81e7a3480d\"",
+      "etag": "W/\"b5a09a308f0a2acdf3fd410d1126ba42d2eb4cd15bea7a5da3e1ab9fdc42fddb\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3442,7 +3442,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"d431a4a8bf7d2a40746be36dd19418b5587fca5dd0d152a833769f01a076d66e\"",
+      "etag": "W/\"6fea69a2a734e8850c455b90c4a3573a8542b431a443a717ceaba9edccf197c9\"",
       "tag": "v1.0.0",
       "publishedAt": "2026-12-29T05:12:07Z",
       "assets": [
@@ -3455,7 +3455,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"356216dbb05266e08ee4b03ce9c4fa980eabac2fcde2b07b7d312dad453d45c6\"",
+      "etag": "W/\"d3945a20a993e655a0c349e0ee268d60c8a43f9bb12e9d69d127ddd771548386\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3478,7 +3478,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"2450b0bcd092daf2258404f4edecd46bcfdd11aa4024c347a4e6ab3d001901fd\"",
+      "etag": "W/\"da500e27a405f04ba6c4e82e3d717272db4772f6fdf0122dcbda66a06f3efa2c\"",
       "tag": "v0.7.4",
       "publishedAt": "2026-12-20T07:50:39Z",
       "assets": [
@@ -3501,14 +3501,14 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"74aeca7397e6baad8d4b7dea7a61aff0f798dd142eda0b71b089ded62e64a7cb\"",
+      "etag": "W/\"22097f2ded92b9af43b3388499d0afc8f25568cdf1889443448d43aa8384f795\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"9612166c623ed56ae88f465d422dc34bd27e00490693db256a4e52379c374bc7\"",
+      "etag": "W/\"0039752289f5ebc1345fec1fe2bf9ba37cc3e4c608aff8d36befd2759e479e05\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3526,7 +3526,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"81796feaad1d4f8d56d1b7cae02e4d8d0ed6445b8082104e0a9a3e69d26947d5\"",
+      "etag": "W/\"1f5f71567d5a7fdd26f83c47a5dc75425b4b86140a500154e23b787164e5d425\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3544,7 +3544,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"2efd9308eaa200036842a5d310f87a3b2c9580a1625bc8179154c7648fb1b95b\"",
+      "etag": "W/\"3dd006e119ec7a2d031b3a91cae2b40ccdce4097bf0ab3a460aa1039accf5764\"",
       "tag": "26.12.1-1",
       "publishedAt": "2026-12-01T15:12:33Z",
       "assets": [
@@ -3712,7 +3712,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"36e53e9642e3ed2e86779b58631586417f7456fec77ce631af0f50b6a9a3fedb\"",
+      "etag": "W/\"416377543ad764092060f3df8f1c929120261d1cb9cb41bdf24f7418af50ca6a\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3725,7 +3725,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"5364774510b5477e4c288b938f8bf523be7a5432a540ad8cbec306b1d9e23002\"",
+      "etag": "W/\"6739b852a3350748908853900ec1f4c84a82021c347552ff69867a29401b4f51\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -4068,7 +4068,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"92f151e6a6bc722df8f65c364a84f49efd8a71bc99168ff0b7cf4bf6ac3a143f\"",
+      "etag": "W/\"5b25b4184615d8ecba98ac2ec375bf762f4b905d982866a05dd2a82d86c7abb3\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4826,7 +4826,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"10c13697bfeab434d6750af9338cef8859e546793e7679fd49ecc27b3146629c\"",
+      "etag": "W/\"3b7999a0dd5fb13a318b0b84daa9092b77e8d0f1c72e66e8d36f6977a8f8a98e\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4884,7 +4884,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"e536fd495a4c8a26987b0b9bb41aaca874ed243363922de79374b0bbe951b7e0\"",
+      "etag": "W/\"66d2a93b7ca46c536d3cc9b0f54972ad7cd4451e109ef094a2f5fc5472532333\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -5109,7 +5109,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"5af189ffeffdd6bf6cfc3bf764505ea2f33264f5a8ee3797ed0feb4fb3a49ae4\"",
+      "etag": "W/\"71688110d6031faf43981124c87ce71ce20050362e5461e255bc4c5876a0b1b7\"",
       "tag": "v1.281.1",
       "publishedAt": "2026-12-22T08:26:43Z",
       "assets": [
@@ -5214,7 +5214,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"e4601efd369db8f37c03aff55961c591c80f98b3f6a1837784b1739aa48578ac\"",
+      "etag": "W/\"cdb5cdb31617bfb72dabab9bfb01a782a2cb3a78d26251372d462229b3adc2d2\"",
       "tag": "v1.7.2",
       "publishedAt": "2026-12-29T00:44:22Z",
       "assets": [
@@ -5272,7 +5272,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"b47c85aec66d614baadb000a7b39acf996b8c89eea5fdc7264c36955b6e3a44b\"",
+      "etag": "W/\"1a2ef43800fe2d57d5f768444d25f0c539d7e78f21b6d0c7fba1ee5afa11bbef\"",
       "tag": "v2.5.18",
       "publishedAt": "2026-12-17T12:18:11Z",
       "assets": [
