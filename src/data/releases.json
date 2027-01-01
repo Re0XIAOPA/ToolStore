@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T16:16:40.591Z",
+  "generatedAt": "2027-01-01T01:21:21.511Z",
   "limit": 50,
   "repos": {
     "21stware/bowel": {
-      "etag": "W/\"22635a3dece9e6a3b9670c6b7411f7d7d2a0ab7c41c2c9f6c3b4b01f124c830b\"",
+      "etag": "W/\"361986b7575dc23cf8c19a9f9b98b822c68e3d30636f51130bcebc2270870df9\"",
       "tag": "v0.6.0",
       "publishedAt": "2026-12-31T03:59:44Z",
       "assets": [
@@ -236,7 +236,7 @@
       "license": ""
     },
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"4b12d6f7adcfbc1aa2f80ff800688640c0768ca807a16a968bb2ac40d94a3923\"",
+      "etag": "W/\"a0ad970d75a8b0932dce33128ff7e1690a473beae0b7db684713f22fe602d78a\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -887,7 +887,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"aa379d4966bf429f4de3b96eebdfd43bd19202bac0a47e393182d8d41547f36e\"",
+      "etag": "W/\"01dc8bf275da52336bfc5f9c9ad530f5eac174b042a9abb30d80da9ae89c0eac\"",
       "tag": "v2.11.39",
       "publishedAt": "2026-12-24T13:35:55Z",
       "assets": [
@@ -925,7 +925,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"1da3cc960160ae82f743b7651e674604c1f8ab686652bbcd22ab11b2d9d4e2b3\"",
+      "etag": "W/\"c9496f235edf36f0486b45ab09e9bb7c6fe5540ac7090862ed41fcc2adfeffe0\"",
       "tag": "v0.9.7",
       "publishedAt": "2026-12-20T19:27:15Z",
       "assets": [
@@ -1018,110 +1018,120 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"4345fb41f3c080d43c8a08703533b4b0ec022fa8db733a3d8e2046d577bfe248\"",
-      "tag": "v5.9.15",
-      "publishedAt": "2026-11-19T07:44:59Z",
+      "etag": "W/\"be2bc575a83a668fd23f600d7f487bda53d177abf5fcf683a8f437a2f6f08661\"",
+      "tag": "v6.4.0",
+      "publishedAt": "2026-12-31T23:39:21Z",
       "assets": [
         {
           "name": "Hiddify-Android-arm64.apk",
-          "size": 67260345,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Android-arm64.apk"
+          "size": 68624564,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-arm64.apk"
         },
         {
           "name": "Hiddify-Android-arm7.apk",
-          "size": 65520115,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Android-arm7.apk"
+          "size": 70055060,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-arm7.apk"
         },
         {
           "name": "Hiddify-Android-universal.apk",
-          "size": 187973042,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Android-universal.apk"
+          "size": 192368318,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-universal.apk"
         },
         {
           "name": "Hiddify-Android-x86_64.apk",
-          "size": 70429596,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Android-x86_64.apk"
+          "size": 72049970,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-x86_64.apk"
         },
         {
           "name": "Hiddify-Debian-arm64.deb",
-          "size": 54700510,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Debian-arm64.deb"
+          "size": 52724924,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Debian-arm64.deb"
         },
         {
           "name": "Hiddify-Debian-x64.deb",
-          "size": 57827856,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Debian-x64.deb"
+          "size": 55910926,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Debian-x64.deb"
         },
         {
           "name": "Hiddify-iOS.ipa",
-          "size": 117699653,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-iOS.ipa"
+          "size": 129194803,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-iOS.ipa"
         },
         {
           "name": "Hiddify-Linux-arm64.AppImage",
-          "size": 69876232,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Linux-arm64.AppImage"
+          "size": 69339656,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-arm64.AppImage"
         },
         {
           "name": "Hiddify-Linux-arm64.AppImage.tar.gz",
-          "size": 69307104,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Linux-arm64.AppImage.tar.gz"
+          "size": 68748644,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-arm64.AppImage.tar.gz"
+        },
+        {
+          "name": "Hiddify-Linux-arm64.AppImage.zsync",
+          "size": 237233,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-arm64.AppImage.zsync"
         },
         {
           "name": "Hiddify-Linux-x64.AppImage",
-          "size": 73644536,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Linux-x64.AppImage"
+          "size": 74164728,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-x64.AppImage"
         },
         {
           "name": "Hiddify-Linux-x64.AppImage.tar.gz",
-          "size": 73069200,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Linux-x64.AppImage.tar.gz"
+          "size": 73569795,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-x64.AppImage.tar.gz"
+        },
+        {
+          "name": "Hiddify-Linux-x64.AppImage.zsync",
+          "size": 253721,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-x64.AppImage.zsync"
         },
         {
           "name": "Hiddify-MacOS-Installer.pkg",
-          "size": 125540614,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-MacOS-Installer.pkg"
+          "size": 139302137,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-MacOS-Installer.pkg"
         },
         {
           "name": "Hiddify-MacOS.dmg",
-          "size": 125188029,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-MacOS.dmg"
+          "size": 138736918,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-MacOS.dmg"
         },
         {
           "name": "Hiddify-rpm-arm64.rpm",
-          "size": 65180452,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-rpm-arm64.rpm"
+          "size": 68410986,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-rpm-arm64.rpm"
         },
         {
           "name": "Hiddify-rpm-x64.rpm",
-          "size": 68637690,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-rpm-x64.rpm"
+          "size": 71719488,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-rpm-x64.rpm"
         },
         {
           "name": "Hiddify-Windows-Portable-x64.zip",
-          "size": 70480719,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Portable-x64.zip"
+          "size": 72763931,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Windows-Portable-x64.zip"
         },
         {
           "name": "Hiddify-Windows-Setup-x64.exe",
-          "size": 51208848,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Setup-x64.exe"
+          "size": 54793704,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Windows-Setup-x64.exe"
         },
         {
           "name": "Hiddify-Windows-Setup-x64.Msix",
-          "size": 71786050,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/Hiddify-Windows-Setup-x64.Msix"
+          "size": 77574535,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Windows-Setup-x64.Msix"
         },
         {
           "name": "install.sh",
-          "size": 13740,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v5.9.15/install.sh"
+          "size": 21143,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/install.sh"
         }
       ],
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"876fb4ac14eeaffe29522edb9edf897ee034f43a5046848e8c9cfc446bc443be\"",
+      "etag": "W/\"5f11aa9c4e3bc7f6c6898600fcb233acce6d1210e1ee5b9f7977cbaa06a24498\"",
       "tag": "v1.2.29.3212",
       "publishedAt": "2026-12-24T10:20:18Z",
       "assets": [
@@ -1179,7 +1189,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"69f5cc371fd4136b42728bdf02cc1d37a363cdd6401c8a0b792f26357b67eda9\"",
+      "etag": "W/\"39edc9e2c0830e892b97274f3c094092d13d94c9ae679dd8130251a41e794c3a\"",
       "tag": "v1.0.35.3002",
       "publishedAt": "2026-12-23T04:18:18Z",
       "assets": [
@@ -1237,7 +1247,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"f9448da4e1990c671e8e9258bc69e17ce73848ab646a122de9b128915075b5cb\"",
+      "etag": "W/\"d2c540e8aa57b47195a55e887de69a66df5671cdeaab4c1bec7891215b1472fd\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1450,7 +1460,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"21fab566d6ecd29cb74efb5e0cd7b47e0fc45868eb7935742fadf1909151f2bf\"",
+      "etag": "W/\"01b4763d33b210acb6b9126a82146df8f11e550efc6d2fc70b95d9220e43a144\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1563,7 +1573,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"744f12954805a0e28ff9abeca67816692fe0a3bb65061004c55f8c97a64f1d48\"",
+      "etag": "W/\"42130258e3162dc3dad228f869bf59b41edcb2446d813ebd5abce95617140cad\"",
       "tag": "v1.14.13",
       "publishedAt": "2026-12-31T11:13:32Z",
       "assets": [
@@ -2391,7 +2401,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"8869eb621d181a0f24ddda69d68f77f72b307624c4125a5b3e317112a848f960\"",
+      "etag": "W/\"44900e5817bea5a6b3958eca376914ab5efa73e2c374de469e6d9ddb54ba4ca1\"",
       "tag": "v2.0.0-dev",
       "publishedAt": "2026-12-27T15:47:52Z",
       "assets": [
@@ -2434,7 +2444,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"0958a0775c993de1c093fb50f38f2899548b909fd4c908d651ac2e9bd1fd57e4\"",
+      "etag": "W/\"0dfacbcca458b796e78addfe0dda2d628f99f2943f327d62811e94dfdd60bd69\"",
       "tag": "v2.0.0-dev",
       "publishedAt": "2026-12-27T15:28:40Z",
       "assets": [
@@ -2477,7 +2487,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"00a4b487fe1377200b9b2bba9164259fa1a95f9a3063a8d5428756c501f4bf5f\"",
+      "etag": "W/\"916c4c30577bd1b3afbeb8dbc4bbe9966dee115992ee30ba7a5a6d2dc1a2bd9d\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2505,7 +2515,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"e042c176d89b420549d4f98bb29dc395bd7df1a333161670013b296aab8fcf63\"",
+      "etag": "W/\"2712782188ae4c7e266911c52ad71f810b0a51fa87b12be2768bda8a941e4440\"",
       "tag": "mobile-2.38.2",
       "publishedAt": "2026-12-29T17:58:05Z",
       "assets": [
@@ -2543,7 +2553,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"696fe305f47947856f34cea26b274335d145428ff64ecd7491cb23b4bdf54f78\"",
+      "etag": "W/\"164621ab26754369a412889187f2c273294786f4468271223a1de73e32222319\"",
       "tag": "v5.4.2",
       "publishedAt": "2026-12-22T16:16:49Z",
       "assets": [
@@ -2566,7 +2576,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"fc977234596efef94e37458cee8a87cfebace6b427a5995335bf8ce5b9e20cc2\"",
+      "etag": "W/\"18a7ffdb432e7cc5c40425250cd2b2df4cf600e2eba5590633daac5b5f7a5cb3\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2689,7 +2699,7 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"9404601062daa58001a91b3f9c3669ba215474977996e3b9e9e4e05fdd98e475\"",
+      "etag": "W/\"ff02fb44be8876c5ec47b3dfab53b6b00ff6b7c7f94afbb3cd479810e3dd0556\"",
       "tag": "v1.20.6",
       "publishedAt": "2026-12-24T06:19:42Z",
       "assets": [
@@ -2872,7 +2882,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"726fcdfc1c547a395d7fba3d13c73b0432507430ef764d686d1f053bad028e26\"",
+      "etag": "W/\"f0633588340b8416961b337448af108fd4b7e2ba1594dc779defff9d25e32323\"",
       "tag": "v2.0.6",
       "publishedAt": "2026-12-20T08:49:58Z",
       "assets": [
@@ -3325,7 +3335,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"0d4fc9d19ebb77f95ce1252c133f475f242ada5a0db07cf7892822e4f7cd452e\"",
+      "etag": "W/\"c1a4ffb61e9feec1c50de8eb858d94f73f5537cd757d014204398da577999f72\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3343,7 +3353,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"8fffbaaf81140b85e500270761d30d2d0b7a0e4ab621924b3d2398b420664d7a\"",
+      "etag": "W/\"9a20b2c87021baee1bee27adb2994884717fdc95634c48fe83dbad76c9543b7f\"",
       "tag": "1.5.0",
       "publishedAt": "2026-12-29T11:26:05Z",
       "assets": [
@@ -3416,7 +3426,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"52bb6224f6c26c678ca0a722287222544632a0064e9ca360f5a3236665f53eb1\"",
+      "etag": "W/\"1ed375504620678914dc1061da2d7096fa7ba214f5043cd15583bf261599a914\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3429,7 +3439,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"cb105ed0f475cc4205eaf76b3d5f3565bd05280216f635368e6d534ce0313132\"",
+      "etag": "W/\"304c9deb51c80f40e8ecda671fe68dbd030289c4a110222ad0228f3b529f641d\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3442,7 +3452,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"d72641ab536d063366f0aa39cb0b002a3ae2f056be6abcbba62439468c9c17cb\"",
+      "etag": "W/\"dca633127fd63af3bfae4f6f7a6a0cce8764449b239606d4762961d5fa0ad74b\"",
       "tag": "v1.0.0",
       "publishedAt": "2026-12-29T05:12:07Z",
       "assets": [
@@ -3455,7 +3465,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"f987aef016873b2c96c2f6a9d3aca8e5f6d861f8fcf1b8c3411a718da4bee251\"",
+      "etag": "W/\"1f8a66e259907b5eb64f371a3283b96f1c3000fe18ce586268fe116dfbb389d0\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3478,7 +3488,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"f4bed4ff06dd645a49bb20fe00385b7e81823c3a361af2acc843565de0490ae7\"",
+      "etag": "W/\"ae1cf195c48c1eb37f833e9135fd9fee2d8cf0a4005e63354123533572d25d56\"",
       "tag": "v0.7.4",
       "publishedAt": "2026-12-20T07:50:39Z",
       "assets": [
@@ -3501,14 +3511,14 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"2d17242b8d885dd331f581717d7188065f3fc5a69b0ee6f2b52e9f5eb2cccdf2\"",
+      "etag": "W/\"f7b3564d6e4bef65f09f670f2df9165aa9e8b29c743c6f360770f537f71bff43\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"5e8f0cb9e9f92e02ed45e865e58e91abe2b83aa88f1bd2bd82ad3e2a51ddd305\"",
+      "etag": "W/\"1d4c7ad2b44325536ecf7b332b4116142576f9f524ade5f470b21f494210d90d\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3526,7 +3536,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"c687830c8d77240d92067997d350f9dd2736ef0e3cecadc3033a564e32291f83\"",
+      "etag": "W/\"7ee293f2f40949d1866b28ce635a72b5ab634c995df9fb6f890170d38009b851\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3544,175 +3554,14 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"0311b8b9afa89a4292436fa80d1ea88a6a1ba2152bd19024b33517165533e226\"",
-      "tag": "26.12.1-1",
-      "publishedAt": "2026-12-01T15:12:33Z",
-      "assets": [
-        {
-          "name": "luci-app-passwall2-26.12.1-r1.apk",
-          "size": 384875,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-app-passwall2-26.12.1-r1.apk"
-        },
-        {
-          "name": "luci-app-passwall2_26.12.1-r1_all.ipk",
-          "size": 384825,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-app-passwall2_26.12.1-r1_all.ipk"
-        },
-        {
-          "name": "luci-i18n-passwall2-fa-26.12.1.apk",
-          "size": 24568,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-fa-26.12.1.apk"
-        },
-        {
-          "name": "luci-i18n-passwall2-fa_26.12.1_all.ipk",
-          "size": 24940,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-fa_26.12.1_all.ipk"
-        },
-        {
-          "name": "luci-i18n-passwall2-ru-26.12.1.apk",
-          "size": 25700,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-ru-26.12.1.apk"
-        },
-        {
-          "name": "luci-i18n-passwall2-ru_26.12.1_all.ipk",
-          "size": 26092,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-ru_26.12.1_all.ipk"
-        },
-        {
-          "name": "luci-i18n-passwall2-zh-cn-26.12.1.apk",
-          "size": 21783,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-zh-cn-26.12.1.apk"
-        },
-        {
-          "name": "luci-i18n-passwall2-zh-cn_26.12.1_all.ipk",
-          "size": 21785,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-zh-cn_26.12.1_all.ipk"
-        },
-        {
-          "name": "luci-i18n-passwall2-zh-tw-26.12.1.apk",
-          "size": 22075,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-zh-tw-26.12.1.apk"
-        },
-        {
-          "name": "luci-i18n-passwall2-zh-tw_26.12.1_all.ipk",
-          "size": 22046,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/luci-i18n-passwall2-zh-tw_26.12.1_all.ipk"
-        },
-        {
-          "name": "packages_apk_aarch64_cortex-a53.zip",
-          "size": 54060212,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_aarch64_cortex-a53.zip"
-        },
-        {
-          "name": "packages_apk_aarch64_generic.zip",
-          "size": 54082805,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_aarch64_generic.zip"
-        },
-        {
-          "name": "packages_apk_arm_cortex-a15_neon-vfpv4.zip",
-          "size": 54928993,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_arm_cortex-a15_neon-vfpv4.zip"
-        },
-        {
-          "name": "packages_apk_arm_cortex-a7_neon-vfpv4.zip",
-          "size": 54928219,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_arm_cortex-a7_neon-vfpv4.zip"
-        },
-        {
-          "name": "packages_apk_arm_cortex-a8_vfpv3.zip",
-          "size": 54928507,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_arm_cortex-a8_vfpv3.zip"
-        },
-        {
-          "name": "packages_apk_arm_cortex-a9.zip",
-          "size": 55026201,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_arm_cortex-a9.zip"
-        },
-        {
-          "name": "packages_apk_mipsel_24kc.zip",
-          "size": 54198083,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_mipsel_24kc.zip"
-        },
-        {
-          "name": "packages_apk_mipsel_mips32.zip",
-          "size": 54289312,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_mipsel_mips32.zip"
-        },
-        {
-          "name": "packages_apk_mips_24kc.zip",
-          "size": 54549035,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_mips_24kc.zip"
-        },
-        {
-          "name": "packages_apk_mips_mips32.zip",
-          "size": 54632389,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_mips_mips32.zip"
-        },
-        {
-          "name": "packages_apk_x86_64.zip",
-          "size": 58820794,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_apk_x86_64.zip"
-        },
-        {
-          "name": "packages_ipk_aarch64_cortex-a53.zip",
-          "size": 54536121,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_aarch64_cortex-a53.zip"
-        },
-        {
-          "name": "packages_ipk_aarch64_generic.zip",
-          "size": 54556524,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_aarch64_generic.zip"
-        },
-        {
-          "name": "packages_ipk_arm_cortex-a15_neon-vfpv4.zip",
-          "size": 55548392,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_arm_cortex-a15_neon-vfpv4.zip"
-        },
-        {
-          "name": "packages_ipk_arm_cortex-a7_neon-vfpv4.zip",
-          "size": 55549399,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_arm_cortex-a7_neon-vfpv4.zip"
-        },
-        {
-          "name": "packages_ipk_arm_cortex-a8_vfpv3.zip",
-          "size": 55549483,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_arm_cortex-a8_vfpv3.zip"
-        },
-        {
-          "name": "packages_ipk_arm_cortex-a9.zip",
-          "size": 55646948,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_arm_cortex-a9.zip"
-        },
-        {
-          "name": "packages_ipk_mipsel_24kc.zip",
-          "size": 54881722,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_mipsel_24kc.zip"
-        },
-        {
-          "name": "packages_ipk_mipsel_mips32.zip",
-          "size": 54969944,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_mipsel_mips32.zip"
-        },
-        {
-          "name": "packages_ipk_mips_24kc.zip",
-          "size": 55665911,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_mips_24kc.zip"
-        },
-        {
-          "name": "packages_ipk_mips_mips32.zip",
-          "size": 55750671,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_mips_mips32.zip"
-        },
-        {
-          "name": "packages_ipk_x86_64.zip",
-          "size": 59443051,
-          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/26.12.1-1/packages_ipk_x86_64.zip"
-        }
-      ],
+      "etag": "W/\"dfcb686d7645fe6cda4b8bb9fd4f5b0f1d5f8b4fb1abfee73105b251afb8e7af\"",
+      "tag": "27.1.1-1",
+      "publishedAt": "2026-12-31T16:33:35Z",
+      "assets": [],
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"ee07b80e72b6e67361a78ec12fe97e340f19e6d4da716b716979165aaab1b42f\"",
+      "etag": "W/\"8ef5ad9d1a21fa8f0823658846d8654919cb603e5d3cc596fb155aff21fd3171\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3725,7 +3574,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"ea3e69e23ed66254c4da10e556c1be7ef6ee9370d1a44f4f70f1f9c628e3920d\"",
+      "etag": "W/\"457ca90084115ae62792081c6c138e300ea21870df66e15ec6ac1581e8827d57\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -4068,7 +3917,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"c198c96fffe6f9c0bf17c3b7239ea9d045eecdf059db07f307be7a3421104e92\"",
+      "etag": "W/\"0b4d0b59eb54e56ff85896d7d6ec7033df7bfdd1296a8edea54545dc625afcca\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4826,7 +4675,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"1657656a492a53eb75b40e18a81618d860a8fc673abccd8c7d9b41bd64d47d4a\"",
+      "etag": "W/\"0f3e18c4785e3e67487e1895505b110e15c31ff367bad4acd6b82562fa9c8b05\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4884,7 +4733,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"7f221e7988a5a66788b08258d5695c82038e0b43ecc6a569d41be043e2206d28\"",
+      "etag": "W/\"14f12c4a4f49bda0a47f4d2b3cef268d0320c3a19b16cab449248227e2bb42ca\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -5109,7 +4958,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"b121b1302efd84094fd99d9428e674a5e03619c1e01ef45c391983c1fdc3ae25\"",
+      "etag": "W/\"555a240513926f1f39b6d0228bfdb1d916a5c52118d826f2ef7d542a5aa85b8e\"",
       "tag": "v1.281.1",
       "publishedAt": "2026-12-22T08:26:43Z",
       "assets": [
@@ -5214,7 +5063,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"0617294201503b9e274a4e72f9aee220200928b6a0195c348616ea28a2a435a7\"",
+      "etag": "W/\"99a4962bafaae3b2fb9719d0d478d4b17559dcfac0a83a860bdf73fc9850c503\"",
       "tag": "v1.7.2",
       "publishedAt": "2026-12-29T00:44:22Z",
       "assets": [
@@ -5272,7 +5121,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"9fd4096d44570143c777175ccd64eb9e9a2136d0f08be652d6ae6898bc0d7cf3\"",
+      "etag": "W/\"fd31d98570846d79535761af283df6b42a9124fef602d7d44962b76fccd61568\"",
       "tag": "v2.5.18",
       "publishedAt": "2026-12-17T12:18:11Z",
       "assets": [
