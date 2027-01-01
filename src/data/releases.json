@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T12:32:04.529Z",
+  "generatedAt": "2027-01-01T22:06:21.559Z",
   "limit": 50,
   "repos": {
     "21stware/bowel": {
-      "etag": "W/\"75d5a6f4639617679929bdfb4776d541b1fd9bdaa7d1f2cb2ab1d4a30c218e19\"",
+      "etag": "W/\"a30f7c83c22653baf7c7f74cf6333e3bf158d1c54cc2be7457753c92dd1c43c8\"",
       "tag": "v0.6.0",
       "publishedAt": "2026-12-31T03:59:44Z",
       "assets": [
@@ -236,7 +236,7 @@
       "license": ""
     },
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"d05b0ef4a4d907e0f3a23a3645b9a76757bd83b1e78e115dbc4ae39939f9f0d7\"",
+      "etag": "W/\"068755ba6528c28dc3396c45b446d93e72aa4f84f8a52b654ddc7be6cc2f3bd2\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -887,7 +887,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"31934b2c12645d8a41bcd5d2c888006bf87cc7c7df8f4e1c51ed6254c12e7b7e\"",
+      "etag": "W/\"a6943fce84f827b02fadb8a7720f97663f344c01b8b4017957ff446ed2316d8b\"",
       "tag": "v2.11.39",
       "publishedAt": "2026-12-24T13:35:55Z",
       "assets": [
@@ -925,7 +925,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"1b4b15078937f168b7873ebcc35a096d8d44189e46ee07185bf2342761fd696f\"",
+      "etag": "W/\"af1167319aacf49fab049592074d854dd832a47f36857303191a7c38dbbb81c6\"",
       "tag": "v0.9.7",
       "publishedAt": "2026-12-20T19:27:15Z",
       "assets": [
@@ -1018,7 +1018,7 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"f1589ef0d69de4a7fd6f45abfa9bb955a5c750ab7dd257a05e14874d5b021350\"",
+      "etag": "W/\"6651a78077efadd5532c79ac9eb1a591162b3ac3e2b3d337859372f7ada94327\"",
       "tag": "v6.4.0",
       "publishedAt": "2026-12-31T23:39:21Z",
       "assets": [
@@ -1131,7 +1131,7 @@
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"9977bc390532b6de841f77cd53aac7749e0bea9018dd09b53f3512762a02a68d\"",
+      "etag": "W/\"cfa6d3f4cb8622eb453f1d647dc2396d80834f4ac32d61dee4a0cbfd10a0efe9\"",
       "tag": "v1.2.29.3212",
       "publishedAt": "2026-12-24T10:20:18Z",
       "assets": [
@@ -1189,7 +1189,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"868612a9b5c0d2d5e3719c0d6194d81cbdd0bb9837c58c2775a1cb2a0ebf70d7\"",
+      "etag": "W/\"063b0a081c8429d33054ff86321f35792e0c58b4c1e2de147334591a4e4e7f2d\"",
       "tag": "v1.0.35.3002",
       "publishedAt": "2026-12-23T04:18:18Z",
       "assets": [
@@ -1247,7 +1247,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"7a64de2576e939377b5e367555a7ccc419161b55d5ca74e4c4f7ff5557784fac\"",
+      "etag": "W/\"1567f92b23fc1ddf02eccac579f16befaaf11ebd686dcac8356ec3cf29920f48\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1460,7 +1460,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"3dd3bfce15072cf1643e65c75fb76dba75ff66ddf67ac0770fda59f310de52ea\"",
+      "etag": "W/\"5cc10bacdb153f48d3dcedc0d90ca616ca2ff68b0c21c470819187cc9ca73852\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1573,7 +1573,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"aed28676d3d4f2b533a2bbea6b1982c582653e9d6fab36e01f8b71649cb6a5f3\"",
+      "etag": "W/\"14dff0ad67273333091be3d604deb87072cf9e06c4621723d60277b83880e6e9\"",
       "tag": "v1.14.13",
       "publishedAt": "2026-12-31T11:13:32Z",
       "assets": [
@@ -2401,7 +2401,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"45eadf9912eecb7e7b40703ad246810aa858a03cf125c98c800c7bb18adf5ac6\"",
+      "etag": "W/\"98767e74335ca7347675883638a3d45b6956dd47f0124aaaccb41cfef15218d3\"",
       "tag": "v2.0.0-dev",
       "publishedAt": "2026-12-27T15:47:52Z",
       "assets": [
@@ -2444,7 +2444,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"9d24a3b29d5c876060729194511ff81d298711c24914a0609ec856e2befdbe31\"",
+      "etag": "W/\"fbdb75f38cf185e3585a7de7b148e13cff18a3ef1f436d0b931bc427153d1ad5\"",
       "tag": "v2.0.0-dev",
       "publishedAt": "2026-12-27T15:28:40Z",
       "assets": [
@@ -2487,7 +2487,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"f7a68e48017a992d6cfe2c19fd9372e9a1326d4e6ad5942a5aad4ad80fc09923\"",
+      "etag": "W/\"89ab2f835915fc4e3875a3c1cf2d88ee77dbdcf11f557e4de467ecd653959b38\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2515,7 +2515,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"b773bba9939cfbce61034120ed69b79a8fc55de44c609acb2e3073db75b3b2bf\"",
+      "etag": "W/\"4942ae6036a41b1c3ee6c3822dd483ff23889da2c2692d236d60b968c1bdd763\"",
       "tag": "mobile-2.38.2",
       "publishedAt": "2026-12-29T17:58:05Z",
       "assets": [
@@ -2553,7 +2553,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"05c20549bd18122732089bf8f68074cabd6be3bd3f64de13667ff503f8746483\"",
+      "etag": "W/\"fdf22d58ad7307a1797dd85f0fda7010f7d0fedd07d4839805e5509854297489\"",
       "tag": "v5.4.2",
       "publishedAt": "2026-12-22T16:16:49Z",
       "assets": [
@@ -2576,7 +2576,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"4e4ac41efb9a8a3e6d19908b2fb5fb546e9ccbe23ae48840549fa63b9ef1c909\"",
+      "etag": "W/\"af5649e7552dc54b5a85fba7af166853dd6f6b66a60922f4c2f12ab74a2c6feb\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2699,190 +2699,195 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"334009609f10bba2bf1f4284494ed96de078287d91777abfc40e653eed21bf34\"",
-      "tag": "v1.20.6",
-      "publishedAt": "2026-12-24T06:19:42Z",
+      "etag": "W/\"40a8a6b40567742ca221c85976460fcb070f3ebf28a713096eeee508057ff7b4\"",
+      "tag": "v1.20.7",
+      "publishedAt": "2027-01-01T12:38:02Z",
       "assets": [
         {
-          "name": "Bettbox-1.20.6-android-arm64-v8a.apk",
-          "size": 49008957,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-android-arm64-v8a.apk"
+          "name": "Bettbox-1.20.7-android-arm64-v8a.apk",
+          "size": 49864810,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-arm64-v8a.apk"
         },
         {
-          "name": "Bettbox-1.20.6-android-armeabi-v7a.apk",
-          "size": 49630505,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-android-armeabi-v7a.apk"
+          "name": "Bettbox-1.20.7-android-armeabi-v7a.apk",
+          "size": 50541674,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-armeabi-v7a.apk"
         },
         {
-          "name": "Bettbox-1.20.6-android-standard-arm64-v8a.apk",
-          "size": 59145473,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-android-standard-arm64-v8a.apk"
+          "name": "Bettbox-1.20.7-android-standard-arm64-v8a.apk",
+          "size": 59997138,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-standard-arm64-v8a.apk"
         },
         {
-          "name": "Bettbox-1.20.6-android-standard-armeabi-v7a.apk",
-          "size": 59536165,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-android-standard-armeabi-v7a.apk"
+          "name": "Bettbox-1.20.7-android-standard-armeabi-v7a.apk",
+          "size": 60449166,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-standard-armeabi-v7a.apk"
         },
         {
-          "name": "Bettbox-1.20.6-android-standard-universal.apk",
-          "size": 144823979,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-android-standard-universal.apk"
+          "name": "Bettbox-1.20.7-android-standard-universal.apk",
+          "size": 147727216,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-standard-universal.apk"
         },
         {
-          "name": "Bettbox-1.20.6-android-standard-x86_64.apk",
-          "size": 61569595,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-android-standard-x86_64.apk"
+          "name": "Bettbox-1.20.7-android-standard-x86_64.apk",
+          "size": 62494356,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-standard-x86_64.apk"
         },
         {
-          "name": "Bettbox-1.20.6-android-universal.apk",
-          "size": 114192307,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-android-universal.apk"
+          "name": "Bettbox-1.20.7-android-universal.apk",
+          "size": 117093976,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-universal.apk"
         },
         {
-          "name": "Bettbox-1.20.6-android-x86_64.apk",
-          "size": 50980123,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-android-x86_64.apk"
+          "name": "Bettbox-1.20.7-android-x86_64.apk",
+          "size": 51900776,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-x86_64.apk"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-compatible-standard.AppImage",
-          "size": 66417856,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-compatible-standard.AppImage"
+          "name": "Bettbox-1.20.7-linux-amd64-compatible-standard.AppImage",
+          "size": 67351744,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible-standard.AppImage"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-compatible-standard.deb",
-          "size": 47429876,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-compatible-standard.deb"
+          "name": "Bettbox-1.20.7-linux-amd64-compatible-standard.deb",
+          "size": 48193130,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible-standard.deb"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-compatible-standard.rpm",
-          "size": 57329524,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-compatible-standard.rpm"
+          "name": "Bettbox-1.20.7-linux-amd64-compatible-standard.rpm",
+          "size": 58247216,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible-standard.rpm"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-compatible.AppImage",
-          "size": 55948480,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-compatible.AppImage"
+          "name": "Bettbox-1.20.7-linux-amd64-compatible.AppImage",
+          "size": 56874176,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible.AppImage"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-compatible.deb",
-          "size": 39134596,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-compatible.deb"
+          "name": "Bettbox-1.20.7-linux-amd64-compatible.deb",
+          "size": 39909784,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible.deb"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-compatible.rpm",
-          "size": 46982252,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-compatible.rpm"
+          "name": "Bettbox-1.20.7-linux-amd64-compatible.rpm",
+          "size": 47903506,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible.rpm"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-standard.AppImage",
-          "size": 66409664,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-standard.AppImage"
+          "name": "Bettbox-1.20.7-linux-amd64-standard.AppImage",
+          "size": 67310784,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-standard.AppImage"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-standard.deb",
-          "size": 47391194,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-standard.deb"
+          "name": "Bettbox-1.20.7-linux-amd64-standard.deb",
+          "size": 48166448,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-standard.deb"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64-standard.rpm",
-          "size": 57299333,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64-standard.rpm"
+          "name": "Bettbox-1.20.7-linux-amd64-standard.rpm",
+          "size": 58213930,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-standard.rpm"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64.AppImage",
-          "size": 55923904,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64.AppImage"
+          "name": "Bettbox-1.20.7-linux-amd64.AppImage",
+          "size": 56870080,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64.AppImage"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64.deb",
-          "size": 39098694,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64.deb"
+          "name": "Bettbox-1.20.7-linux-amd64.deb",
+          "size": 39892948,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64.deb"
         },
         {
-          "name": "Bettbox-1.20.6-linux-amd64.rpm",
-          "size": 46963571,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-amd64.rpm"
+          "name": "Bettbox-1.20.7-linux-amd64.rpm",
+          "size": 47886203,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64.rpm"
         },
         {
-          "name": "Bettbox-1.20.6-linux-arm64-standard.deb",
-          "size": 44556072,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-arm64-standard.deb"
+          "name": "Bettbox-1.20.7-linux-arm64-standard.deb",
+          "size": 45244232,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-arm64-standard.deb"
         },
         {
-          "name": "Bettbox-1.20.6-linux-arm64.deb",
-          "size": 37003900,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-linux-arm64.deb"
+          "name": "Bettbox-1.20.7-linux-arm64.deb",
+          "size": 37732544,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-arm64.deb"
         },
         {
-          "name": "Bettbox-1.20.6-macos-amd64-standard.dmg",
-          "size": 78053355,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-macos-amd64-standard.dmg"
+          "name": "Bettbox-1.20.7-macos-amd64-standard.dmg",
+          "size": 79218527,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-macos-amd64-standard.dmg"
         },
         {
-          "name": "Bettbox-1.20.6-macos-amd64.dmg",
-          "size": 67886961,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-macos-amd64.dmg"
+          "name": "Bettbox-1.20.7-macos-amd64.dmg",
+          "size": 68997549,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-macos-amd64.dmg"
         },
         {
-          "name": "Bettbox-1.20.6-macos-arm64-standard.dmg",
-          "size": 57990666,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-macos-arm64-standard.dmg"
+          "name": "Bettbox-1.20.7-macos-arm64-standard.dmg",
+          "size": 58847192,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-macos-arm64-standard.dmg"
         },
         {
-          "name": "Bettbox-1.20.6-macos-arm64.dmg",
-          "size": 48660076,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-macos-arm64.dmg"
+          "name": "Bettbox-1.20.7-macos-arm64.dmg",
+          "size": 49496324,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-macos-arm64.dmg"
         },
         {
-          "name": "Bettbox-1.20.6-windows-amd64-compatible-portable.zip",
-          "size": 51169951,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-amd64-compatible-portable.zip"
+          "name": "Bettbox-1.20.7-windows-amd64-compatible-portable.zip",
+          "size": 52127793,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-compatible-portable.zip"
         },
         {
-          "name": "Bettbox-1.20.6-windows-amd64-compatible-setup.exe",
-          "size": 39034105,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-amd64-compatible-setup.exe"
+          "name": "Bettbox-1.20.7-windows-amd64-compatible-setup.exe",
+          "size": 39788600,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-compatible-setup.exe"
         },
         {
-          "name": "Bettbox-1.20.6-windows-amd64-compatible-standard-setup.exe",
-          "size": 46220964,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-amd64-compatible-standard-setup.exe"
+          "name": "Bettbox-1.20.7-windows-amd64-compatible-standard-setup.exe",
+          "size": 46958446,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-compatible-standard-setup.exe"
         },
         {
-          "name": "Bettbox-1.20.6-windows-amd64-portable.zip",
-          "size": 51155311,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-amd64-portable.zip"
+          "name": "Bettbox-1.20.7-windows-amd64-portable.zip",
+          "size": 52111143,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-portable.zip"
         },
         {
-          "name": "Bettbox-1.20.6-windows-amd64-setup.exe",
-          "size": 39023920,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-amd64-setup.exe"
+          "name": "Bettbox-1.20.7-windows-amd64-setup.exe",
+          "size": 39766822,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-setup.exe"
         },
         {
-          "name": "Bettbox-1.20.6-windows-amd64-standard-setup.exe",
-          "size": 46197807,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-amd64-standard-setup.exe"
+          "name": "Bettbox-1.20.7-windows-amd64-standard-setup.exe",
+          "size": 46927542,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-standard-setup.exe"
         },
         {
-          "name": "Bettbox-1.20.6-windows-arm64-setup.exe",
-          "size": 36665796,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-arm64-setup.exe"
+          "name": "Bettbox-1.20.7-windows-arm64-setup.exe",
+          "size": 37281723,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-arm64-setup.exe"
         },
         {
-          "name": "Bettbox-1.20.6-windows-arm64-standard-setup.exe",
-          "size": 42992460,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/Bettbox-1.20.6-windows-arm64-standard-setup.exe"
+          "name": "Bettbox-1.20.7-windows-arm64-standard-setup.exe",
+          "size": 43599234,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-arm64-standard-setup.exe"
+        },
+        {
+          "name": "macos-core-sigs.txt",
+          "size": 706,
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/macos-core-sigs.txt"
         },
         {
           "name": "sha256sums.txt",
           "size": 3677,
-          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.6/sha256sums.txt"
+          "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/sha256sums.txt"
         }
       ],
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"c552f835dc2510360e2aa286a0ac78d892a8cd946fc9b0f0e596a18cbf8a3d1b\"",
+      "etag": "W/\"02fcd5e40f916c99f679b9f484b2f3c8d076336013fa27a85e7ea34d35af96fd\"",
       "tag": "v2.0.6",
       "publishedAt": "2026-12-20T08:49:58Z",
       "assets": [
@@ -3335,7 +3340,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"9c3a336411702186cb75438ead8e3448cbe94dccfc6c9f67a15adfada27c18ef\"",
+      "etag": "W/\"6e8d41066e48907c749cf8ae83133419a4ff1a15f3a7fb451057fe17d3e3712e\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3353,7 +3358,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"ca076beeb6e8a68a6ce47b596fee19f64b3f30b9dfe38ee79c31ba3d77c8754e\"",
+      "etag": "W/\"b17e8c0376ba0ab4eedf4375569f36e492a55f278ee91a2f7c745ee34eff642d\"",
       "tag": "1.5.1",
       "publishedAt": "2027-01-01T01:40:00Z",
       "assets": [
@@ -3421,7 +3426,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"619905c421393ec2375ae3bb36af3e72b75d63f5625acafe8fcb65f50be5423a\"",
+      "etag": "W/\"baad1894ba06fe6878d2d507f2aad38fba35bb2db3e262767942df47cbb97d90\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3434,7 +3439,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"9aab459ef1a3675a5d9825de0e5bbb0fe501bea67fffc7b821a8cc3f77fd623b\"",
+      "etag": "W/\"fddf99c6287c491db511aeb09738e67f6f4111ada567c93e67ccb4b38165def5\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3447,7 +3452,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"8a0d96795668f9c7e32011667cfa14aad6c92b21d3a5375d617eaadc82670f46\"",
+      "etag": "W/\"5a6dc56a0c7305bf0303d6d32e923378d3e7ed6ac41eca2e54d23009204f30ce\"",
       "tag": "v1.0.0",
       "publishedAt": "2026-12-29T05:12:07Z",
       "assets": [
@@ -3460,7 +3465,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"9288422c597bb1e0beb3eae42305e2cb71aeb42d86269e6b7d90d9b30b29e1c0\"",
+      "etag": "W/\"dd2a895b957822b5017e4e0f3b0e85ccfd7fd90d4450694155c63932734b3621\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3483,7 +3488,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"bfad4b38a7a2207ce016880dbbb259e580f4ac5a2dfef87e98c928b098ebd365\"",
+      "etag": "W/\"c9857e01de459939e908b6bc05a302c883483a16dbb00576ef169c7896ef0404\"",
       "tag": "v0.7.4",
       "publishedAt": "2026-12-20T07:50:39Z",
       "assets": [
@@ -3506,14 +3511,14 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"d58e6d0c49e3c1082cdc868d46c6dd198c29aa625ea05ca1562a0d022866a90f\"",
+      "etag": "W/\"886e1848fb7a5f202106e2e1021273b67bf537aa2575ffdc0961dcaf72d4c884\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"382b1f6b39b2acb7f51edd928b6fe8b9c6263ede3cc56428c05d9039623169c0\"",
+      "etag": "W/\"efb28a7c12ca53287daf5cbbb7b9a81ea3317e69bf7867fa255ce1e8f06fab3c\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3531,7 +3536,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"1cc0038cdc0a8b4ccadbae51050f90df59187cce182f13f8b64033eae17b2eb8\"",
+      "etag": "W/\"52851d9149ccc5c7c204e537c4f80275db90c83b30a540ad0f381b79c02e01f7\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3549,14 +3554,195 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"92f74f2a884ca8c835ff578a868f530e7c08f8751db56cd1fd5dc1ecc8a8db52\"",
+      "etag": "W/\"bc18888e066b6366ee8070821e390e4e3f1c6b854818da55d64c0c4413b06b6e\"",
       "tag": "27.1.1-1",
       "publishedAt": "2027-01-01T12:22:06Z",
-      "assets": [],
+      "assets": [
+        {
+          "name": "luci-app-passwall2-27.1.1-r1.apk",
+          "size": 397758,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-app-passwall2-27.1.1-r1.apk"
+        },
+        {
+          "name": "luci-app-passwall2_27.1.1-r1_all.ipk",
+          "size": 401085,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-app-passwall2_27.1.1-r1_all.ipk"
+        },
+        {
+          "name": "luci-i18n-passwall2-fa-27.1.1.apk",
+          "size": 24759,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-i18n-passwall2-fa-27.1.1.apk"
+        },
+        {
+          "name": "luci-i18n-passwall2-fa_27.1.1_all.ipk",
+          "size": 25259,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-i18n-passwall2-fa_27.1.1_all.ipk"
+        },
+        {
+          "name": "luci-i18n-passwall2-ru-27.1.1.apk",
+          "size": 25955,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-i18n-passwall2-ru-27.1.1.apk"
+        },
+        {
+          "name": "luci-i18n-passwall2-ru_27.1.1_all.ipk",
+          "size": 26479,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-i18n-passwall2-ru_27.1.1_all.ipk"
+        },
+        {
+          "name": "luci-i18n-passwall2-zh-cn-27.1.1.apk",
+          "size": 21934,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-i18n-passwall2-zh-cn-27.1.1.apk"
+        },
+        {
+          "name": "luci-i18n-passwall2-zh-cn_27.1.1_all.ipk",
+          "size": 22031,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-i18n-passwall2-zh-cn_27.1.1_all.ipk"
+        },
+        {
+          "name": "luci-i18n-passwall2-zh-tw-27.1.1.apk",
+          "size": 22216,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-i18n-passwall2-zh-tw-27.1.1.apk"
+        },
+        {
+          "name": "luci-i18n-passwall2-zh-tw_27.1.1_all.ipk",
+          "size": 22319,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/luci-i18n-passwall2-zh-tw_27.1.1_all.ipk"
+        },
+        {
+          "name": "packages_apk_aarch64_cortex-a53.zip",
+          "size": 55057011,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_aarch64_cortex-a53.zip"
+        },
+        {
+          "name": "packages_apk_aarch64_cortex-a72.zip",
+          "size": 55060633,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_aarch64_cortex-a72.zip"
+        },
+        {
+          "name": "packages_apk_aarch64_generic.zip",
+          "size": 55075080,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_aarch64_generic.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a15_neon-vfpv4.zip",
+          "size": 55937207,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_arm_cortex-a15_neon-vfpv4.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a7.zip",
+          "size": 56031834,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_arm_cortex-a7.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a7_neon-vfpv4.zip",
+          "size": 55936956,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_arm_cortex-a7_neon-vfpv4.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a8_vfpv3.zip",
+          "size": 55935265,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_arm_cortex-a8_vfpv3.zip"
+        },
+        {
+          "name": "packages_apk_arm_cortex-a9.zip",
+          "size": 56032272,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_arm_cortex-a9.zip"
+        },
+        {
+          "name": "packages_apk_mipsel_24kc.zip",
+          "size": 55201170,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_mipsel_24kc.zip"
+        },
+        {
+          "name": "packages_apk_mipsel_mips32.zip",
+          "size": 55300839,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_mipsel_mips32.zip"
+        },
+        {
+          "name": "packages_apk_mips_24kc.zip",
+          "size": 55588604,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_mips_24kc.zip"
+        },
+        {
+          "name": "packages_apk_mips_mips32.zip",
+          "size": 55680329,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_mips_mips32.zip"
+        },
+        {
+          "name": "packages_apk_x86_64.zip",
+          "size": 59875247,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_apk_x86_64.zip"
+        },
+        {
+          "name": "packages_ipk_aarch64_cortex-a53.zip",
+          "size": 55538676,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_aarch64_cortex-a53.zip"
+        },
+        {
+          "name": "packages_ipk_aarch64_cortex-a72.zip",
+          "size": 55538368,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_aarch64_cortex-a72.zip"
+        },
+        {
+          "name": "packages_ipk_aarch64_generic.zip",
+          "size": 55557250,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_aarch64_generic.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a15_neon-vfpv4.zip",
+          "size": 56562742,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_arm_cortex-a15_neon-vfpv4.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a7.zip",
+          "size": 56656738,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_arm_cortex-a7.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a7_neon-vfpv4.zip",
+          "size": 56561700,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_arm_cortex-a7_neon-vfpv4.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a8_vfpv3.zip",
+          "size": 56562306,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_arm_cortex-a8_vfpv3.zip"
+        },
+        {
+          "name": "packages_ipk_arm_cortex-a9.zip",
+          "size": 56656491,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_arm_cortex-a9.zip"
+        },
+        {
+          "name": "packages_ipk_mipsel_24kc.zip",
+          "size": 55890867,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_mipsel_24kc.zip"
+        },
+        {
+          "name": "packages_ipk_mipsel_mips32.zip",
+          "size": 55986216,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_mipsel_mips32.zip"
+        },
+        {
+          "name": "packages_ipk_mips_24kc.zip",
+          "size": 56714264,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_mips_24kc.zip"
+        },
+        {
+          "name": "packages_ipk_mips_mips32.zip",
+          "size": 56804635,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_mips_mips32.zip"
+        },
+        {
+          "name": "packages_ipk_x86_64.zip",
+          "size": 60496590,
+          "browser_download_url": "https://github.com/Openwrt-Passwall/openwrt-passwall2/releases/download/27.1.1-1/packages_ipk_x86_64.zip"
+        }
+      ],
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"2a4ad2bfb483bbebf5988b7fbbb5d4832f8a33a1bf7b0443ff33c86f537cb764\"",
+      "etag": "W/\"b88a79482a95bc70b64d28938b791c0da3763ec27e02963f1b45fae1c99c8b1c\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3569,7 +3755,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"2f03137434916d421e52fccb50a4d5413f86369beefd8a9b84569ddbcd121513\"",
+      "etag": "W/\"2c34f936a40785086a334a96331b8406bd9e7e0209c747b228c0c0e041c7efaf\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -3912,7 +4098,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"b3760e586fccd9e21644efbb65e2b5ef0c31314aaba5a1d01313cbc37fe536d5\"",
+      "etag": "W/\"6ac9e91a2cb16089fcf6795055f243001b37318e60e8eda4d4aefbe7b38ec873\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4670,7 +4856,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"d52e4a4ab4f6c5ad875f6ac6ccab03f1ffe2e32e83feabcac7fb201677d6a091\"",
+      "etag": "W/\"5cd95b5f82f5b718b0f4eb03b7c13b09ff5a79f1075497c8a3e972e50fc1a489\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4728,7 +4914,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"be4c1663595507bfd7bee119dd7f3dce8547695f8b7f3182f171d3fcb4500ccf\"",
+      "etag": "W/\"3da7f5ae25692c3e825b2025701b28b51d02a2e86f8967d5f94614d6d552393e\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -4953,7 +5139,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"80b38e660bc8af3a14bb5dbb67386fecc36774e378faa1c7eb1ecb8140df82e4\"",
+      "etag": "W/\"4663d5317c581a9b94995435d1ec45954cf8a9adf40f0d121b8690e25179563e\"",
       "tag": "v1.281.1",
       "publishedAt": "2026-12-22T08:26:43Z",
       "assets": [
@@ -5058,7 +5244,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"0d12101bdc4cd8624cf0a6f6e190c53a1058af069c179b576982446d8d93b01f\"",
+      "etag": "W/\"a17b0a580032aa8124e17b7a34c823a3849602d390e32c6cfdf8724e0fd63450\"",
       "tag": "v1.7.2",
       "publishedAt": "2026-12-29T00:44:22Z",
       "assets": [
@@ -5116,7 +5302,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"16afcd627c3acfa7c74ea502bc3a2e239e4f58698338e20c032802dc70095419\"",
+      "etag": "W/\"4a254c253e26bbd2cb0404570580d2009d71ab701b16306594579437c9988c56\"",
       "tag": "v2.5.18",
       "publishedAt": "2026-12-17T12:18:11Z",
       "assets": [
