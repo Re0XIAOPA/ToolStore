@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T22:06:21.559Z",
+  "generatedAt": "2027-01-02T05:51:54.352Z",
   "limit": 50,
   "repos": {
     "21stware/bowel": {
-      "etag": "W/\"a30f7c83c22653baf7c7f74cf6333e3bf158d1c54cc2be7457753c92dd1c43c8\"",
+      "etag": "W/\"1f4d33557e9b7a3eab0fb9cdcabeffc1303f4855943b5e00cd8472a023f3c835\"",
       "tag": "v0.6.0",
       "publishedAt": "2026-12-31T03:59:44Z",
       "assets": [
@@ -236,7 +236,7 @@
       "license": ""
     },
     "libnyanpasu/clash-nyanpasu": {
-      "etag": "W/\"068755ba6528c28dc3396c45b446d93e72aa4f84f8a52b654ddc7be6cc2f3bd2\"",
+      "etag": "W/\"bd12ae786e73c9f7c665c993f7bee8e5d5adf622758b066bf858e7d42ee4deae\"",
       "tag": "v2.0.1",
       "publishedAt": "2026-10-31T07:45:15Z",
       "assets": [
@@ -887,7 +887,7 @@
       "license": "GPL-3.0"
     },
     "metacubex/clashmetaforandroid": {
-      "etag": "W/\"a6943fce84f827b02fadb8a7720f97663f344c01b8b4017957ff446ed2316d8b\"",
+      "etag": "W/\"4534868686e61ef94a7d1d373d08573830ff1793ecd75960c2dc7d64df29b369\"",
       "tag": "v2.11.39",
       "publishedAt": "2026-12-24T13:35:55Z",
       "assets": [
@@ -925,7 +925,7 @@
       "license": "GPL-3.0"
     },
     "chen08209/flclash": {
-      "etag": "W/\"af1167319aacf49fab049592074d854dd832a47f36857303191a7c38dbbb81c6\"",
+      "etag": "W/\"9acd5a753e40d4cfa47107bdf54b1ae005e4ab5d37f4208ec6d5eadd3d40b8ec\"",
       "tag": "v0.9.7",
       "publishedAt": "2026-12-20T19:27:15Z",
       "assets": [
@@ -1018,120 +1018,120 @@
       "license": "GPL-3.0"
     },
     "hiddify/hiddify-app": {
-      "etag": "W/\"6651a78077efadd5532c79ac9eb1a591162b3ac3e2b3d337859372f7ada94327\"",
-      "tag": "v6.4.0",
-      "publishedAt": "2026-12-31T23:39:21Z",
+      "etag": "W/\"d563b85d2b9338a25c92a480bfacb2c82d78ce2b20a45a559b79067638aa88f1\"",
+      "tag": "v6.5.0",
+      "publishedAt": "2027-01-02T00:17:35Z",
       "assets": [
         {
           "name": "Hiddify-Android-arm64.apk",
-          "size": 68624564,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-arm64.apk"
+          "size": 69075544,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Android-arm64.apk"
         },
         {
           "name": "Hiddify-Android-arm7.apk",
-          "size": 70055060,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-arm7.apk"
+          "size": 70559772,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Android-arm7.apk"
         },
         {
           "name": "Hiddify-Android-universal.apk",
-          "size": 192368318,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-universal.apk"
+          "size": 193801258,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Android-universal.apk"
         },
         {
           "name": "Hiddify-Android-x86_64.apk",
-          "size": 72049970,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Android-x86_64.apk"
+          "size": 72529214,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Android-x86_64.apk"
         },
         {
           "name": "Hiddify-Debian-arm64.deb",
-          "size": 52724924,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Debian-arm64.deb"
+          "size": 53091106,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Debian-arm64.deb"
         },
         {
           "name": "Hiddify-Debian-x64.deb",
-          "size": 55910926,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Debian-x64.deb"
+          "size": 56329506,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Debian-x64.deb"
         },
         {
           "name": "Hiddify-iOS.ipa",
-          "size": 129194803,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-iOS.ipa"
+          "size": 130091043,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-iOS.ipa"
         },
         {
           "name": "Hiddify-Linux-arm64.AppImage",
-          "size": 69339656,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-arm64.AppImage"
+          "size": 69794312,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Linux-arm64.AppImage"
         },
         {
           "name": "Hiddify-Linux-arm64.AppImage.tar.gz",
-          "size": 68748644,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-arm64.AppImage.tar.gz"
+          "size": 69192550,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Linux-arm64.AppImage.tar.gz"
         },
         {
           "name": "Hiddify-Linux-arm64.AppImage.zsync",
-          "size": 237233,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-arm64.AppImage.zsync"
+          "size": 238787,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Linux-arm64.AppImage.zsync"
         },
         {
           "name": "Hiddify-Linux-x64.AppImage",
-          "size": 74164728,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-x64.AppImage"
+          "size": 74631672,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Linux-x64.AppImage"
         },
         {
           "name": "Hiddify-Linux-x64.AppImage.tar.gz",
-          "size": 73569795,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-x64.AppImage.tar.gz"
+          "size": 74034636,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Linux-x64.AppImage.tar.gz"
         },
         {
           "name": "Hiddify-Linux-x64.AppImage.zsync",
-          "size": 253721,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Linux-x64.AppImage.zsync"
+          "size": 255317,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Linux-x64.AppImage.zsync"
         },
         {
           "name": "Hiddify-MacOS-Installer.pkg",
-          "size": 139302137,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-MacOS-Installer.pkg"
+          "size": 140284223,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-MacOS-Installer.pkg"
         },
         {
           "name": "Hiddify-MacOS.dmg",
-          "size": 138736918,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-MacOS.dmg"
+          "size": 139708650,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-MacOS.dmg"
         },
         {
           "name": "Hiddify-rpm-arm64.rpm",
-          "size": 68410986,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-rpm-arm64.rpm"
+          "size": 68878560,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-rpm-arm64.rpm"
         },
         {
           "name": "Hiddify-rpm-x64.rpm",
-          "size": 71719488,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-rpm-x64.rpm"
+          "size": 72213805,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-rpm-x64.rpm"
         },
         {
           "name": "Hiddify-Windows-Portable-x64.zip",
-          "size": 72763931,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Windows-Portable-x64.zip"
+          "size": 73260962,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Windows-Portable-x64.zip"
         },
         {
           "name": "Hiddify-Windows-Setup-x64.exe",
-          "size": 54793704,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Windows-Setup-x64.exe"
+          "size": 55129304,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Windows-Setup-x64.exe"
         },
         {
           "name": "Hiddify-Windows-Setup-x64.Msix",
-          "size": 77574535,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/Hiddify-Windows-Setup-x64.Msix"
+          "size": 78103419,
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/Hiddify-Windows-Setup-x64.Msix"
         },
         {
           "name": "install.sh",
           "size": 21143,
-          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.4.0/install.sh"
+          "browser_download_url": "https://github.com/hiddify/hiddify-app/releases/download/v6.5.0/install.sh"
         }
       ],
       "license": "GPL-3.0"
     },
     "karingx/karing": {
-      "etag": "W/\"cfa6d3f4cb8622eb453f1d647dc2396d80834f4ac32d61dee4a0cbfd10a0efe9\"",
+      "etag": "W/\"86ccd85aa4cfa39abbb9df74029d09afb5618ed2757c79bdc20c76e26c987bd3\"",
       "tag": "v1.2.29.3212",
       "publishedAt": "2026-12-24T10:20:18Z",
       "assets": [
@@ -1189,7 +1189,7 @@
       "license": ""
     },
     "karingx/clashmi": {
-      "etag": "W/\"063b0a081c8429d33054ff86321f35792e0c58b4c1e2de147334591a4e4e7f2d\"",
+      "etag": "W/\"13bc16d07f495102f442a2847f17a0c098be813c6bc55ef37fe0e020919ba6be\"",
       "tag": "v1.0.35.3002",
       "publishedAt": "2026-12-23T04:18:18Z",
       "assets": [
@@ -1247,7 +1247,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayn": {
-      "etag": "W/\"1567f92b23fc1ddf02eccac579f16befaaf11ebd686dcac8356ec3cf29920f48\"",
+      "etag": "W/\"400fd4986e15471d639fd1a1563061e37fddc34a1be4ea739db88c4ec7dd8153\"",
       "tag": "7.25.6",
       "publishedAt": "2026-10-11T05:59:58Z",
       "assets": [
@@ -1460,7 +1460,7 @@
       "license": "GPL-3.0"
     },
     "2dust/v2rayng": {
-      "etag": "W/\"5cc10bacdb153f48d3dcedc0d90ca616ca2ff68b0c21c470819187cc9ca73852\"",
+      "etag": "W/\"3cb3353e24d0db44acad3f80ff5da8b788f347713b19b66d59ec318b17d12bf9\"",
       "tag": "2.3.15",
       "publishedAt": "2026-11-01T06:59:32Z",
       "assets": [
@@ -1573,7 +1573,7 @@
       "license": "GPL-3.0"
     },
     "sagernet/sing-box": {
-      "etag": "W/\"14dff0ad67273333091be3d604deb87072cf9e06c4621723d60277b83880e6e9\"",
+      "etag": "W/\"b86d6170023f2ebbe3b376649a75a9bb8a4a844e7c88901d3ea62b9360364ddc\"",
       "tag": "v1.14.13",
       "publishedAt": "2026-12-31T11:13:32Z",
       "assets": [
@@ -2401,7 +2401,7 @@
       "license": ""
     },
     "gui-for-cores/gui.for.singbox": {
-      "etag": "W/\"98767e74335ca7347675883638a3d45b6956dd47f0124aaaccb41cfef15218d3\"",
+      "etag": "W/\"afa20748a64ec59a49156fd85b67f741e8760f606b0ae3ac060151c32e993283\"",
       "tag": "v2.0.0-dev",
       "publishedAt": "2026-12-27T15:47:52Z",
       "assets": [
@@ -2444,7 +2444,7 @@
       "license": "GPL-3.0"
     },
     "gui-for-cores/gui.for.clash": {
-      "etag": "W/\"fbdb75f38cf185e3585a7de7b148e13cff18a3ef1f436d0b931bc427153d1ad5\"",
+      "etag": "W/\"6d0d43d107344136c62b13daa3c16ccfcb32d0b79d9c2cfc2b2b782b0135e061\"",
       "tag": "v2.0.0-dev",
       "publishedAt": "2026-12-27T15:28:40Z",
       "assets": [
@@ -2487,7 +2487,7 @@
       "license": "GPL-3.0"
     },
     "matsuridayo/nekoboxforandroid": {
-      "etag": "W/\"89ab2f835915fc4e3875a3c1cf2d88ee77dbdcf11f557e4de467ecd653959b38\"",
+      "etag": "W/\"49815f5051c319e0965f264891f847ad830493f91a8743d0cd5b0ab7b95f679a\"",
       "tag": "1.4.2",
       "publishedAt": "2026-02-09T03:55:00Z",
       "assets": [
@@ -2515,7 +2515,7 @@
       "license": ""
     },
     "getsurfboard/surfboard": {
-      "etag": "W/\"4942ae6036a41b1c3ee6c3822dd483ff23889da2c2692d236d60b968c1bdd763\"",
+      "etag": "W/\"eb496f929a853424ff8d7f1578db58e2c61d04aaeb785e72046154801efa29db\"",
       "tag": "mobile-2.38.2",
       "publishedAt": "2026-12-29T17:58:05Z",
       "assets": [
@@ -2553,7 +2553,7 @@
       "license": ""
     },
     "yanue/v2rayu": {
-      "etag": "W/\"fdf22d58ad7307a1797dd85f0fda7010f7d0fedd07d4839805e5509854297489\"",
+      "etag": "W/\"c2d67861691c4a2280e99beead560d7634844b8f3896622b1ddd9c3ab8463bd9\"",
       "tag": "v5.4.2",
       "publishedAt": "2026-12-22T16:16:49Z",
       "assets": [
@@ -2576,7 +2576,7 @@
       "license": ""
     },
     "clash-verge-rev/clash-verge-rev": {
-      "etag": "W/\"af5649e7552dc54b5a85fba7af166853dd6f6b66a60922f4c2f12ab74a2c6feb\"",
+      "etag": "W/\"8f3d2fd7bf3f36758fa92aaa6513ba6a222877fc84defd2bbdff62dd39da23a3\"",
       "tag": "v2.6.0",
       "publishedAt": "2026-12-15T10:03:04Z",
       "assets": [
@@ -2699,178 +2699,178 @@
       "license": "GPL-3.0"
     },
     "appshubcc/bettbox": {
-      "etag": "W/\"40a8a6b40567742ca221c85976460fcb070f3ebf28a713096eeee508057ff7b4\"",
+      "etag": "W/\"8d332fa3d81d8ee34cd621db7688150de31e787117b9e319be7f68b76a035867\"",
       "tag": "v1.20.7",
       "publishedAt": "2027-01-01T12:38:02Z",
       "assets": [
         {
           "name": "Bettbox-1.20.7-android-arm64-v8a.apk",
-          "size": 49864810,
+          "size": 49867134,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-arm64-v8a.apk"
         },
         {
           "name": "Bettbox-1.20.7-android-armeabi-v7a.apk",
-          "size": 50541674,
+          "size": 50545338,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-armeabi-v7a.apk"
         },
         {
           "name": "Bettbox-1.20.7-android-standard-arm64-v8a.apk",
-          "size": 59997138,
+          "size": 60001622,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-standard-arm64-v8a.apk"
         },
         {
           "name": "Bettbox-1.20.7-android-standard-armeabi-v7a.apk",
-          "size": 60449166,
+          "size": 60452738,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-standard-armeabi-v7a.apk"
         },
         {
           "name": "Bettbox-1.20.7-android-standard-universal.apk",
-          "size": 147727216,
+          "size": 147738136,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-standard-universal.apk"
         },
         {
           "name": "Bettbox-1.20.7-android-standard-x86_64.apk",
-          "size": 62494356,
+          "size": 62496952,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-standard-x86_64.apk"
         },
         {
           "name": "Bettbox-1.20.7-android-universal.apk",
-          "size": 117093976,
+          "size": 117102864,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-universal.apk"
         },
         {
           "name": "Bettbox-1.20.7-android-x86_64.apk",
-          "size": 51900776,
+          "size": 51903720,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-android-x86_64.apk"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-compatible-standard.AppImage",
-          "size": 67351744,
+          "size": 67359936,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible-standard.AppImage"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-compatible-standard.deb",
-          "size": 48193130,
+          "size": 48198960,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible-standard.deb"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-compatible-standard.rpm",
-          "size": 58247216,
+          "size": 58249303,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible-standard.rpm"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-compatible.AppImage",
-          "size": 56874176,
+          "size": 56878272,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible.AppImage"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-compatible.deb",
-          "size": 39909784,
+          "size": 39916100,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible.deb"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-compatible.rpm",
-          "size": 47903506,
+          "size": 47909057,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-compatible.rpm"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-standard.AppImage",
-          "size": 67310784,
+          "size": 67314880,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-standard.AppImage"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-standard.deb",
-          "size": 48166448,
+          "size": 48170154,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-standard.deb"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64-standard.rpm",
-          "size": 58213930,
+          "size": 58216898,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64-standard.rpm"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64.AppImage",
-          "size": 56870080,
+          "size": 56874176,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64.AppImage"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64.deb",
-          "size": 39892948,
+          "size": 39892566,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64.deb"
         },
         {
           "name": "Bettbox-1.20.7-linux-amd64.rpm",
-          "size": 47886203,
+          "size": 47891165,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-amd64.rpm"
         },
         {
           "name": "Bettbox-1.20.7-linux-arm64-standard.deb",
-          "size": 45244232,
+          "size": 45250416,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-arm64-standard.deb"
         },
         {
           "name": "Bettbox-1.20.7-linux-arm64.deb",
-          "size": 37732544,
+          "size": 37730702,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-linux-arm64.deb"
         },
         {
           "name": "Bettbox-1.20.7-macos-amd64-standard.dmg",
-          "size": 79218527,
+          "size": 79224401,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-macos-amd64-standard.dmg"
         },
         {
           "name": "Bettbox-1.20.7-macos-amd64.dmg",
-          "size": 68997549,
+          "size": 69004077,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-macos-amd64.dmg"
         },
         {
           "name": "Bettbox-1.20.7-macos-arm64-standard.dmg",
-          "size": 58847192,
+          "size": 58849328,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-macos-arm64-standard.dmg"
         },
         {
           "name": "Bettbox-1.20.7-macos-arm64.dmg",
-          "size": 49496324,
+          "size": 49499443,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-macos-arm64.dmg"
         },
         {
           "name": "Bettbox-1.20.7-windows-amd64-compatible-portable.zip",
-          "size": 52127793,
+          "size": 52131409,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-compatible-portable.zip"
         },
         {
           "name": "Bettbox-1.20.7-windows-amd64-compatible-setup.exe",
-          "size": 39788600,
+          "size": 39791719,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-compatible-setup.exe"
         },
         {
           "name": "Bettbox-1.20.7-windows-amd64-compatible-standard-setup.exe",
-          "size": 46958446,
+          "size": 46951605,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-compatible-standard-setup.exe"
         },
         {
           "name": "Bettbox-1.20.7-windows-amd64-portable.zip",
-          "size": 52111143,
+          "size": 52114694,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-portable.zip"
         },
         {
           "name": "Bettbox-1.20.7-windows-amd64-setup.exe",
-          "size": 39766822,
+          "size": 39769827,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-setup.exe"
         },
         {
           "name": "Bettbox-1.20.7-windows-amd64-standard-setup.exe",
-          "size": 46927542,
+          "size": 46927261,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-amd64-standard-setup.exe"
         },
         {
           "name": "Bettbox-1.20.7-windows-arm64-setup.exe",
-          "size": 37281723,
+          "size": 37281927,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-arm64-setup.exe"
         },
         {
           "name": "Bettbox-1.20.7-windows-arm64-standard-setup.exe",
-          "size": 43599234,
+          "size": 43606012,
           "browser_download_url": "https://github.com/appshubcc/Bettbox/releases/download/v1.20.7/Bettbox-1.20.7-windows-arm64-standard-setup.exe"
         },
         {
@@ -2887,7 +2887,7 @@
       "license": "GPL-3.0"
     },
     "mihomo-party-org/clash-party": {
-      "etag": "W/\"02fcd5e40f916c99f679b9f484b2f3c8d076336013fa27a85e7ea34d35af96fd\"",
+      "etag": "W/\"28d6f366de8f91c6f57e3ecabdadbb594e6e570d2272f584ffa138a76b13d846\"",
       "tag": "v2.0.6",
       "publishedAt": "2026-12-20T08:49:58Z",
       "assets": [
@@ -3340,7 +3340,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocks-android": {
-      "etag": "W/\"6e8d41066e48907c749cf8ae83133419a4ff1a15f3a7fb451057fe17d3e3712e\"",
+      "etag": "W/\"7d38d50c844664e535a42909a62a72950b659846f5392fe4e241c53356522bb2\"",
       "tag": "v5.3.5-nightly",
       "publishedAt": "2026-02-10T06:47:17Z",
       "assets": [
@@ -3358,7 +3358,7 @@
       "license": ""
     },
     "throneproj/throne": {
-      "etag": "W/\"b17e8c0376ba0ab4eedf4375569f36e492a55f278ee91a2f7c745ee34eff642d\"",
+      "etag": "W/\"d13d6e1e18670a3be22b19cbe40a89d9f31ff2c96191439aa954309541afa901\"",
       "tag": "1.5.1",
       "publishedAt": "2027-01-01T01:40:00Z",
       "assets": [
@@ -3426,7 +3426,7 @@
       "license": "GPL-3.0"
     },
     "shadowsocks/shadowsocksx-ng": {
-      "etag": "W/\"baad1894ba06fe6878d2d507f2aad38fba35bb2db3e262767942df47cbb97d90\"",
+      "etag": "W/\"7344cd6faa7f40778667806c058a862949469bc5f024515cf771234c29962a23\"",
       "tag": "v2.0.0-rc.1",
       "publishedAt": "2026-12-05T21:02:17Z",
       "assets": [
@@ -3439,7 +3439,7 @@
       "license": "GPL-3.0"
     },
     "xiaobaigroup/clashbox": {
-      "etag": "W/\"fddf99c6287c491db511aeb09738e67f6f4111ada567c93e67ccb4b38165def5\"",
+      "etag": "W/\"65a03492780545d5713991069545ba1a89ed7555dcdf1dc3a43acb863eea7c99\"",
       "tag": "1.7.4",
       "publishedAt": "2026-04-02T14:50:20Z",
       "assets": [
@@ -3452,7 +3452,7 @@
       "license": "GPL-3.0"
     },
     "xiaoli8571/tunbox": {
-      "etag": "W/\"5a6dc56a0c7305bf0303d6d32e923378d3e7ed6ac41eca2e54d23009204f30ce\"",
+      "etag": "W/\"2906d637cc29558c92206abc6be70bb2ed86d8dbb6542881587c14baeb405ef2\"",
       "tag": "v1.0.0",
       "publishedAt": "2026-12-29T05:12:07Z",
       "assets": [
@@ -3465,7 +3465,7 @@
       "license": ""
     },
     "xiaoli8571/nekobox4harmony": {
-      "etag": "W/\"dd2a895b957822b5017e4e0f3b0e85ccfd7fd90d4450694155c63932734b3621\"",
+      "etag": "W/\"9355a5662d2f8fe59aa0851fa31bb2bc56f04a043f797f07395dbf39974210f9\"",
       "tag": "v2.7.0",
       "publishedAt": "2026-11-01T13:00:04Z",
       "assets": [
@@ -3488,7 +3488,7 @@
       "license": ""
     },
     "vod-studio/arkclash": {
-      "etag": "W/\"c9857e01de459939e908b6bc05a302c883483a16dbb00576ef169c7896ef0404\"",
+      "etag": "W/\"062cbeb9a0a68ade04e11845560ec02e5abcdb08334f6ab1bbbe113fab254e25\"",
       "tag": "v0.7.4",
       "publishedAt": "2026-12-20T07:50:39Z",
       "assets": [
@@ -3511,14 +3511,14 @@
       "license": "GPL-3.0"
     },
     "popsiclelmlm/hey": {
-      "etag": "W/\"886e1848fb7a5f202106e2e1021273b67bf537aa2575ffdc0961dcaf72d4c884\"",
+      "etag": "W/\"07fd5343da35607d473dfa97478ac740a389ef8fe07fa577bca4f076926166ad\"",
       "tag": "v1.3.5",
       "publishedAt": "2026-09-22T01:55:42Z",
       "assets": [],
       "license": "GPL-3.0"
     },
     "tljk/flclash-ohos": {
-      "etag": "W/\"efb28a7c12ca53287daf5cbbb7b9a81ea3317e69bf7867fa255ce1e8f06fab3c\"",
+      "etag": "W/\"e1cb828bcf9f6b8be5186b0030c9ead7623d21ca2e71a22ca875d21d1212492d\"",
       "tag": "v0.8.99+2026121201",
       "publishedAt": "2026-12-12T09:37:20Z",
       "assets": [
@@ -3536,7 +3536,7 @@
       "license": "GPL-3.0"
     },
     "vernesong/openclash": {
-      "etag": "W/\"52851d9149ccc5c7c204e537c4f80275db90c83b30a540ad0f381b79c02e01f7\"",
+      "etag": "W/\"4b29d9af3cb58ba62681717a3aba7bb726ddd2a755eed434c55ce2b05b14e7b7\"",
       "tag": "v0.48.002",
       "publishedAt": "2026-10-12T03:40:07Z",
       "assets": [
@@ -3554,7 +3554,7 @@
       "license": "MIT"
     },
     "openwrt-passwall/openwrt-passwall2": {
-      "etag": "W/\"bc18888e066b6366ee8070821e390e4e3f1c6b854818da55d64c0c4413b06b6e\"",
+      "etag": "W/\"12e4616dde58eb3e1b4c72904fb167493f25b1dbab68f00340918a005aacf0dc\"",
       "tag": "27.1.1-1",
       "publishedAt": "2027-01-01T12:22:06Z",
       "assets": [
@@ -3742,7 +3742,7 @@
       "license": "GPL-3.0"
     },
     "juewuy/shellcrash": {
-      "etag": "W/\"b88a79482a95bc70b64d28938b791c0da3763ec27e02963f1b45fae1c99c8b1c\"",
+      "etag": "W/\"69e8f79aaacb230c4df817cef84f3ba2856508b548d67b67c466634d7079b3ae\"",
       "tag": "1.9.4",
       "publishedAt": "2026-02-15T11:33:00Z",
       "assets": [
@@ -3755,7 +3755,7 @@
       "license": "GPL-3.0"
     },
     "nikkinikki-org/openwrt-nikki": {
-      "etag": "W/\"2c34f936a40785086a334a96331b8406bd9e7e0209c747b228c0c0e041c7efaf\"",
+      "etag": "W/\"1f820bd0a4bedadd7994b1d9e4eaf52a4fddbcd769a9b6d6dbd33ad273b8e54c\"",
       "tag": "v1.27.0",
       "publishedAt": "2026-12-12T11:16:47Z",
       "assets": [
@@ -4098,7 +4098,7 @@
       "license": "GPL-3.0"
     },
     "daeuniverse/dae": {
-      "etag": "W/\"6ac9e91a2cb16089fcf6795055f243001b37318e60e8eda4d4aefbe7b38ec873\"",
+      "etag": "W/\"84f11c0ed03806ac6b944af4182cd3c8bdf563728b13e059a2a669e20abf4a8b\"",
       "tag": "v2.1.3",
       "publishedAt": "2026-11-21T06:20:08Z",
       "assets": [
@@ -4856,7 +4856,7 @@
       "license": "AGPL-3.0"
     },
     "qiusimons/luci-app-daed": {
-      "etag": "W/\"5cd95b5f82f5b718b0f4eb03b7c13b09ff5a79f1075497c8a3e972e50fc1a489\"",
+      "etag": "W/\"13bbef740872dda90b60dc6eb33fb7a1d273e92b8b36886e15c4dd9fc76a6c82\"",
       "tag": "daed_2026.07.31-r1",
       "publishedAt": "2026-07-31T07:05:41Z",
       "assets": [
@@ -4914,7 +4914,7 @@
       "license": ""
     },
     "gdy666/lucky": {
-      "etag": "W/\"3da7f5ae25692c3e825b2025701b28b51d02a2e86f8967d5f94614d6d552393e\"",
+      "etag": "W/\"a0a1f262f338ef6f2c8259522c67a91fa2a4f361906bd9440a75846efdf0956f\"",
       "tag": "v3.5.0",
       "publishedAt": "2026-10-29T05:42:28Z",
       "assets": [
@@ -5139,7 +5139,7 @@
       "license": ""
     },
     "metacubex/metacubexd": {
-      "etag": "W/\"4663d5317c581a9b94995435d1ec45954cf8a9adf40f0d121b8690e25179563e\"",
+      "etag": "W/\"b241c2e5de62293194679e366e40b0a0ab300a8d22f15d8d892351f703c7173c\"",
       "tag": "v1.281.1",
       "publishedAt": "2026-12-22T08:26:43Z",
       "assets": [
@@ -5244,7 +5244,7 @@
       "license": ""
     },
     "alireza0/s-ui": {
-      "etag": "W/\"a17b0a580032aa8124e17b7a34c823a3849602d390e32c6cfdf8724e0fd63450\"",
+      "etag": "W/\"9c13d2eab6024b677bcb95c6fd63826ed9a3906b2332fb449771377462d4e41d\"",
       "tag": "v1.7.2",
       "publishedAt": "2026-12-29T00:44:22Z",
       "assets": [
@@ -5302,7 +5302,7 @@
       "license": "GPL-3.0"
     },
     "v2raya/v2raya": {
-      "etag": "W/\"4a254c253e26bbd2cb0404570580d2009d71ab701b16306594579437c9988c56\"",
+      "etag": "W/\"65f4eade53d3e2bcdbe9e7403a316e4facc77736203363d03a02493acf896561\"",
       "tag": "v2.5.18",
       "publishedAt": "2026-12-17T12:18:11Z",
       "assets": [
