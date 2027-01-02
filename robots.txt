@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 404 页与构建产物里的内部目录不需要收录
+Disallow: /404
+Disallow: /_astro/
+
+Sitemap: https://re0xiaopa.github.io/ToolStore/sitemap-index.xml
